@@ -89,21 +89,25 @@ export default function Home() {
             </Reveal>
 
             {/* Side Bento Boxes */}
-            {services.items.slice(1, 5).map((service, index) => (
-              <Reveal key={service.title} delay={index * 0.1} className="bento-item lg:col-span-1">
-                <div className="flex flex-col h-full justify-between">
-                  <div>
-                    <h4 className="text-xl font-medium mb-2">{service.title}</h4>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {service.copy}
-                    </p>
+            {services.items.slice(1, 5).map((service, index) => {
+              const ServiceIcon = serviceIcons[index + 1];
+
+              return (
+                <Reveal key={service.title} delay={index * 0.1} className="bento-item lg:col-span-1">
+                  <div className="flex flex-col h-full justify-between">
+                    <div>
+                      <h4 className="text-xl font-medium mb-2">{service.title}</h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {service.copy}
+                      </p>
+                    </div>
+                    <div className="mt-6">
+                      <ServiceIcon className="w-5 h-5 text-primary opacity-50" />
+                    </div>
                   </div>
-                  <div className="mt-6">
-                    <serviceIcons.constructor[index + 1] className="w-5 h-5 text-primary opacity-50" />
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
 
             {/* Bottom Bento Box */}
             <Reveal className="bento-item col-span-full lg:col-span-2 flex items-center justify-between">
