@@ -1,11 +1,33 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import {
+  Card as ShadCard,
+  CardContent as ShadCardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { LinkButton } from "@/components/link-button";
 import { JsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
+import {
+  FinalCta,
+  MarketingPage,
+  PageHero,
+  PageSection,
+  SectionHeading,
+} from "@/components/page-shell";
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import styles from "../minimal.module.css";
+import { cn } from "@/lib/utils";
 
 const pageTitle = "Website Pricing";
 const pageDescription =
@@ -28,106 +50,106 @@ const includedItems = [
 ];
 
 export default function PricingPage() {
-  const { cta, home } = siteContent;
+  const { cta, home, contact } = siteContent;
 
   return (
-    <>
-      <main id="main" className={styles.page}>
-        <section className={`${styles.pageHero} ${styles.pageHeroCompact}`}>
-          <div className="shell">
-            <p className={styles.kicker}>{cta.eyebrow}</p>
-            <h1>{cta.title}</h1>
-            <p>{cta.description}</p>
-          </div>
-        </section>
+    <MarketingPage>
+      <PageHero overline={cta.eyebrow} title={cta.title} description={cta.description} />
 
-        <section className={`shell ${styles.section}`}>
-          <div className={styles.priceList}>
-            {cta.pricing.map((tier) => (
-              <article
-                key={tier.slug}
-                className={`${styles.priceCard} ${tier.featured ? styles.priceCardFeatured : ""}`}
-              >
-                <div className={styles.priceCardHead}>
-                  <p>{tier.label}</p>
-                  <span className={styles.tag}>{tier.tag}</span>
+      <PageSection>
+        <div className="grid gap-4 md:grid-cols-3">
+          {cta.pricing.map((tier) => (
+            <ShadCard
+              key={tier.slug}
+              className={cn(
+                "flex h-full flex-col",
+                tier.featured && "border-primary/40 shadow-md ring-1 ring-primary/20"
+              )}
+            >
+              <CardHeader>
+                <div className="flex items-start justify-between gap-2">
+                  <CardTitle className="text-base">{tier.label}</CardTitle>
+                  {tier.featured ? <Badge>Most common</Badge> : <Badge variant="outline">{tier.tag}</Badge>}
                 </div>
-                <strong>{tier.value}</strong>
-                <span className={styles.priceDetail}>{tier.valueSuffix}</span>
-                <p className={styles.priceDetail}>{tier.detail}</p>
-                <ul className={styles.featureList}>
+                <div className="pt-2">
+                  <p className="text-3xl font-semibold tracking-tight">{tier.value}</p>
+                  <CardDescription className="mt-1">{tier.valueSuffix}</CardDescription>
+                </div>
+              </CardHeader>
+              <ShadCardContent className="flex-1">
+                <p className="mb-4 text-sm text-muted-foreground">{tier.detail}</p>
+                <Separator className="mb-4" />
+                <ul className="space-y-2.5">
                   {tier.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
+                    <li key={feature} className="flex items-start gap-2 text-sm">
+                      <CheckCircleOutlinedIcon sx={{ fontSize: 18, color: "primary.main", mt: "1px" }} />
+                      {feature}
+                    </li>
                   ))}
                 </ul>
-                <Link
-                  href={siteContent.contact.projectStartHref}
-                  className={`${styles.button} ${tier.featured ? styles.buttonLight : styles.buttonDark}`}
+              </ShadCardContent>
+              <CardFooter>
+                <LinkButton
+                  href={contact.projectStartHref}
+                  variant={tier.featured ? "contained" : "outlined"}
+                  fullWidth
                 >
                   {tier.cta}
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
+                </LinkButton>
+              </CardFooter>
+            </ShadCard>
+          ))}
+        </div>
+      </PageSection>
 
-        <section className={`shell ${styles.section}`}>
-          <div className={styles.sectionHead}>
-            <div>
-              <p className={styles.kicker}>What&apos;s included</p>
-              <h2>Everything you actually need.</h2>
-            </div>
-            <p className={styles.sectionAside}>
-              Every project covers the boring-but-important parts: discovery, responsive build,
-              SEO foundations, and a clean launch. No extras disguised as line items.
-            </p>
-          </div>
+      <PageSection paper>
+        <SectionHeading
+          overline="What's included"
+          title="Everything you actually need."
+          description="Every project covers discovery, responsive build, SEO foundations, and a clean launch. No extras disguised as line items."
+        />
+        <Grid container spacing={2}>
+          {includedItems.map((line, index) => (
+            <Grid key={line} size={{ xs: 12, sm: 6 }}>
+              <Card sx={{ height: "100%" }}>
+                <CardContent sx={{ p: 2.5, display: "flex", gap: 2 }}>
+                  <Typography variant="caption" color="primary" sx={{ minWidth: 28, fontWeight: 700 }}>
+                    {String(index + 1).padStart(2, "0")}
+                  </Typography>
+                  <Typography variant="body2">{line}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      </PageSection>
 
-          <div className={styles.manifestoList}>
-            {includedItems.map((line, index) => (
-              <article key={line} className={styles.manifestoItem}>
-                <small>{String(index + 1).padStart(2, "0")}</small>
-                <span>{line}</span>
-              </article>
-            ))}
-          </div>
-        </section>
+      <PageSection>
+        <SectionHeading overline="Common questions" title="Pricing, explained plainly." />
+        <Stack spacing={1.5} sx={{ maxWidth: 760 }}>
+          {home.pricingPreview.faq.map((item) => (
+            <Card key={item.question}>
+              <CardContent sx={{ p: 2.5 }}>
+                <Typography variant="h5" component="h3" sx={{ mb: 1 }}>
+                  {item.question}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {item.answer}
+                </Typography>
+              </CardContent>
+            </Card>
+          ))}
+        </Stack>
+      </PageSection>
 
-        <section className={`shell ${styles.section}`}>
-          <div className={styles.sectionHead}>
-            <div>
-              <p className={styles.kicker}>Common questions</p>
-              <h2>Pricing, explained plainly.</h2>
-            </div>
-          </div>
+      <FinalCta
+        overline="Need a custom scope?"
+        title="Let's talk it through."
+        secondaryHref="/services"
+        secondaryLabel="See services"
+      />
 
-          <div className={styles.faqList}>
-            {home.pricingPreview.faq.map((item) => (
-              <article key={item.question} className={styles.faqItem}>
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.final}>
-          <div className={`shell ${styles.finalInner}`}>
-            <p className={styles.kicker}>Need a custom scope?</p>
-            <h2>Let&apos;s talk it through.</h2>
-            <div className={styles.actions}>
-              <Link href={siteContent.contact.projectStartHref} className={`${styles.button} ${styles.buttonLight}`}>
-                Start a project
-              </Link>
-              <Link href="/services" className={`${styles.button} ${styles.buttonLight}`}>
-                See services
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
       <JsonLd id="watermelon-pricing-page-structured-data" data={getPricingPageStructuredData()} />
-      <SiteFooter />
-    </>
+    </MarketingPage>
   );
 }

@@ -14,7 +14,7 @@ export const seoDefaults = {
   locale: "en_ZA",
   language: "en-ZA",
   type: "website",
-  themeColor: "#06120d",
+  themeColor: "#f8fbf5",
 } as const;
 
 export function absoluteSiteUrl(path: string) {

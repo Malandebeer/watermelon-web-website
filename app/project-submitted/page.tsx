@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
+import Stack from "@mui/material/Stack";
+import { LinkButton } from "@/components/link-button";
+import { MarketingPage, PageHero } from "@/components/page-shell";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import styles from "../minimal.module.css";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Enquiry received",
@@ -15,33 +15,22 @@ export const metadata: Metadata = createSeoMetadata({
 
 export default function ProjectSubmittedPage() {
   return (
-    <>
-      <main id="main" className={styles.page}>
-        <section className={`${styles.pageHero} ${styles.pageHeroCompact}`}>
-          <div className="shell">
-            <p className={styles.kicker}>Enquiry received</p>
-            <h1>Thanks. I&apos;ll be in touch.</h1>
-            <p>
-              Your project enquiry has landed. I&apos;ll review the details and reply within
-              one business day. If anything is urgent, WhatsApp is open.
-            </p>
-            <div className={styles.actions}>
-              <Link href="/" className={`${styles.button} ${styles.buttonDark}`}>
-                Back to site
-              </Link>
-              <a
-                href={siteContent.contact.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.button}
-              >
-                WhatsApp
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
+    <MarketingPage>
+      <PageHero
+        overline="Enquiry received"
+        title="Thanks. I'll be in touch."
+        description="Your project enquiry has landed. I'll review the details and reply within one business day. If anything is urgent, WhatsApp is open."
+        actions={
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1 }}>
+            <LinkButton href="/" variant="contained" size="large">
+              Back to site
+            </LinkButton>
+            <LinkButton href={siteContent.contact.whatsappHref} external variant="outlined" size="large">
+              WhatsApp
+            </LinkButton>
+          </Stack>
+        }
+      />
+    </MarketingPage>
   );
 }

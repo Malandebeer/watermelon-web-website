@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { JsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
+import {
+  FinalCta,
+  MarketingPage,
+  PageHero,
+  PageSection,
+  SectionHeading,
+} from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import styles from "../minimal.module.css";
 
 const pageTitle = "About Watermelon Web";
 const pageDescription =
@@ -22,76 +30,74 @@ export default function AboutPage() {
   const { about } = siteContent;
 
   return (
-    <>
-      <main id="main" className={styles.page}>
-        <section className={`${styles.pageHero} ${styles.pageHeroCompact}`}>
-          <div className="shell">
-            <p className={styles.kicker}>{about.eyebrow}</p>
-            <h1>{about.title}</h1>
-            <p>{about.description}</p>
-          </div>
-        </section>
+    <MarketingPage>
+      <PageHero overline={about.eyebrow} title={about.title} description={about.description} />
 
-        <section className={`shell ${styles.section}`}>
-          <div className={styles.sectionHead}>
-            <div>
-              <p className={styles.kicker}>Why solo</p>
-              <h2>No middlemen. Just the work.</h2>
-            </div>
-            <p className={styles.sectionAside}>
-              The best small-studio advantage is focus. You work directly with the person
-              thinking through the design, writing the interface structure, and building the
-              finished site.
-            </p>
-          </div>
+      <PageSection>
+        <SectionHeading
+          overline="Why solo"
+          title="No middlemen. Just the work."
+          description="The best small-studio advantage is focus. You work directly with the person thinking through the design, writing the interface structure, and building the finished site."
+        />
+        <Grid container spacing={2}>
+          {about.points.map((point, index) => (
+            <Grid key={point} size={{ xs: 12, md: 4 }}>
+              <Box
+                sx={{
+                  p: 3,
+                  height: "100%",
+                  borderRadius: 2,
+                  border: 1,
+                  borderColor: "divider",
+                  bgcolor: "background.paper",
+                }}
+              >
+                <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
+                  {String(index + 1).padStart(2, "0")}
+                </Typography>
+                <Typography variant="h5" component="h3" sx={{ mt: 1.5 }}>
+                  {point}
+                </Typography>
+              </Box>
+            </Grid>
+          ))}
+        </Grid>
+      </PageSection>
 
-          <div className={styles.serviceList}>
-            {about.points.map((point, index) => (
-              <article key={point} className={`${styles.service} ${styles.serviceCompact}`}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{point}</h3>
-              </article>
-            ))}
-          </div>
-        </section>
+      <PageSection paper>
+        <SectionHeading
+          overline="How I work"
+          title="A few rules I stick to."
+          description="Strong enough to be memorable, quiet enough to be usable, and built well enough that launch day is not the end of the story."
+        />
+        <Stack spacing={1.5}>
+          {about.manifesto.map((line, index) => (
+            <Box
+              key={line}
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", sm: "56px 1fr" },
+                gap: 2,
+                p: 2.5,
+                borderRadius: 2,
+                border: 1,
+                borderColor: "divider",
+                bgcolor: "background.default",
+              }}
+            >
+              <Typography variant="caption" color="primary" sx={{ pt: 0.5, fontWeight: 700 }}>
+                {String(index + 1).padStart(2, "0")}
+              </Typography>
+              <Typography variant="h5" component="p" sx={{ fontWeight: 550 }}>
+                {line}
+              </Typography>
+            </Box>
+          ))}
+        </Stack>
+      </PageSection>
 
-        <section className={`shell ${styles.section}`}>
-          <div className={styles.sectionHead}>
-            <div>
-              <p className={styles.kicker}>How I work</p>
-              <h2>A few rules I stick to.</h2>
-            </div>
-            <p className={styles.sectionAside}>
-              Strong enough to be memorable, quiet enough to be usable, and built well enough
-              that launch day is not the end of the story.
-            </p>
-          </div>
+      <FinalCta title="Bring me the site your business deserves." />
 
-          <div className={styles.manifestoList}>
-            {about.manifesto.map((line, index) => (
-              <article key={line} className={styles.manifestoItem}>
-                <small>{String(index + 1).padStart(2, "0")}</small>
-                <span>{line}</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.final}>
-          <div className={`shell ${styles.finalInner}`}>
-            <p className={styles.kicker}>Start</p>
-            <h2>Bring me the site your business deserves.</h2>
-            <div className={styles.actions}>
-              <Link href={siteContent.contact.projectStartHref} className={`${styles.button} ${styles.buttonLight}`}>
-                Start a project
-              </Link>
-              <Link href="/services" className={`${styles.button} ${styles.buttonLight}`}>
-                See services
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
       <JsonLd
         id="watermelon-about-page-structured-data"
         data={getWebPageStructuredData({
@@ -104,7 +110,6 @@ export default function AboutPage() {
           ],
         })}
       />
-      <SiteFooter />
-    </>
+    </MarketingPage>
   );
 }

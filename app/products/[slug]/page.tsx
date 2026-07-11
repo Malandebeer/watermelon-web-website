@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { Badge } from "@/components/ui/badge";
+import { LinkButton } from "@/components/link-button";
 import { JsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
+import { MarketingPage, PageHero, PageSection } from "@/components/page-shell";
 import { getPricingPlanBySlug, getProductPageStructuredData, getProductUrl } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import styles from "../../minimal.module.css";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -45,57 +51,81 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <>
-      <main id="main" className={styles.page}>
-        <section className={`${styles.pageHero} ${styles.pageHeroCompact}`}>
-          <div className="shell">
-            <p className={styles.kicker}>{plan.tag}</p>
-            <h1>{plan.label}</h1>
-            <p>{plan.detail}</p>
-            <div className={styles.actions}>
-              <Link href={siteContent.contact.projectStartHref} className={`${styles.button} ${styles.buttonDark}`}>
-                {plan.cta}
-              </Link>
-              <Link href="/pricing" className={styles.button}>
-                All pricing
-              </Link>
-            </div>
-          </div>
-        </section>
+    <MarketingPage>
+      <PageHero
+        overline={plan.tag}
+        title={plan.label}
+        description={plan.detail}
+        actions={
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1 }}>
+            <LinkButton
+              href={siteContent.contact.projectStartHref}
+              variant="contained"
+              size="large"
+              endIcon={<ArrowForwardIcon />}
+            >
+              {plan.cta}
+            </LinkButton>
+            <LinkButton href="/pricing" variant="outlined" size="large">
+              All pricing
+            </LinkButton>
+          </Stack>
+        }
+      />
 
-        <section className={`shell ${styles.section}`}>
-          <article
-            className={`${styles.priceCard} ${plan.featured ? styles.priceCardFeatured : ""}`}
-            itemScope
-            itemType="https://schema.org/Service"
-            style={{ maxWidth: 560 }}
-          >
-            <meta itemProp="provider" content={siteContent.brand.name} />
-            <meta itemProp="serviceType" content="Website design and development" />
-            <meta itemProp="description" content={plan.detail} />
-            <div className={styles.priceCardHead}>
-              <p itemProp="name">{plan.label}</p>
-              <span className={styles.tag}>{plan.tag}</span>
-            </div>
-            <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
+      <PageSection narrow>
+        <Card
+          itemScope
+          itemType="https://schema.org/Service"
+          sx={{
+            ...(plan.featured ? { borderColor: "primary.main", boxShadow: 3 } : {}),
+          }}
+        >
+          <meta itemProp="provider" content={siteContent.brand.name} />
+          <meta itemProp="serviceType" content="Website design and development" />
+          <meta itemProp="description" content={plan.detail} />
+          <CardContent sx={{ p: 3.5 }}>
+            <Stack
+              direction="row"
+              sx={{ mb: 2, justifyContent: "space-between", alignItems: "center" }}
+            >
+              <Typography variant="overline" color="text.secondary" itemProp="name">
+                {plan.label}
+              </Typography>
+              <Badge variant={plan.featured ? "default" : "outline"}>{plan.tag}</Badge>
+            </Stack>
+
+            <Box itemProp="offers" itemScope itemType="https://schema.org/Offer">
               <meta itemProp="url" content={getProductUrl(plan)} />
               <meta itemProp="priceCurrency" content={plan.priceCurrency} />
-              {plan.priceAmount !== null && <meta itemProp="price" content={plan.priceAmount.toString()} />}
+              {plan.priceAmount !== null && (
+                <meta itemProp="price" content={plan.priceAmount.toString()} />
+              )}
               <link itemProp="availability" href="https://schema.org/InStock" />
-              <strong>{plan.value}</strong>
-              <span className={styles.priceDetail}>{plan.valueSuffix}</span>
-            </div>
-            <p className={styles.priceDetail}>{plan.detail}</p>
-            <ul className={styles.featureList}>
+              <Typography variant="h2" component="p" sx={{ fontSize: "2.75rem !important" }}>
+                {plan.value}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                {plan.valueSuffix}
+              </Typography>
+            </Box>
+
+            <Typography variant="body1" color="text.secondary" sx={{ mt: 2, mb: 3 }}>
+              {plan.detail}
+            </Typography>
+
+            <Stack spacing={1.25}>
               {plan.features.map((feature) => (
-                <li key={feature}>{feature}</li>
+                <Typography key={feature} variant="body2">
+                  · {feature}
+                </Typography>
               ))}
-            </ul>
-          </article>
-        </section>
-      </main>
+            </Stack>
+          </CardContent>
+        </Card>
+      </PageSection>
+
       <JsonLd id="watermelon-product-structured-data" data={getProductPageStructuredData(plan)} />
-      <SiteFooter />
-    </>
+    </MarketingPage>
   );
 }

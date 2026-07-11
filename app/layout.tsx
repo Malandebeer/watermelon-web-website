@@ -1,29 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
+import { ThemeRegistry } from "@/components/theme-registry";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
 
-const display = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-display-family",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-family",
-  display: "swap",
-});
-
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: seoDefaults.themeColor,
+  themeColor: "#F8F7F1",
   colorScheme: "light",
 };
 
@@ -59,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteContent.seo.title,
     description,
-    images: [siteContent.seo.ogImage],
+    images: ["/og.png"],
   },
   robots: {
     index: true,
@@ -85,11 +71,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en-ZA">
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />
-        {children}
+        <ThemeRegistry>{children}</ThemeRegistry>
         <WhatsAppFloat />
       </body>
     </html>

@@ -1,179 +1,142 @@
 import Link from "next/link";
 import {
-  ArrowRightIcon,
-  Code2Icon,
-  HeartHandshakeIcon,
-  LayoutDashboardIcon,
-  MonitorSmartphoneIcon,
-  ShoppingBagIcon,
-  ZapIcon,
-  SearchIcon,
-  MapPinIcon,
-  UserRoundIcon,
-  SearchCheckIcon,
-  ExternalLinkIcon,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Heart,
+  MousePointer2,
+  Play,
+  Sparkles,
+  Star,
+  Zap,
 } from "lucide-react";
-import { Reveal } from "@/components/marketing/reveal";
-import { Section } from "@/components/marketing/section";
-import { SectionHeading } from "@/components/marketing/section-heading";
-import { ServiceCard } from "@/components/marketing/service-card";
-import { SiteFooter } from "@/components/site-footer";
+import { JsonLd } from "@/components/json-ld";
+import { homeStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
 
-const serviceIcons = [
-  MonitorSmartphoneIcon,
-  Code2Icon,
-  LayoutDashboardIcon,
-  ShoppingBagIcon,
-  SearchIcon,
-  HeartHandshakeIcon,
+const workArt = ["rind", "butter", "sky"] as const;
+
+const faq = [
+  ["How long does a build usually take?", "Most websites go live in four to six weeks, from a first brief to a properly checked launch."],
+  ["Who actually does the work?", "You work directly with the person designing and building it. No account managers or handoffs."],
+  ["Can you work with an existing brand?", "Absolutely. An upgrade can keep the good parts, fix the friction, and make the whole thing feel current."],
+  ["What about hosting and aftercare?", "Hosting and domains stay separate. Ongoing care, updates, and tune-ups are available when they are useful."],
 ] as const;
 
+function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
+  return (
+    <span className="ww-label"><b>{number}</b>{children}</span>
+  );
+}
+
+function BrowserPreview({ title, tone, children }: { title: string; tone: string; children: React.ReactNode }) {
+  return (
+    <div className={`ww-browser ww-browser--${tone}`}>
+      <div className="ww-browser__bar"><i /><i /><i /><span>{title}</span></div>
+      <div className="ww-browser__body">{children}</div>
+    </div>
+  );
+}
+
 export default function Home() {
-  const { services, cta, contact } = siteContent;
+  const { contact, process, services, work, cta } = siteContent;
 
   return (
     <>
-      <main id="main" className="min-h-screen bg-background text-foreground hero-gradient">
-        {/* Hero Section */}
-        <section className="shell py-24 lg:py-32">
-          <Reveal className="max-w-4xl">
-            <h1 className="text-6xl font-medium tracking-tight sm:text-8xl mb-8">
-              Premium websites, <span className="text-primary italic">hand-crafted</span> by one person.
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12">
-              I design and build websites and small web apps for businesses that need a stronger first impression—sharper design, faster pages, and a direct human partnership.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href={contact.projectStartHref} className={cn(buttonVariants({ size: "lg" }), "rounded-full px-8")}>
-                Start a project <ArrowRightIcon className="ml-2 w-4 h-4" />
-              </Link>
-              <Link href="/pricing" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-8")}>
-                View Pricing
-              </Link>
+      <main id="main" className="ww-home">
+        <section className="ww-hero">
+          <div className="ww-sticker ww-sticker--left"><Sparkles aria-hidden="true" /> built by hand, not by template</div>
+          <div className="ww-sticker ww-sticker--right"><Star aria-hidden="true" /> one studio. big care.</div>
+          <div className="ww-blob" aria-hidden="true" />
+          <div className="ww-container ww-hero__inner">
+            <span className="ww-label ww-label--hero"><b><Zap aria-hidden="true" /></b>Fast, reliable sites</span>
+            <h1>Websites worth<br /><span><em>lingering</em> on.</span></h1>
+            <p className="ww-hero__copy">Custom websites for South African businesses — strategy, design, and build with one direct partner.</p>
+            <div className="ww-actions">
+              <a className="ww-button ww-button--ink" href={contact.projectFormHref} target="_blank" rel="noreferrer">Start your 2-minute brief <b><ArrowUpRight aria-hidden="true" /></b></a>
+              <a className="ww-button ww-button--paper" href="#work"><Play aria-hidden="true" /> View live work</a>
             </div>
-          </Reveal>
+
+            <div className="ww-hero-previews" aria-label="Examples of selected work">
+              <BrowserPreview title="eloffprokureurs.com" tone="rind">
+                <span className="ww-preview__meta">ELOFF<br />PROKUREURS</span>
+                <strong>Practical legal<br />solutions. Personal<br />attention.</strong>
+                <button type="button">Contact our team <ArrowRight aria-hidden="true" /></button>
+              </BrowserPreview>
+              <BrowserPreview title="guestlink-connect.space" tone="paper">
+                <span className="ww-preview__meta">Guestlink<br />Connect</span>
+                <strong>Guest experiences<br />that connect.</strong>
+                <button type="button">Explore solutions <ArrowRight aria-hidden="true" /></button>
+              </BrowserPreview>
+            </div>
+          </div>
         </section>
 
-        {/* Bento Grid Services */}
-        <Section id="services" className="shell pb-24">
-          <Reveal>
-            <SectionHeading 
-              label="Capability" 
-              title="A focused studio for digital excellence." 
-              description="High-quality execution for businesses that value design and performance."
-            />
-          </Reveal>
-          
-          <div className="bento-grid mt-16">
-            {/* Primary Bento Box */}
-            <Reveal className="bento-item col-span-full lg:col-span-2 row-span-2 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                  <MonitorSmartphoneIcon className="text-primary w-6 h-6" />
-                </div>
-                <h3 className="text-3xl font-medium mb-4">{services.items[0].title}</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  {services.items[0].copy}
-                </p>
-              </div>
-              <ul className="mt-8 flex flex-wrap gap-2">
-                {services.items[0].points.map(p => (
-                  <li key={p} className="text-xs font-mono uppercase tracking-wider bg-secondary px-3 py-1 rounded-full border border-border">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+        <div className="ww-ticker" aria-label="Watermelon Web capabilities"><div>{[...siteContent.ticker, ...siteContent.ticker].map((item, index) => <span key={`${item}-${index}`}>{item}<Star aria-hidden="true" /></span>)}</div></div>
 
-            {/* Side Bento Boxes */}
-            {services.items.slice(1, 5).map((service, index) => {
-              const ServiceIcon = serviceIcons[index + 1];
-
-              return (
-                <Reveal key={service.title} delay={index * 0.1} className="bento-item lg:col-span-1">
-                  <div className="flex flex-col h-full justify-between">
-                    <div>
-                      <h4 className="text-xl font-medium mb-2">{service.title}</h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {service.copy}
-                      </p>
-                    </div>
-                    <div className="mt-6">
-                      <ServiceIcon className="w-5 h-5 text-primary opacity-50" />
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-
-            {/* Bottom Bento Box */}
-            <Reveal className="bento-item col-span-full lg:col-span-2 flex items-center justify-between">
-              <div className="max-w-md">
-                <h4 className="text-2xl font-medium mb-2">Custom Web Apps</h4>
-                <p className="text-muted-foreground">Portals, dashboards, and internal tools built for your specific operations.</p>
-              </div>
-              <LayoutDashboardIcon className="w-12 h-12 text-primary/20 hidden sm:block" />
-            </Reveal>
+        <section className="ww-section ww-what">
+          <div className="ww-container">
+            <SectionLabel number="01">What you get</SectionLabel>
+            <h2>A whole studio in one inbox — <em>no agency theatre.</em></h2>
+            <div className="ww-bento">
+              <article className="ww-card ww-card--melon ww-card--wide"><span>The house build <Sparkles aria-hidden="true" /></span><h3>One person.<br /><em>No handoffs.</em></h3><p>The same head is on strategy, design, and code. Fewer meetings, tighter craft, quicker replies.</p></article>
+              <article className="ww-card ww-card--butter"><span>Pricing</span><h3>From<br /><em>R499</em>/mo</h3><p>Clear, practical pricing for every kind of project.</p></article>
+              <article className="ww-card ww-card--lilac"><span>What I make</span><h3>Websites.<br /><em>Web apps.</em></h3><p>Useful digital spaces shaped around the way your business actually works.</p></article>
+              <article className="ww-card ww-card--paper"><span>After launch</span><h3>I don&apos;t <em>disappear.</em></h3><p><Heart aria-hidden="true" /> Updates, content tweaks, and small improvements when the site needs them.</p></article>
+            </div>
           </div>
-        </Section>
-
-        {/* Pricing/Value Section */}
-        <Section className="border-t border-border/40 bg-secondary/30 py-24">
-          <div className="shell grid lg:grid-cols-2 gap-16 items-center">
-            <Reveal>
-              <h2 className="text-4xl font-medium tracking-tight mb-6">Simple, direct, and transparent pricing.</h2>
-              <p className="text-muted-foreground text-lg mb-8">
-                No hidden agency fees or complex retainer structures. Just high-quality work delivered at a fair price.
-              </p>
-              <div className="space-y-6">
-                {cta.pricing.slice(0, 2).map((tier) => (
-                  <div key={tier.slug} className="flex items-start gap-4 p-6 rounded-2xl bg-card border border-border">
-                    <div className="mt-1"><ZapIcon className="w-5 h-5 text-primary" /></div>
-                    <div>
-                      <h5 className="font-medium text-lg">{tier.label}</h5>
-                      <p className="text-sm text-muted-foreground">{tier.detail}</p>
-                      <p className="mt-2 font-medium text-primary">{tier.value} {tier.valueSuffix}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-            
-            <Reveal delay={0.2} className="relative aspect-square rounded-3xl overflow-hidden border border-border bg-card">
-              <div className="absolute inset-0 p-12 flex flex-col justify-between">
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Studio Quality</div>
-                <div className="text-8xl font-medium tracking-tighter text-primary/10">W.</div>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-sm font-medium">
-                    <MapPinIcon className="w-4 h-4 text-primary" /> Based in South Africa
-                  </div>
-                  <div className="flex items-center gap-3 text-sm font-medium">
-                    <UserRoundIcon className="w-4 h-4 text-primary" /> Direct 1:1 Partnership
-                  </div>
-                  <div className="flex items-center gap-3 text-sm font-medium">
-                    <SearchCheckIcon className="w-4 h-4 text-primary" /> SEO & Speed Foundations
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </Section>
-
-        {/* Final CTA */}
-        <section className="shell py-32 text-center">
-          <Reveal>
-            <h2 className="text-5xl font-medium mb-12">Ready to elevate your digital presence?</h2>
-            <Link href={contact.projectStartHref} className={cn(buttonVariants({ size: "lg" }), "rounded-full px-12 h-14 text-lg")}>
-              Let's talk <ExternalLinkIcon className="ml-2 w-5 h-5" />
-            </Link>
-          </Reveal>
         </section>
 
+        <section id="services" className="ww-section ww-services">
+          <div className="ww-container">
+            <div className="ww-section-head"><div><SectionLabel number="02">Services</SectionLabel><h2>Take a slice. <em>Or the whole melon.</em></h2></div><a className="ww-button ww-button--ink" href={contact.projectFormHref} target="_blank" rel="noreferrer">Ask for a quote <ArrowUpRight aria-hidden="true" /></a></div>
+            <div className="ww-services-grid">
+              {services.items.map((service, index) => (
+                <article className="ww-service-card" key={service.title}>
+                  <div><b>{["◒", "✦", "⌘", "◌", "↗", "♥"][index]}</b><span>/ 0{index + 1}</span></div>
+                  <h3>{service.title}</h3><p>{service.copy}</p>
+                  <a href={contact.projectFormHref} target="_blank" rel="noreferrer">Start a brief <ArrowRight aria-hidden="true" /></a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="ww-section ww-work">
+          <div className="ww-container">
+            <SectionLabel number="03">Recent work</SectionLabel><h2>Sites people <em>actually scroll to the end of.</em></h2>
+            <div className="ww-work-grid">
+              {work.items.map((project, index) => {
+                const tone = workArt[index];
+                return <a className={`ww-work-card ww-work-card--${tone}`} href={project.href} target="_blank" rel="noreferrer" key={project.title}>
+                  <strong>{project.title}</strong><b><ArrowUpRight aria-hidden="true" /></b>
+                </a>;
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="process" className="ww-section ww-process">
+          <div className="ww-container"><SectionLabel number="04">Process</SectionLabel><h2>Five steps. <em>No séance.</em></h2>
+            <ol>{process.steps.map((step, index) => <li key={step.number}><span>{index + 1}</span><small>Step</small><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
+          </div>
+        </section>
+
+        <section id="pricing" className="ww-section ww-pricing">
+          <div className="ww-container"><div className="ww-pricing__heading"><SectionLabel number="05">Pricing</SectionLabel><h2>Prices up front.</h2></div>
+            <div className="ww-pricing-grid">{cta.pricing.map((tier, index) => <article className={`ww-price-card ww-price-card--${index}`} key={tier.slug}>
+              <h3>{tier.label}</h3><div><strong>{tier.value}</strong><span>{tier.valueSuffix}</span></div><p>{tier.detail}</p><ul>{tier.features.map(feature => <li key={feature}><Check aria-hidden="true" />{feature}</li>)}</ul>
+              <a href={contact.projectFormHref} target="_blank" rel="noreferrer">{tier.cta}<ArrowUpRight aria-hidden="true" /></a>
+            </article>)}</div>
+          </div>
+        </section>
+
+        <section className="ww-section ww-faq"><div className="ww-container ww-faq__inner"><SectionLabel number="06">FAQ</SectionLabel><h2>Small print,<br /><em>large type.</em></h2><div>{faq.map(([question, answer]) => <details key={question}><summary>{question}<b><ArrowUpRight aria-hidden="true" /></b></summary><p>{answer}</p></details>)}</div></div></section>
+
+        <section id="start" className="ww-section ww-start"><div className="ww-container"><div className="ww-start-card"><div className="ww-start-card__fruit" aria-hidden="true"><i /><i /><i /><i /></div><SectionLabel number="07">Start a project</SectionLabel><h2>Let&apos;s make the <em>good kind</em> of website.</h2><p>Tell me roughly where you&apos;re headed. I&apos;ll write back within a working day with an honest read on whether we&apos;re the right fit.</p><div className="ww-actions"><a className="ww-button ww-button--ink" href={contact.projectFormHref} target="_blank" rel="noreferrer">Start your project <b><ArrowUpRight aria-hidden="true" /></b></a><a className="ww-button ww-button--paper" href={contact.whatsappHref} target="_blank" rel="noreferrer"><MousePointer2 aria-hidden="true" /> Chat on WhatsApp</a></div></div></div></section>
       </main>
-      <SiteFooter />
+      <footer className="ww-footer"><div className="ww-container"><div className="ww-footer__brand"><strong>Watermelon<br />Web</strong><p>Websites and web apps for businesses that care how they show up.</p><span>South Africa · Working worldwide</span></div><nav><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/pricing">Pricing</Link><a href={contact.emailHref}>Email</a></nav><a className="ww-footer__contact" href={contact.projectFormHref} target="_blank" rel="noreferrer">Start a project <ArrowUpRight aria-hidden="true" /></a><small>© {new Date().getFullYear()} Watermelon Web. Grown with care.</small></div></footer>
+      <JsonLd id="watermelon-home-structured-data" data={homeStructuredData} />
     </>
   );
 }

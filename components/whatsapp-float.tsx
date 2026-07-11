@@ -1,15 +1,17 @@
+import { MessageCircle } from "lucide-react";
 import { siteContent } from "@/data/site";
 
 export function WhatsAppFloat() {
   return (
     <a
+      className="whatsapp-pill"
       href={siteContent.contact.whatsappHref}
-      className="wa-float"
       target="_blank"
       rel="noreferrer"
-      aria-label={`${siteContent.contact.whatsappLabel} Watermelon Web`}
+      aria-label="Chat with Watermelon Web on WhatsApp"
     >
-      {siteContent.contact.whatsappLabel}
+      <MessageCircle aria-hidden="true" />
+      Chat on WhatsApp
     </a>
   );
 }

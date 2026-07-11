@@ -6,13 +6,13 @@ export const legalConfig = {
   website: "https://www.watermelon-web.com",
   businessDetails: [
     { label: "Trading name", value: "WATERMELON WEB" },
-    { label: "Legal status", value: "Private company" },
+    { label: "Legal status", value: "Sole proprietorship" },
     { label: "Physical / legal address", value: "11 Gazania Street, Riversdale, 6670" },
     { label: "VAT number", value: "Not applicable" },
     { label: "Tax number", value: "9381684233" },
     {
       label: "Business registration number",
-      value: "2026 / 378706 / 07",
+      value: "Not yet registered; formal business registration is planned for a later stage.",
     },
   ],
 } as const;

@@ -19,8 +19,8 @@ export default function TermsPage() {
   return (
     <LegalPage
       title={pageTitle}
-      eyebrow="Working together"
-      description="These terms set out how Watermelon Web works with clients, what each side can expect, and how we handle projects, payments, support, and website services."
+      eyebrow="Legal"
+      description="How Watermelon Web works with clients — projects, payments, support, ownership, and what each side can expect. Written in plain language."
       path={pagePath}
     >
       <LegalSection id="who-we-are" title="1. Who we are">
