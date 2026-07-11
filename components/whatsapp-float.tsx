@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import MessageCircle from "lucide-react/dist/esm/icons/message-circle.mjs";
 import { siteContent } from "@/data/site";
 
 export function WhatsAppFloat() {

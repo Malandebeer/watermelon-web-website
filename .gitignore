@@ -16,10 +16,12 @@
 
 # next.js
 /.next/
+/.vinext/
 /out/
 
 # production
-/build
+/dist/
+/.wrangler/
 public/assets/generated/source/
 
 # misc

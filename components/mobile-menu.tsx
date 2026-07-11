@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRightIcon, MenuIcon } from "lucide-react";
+import ArrowRightIcon from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import MenuIcon from "lucide-react/dist/esm/icons/menu.mjs";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,

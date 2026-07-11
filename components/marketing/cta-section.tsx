@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRightIcon, MailIcon, MessageCircleIcon } from "lucide-react";
+import ArrowRightIcon from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import MailIcon from "lucide-react/dist/esm/icons/mail.mjs";
+import MessageCircleIcon from "lucide-react/dist/esm/icons/message-circle.mjs";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { siteContent } from "@/data/site";

@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import Menu from "lucide-react/dist/esm/icons/menu.mjs";
+import X from "lucide-react/dist/esm/icons/x.mjs";
 import { Logo } from "@/components/logo";
 import { siteContent } from "@/data/site";
 

@@ -1,4 +1,7 @@
-import { CheckIcon, Code2Icon, SearchIcon, WrenchIcon } from "lucide-react";
+import CheckIcon from "lucide-react/dist/esm/icons/check.mjs";
+import Code2Icon from "lucide-react/dist/esm/icons/code-2.mjs";
+import SearchIcon from "lucide-react/dist/esm/icons/search.mjs";
+import WrenchIcon from "lucide-react/dist/esm/icons/wrench.mjs";
 import { BorderBeam } from "@/components/ui/border-beam";
 
 const capabilities = [

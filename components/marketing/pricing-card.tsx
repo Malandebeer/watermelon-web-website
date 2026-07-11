@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRightIcon, CheckIcon } from "lucide-react";
+import ArrowRightIcon from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import CheckIcon from "lucide-react/dist/esm/icons/check.mjs";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";

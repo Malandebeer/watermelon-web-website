@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRightIcon } from "lucide-react";
+import ArrowUpRightIcon from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 

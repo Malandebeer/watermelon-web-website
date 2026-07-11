@@ -1,15 +1,13 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Heart,
-  MousePointer2,
-  Play,
-  Sparkles,
-  Star,
-  Zap,
-} from "lucide-react";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import Check from "lucide-react/dist/esm/icons/check.mjs";
+import Heart from "lucide-react/dist/esm/icons/heart.mjs";
+import MousePointer2 from "lucide-react/dist/esm/icons/mouse-pointer-2.mjs";
+import Play from "lucide-react/dist/esm/icons/play.mjs";
+import Sparkles from "lucide-react/dist/esm/icons/sparkles.mjs";
+import Star from "lucide-react/dist/esm/icons/star.mjs";
+import Zap from "lucide-react/dist/esm/icons/zap.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { homeStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
