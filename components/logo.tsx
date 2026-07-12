@@ -8,7 +8,7 @@ type LogoProps = {
   light?: boolean;
 };
 
-const LOGO_ASPECT = 264 / 512;
+const LOGO_ASPECT = 419 / 752;
 
 export function Logo({
   className = "",
@@ -25,7 +25,6 @@ export function Logo({
       width={size}
       height={height}
       alt={title}
-      priority={size >= 32}
       style={{ width: size, height: "auto" }}
     />
   );

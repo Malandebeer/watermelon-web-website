@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteContent.seo.title,
     description,
-    images: ["/og.png"],
+    images: [siteContent.seo.ogImage],
   },
   robots: {
     index: true,
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA">
+    <html lang="en-ZA" data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />

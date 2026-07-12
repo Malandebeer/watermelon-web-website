@@ -1,0 +1,177 @@
+.header {
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  height: 70px;
+  padding-top: 14px;
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  width: min(calc(100% - 32px), 1340px);
+  min-height: 56px;
+  margin-inline: auto;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 7px 8px 7px 16px;
+  background: rgba(4, 23, 17, 0.9);
+  box-shadow: 0 12px 34px rgba(4, 23, 17, 0.16);
+  color: #f5f1e8;
+  backdrop-filter: blur(18px) saturate(125%);
+  pointer-events: auto;
+}
+
+.brand {
+  display: inline-flex;
+  min-width: max-content;
+  align-items: center;
+  gap: 10px;
+  color: #f5f1e8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.mark {
+  display: inline-flex;
+  width: 39px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mark img { width: 39px !important; height: auto !important; }
+
+.desktopNav {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.desktopNav a {
+  border-radius: 999px;
+  padding: 9px 13px;
+  color: rgba(245, 241, 232, 0.66);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.desktopNav a:hover { background: rgba(255, 255, 255, 0.08); color: #fffdf8; }
+
+.cta {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 0 5px 0 16px;
+  background: #f27568;
+  color: #17130f;
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.cta > span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #08291f;
+  color: #f5f1e8;
+}
+
+.cta svg { width: 15px; height: 15px; transition: transform 180ms ease; }
+.cta:hover { background: #f5f1e8; transform: translateY(-1px); }
+.cta:hover svg { transform: translate(2px, -2px); }
+
+.mobileRoot,
+.menuButton { display: none; }
+
+.brand:focus-visible,
+.desktopNav a:focus-visible,
+.cta:focus-visible,
+.menuButton:focus-visible,
+.mobileNav a:focus-visible {
+  outline: 2px solid #fffdf8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #f27568;
+}
+
+@media (max-width: 900px) {
+  .inner { width: min(calc(100% - 24px), 1340px); }
+  .desktopNav,
+  .cta { display: none; }
+  .mobileRoot { position: relative; display: block; margin-left: auto; }
+  .menuButton {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgba(245, 241, 232, 0.22);
+    border-radius: 50%;
+    background: #f27568;
+    color: #17130f;
+    cursor: pointer;
+  }
+  .menuButton svg { width: 19px; height: 19px; }
+  .mobileNav {
+    position: absolute;
+    top: calc(100% + 11px);
+    right: 0;
+    width: min(86vw, 390px);
+    overflow: hidden;
+    border: 1px solid rgba(245, 241, 232, 0.16);
+    border-radius: 22px 8px 22px 22px;
+    padding: 8px;
+    background: #041711;
+    box-shadow: 0 24px 60px rgba(4, 23, 17, 0.3);
+  }
+  .mobileNav[hidden] { display: none; }
+  .mobileNav a {
+    display: flex;
+    min-height: 62px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.12);
+    padding: 0 15px;
+    color: #f5f1e8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+  .mobileNav small { color: rgba(245, 241, 232, 0.38); font-family: ui-monospace, monospace; font-size: 0.55rem; letter-spacing: 0.08em; }
+  .mobileNav .mobileCta { min-height: 52px; margin-top: 8px; border: 0; border-radius: 15px; background: #f27568; color: #17130f; font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; font-size: 0.76rem; font-weight: 750; letter-spacing: 0; }
+  .mobileCta svg { width: 17px; }
+}
+
+@media (max-width: 520px) {
+  .header { top: 9px; padding-top: 9px; }
+  .inner { width: min(calc(100% - 18px), 1340px); min-height: 52px; padding-left: 12px; }
+  .brand { font-size: 1rem; }
+  .mark { width: 34px; }
+  .mark img { width: 34px !important; }
+  .menuButton { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta svg,
+  .desktopNav a { transition-duration: 0.01ms; }
+}

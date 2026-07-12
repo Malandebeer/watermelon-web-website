@@ -533,12 +533,12 @@ button:focus-visible {
   min-height: 48px;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(7, 59, 32, 0.13);
+  border: 1px solid rgba(245, 241, 232, 0.18);
   border-radius: 999px;
   padding: 0 16px;
-  background: #25d366;
-  box-shadow: 0 12px 30px rgba(23, 57, 46, 0.18);
-  color: #073b20;
+  background: #08291f;
+  box-shadow: 0 12px 30px rgba(8, 41, 31, 0.2);
+  color: #f5f1e8;
   font-size: 0.82rem;
   font-weight: 750;
   text-decoration: none;
@@ -546,7 +546,7 @@ button:focus-visible {
 }
 
 .whatsapp-pill svg { width: 18px; height: 18px; }
-.whatsapp-pill:hover { box-shadow: 0 16px 32px rgba(23, 57, 46, 0.24); transform: translateY(-2px); }
+.whatsapp-pill:hover { background: #f27568; box-shadow: 0 16px 32px rgba(8, 41, 31, 0.24); color: #17130f; transform: translateY(-2px); }
 
 @media (max-width: 900px) {
   .site-header__inner,

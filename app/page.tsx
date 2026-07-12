@@ -1,38 +1,52 @@
+import Image from "next/image";
 import Link from "next/link";
+import ArrowDownRight from "lucide-react/dist/esm/icons/arrow-down-right.mjs";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
-import Heart from "lucide-react/dist/esm/icons/heart.mjs";
-import MousePointer2 from "lucide-react/dist/esm/icons/mouse-pointer-2.mjs";
-import Play from "lucide-react/dist/esm/icons/play.mjs";
+import MessageCircle from "lucide-react/dist/esm/icons/message-circle.mjs";
 import Sparkles from "lucide-react/dist/esm/icons/sparkles.mjs";
-import Star from "lucide-react/dist/esm/icons/star.mjs";
-import Zap from "lucide-react/dist/esm/icons/zap.mjs";
+import { HeroArt } from "@/components/hero-art";
 import { JsonLd } from "@/components/json-ld";
 import { homeStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
-
-const workArt = ["rind", "butter", "sky"] as const;
+import styles from "./home.module.css";
 
 const faq = [
-  ["How long does a build usually take?", "Most websites go live in four to six weeks, from a first brief to a properly checked launch."],
-  ["Who actually does the work?", "You work directly with the person designing and building it. No account managers or handoffs."],
-  ["Can you work with an existing brand?", "Absolutely. An upgrade can keep the good parts, fix the friction, and make the whole thing feel current."],
-  ["What about hosting and aftercare?", "Hosting and domains stay separate. Ongoing care, updates, and tune-ups are available when they are useful."],
+  [
+    "How long does a website usually take?",
+    "Most websites go live in four to six weeks, from the first clear brief to a properly checked launch.",
+  ],
+  [
+    "Who will I actually work with?",
+    "The same person thinks through the strategy, designs the interface, and builds the finished site. There are no account-manager handoffs.",
+  ],
+  [
+    "What does the R499 monthly plan include?",
+    "Strategy and direction, custom design, the production build, SEO foundations, launch support, and ongoing care are included in one predictable plan.",
+  ],
+  [
+    "Can you improve a site I already have?",
+    "Yes. An upgrade keeps what is useful, fixes the friction, and gives the whole experience a sharper structure and finish.",
+  ],
+  [
+    "What about hosting, domains, and aftercare?",
+    "Hosting and domain costs stay separate and transparent. Setup guidance, launch support, ongoing updates, and tune-ups are available when useful.",
+  ],
 ] as const;
 
-function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
-  return (
-    <span className="ww-label"><b>{number}</b>{children}</span>
-  );
-}
+const proof = [
+  ["4–6 weeks", "Typical website launch"],
+  ["1:1", "Direct with the builder"],
+  ["ZA → world", "South Africa, worldwide"],
+] as const;
 
-function BrowserPreview({ title, tone, children }: { title: string; tone: string; children: React.ReactNode }) {
+function Eyebrow({ number, children, dark = false }: { number: string; children: React.ReactNode; dark?: boolean }) {
   return (
-    <div className={`ww-browser ww-browser--${tone}`}>
-      <div className="ww-browser__bar"><i /><i /><i /><span>{title}</span></div>
-      <div className="ww-browser__body">{children}</div>
-    </div>
+    <p className={`${styles.eyebrow}${dark ? ` ${styles.eyebrowDark}` : ""}`}>
+      <span>{number}</span>
+      {children}
+    </p>
   );
 }
 
@@ -41,99 +55,266 @@ export default function Home() {
 
   return (
     <>
-      <main id="main" className="ww-home">
-        <section className="ww-hero">
-          <div className="ww-sticker ww-sticker--left"><Sparkles aria-hidden="true" /> built by hand, not by template</div>
-          <div className="ww-sticker ww-sticker--right"><Star aria-hidden="true" /> one studio. big care.</div>
-          <div className="ww-blob" aria-hidden="true" />
-          <div className="ww-container ww-hero__inner">
-            <span className="ww-label ww-label--hero"><b><Zap aria-hidden="true" /></b>Fast, reliable sites</span>
-            <h1>Websites worth<br /><span><em>lingering</em> on.</span></h1>
-            <p className="ww-hero__copy">Custom websites for South African businesses — strategy, design, and build with one direct partner.</p>
-            <div className="ww-actions">
-              <a className="ww-button ww-button--ink" href={contact.projectFormHref} target="_blank" rel="noreferrer">Start your 2-minute brief <b><ArrowUpRight aria-hidden="true" /></b></a>
-              <a className="ww-button ww-button--paper" href="#work"><Play aria-hidden="true" /> View live work</a>
+      <main id="main" className={styles.page}>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <HeroArt />
+          <div className={`${styles.shell} ${styles.heroInner}`}>
+            <p className={styles.heroEyebrow}>
+              <span aria-hidden="true" /> Independent design + development studio
+              <b>South Africa / Worldwide</b>
+            </p>
+
+            <div className={styles.heroGrid}>
+              <h1 id="hero-title">
+                Make your business
+                <em>hard to scroll past.</em>
+              </h1>
+              <div className={styles.heroPitch}>
+                <p>
+                  Distinctive, fast websites for growing businesses — strategy, design, build, and launch with one hands-on partner.
+                </p>
+                <div className={styles.actions}>
+                  <Link className={`${styles.button} ${styles.buttonPrimary}`} href={contact.projectStartHref}>
+                    Start your 2-minute brief <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                  <a className={`${styles.button} ${styles.buttonGhost}`} href="#work">
+                    See real client work <ArrowDownRight aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="ww-hero-previews" aria-label="Examples of selected work">
-              <BrowserPreview title="eloffprokureurs.com" tone="rind">
-                <span className="ww-preview__meta">ELOFF<br />PROKUREURS</span>
-                <strong>Practical legal<br />solutions. Personal<br />attention.</strong>
-                <button type="button">Contact our team <ArrowRight aria-hidden="true" /></button>
-              </BrowserPreview>
-              <BrowserPreview title="guestlink-connect.space" tone="paper">
-                <span className="ww-preview__meta">Guestlink<br />Connect</span>
-                <strong>Guest experiences<br />that connect.</strong>
-                <button type="button">Explore solutions <ArrowRight aria-hidden="true" /></button>
-              </BrowserPreview>
+            <dl className={styles.heroProof}>
+              {proof.map(([value, label]) => (
+                <div key={value}>
+                  <dt>{value}</dt>
+                  <dd>{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className={styles.heroScroll} aria-hidden="true">
+            <span /> Scroll to explore
+          </div>
+        </section>
+
+        <div className={styles.marquee} aria-label="Watermelon Web capabilities">
+          <p className={styles.srOnly}>{siteContent.ticker.join(", ")}</p>
+          <div aria-hidden="true">
+            {[...siteContent.ticker, ...siteContent.ticker].map((item, index) => (
+              <span key={`${item}-${index}`}>{item}<i /></span>
+            ))}
+          </div>
+        </div>
+
+        <section className={styles.statement}>
+          <div className={styles.shell}>
+            <Eyebrow number="01">The first impression</Eyebrow>
+            <div className={styles.statementGrid}>
+              <h2>Make them feel your value <em>before they read your price.</em></h2>
+              <div className={styles.statementCopy}>
+                <p>
+                  People do not buy pages. They buy confidence: that you understand them, that the details are handled, and that choosing you will feel easy.
+                </p>
+                <p>
+                  Watermelon Web turns that confidence into a digital experience — with the visual nerve to be remembered and the structure to move people forward.
+                </p>
+                <Link className={styles.textLink} href="/about">
+                  Why one studio works better <ArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <div className={styles.valueRail}>
+              <article><strong>Strategy</strong><span>Find the sharpest thing to say.</span></article>
+              <article><strong>Art direction</strong><span>Make the value impossible to miss.</span></article>
+              <article><strong>Production</strong><span>Build it fast, responsive, and ready.</span></article>
             </div>
           </div>
         </section>
 
-        <div className="ww-ticker" aria-label="Watermelon Web capabilities"><div>{[...siteContent.ticker, ...siteContent.ticker].map((item, index) => <span key={`${item}-${index}`}>{item}<Star aria-hidden="true" /></span>)}</div></div>
+        <section id="work" className={styles.work}>
+          <div className={styles.shell}>
+            <div className={styles.workHeading}>
+              <div>
+                <Eyebrow number="02" dark>Selected client work</Eyebrow>
+                <h2>Real sites.<br /><em>Out in the world.</em></h2>
+              </div>
+              <p>
+                No concept projects pretending to be client work. These are live businesses with websites built to do a real job.
+              </p>
+            </div>
 
-        <section className="ww-section ww-what">
-          <div className="ww-container">
-            <SectionLabel number="01">What you get</SectionLabel>
-            <h2>A whole studio in one inbox — <em>no agency theatre.</em></h2>
-            <div className="ww-bento">
-              <article className="ww-card ww-card--melon ww-card--wide"><span>The house build <Sparkles aria-hidden="true" /></span><h3>One person.<br /><em>No handoffs.</em></h3><p>The same head is on strategy, design, and code. Fewer meetings, tighter craft, quicker replies.</p></article>
-              <article className="ww-card ww-card--butter"><span>Pricing</span><h3>From<br /><em>R499</em>/mo</h3><p>Clear, practical pricing for every kind of project.</p></article>
-              <article className="ww-card ww-card--lilac"><span>What I make</span><h3>Websites.<br /><em>Web apps.</em></h3><p>Useful digital spaces shaped around the way your business actually works.</p></article>
-              <article className="ww-card ww-card--paper"><span>After launch</span><h3>I don&apos;t <em>disappear.</em></h3><p><Heart aria-hidden="true" /> Updates, content tweaks, and small improvements when the site needs them.</p></article>
+            <div className={styles.projectList}>
+              {work.items.map((project, index) => (
+                <a href={project.href} target="_blank" rel="noreferrer" className={styles.project} key={project.title}>
+                  <span className={styles.projectNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.projectName}>{project.title}</span>
+                  <span className={styles.projectDomain}>{project.domain}</span>
+                  <span className={styles.projectAction}>Visit live site <ArrowUpRight aria-hidden="true" /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className={styles.workOrbit} aria-hidden="true"><i /><i /><i /></div>
+        </section>
+
+        <section id="services" className={styles.services}>
+          <div className={`${styles.shell} ${styles.servicesGrid}`}>
+            <div className={styles.servicesIntro}>
+              <Eyebrow number="03">What gets built</Eyebrow>
+              <h2>Built to be remembered. <em>Engineered to perform.</em></h2>
+              <p>
+                A continuous line from the first strategic decision to the last production detail. Nothing gets lost between departments because there are no departments.
+              </p>
+
+              <div className={styles.cinema}>
+                <Image
+                  className={styles.cinemaPoster}
+                  src="/media/services-poster.jpg"
+                  alt="Abstract floating interface panels in Watermelon Web colours"
+                  width={1280}
+                  height={720}
+                  sizes="(max-width: 900px) 100vw, 42vw"
+                />
+                <video className={styles.cinemaVideo} autoPlay loop muted playsInline preload="none" poster="/media/services-poster.jpg" aria-hidden="true">
+                  <source src="/media/services-loop.mp4" type="video/mp4" />
+                </video>
+                <span>Design system / live build</span>
+              </div>
+            </div>
+
+            <div className={styles.serviceList}>
+              {services.items.map((service) => (
+                <article className={styles.service} key={service.title}>
+                  <span>{service.kicker}</span>
+                  <div>
+                    <h3>{service.title}</h3>
+                    <p>{service.copy}</p>
+                    <ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul>
+                  </div>
+                </article>
+              ))}
+              <Link className={`${styles.button} ${styles.serviceButton}`} href="/services">
+                Explore every capability <ArrowUpRight aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
 
-        <section id="services" className="ww-section ww-services">
-          <div className="ww-container">
-            <div className="ww-section-head"><div><SectionLabel number="02">Services</SectionLabel><h2>Take a slice. <em>Or the whole melon.</em></h2></div><a className="ww-button ww-button--ink" href={contact.projectFormHref} target="_blank" rel="noreferrer">Ask for a quote <ArrowUpRight aria-hidden="true" /></a></div>
-            <div className="ww-services-grid">
-              {services.items.map((service, index) => (
-                <article className="ww-service-card" key={service.title}>
-                  <div><b>{["◒", "✦", "⌘", "◌", "↗", "♥"][index]}</b><span>/ 0{index + 1}</span></div>
-                  <h3>{service.title}</h3><p>{service.copy}</p>
-                  <a href={contact.projectFormHref} target="_blank" rel="noreferrer">Start a brief <ArrowRight aria-hidden="true" /></a>
+        <section id="process" className={styles.process}>
+          <div className={styles.shell}>
+            <div className={styles.processHeading}>
+              <div>
+                <Eyebrow number="04">The process</Eyebrow>
+                <h2>Five clear steps.<br /><em>Zero mystery.</em></h2>
+              </div>
+              <p>Small enough to stay direct. Structured enough to keep every decision, deadline, and detail moving.</p>
+            </div>
+            <ol className={styles.timeline}>
+              {process.steps.map((step, index) => (
+                <li key={step.number}>
+                  <div className={styles.seed}><span>{index + 1}</span></div>
+                  <p>Step {step.number}</p>
+                  <h3>{step.title}</h3>
+                  <span>{step.copy}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="pricing" className={styles.pricing}>
+          <div className={styles.shell}>
+            <div className={styles.pricingHeading}>
+              <Eyebrow number="05">Straightforward pricing</Eyebrow>
+              <h2>Serious websites.<br /><em>Sensible starting points.</em></h2>
+              <p>Clear scope, direct communication, and no agency arithmetic. Pick the closest fit and the brief will sort out the detail.</p>
+            </div>
+
+            <div className={styles.pricingGrid}>
+              {cta.pricing.map((tier, index) => (
+                <article className={`${styles.priceCard} ${index === 0 ? styles.priceFeatured : ""}`} key={tier.slug}>
+                  <div className={styles.priceTop}>
+                    <span>{String(index + 1).padStart(2, "0")} / {tier.tag}</span>
+                    {index === 0 ? <b><Sparkles aria-hidden="true" /> Best place to start</b> : null}
+                  </div>
+                  <h3>{tier.label}</h3>
+                  <div className={styles.priceValue}><strong>{tier.value}</strong><span>{tier.valueSuffix}</span></div>
+                  <p>{tier.detail}</p>
+                  <ul>{tier.features.map(feature => <li key={feature}><Check aria-hidden="true" />{feature}</li>)}</ul>
+                  <Link href={contact.projectStartHref}>Start the 2-minute brief <ArrowUpRight aria-hidden="true" /></Link>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="work" className="ww-section ww-work">
-          <div className="ww-container">
-            <SectionLabel number="03">Recent work</SectionLabel><h2>Sites people <em>actually scroll to the end of.</em></h2>
-            <div className="ww-work-grid">
-              {work.items.map((project, index) => {
-                const tone = workArt[index];
-                return <a className={`ww-work-card ww-work-card--${tone}`} href={project.href} target="_blank" rel="noreferrer" key={project.title}>
-                  <strong>{project.title}</strong><b><ArrowUpRight aria-hidden="true" /></b>
-                </a>;
-              })}
+        <section className={styles.faq}>
+          <div className={`${styles.shell} ${styles.faqGrid}`}>
+            <div className={styles.faqHeading}>
+              <Eyebrow number="06">Good questions</Eyebrow>
+              <h2>The useful details, <em>without the small type.</em></h2>
+            </div>
+            <div className={styles.questions}>
+              {faq.map(([question, answer], index) => (
+                <details key={question} open={index === 0}>
+                  <summary>{question}<span><i /><i /></span></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
 
-        <section id="process" className="ww-section ww-process">
-          <div className="ww-container"><SectionLabel number="04">Process</SectionLabel><h2>Five steps. <em>No séance.</em></h2>
-            <ol>{process.steps.map((step, index) => <li key={step.number}><span>{index + 1}</span><small>Step</small><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
+        <section className={styles.closing}>
+          <Image
+            className={styles.closingImage}
+            src="/media/cta-poster.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+          />
+          <div className={styles.closingShade} />
+          <div className={`${styles.shell} ${styles.closingInner}`}>
+            <Eyebrow number="07" dark>Start something remarkable</Eyebrow>
+            <h2>Your next website should feel like <em>a competitive advantage.</em></h2>
+            <p>Give me two minutes of context. I&apos;ll come back within one working day with an honest read and the clearest next step.</p>
+            <div className={styles.actions}>
+              <Link className={`${styles.button} ${styles.buttonCoral}`} href={contact.projectStartHref}>
+                Start your 2-minute brief <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <a className={`${styles.button} ${styles.buttonDarkGhost}`} href={contact.whatsappHref} target="_blank" rel="noreferrer">
+                <MessageCircle aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </div>
           </div>
         </section>
-
-        <section id="pricing" className="ww-section ww-pricing">
-          <div className="ww-container"><div className="ww-pricing__heading"><SectionLabel number="05">Pricing</SectionLabel><h2>Prices up front.</h2></div>
-            <div className="ww-pricing-grid">{cta.pricing.map((tier, index) => <article className={`ww-price-card ww-price-card--${index}`} key={tier.slug}>
-              <h3>{tier.label}</h3><div><strong>{tier.value}</strong><span>{tier.valueSuffix}</span></div><p>{tier.detail}</p><ul>{tier.features.map(feature => <li key={feature}><Check aria-hidden="true" />{feature}</li>)}</ul>
-              <a href={contact.projectFormHref} target="_blank" rel="noreferrer">{tier.cta}<ArrowUpRight aria-hidden="true" /></a>
-            </article>)}</div>
-          </div>
-        </section>
-
-        <section className="ww-section ww-faq"><div className="ww-container ww-faq__inner"><SectionLabel number="06">FAQ</SectionLabel><h2>Small print,<br /><em>large type.</em></h2><div>{faq.map(([question, answer]) => <details key={question}><summary>{question}<b><ArrowUpRight aria-hidden="true" /></b></summary><p>{answer}</p></details>)}</div></div></section>
-
-        <section id="start" className="ww-section ww-start"><div className="ww-container"><div className="ww-start-card"><div className="ww-start-card__fruit" aria-hidden="true"><i /><i /><i /><i /></div><SectionLabel number="07">Start a project</SectionLabel><h2>Let&apos;s make the <em>good kind</em> of website.</h2><p>Tell me roughly where you&apos;re headed. I&apos;ll write back within a working day with an honest read on whether we&apos;re the right fit.</p><div className="ww-actions"><a className="ww-button ww-button--ink" href={contact.projectFormHref} target="_blank" rel="noreferrer">Start your project <b><ArrowUpRight aria-hidden="true" /></b></a><a className="ww-button ww-button--paper" href={contact.whatsappHref} target="_blank" rel="noreferrer"><MousePointer2 aria-hidden="true" /> Chat on WhatsApp</a></div></div></div></section>
       </main>
-      <footer className="ww-footer"><div className="ww-container"><div className="ww-footer__brand"><strong>Watermelon<br />Web</strong><p>Websites and web apps for businesses that care how they show up.</p><span>South Africa · Working worldwide</span></div><nav><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/pricing">Pricing</Link><a href={contact.emailHref}>Email</a></nav><a className="ww-footer__contact" href={contact.projectFormHref} target="_blank" rel="noreferrer">Start a project <ArrowUpRight aria-hidden="true" /></a><small>© {new Date().getFullYear()} Watermelon Web. Grown with care.</small></div></footer>
+
+      <footer className={styles.footer}>
+        <div className={styles.shell}>
+          <div className={styles.footerLead}>
+            <p>Watermelon<br /><em>Web</em></p>
+            <span>Websites and web apps for businesses that care how they show up.</span>
+          </div>
+          <nav aria-label="Studio links">
+            <Link href="/services">Services</Link>
+            <Link href="/#work">Client work</Link>
+            <Link href="/about">About</Link>
+            <Link href="/pricing">Pricing</Link>
+          </nav>
+          <div className={styles.footerContact}>
+            <span>Start a conversation</span>
+            <a href={contact.emailHref}>{contact.email}</a>
+            <a href={contact.instagramHref} target="_blank" rel="noreferrer">Instagram <ArrowUpRight aria-hidden="true" /></a>
+          </div>
+          <div className={styles.footerBottom}>
+            <span>© {new Date().getFullYear()} Watermelon Web</span>
+            <span>South Africa · Working worldwide</span>
+            <span>Grown with care. Built with intent.</span>
+          </div>
+        </div>
+      </footer>
       <JsonLd id="watermelon-home-structured-data" data={homeStructuredData} />
     </>
   );
