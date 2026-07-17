@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import FavoriteIcon from "@mui/icons-material/Favorite";
-import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
-import {
-  MarketingPage,
-  PageHero,
-  PageSection,
-} from "@/components/page-shell";
-import { LinkButton } from "@/components/link-button";
+import Link from "next/link";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2.mjs";
+import { SiteFooter } from "@/components/site-footer";
 import { createSeoMetadata } from "@/data/seo";
 import { siteContent } from "@/data/site";
+import styles from "../support.module.css";
 
 const pageTitle = "Thank you";
 const pageDescription = "Thanks for supporting Watermelon Web.";
@@ -33,60 +28,33 @@ export default async function SupportThanksPage({
   const isSuccess = params.status === "success" || Boolean(ref);
 
   return (
-    <MarketingPage>
-      <PageHero
-        overline="Support"
-        title={isSuccess ? "Payment complete — thank you." : "Thank you."}
-        description={
-          isSuccess
-            ? "PayFast sent you back here after a successful checkout. Your contribution means a lot and helps keep the studio independent."
-            : "If you just paid via PayFast, you are in the right place. Your contribution means a lot."
-        }
-      />
-
-      <PageSection narrow>
-        <Stack spacing={3} sx={{ alignItems: "flex-start", maxWidth: 560 }}>
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "flex-start" }}>
-            <CheckCircleOutlinedIcon sx={{ color: "#2f6f4e", mt: 0.25 }} aria-hidden />
-            <Typography variant="body1" color="text.secondary">
-              {isSuccess
-                ? "You should also receive a confirmation email from PayFast if you entered an email at checkout. Bank settlements can take a short while to show on statements."
-                : "If PayFast still needs a moment to confirm, that is normal — their receipt email is the source of truth for the transaction."}
-            </Typography>
-          </Stack>
-
-          <Typography
-            variant="body1"
-            color="text.secondary"
-            sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}
-          >
-            <FavoriteIcon sx={{ color: "#F17969", fontSize: 20 }} aria-hidden />
-            Truly appreciated — back to making clean websites.
-          </Typography>
-
-          {ref ? (
-            <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
-              Reference: {ref}
-            </Typography>
-          ) : null}
-
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-            <LinkButton href="/" variant="contained" size="large">
+    <>
+      <main id="main" className={styles.page}>
+        <section className={`${styles.shell} ${styles.thanksHero}`}>
+          <div className={styles.thanksIcon} aria-hidden="true">
+            <CheckCircle2 />
+          </div>
+          <p className={styles.kicker} style={{ justifyContent: "center" }}>
+            {isSuccess ? "Payment complete" : "Support"}
+          </p>
+          <h1>{isSuccess ? "Thank you — truly." : "Thank you."}</h1>
+          <p>
+            {isSuccess
+              ? "PayFast sent you back here after checkout. Your contribution keeps a small studio independent and the work careful."
+              : "If you just paid via PayFast, you’re in the right place. Your contribution means a lot."}
+          </p>
+          {ref ? <p className={styles.thanksRef}>Reference · {ref}</p> : null}
+          <div className={styles.thanksActions}>
+            <Link className={styles.thanksPrimary} href="/">
               Back home
-            </LinkButton>
-            <LinkButton
-              href={siteContent.contact.projectStartHref}
-              variant="outlined"
-              size="large"
-            >
-              Start a project
-            </LinkButton>
-            <LinkButton href="/support" variant="text" size="large">
-              Support again
-            </LinkButton>
-          </Stack>
-        </Stack>
-      </PageSection>
-    </MarketingPage>
+            </Link>
+            <Link className={styles.thanksGhost} href={siteContent.contact.projectStartHref}>
+              Start a project <ArrowUpRight aria-hidden="true" width={16} height={16} />
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -1,12 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import Heart from "lucide-react/dist/esm/icons/heart.mjs";
+import ShieldCheck from "lucide-react/dist/esm/icons/shield-check.mjs";
 import {
   formatMoney,
   localToZar,
@@ -15,6 +11,7 @@ import {
   zarToLocal,
   type CurrencyContext,
 } from "@/lib/currency";
+import styles from "@/app/support/support.module.css";
 
 type SupportFormProps = {
   currency: CurrencyContext;
@@ -22,19 +19,21 @@ type SupportFormProps = {
   configured: boolean;
 };
 
+function roundLocal(amount: number, currency: string) {
+  if (currency === "JPY") return Math.round(amount);
+  return Math.round(amount * 100) / 100;
+}
+
 /**
- * Posts amount to our checkout API as a normal form submit.
- * The API returns an auto-submit HTML page that sends the buyer to PayFast.
- * After payment, PayFast redirects back to /support/thanks automatically.
+ * Posts amount to /api/support/checkout → auto-submit HTML → PayFast.
+ * After payment, PayFast redirects to /support/thanks.
  */
 export function SupportForm({ currency, presetsZar, configured }: SupportFormProps) {
-  const defaultLocal = zarToLocal(presetsZar[1] ?? 100, currency.rateFromZar);
-  const [amountInput, setAmountInput] = useState(
-    String(
-      Math.round(defaultLocal * (currency.currency === "JPY" ? 1 : 100)) /
-        (currency.currency === "JPY" ? 1 : 100),
-    ),
+  const defaultLocal = roundLocal(
+    zarToLocal(presetsZar[1] ?? 100, currency.rateFromZar),
+    currency.currency,
   );
+  const [amountInput, setAmountInput] = useState(String(defaultLocal));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -52,29 +51,25 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
 
   const presetLocals = useMemo(
     () =>
-      presetsZar.map((zar) => {
-        const local = zarToLocal(zar, currency.rateFromZar);
-        const rounded =
-          currency.currency === "JPY" ? Math.round(local) : Math.round(local * 100) / 100;
-        return { zar, local: rounded };
-      }),
+      presetsZar.map((zar) => ({
+        zar,
+        local: roundLocal(zarToLocal(zar, currency.rateFromZar), currency.currency),
+      })),
     [presetsZar, currency.rateFromZar, currency.currency],
   );
 
   function validate() {
     if (!configured) {
-      setError("Support payments are not set up yet. Please check back soon.");
+      setError("Payments aren’t available right now. Please try again later.");
       return false;
     }
-
     if (!Number.isFinite(amountLocal) || amountLocal <= 0) {
-      setError("Enter an amount you would like to contribute.");
+      setError("Enter an amount you’d like to contribute.");
       return false;
     }
-
     if (!Number.isFinite(amountZar) || amountZar < SUPPORT_MIN_ZAR) {
       setError(
-        `Please choose at least about ${formatMoney(
+        `Minimum is about ${formatMoney(
           zarToLocal(SUPPORT_MIN_ZAR, currency.rateFromZar),
           currency.currency,
           currency.locale,
@@ -82,14 +77,10 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
       );
       return false;
     }
-
     if (amountZar > SUPPORT_MAX_ZAR) {
-      setError(
-        "That amount is a bit high for this form. Email me if you want to contribute more.",
-      );
+      setError("That’s a bit high for this form — email me for larger contributions.");
       return false;
     }
-
     setError(null);
     return true;
   }
@@ -99,174 +90,147 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
       event.preventDefault();
       return;
     }
-    // Allow native form POST to /api/support/checkout (returns auto-submit HTML → PayFast).
     setSubmitting(true);
   }
 
-  return (
-    <Box
-      component="form"
-      action="/api/support/checkout"
-      method="post"
-      acceptCharset="utf-8"
-      onSubmit={handleSubmit}
-      sx={{
-        p: { xs: 3, md: 4 },
-        borderRadius: 3,
-        border: 1,
-        borderColor: "divider",
-        bgcolor: "background.paper",
-        boxShadow: "0 18px 50px rgba(23, 57, 46, 0.06)",
-      }}
-    >
-      <Stack spacing={3}>
-        <Stack spacing={0.75}>
-          <Typography variant="overline" color="primary">
-            Choose an amount
-          </Typography>
-          <Typography variant="h4" component="h2" sx={{ fontSize: { xs: "1.45rem", md: "1.7rem" } }}>
-            Support in {currency.currency}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Detected region: {currency.countryCode}. Amounts show in your local currency; PayFast
-            processes the payment in ZAR (South African Rand)
-            {currency.currency !== "ZAR" ? " at the live conversion rate" : ""}. After you pay, you
-            are sent back here automatically.
-          </Typography>
-        </Stack>
+  const selectedLabel =
+    Number.isFinite(amountLocal) && amountLocal > 0
+      ? formatMoney(amountLocal, currency.currency, currency.locale)
+      : null;
 
+  return (
+    <div className={styles.card}>
+      <div className={styles.cardHeader}>
+        <div>
+          <h2>Choose an amount</h2>
+          <p>
+            Any amount helps. You’ll complete payment securely on PayFast, then land back here.
+          </p>
+        </div>
+        <span className={styles.regionBadge} title="Detected from your connection">
+          <span className={styles.regionDot} aria-hidden />
+          {currency.countryCode} · {currency.currency}
+        </span>
+      </div>
+
+      <form
+        className={styles.form}
+        action="/api/support/checkout"
+        method="post"
+        acceptCharset="utf-8"
+        onSubmit={handleSubmit}
+      >
         <input type="hidden" name="currency" value={currency.currency} />
 
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "repeat(2, minmax(0, 1fr))",
-              sm: "repeat(3, minmax(0, 1fr))",
-            },
-            gap: 1.25,
-          }}
-        >
+        <div className={styles.presets} role="group" aria-label="Suggested amounts">
           {presetLocals.map((preset) => {
             const selected =
               Number.isFinite(amountLocal) && Math.abs(amountLocal - preset.local) < 0.005;
             return (
-              <Button
+              <button
                 key={preset.zar}
                 type="button"
-                variant={selected ? "contained" : "outlined"}
+                className={`${styles.preset}${selected ? ` ${styles.presetActive}` : ""}`}
                 onClick={() => setAmountInput(String(preset.local))}
-                sx={{
-                  py: 1.5,
-                  borderRadius: 2,
-                  textTransform: "none",
-                  fontWeight: 700,
-                  ...(selected
-                    ? {
-                        bgcolor: "#F17969",
-                        color: "#17392E",
-                        borderColor: "#F17969",
-                        "&:hover": { bgcolor: "#F58B7E", borderColor: "#F58B7E" },
-                      }
-                    : {
-                        borderColor: "divider",
-                        color: "text.primary",
-                      }),
-                }}
+                aria-pressed={selected}
               >
                 {formatMoney(preset.local, currency.currency, currency.locale)}
-              </Button>
+              </button>
             );
           })}
-        </Box>
+        </div>
 
-        <TextField
-          label={`Custom amount (${currency.currency})`}
-          name="amount"
-          type="number"
-          value={amountInput}
-          onChange={(event) => setAmountInput(event.target.value)}
-          required
-          fullWidth
-          slotProps={{
-            htmlInput: {
-              inputMode: "decimal",
-              min: 0,
-              step: currency.currency === "JPY" ? 1 : 0.01,
-            },
-          }}
-          helperText={
-            Number.isFinite(amountZar) && currency.currency !== "ZAR"
-              ? `About ${formatMoney(amountZar, "ZAR", "en-ZA")} will be charged via PayFast`
-              : "You choose the amount — any contribution helps."
-          }
-        />
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="support-amount">
+            Custom amount ({currency.currency})
+          </label>
+          <input
+            id="support-amount"
+            className={styles.input}
+            name="amount"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step={currency.currency === "JPY" ? 1 : 0.01}
+            value={amountInput}
+            onChange={(event) => setAmountInput(event.target.value)}
+            required
+            placeholder="0"
+          />
+          <p className={styles.hint}>You pick the number — no fixed tiers.</p>
+        </div>
 
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-          <TextField
-            label="Name (optional)"
-            name="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            fullWidth
-            autoComplete="given-name"
-          />
-          <TextField
-            label="Email (optional)"
-            name="email"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            fullWidth
-            autoComplete="email"
-            helperText="If set, PayFast can email you a payment confirmation."
-          />
-        </Stack>
+        {Number.isFinite(amountZar) && currency.currency !== "ZAR" ? (
+          <div className={styles.conversion}>
+            <span>PayFast charges in ZAR</span>
+            <strong>{formatMoney(amountZar, "ZAR", "en-ZA")}</strong>
+          </div>
+        ) : null}
+
+        <div className={styles.fieldRow}>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="support-name">
+              Name <span style={{ fontWeight: 500, opacity: 0.55 }}>(optional)</span>
+            </label>
+            <input
+              id="support-name"
+              className={styles.input}
+              name="name"
+              type="text"
+              autoComplete="given-name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Your name"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="support-email">
+              Email <span style={{ fontWeight: 500, opacity: 0.55 }}>(optional)</span>
+            </label>
+            <input
+              id="support-email"
+              className={styles.input}
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@email.com"
+            />
+          </div>
+        </div>
 
         {error ? (
-          <Typography variant="body2" color="error" role="alert">
+          <p className={styles.error} role="alert">
             {error}
-          </Typography>
+          </p>
         ) : null}
 
         {!configured ? (
-          <Typography variant="body2" color="text.secondary">
-            PayFast is not connected on this environment yet. Add{" "}
-            <code>PAYFAST_MERCHANT_ID</code> and <code>PAYFAST_MERCHANT_KEY</code> on the server to
-            enable checkout.
-          </Typography>
+          <p className={styles.warn}>Checkout isn’t configured on this environment yet.</p>
         ) : null}
 
-        <Button
+        <button
           type="submit"
-          variant="contained"
-          size="large"
+          className={styles.submit}
           disabled={submitting || !configured}
-          startIcon={<FavoriteBorderIcon />}
-          sx={{
-            alignSelf: { sm: "flex-start" },
-            px: 3,
-            py: 1.4,
-            borderRadius: 999,
-            bgcolor: "#17392E",
-            color: "#F7F4ED",
-            textTransform: "none",
-            fontWeight: 700,
-            "&:hover": { bgcolor: "#0f2920" },
-          }}
         >
+          <Heart aria-hidden="true" />
           {submitting
-            ? "Redirecting to PayFast…"
-            : Number.isFinite(amountLocal) && amountLocal > 0
-              ? `Support me · ${formatMoney(amountLocal, currency.currency, currency.locale)}`
+            ? "Opening secure checkout…"
+            : selectedLabel
+              ? `Support me · ${selectedLabel}`
               : "Support me"}
-        </Button>
+        </button>
 
-        <Typography variant="caption" color="text.secondary">
-          Secure checkout on PayFast. After a successful payment you are redirected back to this
-          site automatically. Card details never touch this website.
-        </Typography>
-      </Stack>
-    </Box>
+        <p className={styles.secure}>
+          <ShieldCheck aria-hidden="true" />
+          <span>
+            Encrypted PayFast checkout. Card details never touch this site. After payment you’re
+            redirected here automatically.
+          </span>
+        </p>
+      </form>
+    </div>
   );
 }
