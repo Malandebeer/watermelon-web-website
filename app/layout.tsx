@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteHeader } from "@/components/site-header";
+import { SpeedInsights } from "@/components/speed-insights";
 import { ThemeRegistry } from "@/components/theme-registry";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { siteContent } from "@/data/site";
@@ -80,7 +81,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeRegistry>{children}</ThemeRegistry>
         <WhatsAppFloat />
         <Analytics />
-        <SpeedInsights />
+        {/* Suspense required: SpeedInsights uses useSearchParams */}
+        <Suspense fallback={null}>
+          <SpeedInsights />
+        </Suspense>
       </body>
     </html>
   );
