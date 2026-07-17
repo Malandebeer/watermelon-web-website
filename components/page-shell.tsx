@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { siteContent } from "@/data/site";
 import styles from "@/app/studio.module.css";
@@ -16,19 +17,21 @@ export function PageHero({ overline, title, description, actions, pills }: PageH
   return (
     <section className={styles.hero}>
       <div className={`${styles.shell} ${styles.heroInner}`}>
-        <p className={styles.kicker}>{overline}</p>
-        <h1>{title}</h1>
-        <p className={styles.lede}>{description}</p>
-        {pills?.length ? (
-          <div className={styles.pills}>
-            {pills.map((pill) => (
-              <span key={pill} className={styles.pill}>
-                {pill}
-              </span>
-            ))}
-          </div>
-        ) : null}
-        {actions ? <div className={styles.heroActions}>{actions}</div> : null}
+        <Reveal>
+          <p className={styles.kicker}>{overline}</p>
+          <h1>{title}</h1>
+          <p className={styles.lede}>{description}</p>
+          {pills?.length ? (
+            <div className={styles.pills}>
+              {pills.map((pill) => (
+                <span key={pill} className={styles.pill}>
+                  {pill}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          {actions ? <div className={styles.heroActions}>{actions}</div> : null}
+        </Reveal>
       </div>
     </section>
   );
