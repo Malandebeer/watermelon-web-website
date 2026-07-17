@@ -26,7 +26,7 @@
 }
 
 .shell {
-  width: min(calc(100% - 48px), 1120px);
+  width: min(calc(100% - 80px), 960px);
   margin-inline: auto;
 }
 
@@ -44,8 +44,8 @@
 .hero {
   position: relative;
   /* Cap hero so desktop/mobile don't feel endless */
-  min-height: min(88svh, 760px);
-  max-height: 900px;
+  min-height: min(80svh, 680px);
+  max-height: 760px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -146,10 +146,10 @@
 .hero h1 {
   margin: 0;
   font-family: var(--sans);
-  font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
   font-weight: 650;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   text-transform: none;
   text-wrap: balance;
   color: var(--white);
@@ -416,8 +416,8 @@
 
 .statement h2 {
   max-width: 16ch;
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  line-height: 1.08;
 }
 
 .statement h2 em,
@@ -565,8 +565,8 @@
 
 .work h2 {
   margin-top: 18px;
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  line-height: 1.08;
 }
 
 .workHeading > p {
@@ -751,8 +751,8 @@
 .services h2 {
   max-width: 14ch;
   margin-top: 18px;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  line-height: 1.05;
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  line-height: 1.08;
 }
 
 .servicesIntro > p {
@@ -882,8 +882,8 @@
 
 .process h2 {
   margin-top: 18px;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  line-height: 1.05;
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  line-height: 1.08;
 }
 
 .process h2 em {

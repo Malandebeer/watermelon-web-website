@@ -29,7 +29,7 @@
 
 .inner {
   display: flex;
-  width: min(100%, 1080px);
+  width: min(100%, 920px);
   min-height: 56px;
   align-items: center;
   gap: 10px;
