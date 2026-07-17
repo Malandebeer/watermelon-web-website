@@ -21,18 +21,18 @@
 }
 
 .shell {
-  width: min(calc(100% - 48px), 1180px);
+  width: min(calc(100% - 40px), 1080px);
   margin-inline: auto;
 }
 
 .shellWide {
-  width: min(calc(100% - 48px), 1280px);
+  width: min(calc(100% - 40px), 1120px);
   margin-inline: auto;
 }
 
 .hero {
   position: relative;
-  padding: 130px 0 64px;
+  padding: 110px 0 48px;
   isolation: isolate;
   border-bottom: 1px solid var(--white-08);
 }
@@ -80,10 +80,10 @@
 .hero h1 {
   margin: 0;
   font-family: var(--sans);
-  font-size: clamp(2.6rem, 5.8vw, 4.2rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   text-wrap: balance;
   color: var(--white);
 }
@@ -137,7 +137,7 @@
 }
 
 .section {
-  padding: clamp(56px, 8vw, 100px) 0;
+  padding: clamp(44px, 6vw, 80px) 0;
 }
 
 .sectionAlt {
@@ -165,10 +165,10 @@
 .sectionHead h2 {
   margin: 0;
   font-family: var(--sans);
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   text-wrap: balance;
   color: var(--white);
 }
@@ -762,21 +762,38 @@
 @media (max-width: 720px) {
   .shell,
   .shellWide {
-    width: min(calc(100% - 28px), 1180px);
+    width: min(calc(100% - 24px), 1080px);
   }
 
   .hero {
-    padding: 110px 0 48px;
+    padding: 96px 0 36px;
   }
 
   .hero h1 {
-    font-size: clamp(2.2rem, 10vw, 3rem);
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+
+  .lede {
+    font-size: 0.95rem;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .sectionHead {
+    margin-bottom: 22px;
+  }
+
+  .sectionHead h2 {
+    font-size: clamp(1.55rem, 7vw, 2rem);
   }
 
   .cardGrid,
   .cardGrid2,
   .priceGrid {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .priceFeatured {
@@ -785,10 +802,28 @@
 
   .priceCard {
     min-height: 0;
+    padding: 18px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .footer {
+    padding: 48px 0 24px;
   }
 
   .footerGrid {
     grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .ctaBand {
+    padding: 48px 0;
+  }
+
+  .ctaInner h2 {
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
   }
 
   .heroActions .btn,

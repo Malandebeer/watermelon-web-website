@@ -6,6 +6,7 @@ import Check from "lucide-react/dist/esm/icons/check.mjs";
 import MessageCircle from "lucide-react/dist/esm/icons/message-circle.mjs";
 import Sparkles from "lucide-react/dist/esm/icons/sparkles.mjs";
 import { HeroArt } from "@/components/hero-art";
+import { HomeFaq } from "@/components/home-faq";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal, RevealScale } from "@/components/reveal";
 import { homeStructuredData } from "@/data/structured-data";
@@ -416,22 +417,9 @@ export default function Home() {
                 </h2>
               </div>
             </Reveal>
-            <div className={styles.questions}>
-              {faq.map(([question, answer], index) => (
-                <Reveal key={question} index={index} y={16}>
-                  <details open={index === 0}>
-                    <summary>
-                      {question}
-                      <span>
-                        <i />
-                        <i />
-                      </span>
-                    </summary>
-                    <p>{answer}</p>
-                  </details>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal y={20}>
+              <HomeFaq items={faq} />
+            </Reveal>
           </div>
         </section>
 
