@@ -59,6 +59,9 @@ export function SiteFooter() {
               <AppLink href="/pricing" sx={linkSx}>
                 Pricing
               </AppLink>
+              <AppLink href="/support" sx={linkSx}>
+                Support me
+              </AppLink>
             </Stack>
           </Grid>
 

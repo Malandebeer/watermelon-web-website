@@ -47,10 +47,11 @@ export const siteContent = {
     lastModified: "2026-07-12T00:00:00+02:00",
   },
   navigation: [
-    { label: "Services", href: "/services" },
+    { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
-    { label: "About", href: "/about" },
-    { label: "Pricing", href: "/pricing" },
+    { label: "About", href: "/#about" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "Support", href: "/support" },
   ],
   hero: {
     eyebrow: "Minimal website studio",
