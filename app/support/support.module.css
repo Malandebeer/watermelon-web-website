@@ -19,8 +19,11 @@
 }
 
 .shell {
-  width: min(calc(100% - 40px), 1120px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1040px;
   margin-inline: auto;
+  padding-inline: clamp(1.5rem, 6vw, 5rem);
 }
 
 /* ── Hero ── */
@@ -715,7 +718,8 @@
 
 @media (max-width: 520px) {
   .shell {
-    width: min(calc(100% - 28px), 1120px);
+    max-width: none;
+    padding-inline: 1.25rem;
   }
 
   .hero h1 {
