@@ -19,7 +19,7 @@ export function SiteHeader() {
           {navigation.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </nav>
         <Link className={styles.cta} href={siteContent.contact.projectStartHref}>
-          Start a project <span><ArrowUpRight aria-hidden="true" /></span>
+          Start a project <ArrowUpRight aria-hidden="true" />
         </Link>
         <SiteHeaderMenu navigation={navigation} ctaHref={siteContent.contact.projectStartHref} />
       </div>

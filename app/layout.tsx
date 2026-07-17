@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeRegistry } from "@/components/theme-registry";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
@@ -9,8 +10,8 @@ import "./globals.css";
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#F8F7F1",
-  colorScheme: "light",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <ThemeRegistry>{children}</ThemeRegistry>
         <WhatsAppFloat />
+        <Analytics />
       </body>
     </html>
   );

@@ -66,14 +66,14 @@ export default function Home() {
               </h1>
               <div className={styles.heroPitch}>
                 <p>
-                  Distinctive, fast websites for growing businesses — strategy, design, build, and launch with one hands-on partner.
+                  Distinctive, high-performance websites — strategy, design, build, and launch with one hands-on studio.
                 </p>
                 <div className={styles.actions}>
                   <Link className={`${styles.button} ${styles.buttonPrimary}`} href={contact.projectStartHref}>
-                    Start your 2-minute brief <ArrowUpRight aria-hidden="true" />
+                    Start a project <ArrowUpRight aria-hidden="true" />
                   </Link>
                   <a className={`${styles.button} ${styles.buttonGhost}`} href="#work">
-                    See real client work <ArrowDownRight aria-hidden="true" />
+                    Explore the work
                   </a>
                 </div>
               </div>
