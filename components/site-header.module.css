@@ -1,54 +1,94 @@
-/* SpaceX-like flat transparent nav */
+/* Framer-style floating glass pill — hide on scroll down, show on scroll up */
+
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  height: 70px;
+  display: flex;
+  justify-content: center;
+  padding: 14px 16px 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease;
+  will-change: transform;
+}
+
+.headerHidden {
+  transform: translate3d(0, calc(-100% - 20px), 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.headerHidden .inner {
   pointer-events: none;
 }
 
 .inner {
   display: flex;
-  width: 100%;
-  min-height: 70px;
-  margin-inline: auto;
+  width: min(100%, 1080px);
+  min-height: 56px;
   align-items: center;
-  gap: 28px;
-  padding: 0 max(20px, calc((100% - 1280px) / 2));
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
-  box-shadow: none;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 8px 6px 14px;
+  background: rgba(10, 14, 12, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 18px 48px rgba(0, 0, 0, 0.35);
   color: #f4f4f8;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   pointer-events: auto;
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.headerScrolled .inner {
+  background: rgba(8, 12, 10, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 22px 56px rgba(0, 0, 0, 0.42);
 }
 
 .brand {
   display: inline-flex;
   min-width: max-content;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: #f4f4f8;
   font-family: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   text-decoration: none;
+  padding-right: 4px;
+}
+
+.brandText {
+  letter-spacing: -0.03em;
 }
 
 .mark {
   display: inline-flex;
-  width: 36px;
+  width: 34px;
   height: 24px;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  border-radius: 8px;
 }
 
 .mark img {
-  width: 36px !important;
+  width: 34px !important;
   height: auto !important;
 }
 
@@ -56,60 +96,71 @@
   display: flex;
   margin-left: auto;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .desktopNav a {
-  border-radius: 0;
-  padding: 10px 12px;
+  border-radius: 999px;
+  padding: 9px 13px;
   color: rgba(244, 244, 248, 0.62);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.62rem;
+  font-family: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  text-transform: uppercase;
-  transition: color 160ms ease;
+  text-transform: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .desktopNav a:hover {
-  background: transparent;
-  color: #f4f4f8;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
 }
 
 .cta {
   display: inline-flex;
-  min-height: 38px;
+  min-height: 40px;
   align-items: center;
-  gap: 10px;
-  border: 1px solid rgba(244, 244, 248, 0.85);
-  border-radius: 0;
-  padding: 0 14px;
-  background: transparent;
-  color: #f4f4f8;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 6px 0 15px;
+  background: #f27568;
+  color: #17130f;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  text-transform: none;
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+  box-shadow: 0 8px 22px rgba(242, 117, 104, 0.28);
 }
 
-.cta > span {
-  display: none;
+.ctaIcon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(8, 41, 31, 0.9);
+  color: #f5f1e8;
 }
 
 .cta svg {
   width: 14px;
   height: 14px;
-  transition: transform 160ms ease;
+  transition: transform 180ms ease;
 }
 
 .cta:hover {
-  background: #f4f4f8;
-  color: #000;
-  border-color: #f4f4f8;
-  transform: none;
+  background: #ff8d80;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(242, 117, 104, 0.36);
 }
 
 .cta:hover svg {
@@ -127,14 +178,27 @@
 .menuButton:focus-visible,
 .mobileNav a:focus-visible {
   outline: 2px solid #f27568;
-  outline-offset: 3px;
-  box-shadow: none;
+  outline-offset: 2px;
 }
 
 @media (max-width: 900px) {
+  .header {
+    padding: 12px 12px 0;
+  }
+
+  .inner {
+    width: min(100%, 100%);
+    min-height: 52px;
+    padding: 5px 6px 5px 12px;
+  }
+
   .desktopNav,
   .cta {
     display: none;
+  }
+
+  .brandText {
+    font-size: 0.88rem;
   }
 
   .mobileRoot {
@@ -148,11 +212,16 @@
     width: 40px;
     height: 40px;
     place-items: center;
-    border: 1px solid rgba(244, 244, 248, 0.35);
-    border-radius: 0;
-    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
     color: #f4f4f8;
     cursor: pointer;
+    transition: background 160ms ease;
+  }
+
+  .menuButton:hover {
+    background: rgba(255, 255, 255, 0.14);
   }
 
   .menuButton svg {
@@ -162,16 +231,17 @@
 
   .mobileNav {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 12px);
     right: 0;
-    width: min(88vw, 360px);
+    width: min(88vw, 340px);
     overflow: hidden;
-    border: 1px solid rgba(244, 244, 248, 0.12);
-    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
     padding: 8px;
-    background: rgba(0, 0, 0, 0.96);
+    background: rgba(8, 12, 10, 0.88);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
   }
 
   .mobileNav[hidden] {
@@ -180,18 +250,24 @@
 
   .mobileNav a {
     display: flex;
-    min-height: 56px;
+    min-height: 52px;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    border-bottom: 1px solid rgba(244, 244, 248, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
     padding: 0 14px;
     color: #f4f4f8;
     font-family: "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 550;
     letter-spacing: -0.02em;
     text-decoration: none;
+    transition: background 160ms ease;
+  }
+
+  .mobileNav a:hover {
+    background: rgba(255, 255, 255, 0.06);
   }
 
   .mobileNav small {
@@ -204,15 +280,14 @@
   .mobileNav .mobileCta {
     min-height: 48px;
     margin-top: 8px;
-    border: 1px solid #f4f4f8;
-    border-radius: 0;
-    background: #f4f4f8;
-    color: #000;
-    font-family: "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
-    font-size: 0.72rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f27568;
+    color: #17130f;
+    font-size: 0.78rem;
     font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    text-transform: none;
   }
 
   .mobileCta svg {
@@ -221,13 +296,12 @@
 }
 
 @media (max-width: 520px) {
-  .inner {
-    min-height: 60px;
-    padding-inline: 14px;
+  .header {
+    padding: 10px 10px 0;
   }
 
-  .brand {
-    font-size: 0.82rem;
+  .brandText {
+    font-size: 0.84rem;
   }
 
   .mark {
@@ -236,5 +310,14 @@
 
   .mark img {
     width: 30px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .inner,
+  .cta,
+  .desktopNav a {
+    transition-duration: 0.01ms;
   }
 }

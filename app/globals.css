@@ -534,7 +534,7 @@ button:focus-visible {
   align-items: center;
   gap: 9px;
   border: 1px solid rgba(244, 244, 248, 0.28);
-  border-radius: 0;
+  border-radius: 999px;
   padding: 0 16px;
   background: rgba(0, 0, 0, 0.88);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);

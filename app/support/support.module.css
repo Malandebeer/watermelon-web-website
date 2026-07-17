@@ -106,7 +106,7 @@
   min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--hairline);
-  border-radius: 0;
+  border-radius: 12px;
   background: transparent;
   color: var(--rind);
   font-size: 0.72rem;
@@ -442,7 +442,7 @@
   min-height: 54px;
   margin-top: 2px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   padding: 0 22px;
   background: #f4f4f8;
   color: #000;
