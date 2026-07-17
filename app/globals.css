@@ -530,23 +530,30 @@ button:focus-visible {
   bottom: 20px;
   z-index: 70;
   display: inline-flex;
-  min-height: 48px;
+  min-height: 50px;
   align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(245, 241, 232, 0.18);
+  gap: 9px;
+  border: 1px solid rgba(245, 241, 232, 0.14);
   border-radius: 999px;
-  padding: 0 16px;
-  background: #08291f;
-  box-shadow: 0 12px 30px rgba(8, 41, 31, 0.2);
+  padding: 0 18px;
+  background: rgba(8, 41, 31, 0.94);
+  box-shadow: 0 14px 36px rgba(8, 41, 31, 0.28);
   color: #f5f1e8;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 750;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  backdrop-filter: blur(12px);
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, color 200ms ease;
 }
 
-.whatsapp-pill svg { width: 18px; height: 18px; }
-.whatsapp-pill:hover { background: #f27568; box-shadow: 0 16px 32px rgba(8, 41, 31, 0.24); color: #17130f; transform: translateY(-2px); }
+.whatsapp-pill svg { width: 17px; height: 17px; }
+.whatsapp-pill:hover {
+  background: #f27568;
+  box-shadow: 0 18px 40px rgba(242, 117, 104, 0.32);
+  color: #17130f;
+  transform: translateY(-3px);
+}
 
 @media (max-width: 900px) {
   .site-header__inner,

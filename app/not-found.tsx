@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Stack from "@mui/material/Stack";
-import { LinkButton } from "@/components/link-button";
+import Link from "next/link";
 import { MarketingPage, PageHero } from "@/components/page-shell";
 import { siteContent } from "@/data/site";
+import styles from "@/app/studio.module.css";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -14,17 +14,24 @@ export default function NotFound() {
     <MarketingPage>
       <PageHero
         overline="404"
-        title="This page doesn't exist."
-        description="The link may have moved, or the page was retired. Head back to the home page or get in touch if you were looking for something specific."
+        title={
+          <>
+            This page <em>doesn&apos;t exist.</em>
+          </>
+        }
+        description="The link may have moved, or the page was retired. Head home or start a project if you were looking for something specific."
         actions={
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1 }}>
-            <LinkButton href="/" variant="contained" size="large">
+          <>
+            <Link className={`${styles.btn} ${styles.btnPrimary}`} href="/">
               Back home
-            </LinkButton>
-            <LinkButton href={siteContent.contact.projectStartHref} variant="outlined" size="large">
+            </Link>
+            <Link
+              className={`${styles.btn} ${styles.btnGhost}`}
+              href={siteContent.contact.projectStartHref}
+            >
               Start a project
-            </LinkButton>
-          </Stack>
+            </Link>
+          </>
         }
       />
     </MarketingPage>

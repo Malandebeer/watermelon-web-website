@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { Badge } from "@/components/ui/badge";
-import { LinkButton } from "@/components/link-button";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection } from "@/components/page-shell";
-import { getPricingPlanBySlug, getProductPageStructuredData, getProductUrl } from "@/data/structured-data";
+import {
+  getPricingPlanBySlug,
+  getProductPageStructuredData,
+  getProductUrl,
+} from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
+import styles from "@/app/studio.module.css";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -57,72 +57,62 @@ export default async function ProductPage({ params }: ProductPageProps) {
         title={plan.label}
         description={plan.detail}
         actions={
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1 }}>
-            <LinkButton
+          <>
+            <Link
+              className={`${styles.btn} ${styles.btnPrimary}`}
               href={siteContent.contact.projectStartHref}
-              variant="contained"
-              size="large"
-              endIcon={<ArrowForwardIcon />}
             >
-              {plan.cta}
-            </LinkButton>
-            <LinkButton href="/pricing" variant="outlined" size="large">
+              {plan.cta} <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link className={`${styles.btn} ${styles.btnGhost}`} href="/pricing">
               All pricing
-            </LinkButton>
-          </Stack>
+            </Link>
+          </>
         }
       />
 
-      <PageSection narrow>
-        <Card
+      <PageSection>
+        <article
+          className={`${styles.priceCard}${plan.featured ? ` ${styles.priceFeatured}` : ""}`}
           itemScope
           itemType="https://schema.org/Service"
-          sx={{
-            ...(plan.featured ? { borderColor: "primary.main", boxShadow: 3 } : {}),
-          }}
+          style={{ maxWidth: 520, margin: "0 auto", minHeight: 0 }}
         >
           <meta itemProp="provider" content={siteContent.brand.name} />
           <meta itemProp="serviceType" content="Website design and development" />
           <meta itemProp="description" content={plan.detail} />
-          <CardContent sx={{ p: 3.5 }}>
-            <Stack
-              direction="row"
-              sx={{ mb: 2, justifyContent: "space-between", alignItems: "center" }}
-            >
-              <Typography variant="overline" color="text.secondary" itemProp="name">
-                {plan.label}
-              </Typography>
-              <Badge variant={plan.featured ? "default" : "outline"}>{plan.tag}</Badge>
-            </Stack>
 
-            <Box itemProp="offers" itemScope itemType="https://schema.org/Offer">
-              <meta itemProp="url" content={getProductUrl(plan)} />
-              <meta itemProp="priceCurrency" content={plan.priceCurrency} />
-              {plan.priceAmount !== null && (
-                <meta itemProp="price" content={plan.priceAmount.toString()} />
-              )}
-              <link itemProp="availability" href="https://schema.org/InStock" />
-              <Typography variant="h2" component="p" sx={{ fontSize: "2.75rem !important" }}>
-                {plan.value}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                {plan.valueSuffix}
-              </Typography>
-            </Box>
+          <div className={styles.priceTop}>
+            <span itemProp="name">{plan.label}</span>
+            {plan.featured ? <span className={styles.priceBadge}>Most common</span> : null}
+          </div>
 
-            <Typography variant="body1" color="text.secondary" sx={{ mt: 2, mb: 3 }}>
-              {plan.detail}
-            </Typography>
+          <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
+            <meta itemProp="url" content={getProductUrl(plan)} />
+            <meta itemProp="priceCurrency" content={plan.priceCurrency} />
+            {plan.priceAmount !== null ? (
+              <meta itemProp="price" content={plan.priceAmount.toString()} />
+            ) : null}
+            <link itemProp="availability" href="https://schema.org/InStock" />
+            <div className={styles.priceValue}>
+              <strong>{plan.value}</strong>
+              <span>{plan.valueSuffix}</span>
+            </div>
+          </div>
 
-            <Stack spacing={1.25}>
-              {plan.features.map((feature) => (
-                <Typography key={feature} variant="body2">
-                  · {feature}
-                </Typography>
-              ))}
-            </Stack>
-          </CardContent>
-        </Card>
+          <p>{plan.detail}</p>
+          <ul>
+            {plan.features.map((feature) => (
+              <li key={feature}>
+                <Check aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <Link href={siteContent.contact.projectStartHref}>
+            {plan.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
+          </Link>
+        </article>
       </PageSection>
 
       <JsonLd id="watermelon-product-structured-data" data={getProductPageStructuredData(plan)} />

@@ -59,11 +59,6 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <HeroArt />
           <div className={`${styles.shell} ${styles.heroInner}`}>
-            <p className={styles.heroEyebrow}>
-              <span aria-hidden="true" /> Independent design + development studio
-              <b>South Africa / Worldwide</b>
-            </p>
-
             <div className={styles.heroGrid}>
               <h1 id="hero-title">
                 Make your business
@@ -107,7 +102,7 @@ export default function Home() {
           </div>
         </div>
 
-        <section className={styles.statement}>
+        <section id="about" className={styles.statement}>
           <div className={styles.shell}>
             <Eyebrow number="01">The first impression</Eyebrow>
             <div className={styles.statementGrid}>
@@ -179,7 +174,6 @@ export default function Home() {
                 <video className={styles.cinemaVideo} autoPlay loop muted playsInline preload="none" poster="/media/services-poster.jpg" aria-hidden="true">
                   <source src="/media/services-loop.mp4" type="video/mp4" />
                 </video>
-                <span>Design system / live build</span>
               </div>
             </div>
 
@@ -266,7 +260,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.closing}>
+        <section id="start-project" className={styles.closing}>
           <Image
             className={styles.closingImage}
             src="/media/cta-poster.jpg"
@@ -302,16 +296,19 @@ export default function Home() {
             <Link href="/#work">Client work</Link>
             <Link href="/about">About</Link>
             <Link href="/pricing">Pricing</Link>
+            <Link href="/support">Support</Link>
+            <Link href={contact.projectStartHref}>Start a project</Link>
           </nav>
           <div className={styles.footerContact}>
             <span>Start a conversation</span>
             <a href={contact.emailHref}>{contact.email}</a>
+            <a href={contact.whatsappHref} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight aria-hidden="true" /></a>
             <a href={contact.instagramHref} target="_blank" rel="noreferrer">Instagram <ArrowUpRight aria-hidden="true" /></a>
           </div>
           <div className={styles.footerBottom}>
             <span>© {new Date().getFullYear()} Watermelon Web</span>
             <span>South Africa · Working worldwide</span>
-            <span>Grown with care. Built with intent.</span>
+            <span>Grown with care · Built with intent</span>
           </div>
         </div>
       </footer>

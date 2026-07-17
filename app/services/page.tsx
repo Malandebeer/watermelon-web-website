@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Grid from "@mui/material/Grid";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { JsonLd } from "@/components/json-ld";
 import {
   FinalCta,
@@ -17,6 +12,7 @@ import {
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
+import styles from "@/app/studio.module.css";
 
 const pageTitle = "Website Design & Development Services";
 const pageDescription =
@@ -30,123 +26,100 @@ export const metadata: Metadata = createSeoMetadata({
 });
 
 export default function ServicesPage() {
-  const { services, process, cta } = siteContent;
+  const { services, process, cta, contact } = siteContent;
 
   return (
     <MarketingPage>
-      <PageHero overline={services.eyebrow} title={services.title} description={services.description} />
+      <PageHero
+        overline={services.eyebrow}
+        title={
+          <>
+            A modern website system, <em>not just pages.</em>
+          </>
+        }
+        description={services.description}
+        pills={["Strategy", "Design", "Build", "Launch care"]}
+      />
 
       <PageSection>
-        <Grid container spacing={2}>
+        <div className={styles.cardGrid2}>
           {services.items.map((service) => (
-            <Grid key={service.title} size={{ xs: 12, md: 6 }}>
-              <Card sx={{ height: "100%" }}>
-                <CardContent sx={{ p: 3 }}>
-                  <Stack
-                    direction="row"
-                    sx={{ mb: 2, justifyContent: "space-between", alignItems: "flex-start" }}
-                  >
-                    <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
-                      {service.kicker}
-                    </Typography>
-                    <Stack direction="row" spacing={0.75} sx={{ flexWrap: "wrap" }}>
-                      {service.points.map((point) => (
-                        <Badge key={point} variant="secondary">
-                          {point}
-                        </Badge>
-                      ))}
-                    </Stack>
-                  </Stack>
-                  <Typography variant="h3" component="h2" sx={{ mb: 1 }}>
-                    {service.title}
-                  </Typography>
-                  <Typography variant="body1" color="text.secondary">
-                    {service.copy}
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Grid>
+            <article key={service.title} className={styles.card}>
+              <span className={styles.cardNum}>{service.kicker}</span>
+              <h3>{service.title}</h3>
+              <p>{service.copy}</p>
+              <div className={styles.cardTags}>
+                {service.points.map((point) => (
+                  <span key={point} className={styles.tag}>
+                    {point}
+                  </span>
+                ))}
+              </div>
+            </article>
           ))}
-        </Grid>
+        </div>
       </PageSection>
 
-      <PageSection paper>
-        <SectionHeading overline={process.eyebrow} title={process.title} description={process.description} />
-        <Grid container spacing={2}>
+      <PageSection alt>
+        <SectionHeading
+          overline={process.eyebrow}
+          title={
+            <>
+              From rough idea to <em>polished launch.</em>
+            </>
+          }
+          description={process.description}
+        />
+        <div className={styles.cardGrid}>
           {process.steps.map((step) => (
-            <Grid key={step.number} size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box
-                sx={{
-                  p: 2.5,
-                  height: "100%",
-                  borderRadius: 2,
-                  border: 1,
-                  borderColor: "divider",
-                  bgcolor: "background.default",
-                }}
-              >
-                <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
-                  {step.number}
-                </Typography>
-                <Typography variant="h5" component="h3" sx={{ mt: 1.5, mb: 1 }}>
-                  {step.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {step.copy}
-                </Typography>
-              </Box>
-            </Grid>
+            <article key={step.number} className={styles.card}>
+              <span className={styles.cardNum}>Step {step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </article>
           ))}
-        </Grid>
+        </div>
       </PageSection>
 
       <PageSection>
-        <SectionHeading overline={cta.eyebrow} title={cta.title} description={cta.description} />
-        <Grid container spacing={2}>
-          {cta.pricing.map((tier) => (
-            <Grid key={tier.slug} size={{ xs: 12, md: 4 }}>
-              <Card
-                sx={{
-                  height: "100%",
-                  ...(tier.featured
-                    ? {
-                        borderColor: "primary.main",
-                        boxShadow: 3,
-                      }
-                    : {}),
-                }}
-              >
-                <CardContent sx={{ p: 3, display: "flex", flexDirection: "column", height: "100%" }}>
-                  <Stack
-                    direction="row"
-                    sx={{ mb: 2, justifyContent: "space-between", alignItems: "center" }}
-                  >
-                    <Typography variant="overline" color="text.secondary">
-                      {tier.label}
-                    </Typography>
-                    <Badge variant={tier.featured ? "default" : "outline"}>{tier.tag}</Badge>
-                  </Stack>
-                  <Typography variant="h2" component="p" sx={{ fontSize: "2.5rem !important", mb: 0.5 }}>
-                    {tier.value}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-                    {tier.valueSuffix}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                    {tier.detail}
-                  </Typography>
-                  <Stack spacing={1} sx={{ mt: "auto" }}>
-                    {tier.features.map((feature) => (
-                      <Typography key={feature} variant="body2">
-                        · {feature}
-                      </Typography>
-                    ))}
-                  </Stack>
-                </CardContent>
-              </Card>
-            </Grid>
+        <SectionHeading
+          overline={cta.eyebrow}
+          title={
+            <>
+              Simple pricing for a <em>serious website.</em>
+            </>
+          }
+          description={cta.description}
+        />
+        <div className={styles.priceGrid}>
+          {cta.pricing.map((tier, index) => (
+            <article
+              key={tier.slug}
+              className={`${styles.priceCard}${tier.featured ? ` ${styles.priceFeatured}` : ""}`}
+            >
+              <div className={styles.priceTop}>
+                <span>
+                  {String(index + 1).padStart(2, "0")} / {tier.tag}
+                </span>
+                {tier.featured ? <span className={styles.priceBadge}>Most common</span> : null}
+              </div>
+              <h3>{tier.label}</h3>
+              <div className={styles.priceValue}>
+                <strong>{tier.value}</strong>
+                <span>{tier.valueSuffix}</span>
+              </div>
+              <p>{tier.detail}</p>
+              <ul>
+                {tier.features.map((feature) => (
+                  <li key={feature}>· {feature}</li>
+                ))}
+              </ul>
+              <Link href={contact.projectStartHref}>
+                {tier.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
+              </Link>
+            </article>
           ))}
-        </Grid>
+        </div>
       </PageSection>
 
       <FinalCta title="Let's build it." secondaryHref="/pricing" secondaryLabel="See pricing" />

@@ -1,21 +1,7 @@
 import type { Metadata } from "next";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Grid from "@mui/material/Grid";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import {
-  Card as ShadCard,
-  CardContent as ShadCardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { LinkButton } from "@/components/link-button";
+import Link from "next/link";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { JsonLd } from "@/components/json-ld";
 import {
   FinalCta,
@@ -27,7 +13,7 @@ import {
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import { cn } from "@/lib/utils";
+import styles from "@/app/studio.module.css";
 
 const pageTitle = "Website Pricing";
 const pageDescription =
@@ -54,92 +40,93 @@ export default function PricingPage() {
 
   return (
     <MarketingPage>
-      <PageHero overline={cta.eyebrow} title={cta.title} description={cta.description} />
+      <PageHero
+        overline={cta.eyebrow}
+        title={
+          <>
+            Simple pricing for a <em>serious website.</em>
+          </>
+        }
+        description={cta.description}
+        pills={["No mystery retainers", "Clear scope", "Direct communication"]}
+      />
 
       <PageSection>
-        <div className="grid gap-4 md:grid-cols-3">
-          {cta.pricing.map((tier) => (
-            <ShadCard
+        <div className={styles.priceGrid}>
+          {cta.pricing.map((tier, index) => (
+            <article
               key={tier.slug}
-              className={cn(
-                "flex h-full flex-col",
-                tier.featured && "border-primary/40 shadow-md ring-1 ring-primary/20"
-              )}
+              className={`${styles.priceCard}${tier.featured ? ` ${styles.priceFeatured}` : ""}`}
             >
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-base">{tier.label}</CardTitle>
-                  {tier.featured ? <Badge>Most common</Badge> : <Badge variant="outline">{tier.tag}</Badge>}
-                </div>
-                <div className="pt-2">
-                  <p className="text-3xl font-semibold tracking-tight">{tier.value}</p>
-                  <CardDescription className="mt-1">{tier.valueSuffix}</CardDescription>
-                </div>
-              </CardHeader>
-              <ShadCardContent className="flex-1">
-                <p className="mb-4 text-sm text-muted-foreground">{tier.detail}</p>
-                <Separator className="mb-4" />
-                <ul className="space-y-2.5">
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm">
-                      <CheckCircleOutlinedIcon sx={{ fontSize: 18, color: "primary.main", mt: "1px" }} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </ShadCardContent>
-              <CardFooter>
-                <LinkButton
-                  href={contact.projectStartHref}
-                  variant={tier.featured ? "contained" : "outlined"}
-                  fullWidth
-                >
-                  {tier.cta}
-                </LinkButton>
-              </CardFooter>
-            </ShadCard>
+              <div className={styles.priceTop}>
+                <span>
+                  {String(index + 1).padStart(2, "0")} / {tier.tag}
+                </span>
+                {tier.featured ? <span className={styles.priceBadge}>Most common</span> : null}
+              </div>
+              <h3>{tier.label}</h3>
+              <div className={styles.priceValue}>
+                <strong>{tier.value}</strong>
+                <span>{tier.valueSuffix}</span>
+              </div>
+              <p>{tier.detail}</p>
+              <ul>
+                {tier.features.map((feature) => (
+                  <li key={feature}>
+                    <Check aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <Link href={contact.projectStartHref}>
+                {tier.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
+              </Link>
+            </article>
           ))}
         </div>
       </PageSection>
 
-      <PageSection paper>
+      <PageSection alt>
         <SectionHeading
           overline="What's included"
-          title="Everything you actually need."
+          title={
+            <>
+              Everything you <em>actually need.</em>
+            </>
+          }
           description="Every project covers discovery, responsive build, SEO foundations, and a clean launch. No extras disguised as line items."
         />
-        <Grid container spacing={2}>
+        <div className={styles.cardGrid2}>
           {includedItems.map((line, index) => (
-            <Grid key={line} size={{ xs: 12, sm: 6 }}>
-              <Card sx={{ height: "100%" }}>
-                <CardContent sx={{ p: 2.5, display: "flex", gap: 2 }}>
-                  <Typography variant="caption" color="primary" sx={{ minWidth: 28, fontWeight: 700 }}>
-                    {String(index + 1).padStart(2, "0")}
-                  </Typography>
-                  <Typography variant="body2">{line}</Typography>
-                </CardContent>
-              </Card>
-            </Grid>
+            <article key={line} className={styles.card}>
+              <span className={styles.cardNum}>{String(index + 1).padStart(2, "0")}</span>
+              <p style={{ margin: 0, color: "inherit", fontSize: "0.95rem", lineHeight: 1.55 }}>
+                {line}
+              </p>
+            </article>
           ))}
-        </Grid>
+        </div>
       </PageSection>
 
       <PageSection>
-        <SectionHeading overline="Common questions" title="Pricing, explained plainly." />
-        <Stack spacing={1.5} sx={{ maxWidth: 760 }}>
-          {home.pricingPreview.faq.map((item) => (
-            <Card key={item.question}>
-              <CardContent sx={{ p: 2.5 }}>
-                <Typography variant="h5" component="h3" sx={{ mb: 1 }}>
-                  {item.question}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {item.answer}
-                </Typography>
-              </CardContent>
-            </Card>
-          ))}
-        </Stack>
+        <div className={styles.faqGrid}>
+          <SectionHeading
+            overline="Common questions"
+            title={
+              <>
+                Pricing, explained <em>plainly.</em>
+              </>
+            }
+          />
+          <div className={styles.faqList}>
+            {home.pricingPreview.faq.map((item) => (
+              <div key={item.question} className={styles.faqItem}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </PageSection>
 
       <FinalCta

@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
-import Grid from "@mui/material/Grid";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { LinkButton } from "@/components/link-button";
+import Link from "next/link";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import Clock from "lucide-react/dist/esm/icons/clock.mjs";
+import MessageCircle from "lucide-react/dist/esm/icons/message-circle.mjs";
+import User from "lucide-react/dist/esm/icons/user.mjs";
 import { JsonLd } from "@/components/json-ld";
-import { MarketingPage, PageHero, PageSection } from "@/components/page-shell";
+import { MarketingPage, PageHero, PageSection, SectionHeading } from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
+import styles from "@/app/studio.module.css";
 
 const pageTitle = "Start a 2-Minute Website Project Brief";
 const pageDescription =
@@ -25,90 +23,141 @@ export const metadata: Metadata = createSeoMetadata({
 });
 
 const nextSteps = [
-  "Share your business goals, pages, and timeline.",
-  "Get a direct response with the clearest next step.",
-  "Kick off with scope, timeline, and delivery plan.",
+  {
+    title: "Share the brief",
+    copy: "Goals, pages, timeline, and where you are now — about two minutes.",
+  },
+  {
+    title: "Get a direct reply",
+    copy: "Within one business day: an honest read and the clearest next step.",
+  },
+  {
+    title: "Kick off cleanly",
+    copy: "Scope, timeline, and delivery plan — no agency fog.",
+  },
 ];
 
 const fitChecks = [
-  "Best for small businesses that want a premium first impression.",
-  "Website builds, upgrades, and custom web apps.",
-  "Direct collaboration with one person from discovery to launch.",
+  {
+    title: "Premium first impression",
+    copy: "Small businesses that need to look sharper than the category expects.",
+  },
+  {
+    title: "Builds, upgrades, apps",
+    copy: "New sites, existing-site upgrades, and focused custom web tools.",
+  },
+  {
+    title: "One builder, end to end",
+    copy: "Strategy, design, and production from the same person.",
+  },
 ];
 
 export default function StartProjectPage() {
+  const { contact } = siteContent;
+
   return (
     <MarketingPage>
       <PageHero
         overline="Start your 2-minute brief"
-        title="A clear next step starts here."
+        title={
+          <>
+            A clear next step <em>starts here.</em>
+          </>
+        }
         description="Tell me what you need, where you are now, and what a better website needs to do. I’ll reply within one business day with the clearest way forward."
+        pills={["Takes ~2 minutes", "Reply in 1 business day", "Direct with the builder"]}
         actions={
-          <Stack spacing={2} sx={{ pt: 1 }}>
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-              <LinkButton
-                href={siteContent.contact.projectFormHref}
-                external
-                variant="contained"
-                size="large"
-                endIcon={<ArrowForwardIcon />}
-              >
-                Start the 2-minute brief
-              </LinkButton>
-              <LinkButton href={siteContent.contact.emailHref} variant="outlined" size="large">
-                Email directly
-              </LinkButton>
-            </Stack>
-            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
-              <Chip size="small" label="Takes about 2 minutes" variant="outlined" />
-              <Chip size="small" label="Reply in 1 business day" variant="outlined" />
-              <Chip size="small" label="Direct with the builder" variant="outlined" />
-            </Stack>
-          </Stack>
+          <>
+            <Link
+              className={`${styles.btn} ${styles.btnPrimary}`}
+              href={contact.projectFormHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Start the 2-minute brief <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link className={`${styles.btn} ${styles.btnGhost}`} href={contact.emailHref}>
+              Email directly
+            </Link>
+            <Link
+              className={`${styles.btn} ${styles.btnGhost}`}
+              href={contact.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle aria-hidden="true" width={16} height={16} /> WhatsApp
+            </Link>
+          </>
         }
       />
 
       <PageSection>
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Card sx={{ height: "100%" }}>
-              <CardContent sx={{ p: 3 }}>
-                <Typography variant="overline" color="primary" sx={{ display: "block", mb: 1 }}>
-                  01
-                </Typography>
-                <Typography variant="h4" component="h2" sx={{ mb: 2 }}>
-                  What happens next
-                </Typography>
-                <Stack spacing={1.5}>
-                  {nextSteps.map((step) => (
-                    <Typography key={step} variant="body2" color="text.secondary">
-                      · {step}
-                    </Typography>
-                  ))}
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Card sx={{ height: "100%" }}>
-              <CardContent sx={{ p: 3 }}>
-                <Typography variant="overline" color="primary" sx={{ display: "block", mb: 1 }}>
-                  02
-                </Typography>
-                <Typography variant="h4" component="h2" sx={{ mb: 2 }}>
-                  Best fit projects
-                </Typography>
-                <Stack spacing={1.5}>
-                  {fitChecks.map((item) => (
-                    <Typography key={item} variant="body2" color="text.secondary">
-                      · {item}
-                    </Typography>
-                  ))}
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
+        <div className={styles.cardGrid2}>
+          <div>
+            <SectionHeading overline="01" title="What happens next" />
+            <div className={styles.rowList}>
+              {nextSteps.map((step, index) => (
+                <div key={step.title} className={styles.row}>
+                  <span className={styles.rowNum}>{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <strong>{step.title}</strong>
+                    <span>{step.copy}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionHeading overline="02" title="Best fit projects" />
+            <div className={styles.rowList}>
+              {fitChecks.map((item, index) => (
+                <div key={item.title} className={styles.row}>
+                  <span className={styles.rowNum}>{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <strong>{item.title}</strong>
+                    <span>{item.copy}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection alt>
+        <div className={styles.pills} style={{ marginBottom: 28 }}>
+          <span className={styles.pill}>
+            <Clock aria-hidden="true" /> Two-minute form
+          </span>
+          <span className={styles.pill}>
+            <User aria-hidden="true" /> Same person replies
+          </span>
+          <span className={styles.pill}>
+            <MessageCircle aria-hidden="true" /> Or WhatsApp anytime
+          </span>
+        </div>
+        <SectionHeading
+          overline="Ready"
+          title={
+            <>
+              Your next website should feel like <em>an advantage.</em>
+            </>
+          }
+          description="No pitch deck. No account manager. Just a short brief and a clear path forward."
+        />
+        <div className={styles.heroActions}>
+          <Link
+            className={`${styles.btn} ${styles.btnCoral}`}
+            href={contact.projectFormHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open the brief <ArrowUpRight aria-hidden="true" />
+          </Link>
+          <Link className={`${styles.btn} ${styles.btnGhost}`} href="/pricing">
+            See pricing first
+          </Link>
+        </div>
       </PageSection>
 
       <JsonLd

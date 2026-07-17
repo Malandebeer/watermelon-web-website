@@ -1,8 +1,4 @@
 import type { Metadata } from "next";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import { JsonLd } from "@/components/json-ld";
 import {
   FinalCta,
@@ -14,6 +10,7 @@ import {
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
+import styles from "@/app/studio.module.css";
 
 const pageTitle = "About Watermelon Web";
 const pageDescription =
@@ -31,69 +28,57 @@ export default function AboutPage() {
 
   return (
     <MarketingPage>
-      <PageHero overline={about.eyebrow} title={about.title} description={about.description} />
+      <PageHero
+        overline={about.eyebrow}
+        title={
+          <>
+            One studio. One person. <em>High-touch work.</em>
+          </>
+        }
+        description={about.description}
+        pills={["Direct with the builder", "Design + code", "SA → worldwide"]}
+      />
 
       <PageSection>
         <SectionHeading
           overline="Why solo"
-          title="No middlemen. Just the work."
+          title={
+            <>
+              No middlemen. <em>Just the work.</em>
+            </>
+          }
           description="The best small-studio advantage is focus. You work directly with the person thinking through the design, writing the interface structure, and building the finished site."
         />
-        <Grid container spacing={2}>
+        <div className={styles.cardGrid}>
           {about.points.map((point, index) => (
-            <Grid key={point} size={{ xs: 12, md: 4 }}>
-              <Box
-                sx={{
-                  p: 3,
-                  height: "100%",
-                  borderRadius: 2,
-                  border: 1,
-                  borderColor: "divider",
-                  bgcolor: "background.paper",
-                }}
-              >
-                <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
-                  {String(index + 1).padStart(2, "0")}
-                </Typography>
-                <Typography variant="h5" component="h3" sx={{ mt: 1.5 }}>
-                  {point}
-                </Typography>
-              </Box>
-            </Grid>
+            <article key={point} className={styles.card}>
+              <span className={styles.cardNum}>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{point}</h3>
+            </article>
           ))}
-        </Grid>
+        </div>
       </PageSection>
 
-      <PageSection paper>
+      <PageSection alt>
         <SectionHeading
           overline="How I work"
-          title="A few rules I stick to."
+          title={
+            <>
+              A few rules <em>I stick to.</em>
+            </>
+          }
           description="Strong enough to be memorable, quiet enough to be usable, and built well enough that launch day is not the end of the story."
         />
-        <Stack spacing={1.5}>
+        <div className={styles.rowList}>
           {about.manifesto.map((line, index) => (
-            <Box
-              key={line}
-              sx={{
-                display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "56px 1fr" },
-                gap: 2,
-                p: 2.5,
-                borderRadius: 2,
-                border: 1,
-                borderColor: "divider",
-                bgcolor: "background.default",
-              }}
-            >
-              <Typography variant="caption" color="primary" sx={{ pt: 0.5, fontWeight: 700 }}>
-                {String(index + 1).padStart(2, "0")}
-              </Typography>
-              <Typography variant="h5" component="p" sx={{ fontWeight: 550 }}>
-                {line}
-              </Typography>
-            </Box>
+            <div key={line} className={styles.row}>
+              <span className={styles.rowNum}>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <strong>{line}</strong>
+              </div>
+            </div>
           ))}
-        </Stack>
+        </div>
       </PageSection>
 
       <FinalCta title="Bring me the site your business deserves." />
