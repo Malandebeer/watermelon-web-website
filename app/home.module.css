@@ -28,10 +28,10 @@
 .shell {
   box-sizing: border-box;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1140px;
   margin-inline: auto;
-  /* Generous left/right gutters so text never hugs the browser edges */
-  padding-inline: clamp(1.5rem, 6vw, 5rem);
+  /* Side gutters so text never hugs the browser edges */
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
 }
 
 .srOnly {
