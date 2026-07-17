@@ -21,13 +21,19 @@
 }
 
 .shell {
-  width: min(calc(100% - 72px), 920px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1000px;
   margin-inline: auto;
+  padding-inline: clamp(1.5rem, 6vw, 5rem);
 }
 
 .shellWide {
-  width: min(calc(100% - 72px), 960px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1040px;
   margin-inline: auto;
+  padding-inline: clamp(1.5rem, 6vw, 5rem);
 }
 
 .hero {
@@ -762,7 +768,8 @@
 @media (max-width: 720px) {
   .shell,
   .shellWide {
-    width: min(calc(100% - 24px), 1080px);
+    max-width: none;
+    padding-inline: 1.25rem;
   }
 
   .hero {
