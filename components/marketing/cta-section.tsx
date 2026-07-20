@@ -1,7 +1,6 @@
 import Link from "next/link";
 import ArrowRightIcon from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import MailIcon from "lucide-react/dist/esm/icons/mail.mjs";
-import MessageCircleIcon from "lucide-react/dist/esm/icons/message-circle.mjs";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { siteContent } from "@/data/site";
@@ -21,9 +20,6 @@ export function CTASection() {
             {contact.buyNowLabel} <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
           </Link>
           <Separator className="my-1 opacity-20" />
-          <a href={contact.whatsappHref} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}>
-            <MessageCircleIcon data-icon="inline-start" aria-hidden="true" /> WhatsApp
-          </a>
           <a href={contact.emailHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}>
             <MailIcon data-icon="inline-start" aria-hidden="true" /> Email me
           </a>

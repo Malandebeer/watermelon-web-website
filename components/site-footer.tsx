@@ -43,6 +43,7 @@ export function SiteFooter() {
             {legalPages.map((page) => (
               <Link key={page.href} href={page.href}>
                 {page.label}
+              </Link>
             ))}
           </div>
         </div>

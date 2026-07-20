@@ -42,11 +42,9 @@ export default async function CheckoutSuccessPage({
           <>
             <Link
               className={`${styles.btn} ${styles.btnPrimary}`}
-              href={siteContent.contact.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
+              href={siteContent.contact.emailHref}
             >
-              WhatsApp me <ArrowUpRight aria-hidden="true" />
+              Email me <ArrowUpRight aria-hidden="true" />
             </Link>
             <Link className={`${styles.btn} ${styles.btnGhost}`} href="/">
               Back to site

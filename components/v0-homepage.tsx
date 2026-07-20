@@ -159,7 +159,6 @@ export function V0Homepage() {
             <div className="flex flex-wrap gap-6 font-semibold">
               <a href={siteContent.contact.emailHref}>Email</a>
               <a href={siteContent.contact.instagramHref} target="_blank" rel="noreferrer">Instagram</a>
-              <a href={siteContent.contact.whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
               <a href="#top">Back to top ↑</a>
             </div>
             <p className="text-accent-foreground/70">© 2026 Watermelon Web</p>

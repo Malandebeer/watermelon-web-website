@@ -66,7 +66,7 @@ export async function POST(request: Request) {
 
   if (isRateLimited(clientIp)) {
     return NextResponse.json(
-      { message: "Too many enquiries in a short period. Please try again later or use WhatsApp." },
+      { message: "Too many enquiries in a short period. Please try again later or email me directly." },
       { status: 429 },
     );
   }
@@ -172,7 +172,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
-        message: "Something went wrong while sending your enquiry. Please try WhatsApp or email directly.",
+        message: "Something went wrong while sending your enquiry. Please email me directly.",
       },
       { status: 502 },
     );
@@ -187,7 +187,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
-        message: "Something went wrong while sending your enquiry. Please try WhatsApp or email directly.",
+        message: "Something went wrong while sending your enquiry. Please email me directly.",
       },
       { status: 502 },
     );

@@ -19,14 +19,14 @@ export default function ProjectSubmittedPage() {
       <PageHero
         overline="Enquiry received"
         title="Thanks. I'll be in touch."
-        description="Your project enquiry has landed. I'll review the details and reply within one business day. If anything is urgent, WhatsApp is open."
+        description="Your project enquiry has landed. I'll review the details and reply within one business day. If anything is urgent, email is the fastest way to reach me."
         actions={
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1 }}>
             <LinkButton href="/" variant="contained" size="large">
               Back to site
             </LinkButton>
-            <LinkButton href={siteContent.contact.whatsappHref} external variant="outlined" size="large">
-              WhatsApp
+            <LinkButton href={siteContent.contact.emailHref} external variant="outlined" size="large">
+              Email me
             </LinkButton>
           </Stack>
         }
