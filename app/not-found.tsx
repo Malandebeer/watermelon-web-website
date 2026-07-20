@@ -27,9 +27,9 @@ export default function NotFound() {
             </Link>
             <Link
               className={`${styles.btn} ${styles.btnGhost}`}
-              href={siteContent.contact.projectStartHref}
+              href={siteContent.contact.buyNowHref}
             >
-              Start a project
+              {siteContent.contact.buyNowLabel}
             </Link>
           </>
         }

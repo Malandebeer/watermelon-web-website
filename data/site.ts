@@ -28,6 +28,21 @@ function resolveProjectFormHref() {
 
 const projectFormHref = resolveProjectFormHref();
 
+/** Polar checkout links — set NEXT_PUBLIC_POLAR_CHECKOUT_* when products are live. */
+const polarCheckoutNewWebsite =
+  process.env.NEXT_PUBLIC_POLAR_CHECKOUT_NEW_WEBSITE?.trim() || "";
+const polarCheckoutSiteUpgrade =
+  process.env.NEXT_PUBLIC_POLAR_CHECKOUT_SITE_UPGRADE?.trim() || "";
+
+function checkoutAction(checkoutUrl: string) {
+  if (checkoutUrl) {
+    // Polar embed overlay (data-polar-checkout on the Buy now control).
+    return { cta: "Buy now", href: checkoutUrl, external: true as const };
+  }
+  // Until Polar URLs are set, keep the brief form so buttons still work.
+  return { cta: "Buy now", href: projectStartHref, external: false as const };
+}
+
 export const siteContent = {
   brand: {
     name: "Watermelon Web",
@@ -59,7 +74,7 @@ export const siteContent = {
     titleA11y: "Clean websites that get to the point.",
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Start a project", href: projectStartHref },
+    primaryAction: { label: "Buy now", href: "/pricing" },
     secondaryAction: { label: "See the work", href: "#work-preview" },
     posterTags: ["Strategy", "Design", "Build", "Launch"],
     proof: [
@@ -206,7 +221,7 @@ export const siteContent = {
         tagFeatured: true,
         featured: true,
         features: ["Strategy and direction", "Design and build", "SEO setup", "Launch support"],
-        cta: "Start a project",
+        ...checkoutAction(polarCheckoutNewWebsite),
       },
       {
         slug: "upgrade-existing-site",
@@ -222,7 +237,7 @@ export const siteContent = {
         tagFeatured: false,
         featured: false,
         features: ["UX audit", "Layout polish", "Performance pass", "Fresh finish"],
-        cta: "Discuss upgrade",
+        ...checkoutAction(polarCheckoutSiteUpgrade),
       },
       {
         slug: "custom-web-apps",
@@ -239,6 +254,8 @@ export const siteContent = {
         featured: false,
         features: ["Discovery", "Interface design", "Build", "Deploy + iterate"],
         cta: "Let's chat",
+        href: projectStartHref,
+        external: false as const,
       },
     ],
   },
@@ -249,6 +266,9 @@ export const siteContent = {
     projectStartIsExternal: false,
     projectFormHref,
     projectSubmittedHref,
+    /** Primary conversion CTA — header, hero, footer. Goes to pricing (Polar embeds). */
+    buyNowLabel: "Buy now",
+    buyNowHref: "/pricing",
     whatsappLabel: "WhatsApp",
     whatsappHref: "https://wa.me/27827490685",
     instagramLabel: "Instagram",
@@ -288,7 +308,7 @@ export const siteContent = {
     title: "A clean website that gets straight to the point.",
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Start a project", href: projectStartHref },
+    primaryAction: { label: "Buy now", href: "/pricing" },
     secondaryAction: { label: "See services", href: "/services" },
     statement: {
       kicker: "The idea",
@@ -354,7 +374,7 @@ export const siteContent = {
     final: {
       kicker: "Start",
       title: "Tell me what you need. I'll make it clear.",
-      action: { label: "Start a project", href: projectStartHref },
+      action: { label: "Buy now", href: "/pricing" },
     },
   },
 } as const;

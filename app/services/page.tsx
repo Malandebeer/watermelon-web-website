@@ -9,6 +9,7 @@ import {
   PageSection,
   SectionHeading,
 } from "@/components/page-shell";
+import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
@@ -26,7 +27,7 @@ export const metadata: Metadata = createSeoMetadata({
 });
 
 export default function ServicesPage() {
-  const { services, process, cta, contact } = siteContent;
+  const { services, process, cta } = siteContent;
 
   return (
     <MarketingPage>
@@ -114,9 +115,9 @@ export default function ServicesPage() {
                   <li key={feature}>· {feature}</li>
                 ))}
               </ul>
-              <Link href={contact.projectStartHref}>
+              <PricingCtaLink plan={tier}>
                 {tier.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
-              </Link>
+              </PricingCtaLink>
             </article>
           ))}
         </div>

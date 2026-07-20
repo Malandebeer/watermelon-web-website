@@ -5,6 +5,7 @@ import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection } from "@/components/page-shell";
+import { PricingCtaLink } from "@/components/pricing-cta-link";
 import {
   getPricingPlanBySlug,
   getProductPageStructuredData,
@@ -58,12 +59,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         description={plan.detail}
         actions={
           <>
-            <Link
-              className={`${styles.btn} ${styles.btnPrimary}`}
-              href={siteContent.contact.projectStartHref}
-            >
+            <PricingCtaLink plan={plan} className={`${styles.btn} ${styles.btnPrimary}`}>
               {plan.cta} <ArrowUpRight aria-hidden="true" />
-            </Link>
+            </PricingCtaLink>
             <Link className={`${styles.btn} ${styles.btnGhost}`} href="/pricing">
               All pricing
             </Link>
@@ -109,9 +107,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </li>
             ))}
           </ul>
-          <Link href={siteContent.contact.projectStartHref}>
+          <PricingCtaLink plan={plan}>
             {plan.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
-          </Link>
+          </PricingCtaLink>
         </article>
       </PageSection>
 

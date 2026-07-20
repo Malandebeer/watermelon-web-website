@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { SiteHeader } from "@/components/site-header";
+import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
 import { ThemeRegistry } from "@/components/theme-registry";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
@@ -77,9 +76,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-ZA" data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <SiteHeader />
+        <SiteChrome />
         <ThemeRegistry>{children}</ThemeRegistry>
-        <WhatsAppFloat />
         <Analytics />
         {/* Suspense required: SpeedInsights uses useSearchParams */}
         <Suspense fallback={null}>

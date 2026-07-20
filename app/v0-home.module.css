@@ -1,0 +1,53 @@
+.page {
+  --background: #f4f1e8;
+  --foreground: #151515;
+  --card: #fffdf7;
+  --card-foreground: #151515;
+  --primary: #ef474b;
+  --primary-foreground: #fffdf7;
+  --muted: #e7e2d6;
+  --muted-foreground: #69665f;
+  --accent: #b8e24a;
+  --accent-foreground: #151515;
+  --border: #c9c4b9;
+  min-height: 100dvh;
+  overflow: clip;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-v0-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.page :global(.font-mono) { font-family: var(--font-v0-mono), monospace; }
+
+.page * { border-color: var(--border); }
+.page a { text-decoration: none; }
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  text-wrap: balance;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.marquee { animation: marquee 24s linear infinite; }
+.projectArt pre { transition: transform 300ms ease; }
+.projectArt:hover pre { transform: scale(1.08) rotate(-1deg); }
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  .projectArt pre { transition: none; }
+}

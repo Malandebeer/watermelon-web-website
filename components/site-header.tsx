@@ -85,8 +85,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link className={styles.cta} href={siteContent.contact.projectStartHref}>
-          Start a project
+        <Link className={styles.cta} href={siteContent.contact.buyNowHref}>
+          {siteContent.contact.buyNowLabel}
           <span className={styles.ctaIcon}>
             <ArrowUpRight aria-hidden="true" />
           </span>
@@ -94,7 +94,8 @@ export function SiteHeader() {
 
         <SiteHeaderMenu
           navigation={navigation}
-          ctaHref={siteContent.contact.projectStartHref}
+          ctaHref={siteContent.contact.buyNowHref}
+          ctaLabel={siteContent.contact.buyNowLabel}
         />
       </div>
     </header>

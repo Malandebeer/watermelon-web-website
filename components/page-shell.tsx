@@ -6,19 +6,18 @@ import { siteContent } from "@/data/site";
 import styles from "@/app/studio.module.css";
 
 type PageHeroProps = {
-  overline: string;
+  overline?: string;
   title: React.ReactNode;
   description: string;
   actions?: React.ReactNode;
   pills?: string[];
 };
 
-export function PageHero({ overline, title, description, actions, pills }: PageHeroProps) {
+export function PageHero({ title, description, actions, pills }: PageHeroProps) {
   return (
     <section className={styles.hero}>
       <div className={`${styles.shell} ${styles.heroInner}`}>
         <Reveal>
-          <p className={styles.kicker}>{overline}</p>
           <h1>{title}</h1>
           <p className={styles.lede}>{description}</p>
           {pills?.length ? (
@@ -71,10 +70,9 @@ type SectionHeadingProps = {
   description?: string;
 };
 
-export function SectionHeading({ overline, title, description }: SectionHeadingProps) {
+export function SectionHeading({ title, description }: SectionHeadingProps) {
   return (
     <div className={styles.sectionHead}>
-      {overline ? <p className={styles.kicker}>{overline}</p> : null}
       <h2>{title}</h2>
       {description ? <p>{description}</p> : null}
     </div>
@@ -89,7 +87,6 @@ type FinalCtaProps = {
 };
 
 export function FinalCta({
-  overline = "Next step",
   title,
   secondaryHref = "/services",
   secondaryLabel = "See services",
@@ -98,15 +95,14 @@ export function FinalCta({
     <section className={styles.ctaBand}>
       <div className={`${styles.shell} ${styles.ctaInner}`}>
         <div>
-          <p className={styles.kicker}>{overline}</p>
           <h2>{title}</h2>
         </div>
         <div className={styles.ctaActions}>
           <Link
             className={`${styles.btn} ${styles.btnCoral}`}
-            href={siteContent.contact.projectStartHref}
+            href={siteContent.contact.buyNowHref}
           >
-            Start a project <ArrowUpRight aria-hidden="true" />
+            {siteContent.contact.buyNowLabel} <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link className={`${styles.btn} ${styles.btnGhostLight}`} href={secondaryHref}>
             {secondaryLabel}

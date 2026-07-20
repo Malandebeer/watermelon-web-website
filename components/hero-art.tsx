@@ -39,10 +39,6 @@ export function HeroArt() {
         />
       </motion.div>
       <motion.div className={styles.heroSeed} style={reduceMotion ? undefined : { x: seedX, y: seedY }} />
-      <div className={styles.heroSeal}>
-        <span>Strategy · Design · Code ·</span>
-        <b>W</b>
-      </div>
     </div>
   );
 }

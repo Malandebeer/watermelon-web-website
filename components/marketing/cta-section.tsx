@@ -14,12 +14,11 @@ export function CTASection() {
     <section className="bg-primary py-20 text-primary-foreground sm:py-28">
       <div className="shell grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="flex flex-col gap-6">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary-foreground/60">Your next step</p>
           <h2 className="max-w-[14ch] text-5xl font-medium leading-[0.92] tracking-[-0.05em] sm:text-6xl lg:text-8xl">Tell me what you need. I’ll reply with the clearest next step.</h2>
         </div>
         <div className="flex flex-col gap-3 lg:min-w-72">
-          <Link href={contact.projectStartHref} className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full")}>
-            Start a project <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+          <Link href={contact.buyNowHref} className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full")}>
+            {contact.buyNowLabel} <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
           </Link>
           <Separator className="my-1 opacity-20" />
           <a href={contact.whatsappHref} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}>

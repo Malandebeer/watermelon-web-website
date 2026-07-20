@@ -10,6 +10,7 @@ import {
   PageSection,
   SectionHeading,
 } from "@/components/page-shell";
+import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
@@ -36,7 +37,7 @@ const includedItems = [
 ];
 
 export default function PricingPage() {
-  const { cta, home, contact } = siteContent;
+  const { cta, home } = siteContent;
 
   return (
     <MarketingPage>
@@ -78,9 +79,9 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
-              <Link href={contact.projectStartHref}>
+              <PricingCtaLink plan={tier}>
                 {tier.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
-              </Link>
+              </PricingCtaLink>
             </article>
           ))}
         </div>

@@ -31,7 +31,7 @@ export function SiteFooter() {
 
           <div className={styles.footerCol}>
             <p className={styles.footerLabel}>Contact</p>
-            <Link href={contact.projectStartHref}>Start a project</Link>
+            <Link href={contact.buyNowHref}>{contact.buyNowLabel}</Link>
             <a href={contact.emailHref}>{contact.email}</a>
             <a href={contact.whatsappHref} target="_blank" rel="noreferrer">
               WhatsApp

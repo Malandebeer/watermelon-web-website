@@ -10,7 +10,15 @@ import styles from "./site-header.module.css";
 
 type NavigationItem = { label: string; href: string };
 
-export function SiteHeaderMenu({ navigation, ctaHref }: { navigation: NavigationItem[]; ctaHref: string }) {
+export function SiteHeaderMenu({
+  navigation,
+  ctaHref,
+  ctaLabel = "Buy now",
+}: {
+  navigation: NavigationItem[];
+  ctaHref: string;
+  ctaLabel?: string;
+}) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
@@ -63,7 +71,7 @@ export function SiteHeaderMenu({ navigation, ctaHref }: { navigation: Navigation
           </Link>
         ))}
         <Link className={styles.mobileCta} href={ctaHref} onClick={() => setOpenPath(null)}>
-          Start your brief <ArrowUpRight aria-hidden="true" />
+          {ctaLabel} <ArrowUpRight aria-hidden="true" />
         </Link>
       </nav>
     </div>

@@ -136,8 +136,9 @@ export default async function SupportPage({
               <h2>Happy to build something for your business.</h2>
             </div>
             <div className={styles.bottomActions}>
-              <Link className={styles.btnPrimary} href={siteContent.contact.projectStartHref}>
-                Start a project <ArrowUpRight aria-hidden="true" width={16} height={16} />
+              <Link className={styles.btnPrimary} href={siteContent.contact.buyNowHref}>
+                {siteContent.contact.buyNowLabel}{" "}
+                <ArrowUpRight aria-hidden="true" width={16} height={16} />
               </Link>
               <Link className={styles.btnGhost} href="/pricing">
                 See pricing

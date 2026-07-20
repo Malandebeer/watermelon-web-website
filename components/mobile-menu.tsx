@@ -63,11 +63,12 @@ export function MobileMenu() {
         </nav>
         <SheetFooter className="gap-3 p-6">
           <Link
-            href={siteContent.contact.projectStartHref}
+            href={siteContent.contact.buyNowHref}
             onClick={() => setOpen(false)}
             className={cn(buttonVariants({ size: "lg" }), "w-full rounded-full")}
           >
-            Start a project <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+            {siteContent.contact.buyNowLabel}{" "}
+            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
           </Link>
           <a
             href={siteContent.contact.emailHref}

@@ -13,13 +13,21 @@ const localBindingConfig = {
   r2_buckets: r2 ? [{ binding: r2, bucket_name: "watermelon-r2" }] : [],
 };
 
-export default defineConfig(async () => {
+export default defineConfig(async ({ command }) => {
   process.env.WRANGLER_WRITE_LOGS ??= "false";
   process.env.WRANGLER_LOG_PATH ??= ".wrangler/logs";
   process.env.MINIFLARE_REGISTRY_PATH ??= ".wrangler/registry";
-  const { cloudflare } = await import("@cloudflare/vite-plugin");
+  const useCloudflareWorkerRuntime = command === "build" || process.env.CODEX_CLOUDFLARE_DEV === "1";
+  const { cloudflare } = useCloudflareWorkerRuntime ? await import("@cloudflare/vite-plugin") : { cloudflare: null };
   return {
-    server: isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : undefined,
-    plugins: [vinext(), sites(), cloudflare({ viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] }, config: localBindingConfig })],
+    server: {
+      host: "0.0.0.0",
+      ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
+    },
+    plugins: [
+      vinext(),
+      sites(),
+      ...(cloudflare ? [cloudflare({ inspectorPort: false, viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] }, config: localBindingConfig })] : []),
+    ],
   };
 });
