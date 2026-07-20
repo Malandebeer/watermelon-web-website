@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
 
 export function SiteChrome() {
   const pathname = usePathname();
@@ -12,7 +11,6 @@ export function SiteChrome() {
   return (
     <>
       <SiteHeader />
-      <WhatsAppFloat />
     </>
   );
 }
