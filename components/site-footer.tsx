@@ -33,9 +33,6 @@ export function SiteFooter() {
             <p className={styles.footerLabel}>Contact</p>
             <Link href={contact.buyNowHref}>{contact.buyNowLabel}</Link>
             <a href={contact.emailHref}>{contact.email}</a>
-            <a href={contact.whatsappHref} target="_blank" rel="noreferrer">
-              WhatsApp
-            </a>
             <a href={contact.instagramHref} target="_blank" rel="noreferrer">
               {brand.instagramHandle}
             </a>
@@ -46,7 +43,6 @@ export function SiteFooter() {
             {legalPages.map((page) => (
               <Link key={page.href} href={page.href}>
                 {page.label}
-              </Link>
             ))}
           </div>
         </div>
