@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Clock from "lucide-react/dist/esm/icons/clock.mjs";
-import MessageCircle from "lucide-react/dist/esm/icons/message-circle.mjs";
 import User from "lucide-react/dist/esm/icons/user.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection, SectionHeading } from "@/components/page-shell";
@@ -79,14 +78,6 @@ export default function StartProjectPage() {
             <Link className={`${styles.btn} ${styles.btnGhost}`} href={contact.emailHref}>
               Email directly
             </Link>
-            <Link
-              className={`${styles.btn} ${styles.btnGhost}`}
-              href={contact.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <MessageCircle aria-hidden="true" width={16} height={16} /> WhatsApp
-            </Link>
           </>
         }
       />
@@ -133,7 +124,7 @@ export default function StartProjectPage() {
             <User aria-hidden="true" /> Same person replies
           </span>
           <span className={styles.pill}>
-            <MessageCircle aria-hidden="true" /> Or WhatsApp anytime
+            <User aria-hidden="true" /> Direct reply
           </span>
         </div>
         <SectionHeading
@@ -153,11 +144,8 @@ export default function StartProjectPage() {
             rel="noreferrer"
           >
             Open the brief <ArrowUpRight aria-hidden="true" />
-          </Link>
-          <Link className={`${styles.btn} ${styles.btnGhost}`} href="/pricing">
-            See pricing first
-          </Link>
-        </div>
+            </Link>
+          </div>
       </PageSection>
 
       <JsonLd
