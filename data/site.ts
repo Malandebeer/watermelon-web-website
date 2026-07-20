@@ -232,7 +232,7 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "project",
         detail:
-          "An existing site upgraded - sharper visuals, cleaner structure, stronger first impression.",
+          "An existing site upgraded - sharper visuals, cleaner structure, better mobile behaviour, or a stronger first impression.",
         tag: "Upgrade",
         tagFeatured: false,
         featured: false,
@@ -269,8 +269,6 @@ export const siteContent = {
     /** Primary conversion CTA — header, hero, footer. Goes to pricing (Polar embeds). */
     buyNowLabel: "Buy now",
     buyNowHref: "/pricing",
-    whatsappLabel: "WhatsApp",
-    whatsappHref: "https://wa.me/27827490685",
     instagramLabel: "Instagram",
     instagramHref: "https://www.instagram.com/watermelon.web",
     location: "Based in South Africa. Working anywhere.",
@@ -335,8 +333,7 @@ export const siteContent = {
         },
         {
           number: "03",
-          title: "Web apps",
-          copy: "Booking forms, portals, dashboards, or simple tools when a normal website is not enough.",
+          title: "Booking forms, portals, dashboards, or simple tools when a normal website is not enough.",
         },
         {
           number: "04",
