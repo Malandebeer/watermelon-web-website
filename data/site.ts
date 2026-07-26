@@ -62,11 +62,9 @@ export const siteContent = {
     lastModified: "2026-07-12T00:00:00+02:00",
   },
   navigation: [
-    { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
-    { label: "About", href: "/#about" },
+    { label: "Services", href: "/#services" },
     { label: "Pricing", href: "/#pricing" },
-    { label: "Support", href: "/support" },
   ],
   hero: {
     eyebrow: "Minimal website studio",
@@ -217,6 +215,8 @@ export const siteContent = {
         unitText: "month",
         detail:
           "A proper site - designed, built, launched, and kept tidy - for one predictable monthly fee.",
+        bestFor: "Best for a new business site that needs strategy, design, build, and ongoing care.",
+        terms: ["12-month minimum", "Hosting billed separately", "Ongoing updates included"],
         tag: "Most common",
         tagFeatured: true,
         featured: true,
@@ -233,6 +233,8 @@ export const siteContent = {
         unitText: "project",
         detail:
           "An existing site upgraded - sharper visuals, cleaner structure, better mobile behaviour, or a stronger first impression.",
+        bestFor: "Best for a live site that needs a focused visual and performance upgrade.",
+        terms: ["One-off project", "Existing hosting stays yours", "Handover after launch"],
         tag: "Upgrade",
         tagFeatured: false,
         featured: false,
@@ -249,6 +251,8 @@ export const siteContent = {
         unitText: "project",
         detail:
           "Portals, dashboards, and tools where the shape of the work needs a proper scope first.",
+        bestFor: "Best for portals, dashboards, booking flows, and focused business tools.",
+        terms: ["Scoped before build", "Milestone-based quote", "Hosting agreed per project"],
         tag: "Custom",
         tagFeatured: false,
         featured: false,

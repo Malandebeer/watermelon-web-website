@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { JsonLd } from "@/components/json-ld";
@@ -71,6 +70,12 @@ export default function PricingPage() {
                 <span>{tier.valueSuffix}</span>
               </div>
               <p>{tier.detail}</p>
+              <p className={styles.priceBestFor}>{tier.bestFor}</p>
+              <div className={styles.priceTerms} aria-label={`${tier.label} terms`}>
+                {tier.terms.map((term) => (
+                  <span key={term}>{term}</span>
+                ))}
+              </div>
               <ul>
                 {tier.features.map((feature) => (
                   <li key={feature}>

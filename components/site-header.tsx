@@ -72,9 +72,9 @@ export function SiteHeader() {
       <div className={styles.inner}>
         <Link className={styles.brand} href="/" aria-label="Watermelon Web home">
           <span className={styles.mark}>
-            <Logo size={42} light title="" />
+            <Logo size={42} title="" />
           </span>
-          <span className={styles.brandText}>Watermelon</span>
+          <span className={styles.brandText}>WATERMELON WEB</span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Primary navigation">
@@ -85,8 +85,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link className={styles.cta} href={siteContent.contact.buyNowHref}>
-          {siteContent.contact.buyNowLabel}
+        <Link className={styles.cta} href={siteContent.contact.projectStartHref}>
+          Start a project
           <span className={styles.ctaIcon}>
             <ArrowUpRight aria-hidden="true" />
           </span>
@@ -94,8 +94,8 @@ export function SiteHeader() {
 
         <SiteHeaderMenu
           navigation={navigation}
-          ctaHref={siteContent.contact.buyNowHref}
-          ctaLabel={siteContent.contact.buyNowLabel}
+          ctaHref={siteContent.contact.projectStartHref}
+          ctaLabel="Start a project"
         />
       </div>
     </header>

@@ -13,25 +13,21 @@ export function SiteFooter() {
         <div className={styles.footerGrid}>
           <div className={styles.footerLead}>
             <p>
-              Watermelon
-              <br />
-              <em>Web</em>
+              WATERMELON WEB
             </p>
             <span>{footer.blurb}</span>
           </div>
 
           <nav className={styles.footerCol} aria-label="Studio">
             <p className={styles.footerLabel}>Studio</p>
-            <Link href="/services">Services</Link>
             <Link href="/#work">Work</Link>
-            <Link href="/about">About</Link>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/support">Support</Link>
+            <Link href="/#services">Services</Link>
+            <Link href="/#pricing">Pricing</Link>
           </nav>
 
           <div className={styles.footerCol}>
             <p className={styles.footerLabel}>Contact</p>
-            <Link href={contact.buyNowHref}>{contact.buyNowLabel}</Link>
+            <Link href={contact.projectStartHref}>Start a project</Link>
             <a href={contact.emailHref}>{contact.email}</a>
             <a href={contact.instagramHref} target="_blank" rel="noreferrer">
               {brand.instagramHandle}

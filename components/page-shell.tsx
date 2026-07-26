@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import { AsciiField } from "@/components/ascii-field";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { siteContent } from "@/data/site";
@@ -13,11 +14,14 @@ type PageHeroProps = {
   pills?: string[];
 };
 
-export function PageHero({ title, description, actions, pills }: PageHeroProps) {
+export function PageHero({ overline, title, description, actions, pills }: PageHeroProps) {
   return (
     <section className={styles.hero}>
+      <AsciiField className={styles.heroAscii} />
+      <div className={styles.heroScrim} aria-hidden="true" />
       <div className={`${styles.shell} ${styles.heroInner}`}>
         <Reveal>
+          {overline ? <p className={styles.kicker}>{overline}</p> : null}
           <h1>{title}</h1>
           <p className={styles.lede}>{description}</p>
           {pills?.length ? (
@@ -70,9 +74,10 @@ type SectionHeadingProps = {
   description?: string;
 };
 
-export function SectionHeading({ title, description }: SectionHeadingProps) {
+export function SectionHeading({ overline, title, description }: SectionHeadingProps) {
   return (
     <div className={styles.sectionHead}>
+      {overline ? <p className={styles.kicker}>{overline}</p> : null}
       <h2>{title}</h2>
       {description ? <p>{description}</p> : null}
     </div>
@@ -87,6 +92,7 @@ type FinalCtaProps = {
 };
 
 export function FinalCta({
+  overline,
   title,
   secondaryHref = "/services",
   secondaryLabel = "See services",
@@ -95,6 +101,7 @@ export function FinalCta({
     <section className={styles.ctaBand}>
       <div className={`${styles.shell} ${styles.ctaInner}`}>
         <div>
+          {overline ? <p className={styles.kicker}>{overline}</p> : null}
           <h2>{title}</h2>
         </div>
         <div className={styles.ctaActions}>
