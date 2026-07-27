@@ -4,7 +4,6 @@ import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { MarketingPage, PageHero } from "@/components/page-shell";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import { polarProducts, type PolarProductSlug } from "@/lib/polar";
 import styles from "@/app/studio.module.css";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -15,12 +14,11 @@ export const metadata: Metadata = createSeoMetadata({
   noIndex: true,
 });
 
-type SearchParams = Promise<{ plan?: string; checkout_id?: string }>;
+type SearchParams = Promise<{ plan?: string }>;
 
 function planLabel(plan?: string) {
-  if (plan && plan in polarProducts) {
-    return polarProducts[plan as PolarProductSlug].label;
-  }
+  if (plan === "new-website-build") return "your Watermelon Web monthly website plan";
+  if (plan === "upgrade-existing-site") return "your existing-site upgrade";
   return "your Watermelon Web package";
 }
 
@@ -37,7 +35,7 @@ export default async function CheckoutSuccessPage({
       <PageHero
         overline="Payment received"
         title="You're in. Let's build."
-        description={`Thanks for purchasing ${productName}. Your payment went through Polar. I'll follow up within one business day with onboarding steps. Keep your receipt email for reference.`}
+        description={`Thanks for purchasing ${productName}. Your payment went through PayFast. I'll follow up within one business day with onboarding steps. Keep your receipt email for reference.`}
         actions={
           <>
             <Link
