@@ -28,19 +28,8 @@ function resolveProjectFormHref() {
 
 const projectFormHref = resolveProjectFormHref();
 
-/** Polar checkout links — set NEXT_PUBLIC_POLAR_CHECKOUT_* when products are live. */
-const polarCheckoutNewWebsite =
-  process.env.NEXT_PUBLIC_POLAR_CHECKOUT_NEW_WEBSITE?.trim() || "";
-const polarCheckoutSiteUpgrade =
-  process.env.NEXT_PUBLIC_POLAR_CHECKOUT_SITE_UPGRADE?.trim() || "";
-
-function checkoutAction(checkoutUrl: string) {
-  if (checkoutUrl) {
-    // Polar embed overlay (data-polar-checkout on the Buy now control).
-    return { cta: "Buy now", href: checkoutUrl, external: true as const };
-  }
-  // Until Polar URLs are set, keep the brief form so buttons still work.
-  return { cta: "Buy now", href: projectStartHref, external: false as const };
+function checkoutAction() {
+  return { cta: "Buy now", href: "/api/payfast/checkout", external: true as const };
 }
 
 export const siteContent = {
@@ -221,7 +210,7 @@ export const siteContent = {
         tagFeatured: true,
         featured: true,
         features: ["Strategy and direction", "Design and build", "SEO setup", "Launch support"],
-        ...checkoutAction(polarCheckoutNewWebsite),
+        ...checkoutAction(),
       },
       {
         slug: "upgrade-existing-site",
@@ -237,7 +226,7 @@ export const siteContent = {
         tagFeatured: false,
         featured: false,
         features: ["UX audit", "Layout polish", "Performance pass", "Fresh finish"],
-        ...checkoutAction(polarCheckoutSiteUpgrade),
+        ...checkoutAction(),
       },
       {
         slug: "custom-web-apps",
@@ -266,7 +255,7 @@ export const siteContent = {
     projectStartIsExternal: false,
     projectFormHref,
     projectSubmittedHref,
-    /** Primary conversion CTA — header, hero, footer. Goes to pricing (Polar embeds). */
+    /** Primary conversion CTA — header, hero, footer. Goes to pricing. */
     buyNowLabel: "Buy now",
     buyNowHref: "/pricing",
     instagramLabel: "Instagram",
