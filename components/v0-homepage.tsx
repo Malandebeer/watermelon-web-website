@@ -78,8 +78,13 @@ export function V0Homepage() {
             </div>
           </div>
           <div className="overflow-hidden border-t bg-foreground py-4 text-background">
-            <div className={`${styles.marquee} flex min-w-max items-center gap-8 text-xs font-bold uppercase tracking-[0.2em]`} aria-hidden="true">
-              <span>Distinctive design</span><b className="text-primary">✦</b><span>Next.js development</span><b className="text-primary">✦</b><span>SEO foundations</span><b className="text-primary">✦</b><span>Launch support</span><b className="text-primary">✦</b><span>Booking &amp; web apps</span><b className="text-primary">✦</b><span>Distinctive design</span><b className="text-primary">✦</b><span>Next.js development</span><b className="text-primary">✦</b>
+            <div className={styles.marquee} aria-hidden="true">
+              <div className={styles.marqueeGroup}>
+                <span>Distinctive design</span><b className="text-primary">✦</b><span>Next.js development</span><b className="text-primary">✦</b><span>SEO foundations</span><b className="text-primary">✦</b><span>Launch support</span><b className="text-primary">✦</b><span>Booking &amp; web apps</span><b className="text-primary">✦</b>
+              </div>
+              <div className={styles.marqueeGroup}>
+                <span>Distinctive design</span><b className="text-primary">✦</b><span>Next.js development</span><b className="text-primary">✦</b><span>SEO foundations</span><b className="text-primary">✦</b><span>Launch support</span><b className="text-primary">✦</b><span>Booking &amp; web apps</span><b className="text-primary">✦</b>
+              </div>
             </div>
           </div>
         </section>

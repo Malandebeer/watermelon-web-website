@@ -39,7 +39,21 @@
   letter-spacing: -0.06em;
 }
 
-.marquee { animation: marquee 24s linear infinite; }
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.marqueeGroup {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  white-space: nowrap;
+}
 .projectArt pre { transition: transform 300ms ease; }
 .projectArt:hover pre { transform: scale(1.08) rotate(-1deg); }
 
