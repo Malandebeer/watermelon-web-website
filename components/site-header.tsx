@@ -8,42 +8,20 @@ import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
-/**
- * Framer-style floating glass pill nav.
- * Visible at top + when scrolling up; hides when scrolling down.
- */
+/** Frosted blur pill nav — always visible. */
 export function SiteHeader() {
   const navigation = siteContent.navigation.map((item) => ({
     label: item.label,
     href: item.href,
   }));
 
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let lastY = window.scrollY;
     let ticking = false;
 
     function update() {
-      const y = window.scrollY;
-      const delta = y - lastY;
-      const pastTop = y > 24;
-
-      setScrolled(pastTop);
-
-      // Always show near the top of the page.
-      if (y < 48) {
-        setHidden(false);
-      } else if (delta > 6) {
-        // Scrolling down → hide
-        setHidden(true);
-      } else if (delta < -6) {
-        // Scrolling up → show
-        setHidden(false);
-      }
-
-      lastY = y;
+      setScrolled(window.scrollY > 12);
       ticking = false;
     }
 
@@ -60,21 +38,13 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={[
-        styles.header,
-        hidden ? styles.headerHidden : "",
-        scrolled ? styles.headerScrolled : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <header className={[styles.header, scrolled ? styles.headerScrolled : ""].filter(Boolean).join(" ")}>
       <div className={styles.inner}>
         <Link className={styles.brand} href="/" aria-label="Watermelon Web home">
           <span className={styles.mark}>
-            <Logo size={42} light title="" />
+            <Logo size={42} title="" priority />
           </span>
-          <span className={styles.brandText}>Watermelon</span>
+          <span className={styles.brandText}>Watermelon Web</span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Primary navigation">

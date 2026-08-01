@@ -274,7 +274,7 @@ export const siteContent = {
     title: "Built like the sites people admire.",
     items: [
       {
-        metric: "5 sec",
+        metric: "Clear",
         title: "Instant first impression",
         copy: "The top of the page is built to communicate quality, offer, and trust before visitors start scrolling.",
       },

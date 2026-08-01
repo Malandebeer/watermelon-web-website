@@ -11,8 +11,8 @@ import "./globals.css";
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#f4f1e8",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {

@@ -10,27 +10,27 @@ export const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#17392E",
-      light: "#315E4B",
-      dark: "#10291F",
-      contrastText: "#FFFFFF",
+      main: "#ef474b",
+      light: "#ff6b6e",
+      dark: "#d63a3e",
+      contrastText: "#fffdf7",
     },
     secondary: {
-      main: "#DCE9DC",
-      light: "#EAF2E8",
-      dark: "#C6DBC7",
-      contrastText: "#17392E",
+      main: "#b8e24a",
+      light: "#d0f06e",
+      dark: "#9bc42e",
+      contrastText: "#151515",
     },
     background: {
-      default: "#F8F7F1",
-      paper: "#FCFBF7",
+      default: "#f4f1e8",
+      paper: "#fffdf7",
     },
     text: {
-      primary: "#17392E",
-      secondary: "#50685D",
-      disabled: "rgba(23, 57, 46, 0.38)",
+      primary: "#151515",
+      secondary: "#69665f",
+      disabled: "rgba(21, 21, 21, 0.38)",
     },
-    divider: "rgba(23, 57, 46, 0.16)",
+    divider: "rgba(21, 21, 21, 0.12)",
     success: { main: "#3D9B6E" },
     error: { main: "#BD3A32" },
     grey: {
@@ -165,8 +165,8 @@ export const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          backgroundColor: "#F8F7F1",
-          color: "#17392E",
+          backgroundColor: "#f4f1e8",
+          color: "#151515",
         },
         "img, svg": {
           display: "block",
@@ -193,13 +193,13 @@ export const theme = createTheme({
             transform: "translateX(4px)",
           },
           "&.MuiButton-containedPrimary": {
-            boxShadow: "0 8px 28px rgba(23, 57, 46, 0.18)",
+            boxShadow: "0 8px 28px rgba(239, 71, 75, 0.22)",
             "&:hover": {
-              backgroundColor: "#10291F",
-              boxShadow: "0 14px 36px rgba(23, 57, 46, 0.25)",
+              backgroundColor: "#d63a3e",
+              boxShadow: "0 14px 36px rgba(239, 71, 75, 0.3)",
             },
             "&:active": {
-              boxShadow: "0 4px 16px rgba(23, 57, 46, 0.18)",
+              boxShadow: "0 4px 16px rgba(239, 71, 75, 0.2)",
             },
           },
           "@media (prefers-reduced-motion: reduce)": {
@@ -214,12 +214,12 @@ export const theme = createTheme({
           paddingBlock: 12,
         },
         outlined: {
-          borderColor: "rgba(23,57,46,0.28)",
-          color: "#17392E",
+          borderColor: "rgba(21,21,21,0.28)",
+          color: "#151515",
           "&:hover": {
-            borderColor: "rgba(23,57,46,0.5)",
-            backgroundColor: alpha("#17392E", 0.05),
-            boxShadow: "0 8px 24px rgba(23,57,46,0.1)",
+            borderColor: "rgba(21,21,21,0.5)",
+            backgroundColor: alpha("#151515", 0.05),
+            boxShadow: "0 8px 24px rgba(21,21,21,0.08)",
           },
         },
       },
@@ -230,17 +230,17 @@ export const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          border: "1px solid rgba(23,57,46,0.14)",
+          border: "1px solid rgba(21,21,21,0.12)",
           backgroundImage: "none",
-          backgroundColor: "#FCFBF7",
+          backgroundColor: "#fffdf7",
           backdropFilter: "none",
           transition:
             "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 260ms ease",
           "@media (hover: hover)": {
             "&:hover": {
               transform: "translateY(-4px)",
-              borderColor: "rgba(23,57,46,0.35)",
-              boxShadow: "0 18px 48px rgba(23,57,46,0.1)",
+              borderColor: "rgba(239,71,75,0.35)",
+              boxShadow: "0 18px 48px rgba(21,21,21,0.08)",
             },
           },
           "@media (prefers-reduced-motion: reduce)": {
@@ -264,8 +264,8 @@ export const theme = createTheme({
           },
         },
         outlined: {
-          borderColor: "rgba(23,57,46,0.18)",
-          color: "#50685D",
+          borderColor: "rgba(21,21,21,0.14)",
+          color: "#69665f",
         },
       },
     },
@@ -298,11 +298,11 @@ export const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          backgroundColor: "rgba(248,247,241,0.82)",
+          backgroundColor: "rgba(244,241,232,0.86)",
           backdropFilter: "blur(16px) saturate(1.2)",
           WebkitBackdropFilter: "blur(16px) saturate(1.2)",
-          borderBottom: "1px solid rgba(23,57,46,0.1)",
-          color: "#17392E",
+          borderBottom: "1px solid rgba(21,21,21,0.1)",
+          color: "#151515",
         },
       },
     },
@@ -322,7 +322,7 @@ export const theme = createTheme({
       },
       styleOverrides: {
         outlined: {
-          borderColor: "rgba(23,57,46,0.14)",
+          borderColor: "rgba(21,21,21,0.12)",
         },
       },
     },
@@ -334,8 +334,8 @@ export const theme = createTheme({
     MuiDrawer: {
       styleOverrides: {
         paper: {
-          backgroundColor: "#F8F7F1",
-          borderLeft: "1px solid rgba(23,57,46,0.1)",
+          backgroundColor: "#f4f1e8",
+          borderLeft: "1px solid rgba(21,21,21,0.1)",
         },
       },
     },
