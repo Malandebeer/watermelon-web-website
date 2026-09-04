@@ -45,7 +45,6 @@ export const siteContent = {
     name: "Watermelon Web",
     shortName: "Watermelon",
     descriptor: "Watermelon Web",
-    instagramHandle: "@watermelon.web",
   },
   seo: {
     siteUrl,
@@ -266,8 +265,6 @@ export const siteContent = {
     /** Primary conversion CTA — header, hero, footer. Opens a new email draft. */
     buyNowLabel: "Contact Me",
     buyNowHref: contactEmailHref,
-    instagramLabel: "Instagram",
-    instagramHref: "https://www.instagram.com/watermelon.web",
     location: "Based in South Africa. Working anywhere.",
     responseTime: "I usually reply within one business day.",
     availability: "Websites. Web apps. Upgrades. Ongoing care.",
@@ -287,9 +284,9 @@ export const siteContent = {
         copy: "The top of the page is built to communicate quality, offer, and trust before visitors start scrolling.",
       },
       {
-        metric: "1 path",
-        title: "Clear route to action",
-        copy: "Pages are structured around the actions your business needs: calls, bookings, purchases, or enquiries.",
+        metric: "Easy to use",
+        title: "Help customers get things done",
+        copy: "Make it easy for visitors to find what they need, book a service, or get in touch.",
       },
       {
         metric: "Launch",
@@ -372,3 +369,4 @@ export const siteContent = {
     },
   },
 } as const;
+

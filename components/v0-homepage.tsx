@@ -4,6 +4,7 @@ import ArrowDownRight from "lucide-react/dist/esm/icons/arrow-down-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import MoveRight from "lucide-react/dist/esm/icons/move-right.mjs";
+import { StudioFaq } from "@/components/studio-faq";
 import { AsciiField } from "@/components/ascii-field";
 import { Logo } from "@/components/logo";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
@@ -47,25 +48,18 @@ export function V0Homepage() {
         <section id="top" className="border-b">
           <div className={styles.hero}>
             <AsciiField className="absolute inset-0 h-full w-full" />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 70% 60% at 50% 48%, transparent 0%, color-mix(in srgb, var(--background) 58%, transparent) 100%)",
-              }}
-            />
+            <div className={styles.heroVeil} aria-hidden="true" />
             <div className={styles.heroInner}>
-              <div>
-                <p className={styles.eyebrow}>Watermelon Web · Design + build</p>
+              <div className={styles.heroIntro}>
                 <h1 className={styles.heroTitle}>
-                  Websites that make people <span className="text-primary">stop.</span>
+                  A fresh take<br />on your<br /><span className={styles.heroAccent}>next website.</span>
                 </h1>
+                <p className={styles.heroSubline}>Thoughtful design. Clever development. A website that feels like you.</p>
               </div>
               <div className={styles.heroBottom}>
                 <p className={styles.heroCopy}>
-                  Strategy, design, and development in one hands-on studio. Distinctive digital
-                  experiences for businesses ready to look the part.
+                  Your business deserves more than a template. Let’s build something distinctive,
+                  easy to use, and ready for what’s next.
                 </p>
                 <div className={styles.heroActions}>
                   <Link href={siteContent.contact.buyNowHref} className={styles.btnPrimary}>
@@ -104,7 +98,7 @@ export function V0Homepage() {
             <div className={styles.sectionHead}>
               <div>
                 <p className={styles.eyebrow}>Selected work</p>
-                <h2 className={styles.sectionTitle}>Sites that earn attention.</h2>
+                <h2 className={styles.sectionTitle}>Good businesses.<br />Great first impressions.</h2>
               </div>
               <p>
                 Real websites for real businesses — designed to look premium and make the next step
@@ -121,6 +115,7 @@ export function V0Homepage() {
                   className={`${styles.projectCard} ${projectTone[index]}`}
                 >
                   <div className={styles.projectArt}>
+                    <span className={styles.projectIndex}>SELECTED WORK / 0{index + 1}</span>
                     <pre aria-hidden="true" className="font-mono">
                       {projectArt[index]}
                     </pre>
@@ -152,7 +147,7 @@ export function V0Homepage() {
               <div className={styles.servicesList}>
                 {services.map(([title, copy]) => (
                   <article key={title}>
-                    <h3>{title}</h3>
+                    <h3><span className={styles.serviceIndex}>0{services.findIndex(([name]) => name === title) + 1}</span>{title}</h3>
                     <p>{copy}</p>
                   </article>
                 ))}
@@ -166,7 +161,6 @@ export function V0Homepage() {
             <div className={styles.sectionHead}>
               <div>
                 <p className={styles.eyebrow}>{siteContent.process.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>A clear path to launch.</h2>
               </div>
               <p>{siteContent.process.description}</p>
             </div>
@@ -259,19 +253,7 @@ export function V0Homepage() {
                 <p className={styles.eyebrow}>FAQ</p>
                 <h2 className={styles.sectionTitle}>Straight answers.</h2>
               </div>
-              <div className={styles.faqList}>
-                {faq.map((item) => (
-                  <details key={item.question} className={styles.faqItem}>
-                    <summary>
-                      <span>{item.question}</span>
-                      <span className={styles.faqIcon} aria-hidden="true">
-                        +
-                      </span>
-                    </summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
+              <StudioFaq items={faq} />
             </div>
           </div>
         </section>

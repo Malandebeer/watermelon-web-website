@@ -162,7 +162,6 @@ const organizationStructuredData = {
     areaServed: ["ZA", "Worldwide"],
     availableLanguage: ["en"],
   },
-  sameAs: [siteContent.contact.instagramHref],
 };
 
 const websiteStructuredData = {
@@ -299,3 +298,4 @@ export function getProductPageStructuredData(plan: PricingPlan) {
     ],
   };
 }
+

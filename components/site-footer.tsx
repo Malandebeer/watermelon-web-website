@@ -5,7 +5,7 @@ import styles from "@/app/studio.module.css";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  const { contact, brand, footer } = siteContent;
+  const { contact, footer } = siteContent;
 
   return (
     <footer className={styles.footer}>
@@ -33,9 +33,6 @@ export function SiteFooter() {
             <p className={styles.footerLabel}>Contact</p>
             <Link href={contact.buyNowHref}>{contact.buyNowLabel}</Link>
             <a href={contact.emailHref}>{contact.email}</a>
-            <a href={contact.instagramHref} target="_blank" rel="noreferrer">
-              {brand.instagramHandle}
-            </a>
           </div>
 
           <div className={styles.footerCol}>
@@ -57,3 +54,4 @@ export function SiteFooter() {
     </footer>
   );
 }
+
