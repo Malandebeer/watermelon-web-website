@@ -10,8 +10,6 @@ import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
 /** Frosted blur pill nav — always visible. */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -74,7 +72,7 @@ export function SiteHeader() {
             initial={reduce ? { opacity: 0 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={reduce ? { duration: 0.12 } : { duration: 0.35, ease }}
+            transition={reduce ? { duration: 0.12 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           />
         ) : null}
       </AnimatePresence>

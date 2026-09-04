@@ -8,17 +8,17 @@ import styles from "./site-header.module.css";
 
 type NavigationItem = { label: string; href: string };
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const iconSpring = { type: "spring" as const, stiffness: 560, damping: 38, mass: 0.65 };
+const panelSpring = { type: "spring" as const, stiffness: 280, damping: 30, mass: 0.82 };
+const itemSpring = (index: number) => ({
+  type: "spring" as const,
+  stiffness: 360,
+  damping: 28,
+  mass: 0.7,
+  delay: 0.05 + index * 0.05,
+});
 
-const panelTransition = {
-  duration: 0.52,
-  ease,
-};
-
-const itemTransition = {
-  duration: 0.42,
-  ease,
-};
+const LINE = 5.5;
 
 export function SiteHeaderMenu({
   navigation,
@@ -38,6 +38,7 @@ export function SiteHeaderMenu({
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isMailto = ctaHref.startsWith("mailto:");
+  const instant = reduce ? { duration: 0 } : undefined;
 
   useEffect(() => {
     if (!open) return;
@@ -66,24 +67,27 @@ export function SiteHeaderMenu({
         aria-controls={menuId}
         aria-label={open ? "Close navigation" : "Open navigation"}
         aria-expanded={open}
-        whileTap={reduce ? undefined : { scale: 0.9 }}
-        transition={{ type: "spring", stiffness: 500, damping: 28 }}
+        whileTap={reduce ? undefined : { scale: 0.92 }}
+        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 32 }}
       >
         <span className={styles.menuIcon} aria-hidden="true">
           <motion.span
             className={styles.menuIconLine}
-            animate={open ? { rotate: 45, y: 4.5 } : { rotate: 0, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.36, ease }}
+            initial={false}
+            animate={open ? { y: 0, rotate: 45 } : { y: -LINE, rotate: 0 }}
+            transition={instant ?? iconSpring}
           />
           <motion.span
             className={styles.menuIconLine}
-            animate={open ? { opacity: 0, scaleX: 0.4 } : { opacity: 1, scaleX: 1 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.22, ease }}
+            initial={false}
+            animate={open ? { opacity: 0, scaleX: 0.35 } : { opacity: 1, scaleX: 1 }}
+            transition={instant ?? { duration: 0.18, ease: [0.4, 0, 1, 1] }}
           />
           <motion.span
             className={styles.menuIconLine}
-            animate={open ? { rotate: -45, y: -4.5 } : { rotate: 0, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.36, ease }}
+            initial={false}
+            animate={open ? { y: 0, rotate: -45 } : { y: LINE, rotate: 0 }}
+            transition={instant ?? iconSpring}
           />
         </span>
       </motion.button>
@@ -94,23 +98,18 @@ export function SiteHeaderMenu({
             id={menuId}
             className={styles.mobileNav}
             aria-label="Mobile navigation"
-            initial={reduce ? { opacity: 1 } : { opacity: 0, y: -14, scale: 0.92, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.96, filter: "blur(8px)" }}
-            transition={reduce ? { duration: 0.12 } : panelTransition}
-            style={{ transformOrigin: "calc(100% - 21px) 0%" }}
+            initial={reduce ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
+            transition={reduce ? { duration: 0.14 } : panelSpring}
+            style={{ transformOrigin: "100% 0%" }}
           >
             {navigation.map((item, index) => (
               <motion.div
                 key={item.href}
-                initial={reduce ? false : { opacity: 0, y: 14, x: 8 }}
-                animate={{ opacity: 1, y: 0, x: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: 6 }}
-                transition={
-                  reduce
-                    ? { duration: 0 }
-                    : { ...itemTransition, delay: 0.07 + index * 0.055 }
-                }
+                initial={reduce ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0 } : itemSpring(index)}
               >
                 <Link href={item.href} onClick={() => onOpenChange(false)}>
                   <span>{item.label}</span>
@@ -119,14 +118,9 @@ export function SiteHeaderMenu({
               </motion.div>
             ))}
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 16, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? undefined : { opacity: 0, y: 8 }}
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : { ...itemTransition, delay: 0.07 + navigation.length * 0.055 }
-              }
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0 } : itemSpring(navigation.length)}
             >
               {isMailto ? (
                 <a className={styles.mobileCta} href={ctaHref} onClick={() => onOpenChange(false)}>
