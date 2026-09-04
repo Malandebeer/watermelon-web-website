@@ -28,8 +28,16 @@ function resolveProjectFormHref() {
 
 const projectFormHref = resolveProjectFormHref();
 
-function checkoutAction() {
-  return { cta: "Buy now", href: "/api/payfast/checkout", external: true as const };
+function contactAction(planLabel: string) {
+  const subject = encodeURIComponent(`Watermelon Web — ${planLabel}`);
+  const body = encodeURIComponent(
+    `Hi,\n\nI'd like to talk about the ${planLabel} option.\n\n`,
+  );
+  return {
+    cta: "Contact Me",
+    href: `mailto:${contactEmail}?subject=${subject}&body=${body}`,
+    external: true as const,
+  };
 }
 
 export const siteContent = {
@@ -63,7 +71,7 @@ export const siteContent = {
     titleA11y: "Clean websites that get to the point.",
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Buy now", href: "/pricing" },
+    primaryAction: { label: "Contact Me", href: contactEmailHref },
     secondaryAction: { label: "See the work", href: "#work-preview" },
     posterTags: ["Strategy", "Design", "Build", "Launch"],
     proof: [
@@ -210,7 +218,7 @@ export const siteContent = {
         tagFeatured: true,
         featured: true,
         features: ["Strategy and direction", "Design and build", "SEO setup", "Launch support"],
-        ...checkoutAction(),
+        ...contactAction("New website build"),
       },
       {
         slug: "upgrade-existing-site",
@@ -226,7 +234,7 @@ export const siteContent = {
         tagFeatured: false,
         featured: false,
         features: ["UX audit", "Layout polish", "Performance pass", "Fresh finish"],
-        ...checkoutAction(),
+        ...contactAction("Upgrade existing site"),
       },
       {
         slug: "custom-web-apps",
@@ -255,9 +263,9 @@ export const siteContent = {
     projectStartIsExternal: false,
     projectFormHref,
     projectSubmittedHref,
-    /** Primary conversion CTA — header, hero, footer. Goes to pricing. */
-    buyNowLabel: "Buy now",
-    buyNowHref: "/pricing",
+    /** Primary conversion CTA — header, hero, footer. Opens a new email draft. */
+    buyNowLabel: "Contact Me",
+    buyNowHref: contactEmailHref,
     instagramLabel: "Instagram",
     instagramHref: "https://www.instagram.com/watermelon.web",
     location: "Based in South Africa. Working anywhere.",
@@ -295,7 +303,7 @@ export const siteContent = {
     title: "A clean website that gets straight to the point.",
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Buy now", href: "/pricing" },
+    primaryAction: { label: "Contact Me", href: contactEmailHref },
     secondaryAction: { label: "See services", href: "/services" },
     statement: {
       kicker: "The idea",
@@ -360,7 +368,7 @@ export const siteContent = {
     final: {
       kicker: "Start",
       title: "Tell me what you need. I'll make it clear.",
-      action: { label: "Buy now", href: "/pricing" },
+      action: { label: "Contact Me", href: contactEmailHref },
     },
   },
 } as const;

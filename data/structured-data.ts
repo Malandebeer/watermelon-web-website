@@ -158,7 +158,7 @@ const organizationStructuredData = {
     "@type": "ContactPoint",
     contactType: "customer support",
     email: siteContent.contact.email,
-    url: absoluteUrl(siteContent.contact.buyNowHref),
+    url: siteUrl,
     areaServed: ["ZA", "Worldwide"],
     availableLanguage: ["en"],
   },

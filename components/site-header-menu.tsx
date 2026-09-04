@@ -13,7 +13,7 @@ type NavigationItem = { label: string; href: string };
 export function SiteHeaderMenu({
   navigation,
   ctaHref,
-  ctaLabel = "Buy now",
+  ctaLabel = "Contact Me",
 }: {
   navigation: NavigationItem[];
   ctaHref: string;
