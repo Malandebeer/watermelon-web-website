@@ -347,3 +347,13 @@
     background: rgba(244, 241, 232, 0.94);
   }
 }
+
+
+/* Match the studio's warm paper and botanical ink. */
+.inner { width: min(100%, 1360px); background: rgba(244,241,232,.88); border-color: rgba(24,56,44,.12); box-shadow: 0 4px 20px #18382c06; }
+.headerScrolled .inner { background: rgba(244,241,232,.96); box-shadow: 0 8px 32px #18382c0c; }
+.brand { color: #18382c; }
+.cta { background: #18382c; }
+.ctaIcon { background: #dbeab3; color: #18382c; }
+.desktopNav a { color: #506052; }
+.desktopNav a:hover { color: #18382c; background: #18382c0a; }
