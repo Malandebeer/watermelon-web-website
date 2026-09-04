@@ -4,6 +4,7 @@ import ArrowDownRight from "lucide-react/dist/esm/icons/arrow-down-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import MoveRight from "lucide-react/dist/esm/icons/move-right.mjs";
+import { StudioFaq } from "@/components/studio-faq";
 import { AsciiField } from "@/components/ascii-field";
 import { Logo } from "@/components/logo";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
@@ -46,35 +47,14 @@ export function V0Homepage() {
       <main id="main">
         <section id="top" className="border-b">
           <div className={styles.hero}>
+            <AsciiField className="absolute inset-0 h-full w-full" />
+            <div className={styles.heroVeil} aria-hidden="true" />
             <div className={styles.heroInner}>
               <div className={styles.heroIntro}>
-                <p className={styles.eyebrow}><span className={styles.statusDot} /> Independent web studio · South Africa</p>
                 <h1 className={styles.heroTitle}>
                   A fresh take<br />on your<br /><span className={styles.heroAccent}>next website.</span>
                 </h1>
                 <p className={styles.heroSubline}>Thoughtful design. Clever development. A website that feels like you.</p>
-              </div>
-              <div className={styles.heroArtwork}>
-                <div className={styles.artLabel}><span>WW / DIGITAL PLAYGROUND</span><span>001</span></div>
-                <div className={styles.asciiStage}>
-                  <AsciiField className="absolute inset-0 h-full w-full" />
-                  <pre className={styles.asciiMelon} aria-hidden="true">{`       .-------------------------.
-      /                           \\
-     /    @     @      @     @      \\
-    /                               \\
-   |   @      @     @     @      @    |
-   |                                 |
-    \\    @      @      @      @      /
-     \\                             /
-      \\       @     @     @         /
-       '.                         .'
-         '-.                   .-'
-            '-----------------'
-             =================
-               =============
-                  =======`}</pre>
-                </div>
-                <div className={styles.artCaption}><span>A little different. By design.</span><ArrowUpRight size={20} aria-hidden="true" /></div>
               </div>
               <div className={styles.heroBottom}>
                 <p className={styles.heroCopy}>
@@ -181,7 +161,6 @@ export function V0Homepage() {
             <div className={styles.sectionHead}>
               <div>
                 <p className={styles.eyebrow}>{siteContent.process.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>A clear path to launch.</h2>
               </div>
               <p>{siteContent.process.description}</p>
             </div>
@@ -274,19 +253,7 @@ export function V0Homepage() {
                 <p className={styles.eyebrow}>FAQ</p>
                 <h2 className={styles.sectionTitle}>Straight answers.</h2>
               </div>
-              <div className={styles.faqList}>
-                {faq.map((item) => (
-                  <details key={item.question} className={styles.faqItem}>
-                    <summary>
-                      <span>{item.question}</span>
-                      <span className={styles.faqIcon} aria-hidden="true">
-                        +
-                      </span>
-                    </summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
+              <StudioFaq items={faq} />
             </div>
           </div>
         </section>

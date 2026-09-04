@@ -908,3 +908,50 @@
   .projectCard { transition: none; }
   .projectCard:hover { transform: none; }
 }
+
+/* Toolbar feedback: restore the original full-width interactive ASCII field. */
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: min(90svh, 880px);
+  gap: 4rem;
+}
+.heroIntro { align-self: stretch; }
+.heroVeil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, transparent 0%, color-mix(in srgb, var(--background) 58%, transparent) 100%);
+}
+.heroTitle { font-size: clamp(3.5rem, 7.5vw, 7.5rem); }
+.heroSubline, .heroCopy { color: #384c3e; }
+.faqTrigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  padding: 1.5rem 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -.03em;
+  text-align: left;
+  cursor: pointer;
+}
+.faqTrigger .faqIcon { transition: background 200ms ease, color 200ms ease; }
+.faqTrigger[aria-expanded="true"] .faqIcon { background: var(--foreground); color: var(--background); border-color: transparent; }
+.faqPanel { overflow: hidden; }
+.faqAnswer { padding: 0 3rem 1.5rem 0; }
+.faqItem .faqAnswer p { margin: 0; max-width: 62ch; }
+@media (max-width: 767px) {
+  .heroInner { min-height: 80svh; padding-top: 7.5rem; gap: 3rem; }
+  .heroTitle { font-size: clamp(3.4rem, 11.5vw, 5.5rem); }
+  .faqTrigger { font-size: 1rem; padding-block: 1.25rem; }
+  .faqAnswer { padding-right: 1rem; }
+}
