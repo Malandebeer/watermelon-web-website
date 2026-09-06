@@ -17,7 +17,7 @@ const services = [
 ];
 const previews = [
   { title: "Nieu-Script", category: "Retail · Website design & development", image: "/work/nieu-script.webp", href: "https://nieu-script.com", tone: styles.workWarm },
-  { title: "Guestlink Connect", category: "Hospitality · Website & web app", image: "/work/guestlink.webp", href: "https://guestlink-connect.space", tone: styles.workGreen },
+  { title: "Eloff Prokureurs", category: "Legal · Website design & development", image: "/work/eloff.webp", href: "https://eloffprokureurs.com", tone: styles.workGreen },
 ];
 
 export function V0Homepage() {
@@ -48,7 +48,10 @@ export function V0Homepage() {
               </a>
             ))}
           </div>
-          <a href={siteContent.work.items[0].href} target="_blank" rel="noopener noreferrer" className={styles.moreWork}>Also in the studio’s portfolio <span>Eloff Prokureurs <ArrowUpRight size={16} aria-hidden="true" /></span></a>
+          <a href="https://guestlink-connect.space" target="_blank" rel="noopener noreferrer" className={styles.additionalProject}>
+            <div className={styles.additionalImage}><Image src="/work/guestlink.webp" alt="Guestlink Connect website homepage" width={1348} height={926} sizes="(max-width: 700px) 90vw, 30vw" /></div>
+            <div className={styles.additionalCopy}><p className={styles.label}>More from the studio · 03</p><h3>Guestlink Connect</h3><p>Hospitality · Website &amp; web app</p><span>Explore project <ArrowUpRight size={18} aria-hidden="true" /></span></div>
+          </a>
         </section>
 
         <section id="services" className={styles.services} aria-labelledby="services-title">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
-import styles from "@/app/studio.module.css";
+import styles from "@/components/site-footer.module.css";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -13,9 +13,7 @@ export function SiteFooter() {
         <div className={styles.footerGrid}>
           <div className={styles.footerLead}>
             <p>
-              Watermelon
-              <br />
-              <em>Web</em>
+              Watermelon <em>Web</em>
             </p>
             <span>{footer.blurb}</span>
           </div>
@@ -31,7 +29,7 @@ export function SiteFooter() {
 
           <div className={styles.footerCol}>
             <p className={styles.footerLabel}>Contact</p>
-            <Link href={contact.buyNowHref}>{contact.buyNowLabel}</Link>
+            <Link href={contact.projectStartHref}>Start a project ↗</Link>
             <a href={contact.emailHref}>{contact.email}</a>
           </div>
 
@@ -54,4 +52,5 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
