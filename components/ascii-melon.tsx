@@ -25,7 +25,7 @@ export function AsciiMelon() {
       const cx = width / 2, cy = height / 2;
       const cell = width < 600 ? 6 : 7;
       const rowHeight = cell * 1.4;
-      ctx.font = `500 ${cell + 2}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.font = `700 ${cell + 2}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       ctx.textBaseline = "middle";
       for (let y = 0; y < height; y += rowHeight) {
         for (let x = 0; x < width; x += cell) {
@@ -39,7 +39,7 @@ export function AsciiMelon() {
             const stripe = Math.sin(longitude*11+Math.sin(latitude*4)*.35);
             const light = .25 + .75*Math.max(0,z*.8-nx*.25-ny*.18);
             const intensity = Math.max(.1,Math.min(1,(stripe>.12 ? .92 : .27)*light + cursor*.2));
-            ctx.fillStyle = cursor>.1 ? `rgba(152,65,51,${.35+intensity*.65})` : `rgba(29,53,41,${.25+intensity*.75})`;
+            ctx.fillStyle = cursor>.1 ? `rgba(152,65,51,${.35+intensity*.65})` : `rgba(29,53,41,${.45+intensity*.55})`;
             ctx.fillText(chars[Math.min(chars.length-1,Math.floor(intensity*chars.length))],x,y);
           } else {
             const trail = Math.exp(-Math.abs(ny)*3.8) * Math.exp(-Math.max(0,Math.abs(nx)-1)*1.5);
