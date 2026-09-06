@@ -960,3 +960,12 @@
     transform: none;
   }
 }
+
+
+/* Supporting pages inherit the homepage's editorial rhythm. */
+.page{background:var(--paper)}
+.footer{background:var(--paper);border-top:1px solid var(--line);padding-top:65px}
+.footerLead>p{font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.045em}
+.footerLabel{letter-spacing:.12em;font-size:10px}
+.footerBottom{font-size:10px}
+.card,.priceCard{box-shadow:none;border-radius:5px}

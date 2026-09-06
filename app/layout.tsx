@@ -11,7 +11,7 @@ import "./globals.css";
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1e8",
+  themeColor: "#f5f3ed",
   colorScheme: "light",
 };
 
@@ -87,3 +87,4 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
+

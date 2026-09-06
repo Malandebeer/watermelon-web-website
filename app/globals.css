@@ -150,3 +150,10 @@ svg {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Shared art direction: ivory, dark ink, restrained forest accents. */
+:root{--paper:#f5f3ed;--paper-soft:#ece9e0;--card:#faf9f5;--ink:#20241f;--ink-soft:#62675e;--line:#d4d6cc;--melon:#a34838;--lime:#dce5d3}
+.ascii-motion-control{position:absolute;right:0;bottom:18px;border:0;background:transparent;color:var(--ink-soft);font:10px var(--font-code);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
+@media(max-width:700px){.ascii-motion-control{right:12px;bottom:0;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ascii-motion-control{display:none}}
