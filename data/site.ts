@@ -301,7 +301,7 @@ export const siteContent = {
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
     primaryAction: { label: "Contact Me", href: contactEmailHref },
-    secondaryAction: { label: "See services", href: "/services" },
+    secondaryAction: { label: "See services", href: "/#services" },
     statement: {
       kicker: "The idea",
       title: "No clutter. No template look. Just a site that makes people feel like they're in the right place.",
@@ -369,4 +369,3 @@ export const siteContent = {
     },
   },
 } as const;
-

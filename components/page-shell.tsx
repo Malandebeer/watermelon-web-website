@@ -88,7 +88,7 @@ type FinalCtaProps = {
 
 export function FinalCta({
   title,
-  secondaryHref = "/services",
+  secondaryHref = "/#services",
   secondaryLabel = "See services",
 }: FinalCtaProps) {
   return (

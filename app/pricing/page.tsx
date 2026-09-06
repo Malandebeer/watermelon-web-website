@@ -132,7 +132,7 @@ export default function PricingPage() {
       <FinalCta
         overline="Need a custom scope?"
         title="Let's talk it through."
-        secondaryHref="/services"
+        secondaryHref="/#services"
         secondaryLabel="See services"
       />
 

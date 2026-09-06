@@ -56,8 +56,8 @@ export function V0Homepage() {
 
         <section id="services" className={styles.services} aria-labelledby="services-title">
           <div className={`${styles.section} ${styles.servicesInner}`}>
-            <div className={styles.servicesLead}><p className={styles.label}>Our services</p><h2 id="services-title">Considered design.<br /><em>Capable development.</em></h2><p>From the first conversation to the finishing touches. Everything your next website needs, in one place.</p><Link href="/services" className={styles.textLink}>Discover our services <ArrowRight size={18} aria-hidden="true" /></Link></div>
-            <div className={styles.serviceList}>{services.map((service,index)=><Link href="/services" key={service.title} className={styles.serviceRow}><span className={styles.serviceNumber}>0{index+1}</span><div><h3>{service.title}</h3><p>{service.copy}</p></div><ArrowUpRight size={22} aria-hidden="true" /></Link>)}</div>
+            <div className={styles.servicesLead}><p className={styles.label}>Our services</p><h2 id="services-title">Considered design.<br /><em>Capable development.</em></h2><p>From the first conversation to the finishing touches. Everything your next website needs, in one place.</p><Link href="/#services" className={styles.textLink}>Discover our services <ArrowRight size={18} aria-hidden="true" /></Link></div>
+            <div className={styles.serviceList}>{services.map((service,index)=><Link href="/#services" key={service.title} className={styles.serviceRow}><span className={styles.serviceNumber}>0{index+1}</span><div><h3>{service.title}</h3><p>{service.copy}</p></div><ArrowUpRight size={22} aria-hidden="true" /></Link>)}</div>
           </div>
         </section>
 
