@@ -969,3 +969,14 @@
 .footerLabel{letter-spacing:.12em;font-size:10px}
 .footerBottom{font-size:10px}
 .card,.priceCard{box-shadow:none;border-radius:5px}
+.page{--void:#f5f3ed;--panel:#faf9f5;--ink:#20241f;--melon:#52684f;--lime:#dce5d3}
+.hero{padding:155px 0 80px}.hero::before{background:var(--paper)}
+.heroInner{max-width:1000px}.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,5.5vw,76px);line-height:1.04;letter-spacing:-.055em}
+.hero h1 em,.sectionHead h2 em{font-weight:400;font-style:italic;color:inherit}
+.lede{margin-top:25px;font-size:16px;max-width:52ch}
+.pills{gap:20px;margin-top:24px}.pill{padding:0;border:0;background:none;border-radius:0;font-weight:400;font-size:11px;min-height:22px}
+.heroActions{margin-top:24px;gap:16px}.btn{border-radius:5px;font-weight:400;font-size:13px}
+.sectionHead h2{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,3.5vw,48px);line-height:1.08}
+.cardGrid,.cardGrid2{gap:28px}.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:25px 0;box-shadow:none}.card:hover{transform:none;box-shadow:none}
+.card h3{font-family:var(--font-display);font-weight:400;font-size:27px}.rowList{gap:0}.row{border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0;background:transparent}.rowNum{border:0;border-radius:0;width:24px;height:28px}.row strong{font-weight:400;font-size:18px}.row span{font-size:13px;line-height:1.8}
+@media(max-width:700px){.hero{padding:120px 0 55px}.hero h1{font-size:47px}.lede{font-size:14px}.pills{gap:8px 16px}.sectionHead h2{font-size:36px}.cardGrid2{gap:35px}}
