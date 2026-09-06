@@ -13,9 +13,7 @@ export function SiteFooter() {
         <div className={styles.footerGrid}>
           <div className={styles.footerLead}>
             <p>
-              Watermelon
-               
-              <em>Web</em>
+              Watermelon <em>Web</em>
             </p>
             <span>{footer.blurb}</span>
           </div>
