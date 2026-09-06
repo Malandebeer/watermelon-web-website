@@ -20,6 +20,11 @@ export default function RefundsCancellationsPage() {
     <LegalPage
       title={pageTitle}
       eyebrow="Simple and fair"
+      heading={
+        <>
+          Refunds <em>& cancellations.</em>
+        </>
+      }
       description="This policy explains how cancellations, subscription billing, refunds, and handover arrangements work for Watermelon Web projects and ongoing services."
       path={pagePath}
     >

@@ -20,6 +20,11 @@ export default function TermsPage() {
     <LegalPage
       title={pageTitle}
       eyebrow="Legal"
+      heading={
+        <>
+          Terms <em>& Conditions.</em>
+        </>
+      }
       description="How Watermelon Web works with clients — projects, payments, support, ownership, and what each side can expect. Written in plain language."
       path={pagePath}
     >
