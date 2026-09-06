@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { Logo } from "@/components/logo";
@@ -12,7 +11,6 @@ import styles from "./site-header.module.css";
 
 /** Frosted blur pill nav — always visible. */
 export function SiteHeader() {
-  const pathname = usePathname();
   const reduce = useReducedMotion();
   const navigation = siteContent.navigation.map((item) => ({
     label: item.label,
@@ -23,10 +21,6 @@ export function SiteHeader() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
