@@ -25,6 +25,7 @@ export function AsciiField({ className = "" }: { className?: string }) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function draw() {
+      if (!canvas || !context) return;
       if (!visible) {
         frame = null;
         return;
@@ -80,6 +81,7 @@ export function AsciiField({ className = "" }: { className?: string }) {
     }
 
     function resize() {
+      if (!canvas || !container || !context) return;
       const { width, height } = container.getBoundingClientRect();
       const density = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * density);
@@ -91,6 +93,7 @@ export function AsciiField({ className = "" }: { className?: string }) {
     }
 
     function setPointer(event: PointerEvent) {
+      if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
       if (reducedMotion) draw();
@@ -132,3 +135,4 @@ export function AsciiField({ className = "" }: { className?: string }) {
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`block ${className}`} />;
 }
+

@@ -4,7 +4,7 @@ import { V0Homepage } from "@/components/v0-homepage";
 import { homeStructuredData } from "@/data/structured-data";
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1e8",
+  themeColor: "#f5f3ed",
   colorScheme: "light",
 };
 
@@ -16,3 +16,4 @@ export default function Home() {
     </>
   );
 }
+

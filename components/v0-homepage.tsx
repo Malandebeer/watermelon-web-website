@@ -1,289 +1,78 @@
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
-import ArrowDownRight from "lucide-react/dist/esm/icons/arrow-down-right.mjs";
+import Image from "next/image";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
-import MoveRight from "lucide-react/dist/esm/icons/move-right.mjs";
 import { StudioFaq } from "@/components/studio-faq";
-import { AsciiField } from "@/components/ascii-field";
-import { Logo } from "@/components/logo";
+import { AsciiMelon } from "@/components/ascii-melon";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { SiteFooter } from "@/components/site-footer";
 import { siteContent } from "@/data/site";
 import styles from "@/app/v0-home.module.css";
 
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-v0-sans" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-v0-mono" });
-
-const projectTone = [
-  `${styles.workWide} bg-primary text-primary-foreground`,
-  `${styles.workMid} bg-foreground text-background`,
-  `${styles.workFull} bg-accent text-accent-foreground`,
-] as const;
-
-const projectArt = [
-  `┌────────────────────┐\n│  LAW / REIMAGINED  │\n│                    │\n│      [ E  P ]       │\n│                    │\n└────────────────────┘`,
-  `┌────────────────────┐\n│  NEW WORDS, DAILY  │\n│                    │\n│    N I E U / /     │\n│                    │\n└────────────────────┘`,
-  `┌────────────────────┐\n│  STAY CONNECTED    │\n│                    │\n│   [ CHECK / IN ]   │\n│                    │\n└────────────────────┘`,
-] as const;
-
 const services = [
-  ["Position", "We sharpen the offer, audience, and message before a single pixel moves."],
-  ["Design", "A distinct visual system built to make your business look as good as it is."],
-  ["Build", "Responsive, accessible Next.js websites with performance baked in."],
-  ["Launch", "Domains, analytics, SEO foundations, checks, and a clean handover."],
-] as const;
+  { title: "Websites", copy: "A considered first impression. Custom design, clear content, and a fast, effortless experience on every screen." },
+  { title: "Web apps", copy: "Useful tools, beautifully built. Portals, booking flows, and dashboards shaped around your business." },
+  { title: "Ongoing care", copy: "A website that keeps getting better. Updates, refinements, and a familiar person to call after launch." },
+];
+const previews = [
+  { title: "Nieu-Script", category: "Retail · Website design & development", image: "/work/nieu-script.webp", href: "https://nieu-script.com", tone: styles.workWarm },
+  { title: "Guestlink Connect", category: "Hospitality · Website & web app", image: "/work/guestlink.webp", href: "https://guestlink-connect.space", tone: styles.workGreen },
+];
 
 export function V0Homepage() {
-  const projects = siteContent.work.items;
-  const pricing = siteContent.cta.pricing;
-  const process = siteContent.process.steps;
-  const proof = siteContent.socialProof.items;
-  const faq = siteContent.home.pricingPreview.faq;
-  const about = siteContent.about;
-
   return (
-    <div className={`${styles.page} ${geistSans.variable} ${geistMono.variable}`}>
+    <div className={styles.page}>
       <main id="main">
-        <section id="top" className="border-b">
-          <div className={styles.hero}>
-            <AsciiField className="absolute inset-0 h-full w-full" />
-            <div className={styles.heroVeil} aria-hidden="true" />
-            <div className={styles.heroInner}>
-              <div className={styles.heroIntro}>
-                <h1 className={styles.heroTitle}>
-                  A fresh take<br />on your<br /><span className={styles.heroAccent}>next website.</span>
-                </h1>
-                <p className={styles.heroSubline}>Thoughtful design. Clever development. A website that feels like you.</p>
-              </div>
-              <div className={styles.heroBottom}>
-                <p className={styles.heroCopy}>
-                  Your business deserves more than a template. Let’s build something distinctive,
-                  easy to use, and ready for what’s next.
-                </p>
-                <div className={styles.heroActions}>
-                  <Link href={siteContent.contact.buyNowHref} className={styles.btnPrimary}>
-                    {siteContent.contact.buyNowLabel}
-                    <MoveRight size={18} aria-hidden="true" />
-                  </Link>
-                  <a href="#work" className={styles.btnSecondary}>
-                    View work <ArrowDownRight size={18} aria-hidden="true" />
-                  </a>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroCopy}>
+            <h1 id="hero-title">Small studio.<br /><em>Extraordinary websites.</em></h1>
+            <p>Thoughtful websites and web apps for businesses ready for their next chapter.</p>
+            <div className={styles.actions}>
+              <a href={siteContent.contact.buyNowHref} className={styles.button}>Contact Me <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a href="#work" className={styles.textLink}>Explore our work <ArrowRight size={18} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <div className={styles.heroArt}><AsciiMelon /></div>
+        </section>
+
+        <section id="work" className={`${styles.section} ${styles.workSection}`} aria-labelledby="work-title">
+          <div className={styles.sectionLine}><h2 id="work-title">Selected work</h2><span /></div>
+          <div className={styles.workGrid}>
+            {previews.map(project => (
+              <a key={project.title} href={project.href} target="_blank" rel="noopener noreferrer" className={styles.project}>
+                <div className={`${styles.projectImage} ${project.tone}`}>
+                  <Image src={project.image} alt={`${project.title} website homepage`} width={1348} height={926} sizes="(max-width: 700px) 90vw, 45vw" />
                 </div>
-              </div>
-            </div>
+                <div className={styles.projectMeta}><div><h3>{project.title}</h3><p>{project.category}</p></div><ArrowUpRight aria-hidden="true" size={23} /></div>
+              </a>
+            ))}
           </div>
-          <div className="overflow-hidden border-t bg-foreground py-3.5 text-background sm:py-4">
-            <div className={styles.marquee} aria-hidden="true">
-              {[0, 1].map((copy) => (
-                <div key={copy} className={styles.marqueeGroup}>
-                  <span>Distinctive design</span>
-                  <b className="text-primary">✦</b>
-                  <span>Next.js development</span>
-                  <b className="text-primary">✦</b>
-                  <span>SEO foundations</span>
-                  <b className="text-primary">✦</b>
-                  <span>Launch support</span>
-                  <b className="text-primary">✦</b>
-                  <span>Booking &amp; web apps</span>
-                  <b className="text-primary">✦</b>
-                </div>
-              ))}
-            </div>
+          <a href={siteContent.work.items[0].href} target="_blank" rel="noopener noreferrer" className={styles.moreWork}>Also in the studio’s portfolio <span>Eloff Prokureurs <ArrowUpRight size={16} aria-hidden="true" /></span></a>
+        </section>
+
+        <section id="services" className={styles.services} aria-labelledby="services-title">
+          <div className={`${styles.section} ${styles.servicesInner}`}>
+            <div className={styles.servicesLead}><p className={styles.label}>Our services</p><h2 id="services-title">Considered design.<br /><em>Capable development.</em></h2><p>From the first conversation to the finishing touches. Everything your next website needs, in one place.</p><Link href="/services" className={styles.textLink}>Discover our services <ArrowRight size={18} aria-hidden="true" /></Link></div>
+            <div className={styles.serviceList}>{services.map((service,index)=><Link href="/services" key={service.title} className={styles.serviceRow}><span className={styles.serviceNumber}>0{index+1}</span><div><h3>{service.title}</h3><p>{service.copy}</p></div><ArrowUpRight size={22} aria-hidden="true" /></Link>)}</div>
           </div>
         </section>
 
-        <section id="work" className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>Selected work</p>
-                <h2 className={styles.sectionTitle}>Good businesses.<br />Great first impressions.</h2>
-              </div>
-              <p>
-                Real websites for real businesses — designed to look premium and make the next step
-                obvious.
-              </p>
-            </div>
-            <div className={styles.workGrid}>
-              {projects.map((project, index) => (
-                <a
-                  key={project.title}
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${styles.projectCard} ${projectTone[index]}`}
-                >
-                  <div className={styles.projectArt}>
-                    <span className={styles.projectIndex}>SELECTED WORK / 0{index + 1}</span>
-                    <pre aria-hidden="true" className="font-mono">
-                      {projectArt[index]}
-                    </pre>
-                  </div>
-                  <div className={styles.projectMeta}>
-                    <div>
-                      <p>{project.domain}</p>
-                      <h3>{project.title}</h3>
-                    </div>
-                    <span className={styles.projectArrow}>
-                      <ArrowUpRight aria-hidden="true" size={18} />
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
+        <section id="about" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title">
+          <div><p className={styles.label}>The studio</p><h2 id="about-title">One point of contact.<br /><em>Every detail considered.</em></h2></div>
+          <div className={styles.aboutCopy}><p>Watermelon Web is an independent, one-person studio in South Africa. You work directly with the person designing, building, and looking after your website.</p><p>A small studio by choice. Personal attention from the first idea to the day you go live — and beyond.</p><Link href="/about" className={styles.textLink}>Meet the studio <ArrowRight size={18} aria-hidden="true" /></Link></div>
         </section>
 
-        <section id="services" className="bg-foreground text-background">
-          <div className={`${styles.section} ${styles.sectionInner}`}>
-            <div className={styles.servicesLayout}>
-              <div>
-                <p className={`${styles.eyebrow} !text-background/50`}>Services</p>
-                <h2 className={`${styles.sectionTitle} text-background`}>
-                  From idea to shipped site.
-                </h2>
-              </div>
-              <div className={styles.servicesList}>
-                {services.map(([title, copy]) => (
-                  <article key={title}>
-                    <h3><span className={styles.serviceIndex}>0{services.findIndex(([name]) => name === title) + 1}</span>{title}</h3>
-                    <p>{copy}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
+        <section id="pricing" className={`${styles.section} ${styles.pricing}`} aria-labelledby="pricing-title">
+          <div className={styles.sectionHead}><div><p className={styles.label}>Pricing</p><h2 id="pricing-title">Great work.<br /><em>Grounded pricing.</em></h2></div><p>A clear starting point.<br />A proper conversation about what you need.</p></div>
+          <div className={styles.priceGrid}>{siteContent.cta.pricing.map((plan,index)=><article className={styles.priceCard} key={plan.slug}><span className={styles.label}>0{index+1}</span><h3>{plan.label}</h3><div className={styles.priceValue}><strong>{plan.priceAmount === null ? "Let’s talk" : plan.value}</strong>{plan.priceAmount !== null && <span> / {index===0 ? "month" : "once-off"}</span>}</div><p className={styles.priceDetail}>{plan.detail}</p><ul>{plan.features.map(feature=><li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>)}</ul><PricingCtaLink plan={plan} className={styles.priceCta}>{plan.cta}<ArrowUpRight size={17} aria-hidden="true" /></PricingCtaLink></article>)}</div>
+          <p className={styles.priceNote}>Hosting and domain costs are separate. Web apps are quoted to scope. <Link href="/pricing">Explore the details <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
         </section>
 
-        <section id="process" className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>{siteContent.process.eyebrow}</p>
-              </div>
-              <p>{siteContent.process.description}</p>
-            </div>
-            <div className={styles.processGrid}>
-              {process.map((step) => (
-                <article key={step.number} className={styles.processCard}>
-                  <span className={styles.processNum}>{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.copy}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <section className={`${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div><p className={styles.label}>A little clarity</p><h2 id="faq-title">Good questions.<br /><em>Straight answers.</em></h2></div><StudioFaq items={siteContent.home.pricingPreview.faq} /></section>
 
-        <section id="about" className="border-y bg-muted/50">
-          <div className={`${styles.section} ${styles.sectionInner}`}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>{about.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>One studio. High-touch work.</h2>
-              </div>
-              <p>{about.description}</p>
-            </div>
-            <div className={styles.proofGrid}>
-              {proof.map((item) => (
-                <article key={item.title} className={styles.proofCard}>
-                  <span className={styles.proofMetric}>{item.metric}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="pricing" className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>{siteContent.cta.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>Simple pricing. Serious websites.</h2>
-              </div>
-              <p>{siteContent.cta.description}</p>
-            </div>
-            <div className={styles.priceGrid}>
-              {pricing.map((plan) => {
-                const featured = plan.featured;
-                return (
-                  <article
-                    key={plan.slug}
-                    className={`${styles.priceCard}${featured ? ` ${styles.priceFeatured}` : ""}`}
-                  >
-                    <div className={styles.priceTop}>
-                      <h3>{plan.label}</h3>
-                      {featured ? (
-                        <span className={styles.priceBadge}>
-                          <i aria-hidden="true" />
-                          {plan.tag}
-                        </span>
-                      ) : null}
-                    </div>
-                    <div className={styles.priceValue}>
-                      <strong>{plan.value}</strong>
-                      <span>{plan.valueSuffix}</span>
-                    </div>
-                    <p className={styles.priceDetail}>{plan.detail}</p>
-                    <ul className={styles.priceFeatures}>
-                      {plan.features.map((point) => (
-                        <li key={point}>
-                          <Check size={15} aria-hidden="true" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <PricingCtaLink plan={plan} className={styles.priceCta}>
-                      {plan.cta} <ArrowUpRight size={18} aria-hidden="true" />
-                    </PricingCtaLink>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="border-t bg-accent/35">
-          <div className={`${styles.section} ${styles.sectionInner}`}>
-            <div className={styles.faqLayout}>
-              <div>
-                <p className={styles.eyebrow}>FAQ</p>
-                <h2 className={styles.sectionTitle}>Straight answers.</h2>
-              </div>
-              <StudioFaq items={faq} />
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.finalBand}>
-              <p className={`${styles.eyebrow} !text-foreground/60`}>Start a project</p>
-              <h2>Let’s make it impossible to ignore.</h2>
-              <p>
-                Tell me what you need. I’ll reply within one business day with a clear next step —
-                no agency fog.
-              </p>
-              <div className={styles.finalActions}>
-                <Link href={siteContent.contact.projectStartHref} className={styles.btnDark}>
-                  Start a project <ArrowUpRight size={18} aria-hidden="true" />
-                </Link>
-                <a href={siteContent.contact.emailHref} className={styles.btnSoft}>
-                  Email the studio
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <section className={styles.final} aria-labelledby="final-title"><p className={styles.label}>Ready when you are</p><h2 id="final-title">Your next chapter<br /><em>starts here.</em></h2><p>Tell me what you have in mind. Let’s make something that feels like you.</p><div className={styles.actions}><Link className={styles.button} href={siteContent.contact.projectStartHref}>Start a project <ArrowUpRight size={17} aria-hidden="true" /></Link><a href={siteContent.contact.emailHref} className={styles.textLink}>Email the studio <ArrowRight size={18} aria-hidden="true" /></a></div></section>
       </main>
-
-      <div className={styles.brandStrip}>
-        <Logo size={28} title="" />
-        <span>WATERMELON WEB</span>
-      </div>
       <SiteFooter />
     </div>
   );

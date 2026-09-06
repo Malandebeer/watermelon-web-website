@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import Plus from "lucide-react/dist/esm/icons/plus.mjs";
 import { motion, useReducedMotion } from "motion/react";
 import styles from "@/app/v0-home.module.css";
 
@@ -33,7 +34,7 @@ export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
                 aria-hidden="true"
                 animate={{ rotate: open ? 45 : 0 }}
                 transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 22 }}
-              >+</motion.span>
+              ><Plus size={18} /></motion.span>
             </button>
             <motion.div
               id={panelId}
@@ -57,3 +58,4 @@ export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
     </div>
   );
 }
+
