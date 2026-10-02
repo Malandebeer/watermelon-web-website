@@ -30,29 +30,19 @@ export default function AboutPage() {
     <MarketingPage>
       <PageHero
         overline={about.eyebrow}
-        title={
-          <>
-            One studio. One person. <em>High-touch work.</em>
-          </>
-        }
+        title="One person, start to finish."
         description={about.description}
-        pills={["Direct with the builder", "Design + code", "SA → worldwide"]}
       />
 
       <PageSection>
         <SectionHeading
           overline="Why solo"
-          title={
-            <>
-              No middlemen. <em>Just the work.</em>
-            </>
-          }
-          description="The best small-studio advantage is focus. You work directly with the person thinking through the design, writing the interface structure, and building the finished site."
+          title="Why work with a one-person studio"
+          description="You deal directly with the person designing and building your site, so nothing gets lost between a salesperson, a designer and a developer."
         />
         <div className={styles.cardGrid}>
-          {about.points.map((point, index) => (
+          {about.points.map((point) => (
             <article key={point} className={styles.card}>
-              <span className={styles.cardNum}>{String(index + 1).padStart(2, "0")}</span>
               <h3>{point}</h3>
             </article>
           ))}
@@ -62,17 +52,12 @@ export default function AboutPage() {
       <PageSection alt>
         <SectionHeading
           overline="How I work"
-          title={
-            <>
-              A few rules <em>I stick to.</em>
-            </>
-          }
-          description="Strong enough to be memorable, quiet enough to be usable, and built well enough that launch day is not the end of the story."
+          title="Rules I stick to"
+          description="These shape every project, big or small."
         />
         <div className={styles.rowList}>
-          {about.manifesto.map((line, index) => (
+          {about.manifesto.map((line) => (
             <div key={line} className={styles.row}>
-              <span className={styles.rowNum}>{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <strong>{line}</strong>
               </div>
@@ -81,7 +66,7 @@ export default function AboutPage() {
         </div>
       </PageSection>
 
-      <FinalCta title="Bring me the site your business deserves." />
+      <FinalCta title="Want to work together?" />
 
       <JsonLd
         id="watermelon-about-page-structured-data"

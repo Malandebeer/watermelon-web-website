@@ -37,7 +37,7 @@ export default async function SupportThanksPage({
           <p className={styles.kicker} style={{ justifyContent: "center" }}>
             {isSuccess ? "Payment complete" : "Support"}
           </p>
-          <h1>{isSuccess ? "Thank you — truly." : "Thank you."}</h1>
+          <h1>{isSuccess ? "Thank you, really." : "Thank you."}</h1>
           <p>
             {isSuccess
               ? "PayFast sent you back here after checkout. Your contribution keeps a small studio independent and the work careful."

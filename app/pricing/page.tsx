@@ -10,6 +10,7 @@ import {
   SectionHeading,
 } from "@/components/page-shell";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
+import { StudioFaq } from "@/components/studio-faq";
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
@@ -42,28 +43,22 @@ export default function PricingPage() {
     <MarketingPage>
       <PageHero
         overline={cta.eyebrow}
-        title={
-          <>
-            Simple pricing for a <em>serious website.</em>
-          </>
-        }
+        title="What a website costs."
         description={cta.description}
-        pills={["No mystery retainers", "Clear scope", "Direct communication"]}
       />
 
       <PageSection>
         <div className={styles.priceGrid}>
-          {cta.pricing.map((tier, index) => (
+          {cta.pricing.map((tier) => (
             <article
               key={tier.slug}
               className={`${styles.priceCard}${tier.featured ? ` ${styles.priceFeatured}` : ""}`}
             >
-              <div className={styles.priceTop}>
-                <span>
-                  {String(index + 1).padStart(2, "0")} / {tier.tag}
-                </span>
-                {tier.featured ? <span className={styles.priceBadge}>Most common</span> : null}
-              </div>
+              {tier.featured ? (
+                <div className={styles.priceTop}>
+                  <span className={styles.priceBadge}>Most common</span>
+                </div>
+              ) : null}
               <h3>{tier.label}</h3>
               <div className={styles.priceValue}>
                 <strong>{tier.value}</strong>
@@ -89,18 +84,13 @@ export default function PricingPage() {
       <PageSection alt>
         <SectionHeading
           overline="What's included"
-          title={
-            <>
-              Everything you <em>actually need.</em>
-            </>
-          }
-          description="Every project covers discovery, responsive build, SEO foundations, and a clean launch. No extras disguised as line items."
+          title="Included in every project"
+          description="Every website covers planning, design, a responsive build, search basics and launch."
         />
         <div className={styles.cardGrid2}>
-          {includedItems.map((line, index) => (
+          {includedItems.map((line) => (
             <article key={line} className={styles.card}>
-              <span className={styles.cardNum}>{String(index + 1).padStart(2, "0")}</span>
-              <p style={{ margin: 0, color: "inherit", fontSize: "0.95rem", lineHeight: 1.55 }}>
+              <p style={{ margin: 0, color: "inherit", fontSize: "1.0625rem", lineHeight: 1.6 }}>
                 {line}
               </p>
             </article>
@@ -114,18 +104,11 @@ export default function PricingPage() {
             overline="Common questions"
             title={
               <>
-                Pricing, explained <em>plainly.</em>
+                Pricing questions
               </>
             }
           />
-          <div className={styles.faqList}>
-            {home.pricingPreview.faq.map((item) => (
-              <div key={item.question} className={styles.faqItem}>
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </div>
-            ))}
-          </div>
+          <StudioFaq items={home.pricingPreview.faq} />
         </div>
       </PageSection>
 

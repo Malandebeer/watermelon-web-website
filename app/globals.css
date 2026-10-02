@@ -6,9 +6,10 @@
 
 /* Watermelon Web — unified light editorial system */
 :root {
-  --font-ui: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-ui: var(--font-sans-loaded), "Helvetica Neue", Arial, sans-serif;
+  /* One family for headings and text; contrast comes from size and weight, not a second face. */
+  --font-display: var(--font-ui);
+  --font-code: var(--font-mono-loaded), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ink: #151515;
   --ink-soft: #69665f;
@@ -92,6 +93,8 @@ html {
 
 body {
   margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   min-height: 100dvh;
   overflow-x: clip;
   font-family: var(--font-ui);
@@ -154,6 +157,6 @@ svg {
 
 /* Shared art direction: ivory, dark ink, restrained forest accents. */
 :root{--paper:#f5f3ed;--paper-soft:#ece9e0;--card:#faf9f5;--ink:#20241f;--ink-soft:#62675e;--line:#d4d6cc;--melon:#a34838;--lime:#dce5d3}
-.ascii-motion-control{position:absolute;right:0;bottom:18px;border:0;background:transparent;color:var(--ink-soft);font:10px var(--font-code);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
-@media(max-width:700px){.ascii-motion-control{right:12px;bottom:0;font-size:9px}}
+.ascii-motion-control{position:absolute;right:0;bottom:18px;border:0;background:transparent;color:var(--ink-soft);font:13px var(--font-code);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
+@media(max-width:700px){.ascii-motion-control{right:12px;bottom:0;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ascii-motion-control{display:none}}

@@ -16,7 +16,7 @@ import styles from "./support.module.css";
 
 const pageTitle = "Support Watermelon Web";
 const pageDescription =
-  "Optional support for Watermelon Web — pick any amount in your currency and pay securely with PayFast.";
+  "Optional support for Watermelon Web. Pick any amount in your currency and pay securely with PayFast.";
 const pagePath = "/support";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -28,11 +28,11 @@ export const metadata: Metadata = createSeoMetadata({
 const points = [
   {
     title: "Any amount",
-    copy: "Coffee money or a proper tip — you decide. No tiers, no pressure.",
+    copy: "Coffee money or a proper tip. You decide.",
   },
   {
     title: "Your currency",
-    copy: "We detect your region and show amounts in local money. PayFast settles in ZAR.",
+    copy: "Amounts show in your local currency, based on your region. PayFast settles in ZAR.",
   },
   {
     title: "Secure checkout",
@@ -56,12 +56,11 @@ export default async function SupportPage({
       <main id="main" className={styles.page}>
         <section className={styles.hero} aria-labelledby="support-title">
           <div className={`${styles.shell} ${styles.heroInner}`}>
-            <p className={styles.kicker}>Support the studio</p>
             <h1 id="support-title">
               If the work helped, <em>you can support it.</em>
             </h1>
             <p className={styles.lede}>
-              Optional. No strings. A small contribution keeps a one-person studio sharp — tools,
+              Optional. No strings. A small contribution keeps a one-person studio going: tools,
               experiments, and the freedom to ship careful work.
             </p>
             <div className={styles.trustRow}>
@@ -93,17 +92,16 @@ export default async function SupportPage({
             <div className={styles.grid}>
               <aside className={styles.story}>
                 <div className={styles.storyBlock}>
-                  <h2>One person, real shipping.</h2>
+                  <h2>Where the money goes</h2>
                   <p>
                     Watermelon Web is a solo design-and-build studio. Tips fund the unglamorous
-                    bits — hosting experiments, better tools, and time to keep free work useful.
+                    bits: hosting experiments, better tools, and time to keep free work useful.
                   </p>
                 </div>
 
                 <ul className={styles.points}>
-                  {points.map((point, index) => (
+                  {points.map((point) => (
                     <li key={point.title}>
-                      <span className={styles.pointNum}>{String(index + 1).padStart(2, "0")}</span>
                       <div>
                         <strong>{point.title}</strong>
                         <span>{point.copy}</span>
@@ -113,7 +111,7 @@ export default async function SupportPage({
                 </ul>
 
                 <p className={styles.note}>
-                  Prefer to hire instead? A project brief is always welcome — support is just an
+                  Prefer to hire instead? A project brief is always welcome. Support is just an
                   extra door, not the main one.
                 </p>
               </aside>
@@ -132,8 +130,7 @@ export default async function SupportPage({
         <section className={styles.bottom}>
           <div className={`${styles.shell} ${styles.bottomInner}`}>
             <div>
-              <p className={styles.bottomKicker}>Need a website?</p>
-              <h2>Happy to build something for your business.</h2>
+              <h2>Need a website instead?</h2>
             </div>
             <div className={styles.bottomActions}>
               <Link className={styles.btnPrimary} href={siteContent.contact.buyNowHref}>

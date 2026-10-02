@@ -112,8 +112,7 @@ export function SiteHeaderMenu({
                 transition={reduce ? { duration: 0 } : itemSpring(index)}
               >
                 <Link href={item.href} onClick={() => onOpenChange(false)}>
-                  <span>{item.label}</span>
-                  <small>{String(index + 1).padStart(2, "0")}</small>
+                  {item.label}
                 </Link>
               </motion.div>
             ))}

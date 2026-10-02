@@ -1,6 +1,5 @@
 import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { siteContent } from "@/data/site";
 import styles from "@/app/studio.module.css";
@@ -17,20 +16,15 @@ export function PageHero({ title, description, actions, pills }: PageHeroProps) 
   return (
     <section className={styles.hero}>
       <div className={`${styles.shell} ${styles.heroInner}`}>
-        <Reveal>
+        {/* Rendered immediately (no scroll reveal) so the page heading is visible before hydration. */}
+        <div>
           <h1>{title}</h1>
           <p className={styles.lede}>{description}</p>
           {pills?.length ? (
-            <div className={styles.pills}>
-              {pills.map((pill) => (
-                <span key={pill} className={styles.pill}>
-                  {pill}
-                </span>
-              ))}
-            </div>
+            <p className={styles.pills}>{pills.join(" · ")}</p>
           ) : null}
           {actions ? <div className={styles.heroActions}>{actions}</div> : null}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

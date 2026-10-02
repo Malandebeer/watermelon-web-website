@@ -28,17 +28,12 @@ function resolveProjectFormHref() {
 
 const projectFormHref = resolveProjectFormHref();
 
-function contactAction(planLabel: string) {
-  const subject = encodeURIComponent(`Watermelon Web — ${planLabel}`);
-  const body = encodeURIComponent(
-    `Hi,\n\nI'd like to talk about the ${planLabel} option.\n\n`,
-  );
-  return {
-    cta: "Contact Me",
-    href: `mailto:${contactEmail}?subject=${subject}&body=${body}`,
-    external: true as const,
-  };
-}
+/** Plan CTAs open the project brief rather than an email draft. */
+const projectAction = {
+  cta: "Get started",
+  href: projectStartHref,
+  external: false as const,
+};
 
 export const siteContent = {
   brand: {
@@ -48,9 +43,9 @@ export const siteContent = {
   },
   seo: {
     siteUrl,
-    title: "Remarkable Websites & Web Apps | Watermelon Web",
+    title: "Websites for Small Businesses | Watermelon Web",
     description:
-      "Distinctive, fast websites and web apps for growing businesses — strategy, design, build, and launch with one hands-on studio.",
+      "Websites and web apps for small businesses, designed and built by a one-person studio in South Africa. From R499 a month.",
     ogImage: "/og-v2.png",
     ogImageWidth: 1731,
     ogImageHeight: 909,
@@ -183,11 +178,11 @@ export const siteContent = {
     eyebrow: "About",
     title: "One studio. One person. High-touch work.",
     description:
-      "Watermelon Web is a one-person design and development studio for businesses that care how they show up. The work stays close, direct, and considered from first idea to final deploy.",
+      "Watermelon Web is one designer-developer in South Africa. I plan, design, build and launch every site myself, then stay on to look after it.",
     points: [
-      "Premium visual direction without agency bloat.",
-      "Modern front-end builds that stay fast and maintainable.",
-      "Clear conversation with the person actually designing and building.",
+      "Design that fits your business, not a reskinned template.",
+      "Fast, modern code that is easy to keep up to date.",
+      "Straight answers from the person doing the work.",
     ],
     manifesto: [
       "Look sharper than the category expects.",
@@ -200,7 +195,7 @@ export const siteContent = {
     eyebrow: "Pricing",
     title: "Simple pricing for a serious website.",
     description:
-      "Clear website plans, custom scopes for apps, and no mystery retainer maze. The goal is a site that feels premium and works hard.",
+      "Two fixed prices for websites, and a written quote for web apps before any work starts.",
     note: "Simple pricing for websites. Custom pricing for web apps.",
     pricing: [
       {
@@ -212,12 +207,12 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "month",
         detail:
-          "A proper site - designed, built, launched, and kept tidy - for one predictable monthly fee.",
+          "A custom site that I design, build, launch and keep updated, for one monthly fee.",
         tag: "Most common",
         tagFeatured: true,
         featured: true,
         features: ["Strategy and direction", "Design and build", "SEO setup", "Launch support"],
-        ...contactAction("New website build"),
+        ...projectAction,
       },
       {
         slug: "upgrade-existing-site",
@@ -228,12 +223,12 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "project",
         detail:
-          "An existing site upgraded - sharper visuals, cleaner structure, better mobile behaviour, or a stronger first impression.",
+          "Your current site, reworked: better on phones, easier to read, faster to load.",
         tag: "Upgrade",
         tagFeatured: false,
         featured: false,
         features: ["UX audit", "Layout polish", "Performance pass", "Fresh finish"],
-        ...contactAction("Upgrade existing site"),
+        ...projectAction,
       },
       {
         slug: "custom-web-apps",
@@ -262,16 +257,16 @@ export const siteContent = {
     projectStartIsExternal: false,
     projectFormHref,
     projectSubmittedHref,
-    /** Primary conversion CTA — header, hero, footer. Opens a new email draft. */
-    buyNowLabel: "Contact Me",
-    buyNowHref: contactEmailHref,
+    /** Primary conversion CTA — header, hero, footer. Opens the project brief. */
+    buyNowLabel: "Start a project",
+    buyNowHref: projectStartHref,
     location: "Based in South Africa. Working anywhere.",
     responseTime: "I usually reply within one business day.",
     availability: "Websites. Web apps. Upgrades. Ongoing care.",
   },
   footer: {
     blurb:
-      "Modern websites and web apps. Sharp design, fast performance, clean execution.",
+      "Websites and web apps, designed and built by one person in South Africa.",
     note: "Based in South Africa. Available worldwide.",
   },
   socialProof: {

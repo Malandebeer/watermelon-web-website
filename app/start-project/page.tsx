@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import Clock from "lucide-react/dist/esm/icons/clock.mjs";
-import User from "lucide-react/dist/esm/icons/user.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection, SectionHeading } from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
@@ -24,7 +22,7 @@ export const metadata: Metadata = createSeoMetadata({
 const nextSteps = [
   {
     title: "Share the brief",
-    copy: "Goals, pages, timeline, and where you are now — about two minutes.",
+    copy: "Goals, pages, timeline and where you are now. It takes about two minutes.",
   },
   {
     title: "Get a direct reply",
@@ -32,22 +30,22 @@ const nextSteps = [
   },
   {
     title: "Kick off cleanly",
-    copy: "Scope, timeline, and delivery plan — no agency fog.",
+    copy: "A written scope, timeline and price before any work starts.",
   },
 ];
 
 const fitChecks = [
   {
-    title: "Premium first impression",
-    copy: "Small businesses that need to look sharper than the category expects.",
+    title: "Small businesses",
+    copy: "Service businesses, shops and practices that need their website to pull its weight.",
   },
   {
-    title: "Builds, upgrades, apps",
-    copy: "New sites, existing-site upgrades, and focused custom web tools.",
+    title: "New sites, upgrades and web apps",
+    copy: "A fresh build, a rework of what you have, or a focused custom tool.",
   },
   {
-    title: "One builder, end to end",
-    copy: "Strategy, design, and production from the same person.",
+    title: "People who want one point of contact",
+    copy: "Planning, design and code all come from the same person.",
   },
 ];
 
@@ -58,13 +56,9 @@ export default function StartProjectPage() {
     <MarketingPage>
       <PageHero
         overline="Start your 2-minute brief"
-        title={
-          <>
-            A clear next step <em>starts here.</em>
-          </>
-        }
-        description="Tell me what you need, where you are now, and what a better website needs to do. I’ll reply within one business day with the clearest way forward."
-        pills={["Takes ~2 minutes", "Reply in 1 business day", "Direct with the builder"]}
+        title="Tell me about your project."
+        description="What you need, where you are now, and what the website has to do. I’ll reply within one business day with next steps."
+        pills={["Takes about two minutes", "Reply within one business day"]}
         actions={
           <>
             <Link
@@ -101,9 +95,8 @@ export default function StartProjectPage() {
           <div>
             <SectionHeading overline="02" title="Best fit projects" />
             <div className={styles.rowList}>
-              {fitChecks.map((item, index) => (
+              {fitChecks.map((item) => (
                 <div key={item.title} className={styles.row}>
-                  <span className={styles.rowNum}>{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <strong>{item.title}</strong>
                     <span>{item.copy}</span>
@@ -116,25 +109,10 @@ export default function StartProjectPage() {
       </PageSection>
 
       <PageSection alt>
-        <div className={styles.pills} style={{ marginBottom: 28 }}>
-          <span className={styles.pill}>
-            <Clock aria-hidden="true" /> Two-minute form
-          </span>
-          <span className={styles.pill}>
-            <User aria-hidden="true" /> Same person replies
-          </span>
-          <span className={styles.pill}>
-            <User aria-hidden="true" /> Direct reply
-          </span>
-        </div>
         <SectionHeading
           overline="Ready"
-          title={
-            <>
-              Your next website should feel like <em>an advantage.</em>
-            </>
-          }
-          description="No pitch deck. No account manager. Just a short brief and a clear path forward."
+          title="It takes about two minutes."
+          description="You’ll get a reply from me within one business day."
         />
         <div className={styles.heroActions}>
           <Link

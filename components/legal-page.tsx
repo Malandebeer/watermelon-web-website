@@ -39,7 +39,7 @@ export function LegalPage({
               <aside className={styles.note} aria-label="Important legal note">
                 <p className={styles.label}>Plain-language note</p>
                 <p>
-                  This page explains our standard business terms in plain language. It does not
+                  This page explains Watermelon Web’s standard business terms in plain language. It does not
                   limit any rights you may have under South African law.
                 </p>
                 <p>
@@ -69,7 +69,7 @@ export function LegalPage({
                 })}
               </ul>
               <a className={styles.navMail} href={legalConfig.contactEmailHref}>
-                Questions? Email us
+                Questions? Email me
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
             </nav>
@@ -85,7 +85,7 @@ export function LegalPage({
             <br />
             <em>these terms?</em>
           </h2>
-          <p>If anything here is unclear, write to the studio and we will walk you through it.</p>
+          <p>If anything here is unclear, write to me and I’ll walk you through it.</p>
           <div className={styles.actions}>
             <a className={styles.button} href={legalConfig.contactEmailHref}>
               Email Watermelon Web

@@ -11,70 +11,201 @@ import { siteContent } from "@/data/site";
 import styles from "@/app/v0-home.module.css";
 
 const services = [
-  { title: "Websites", copy: "A considered first impression. Custom design, clear content, and a fast, effortless experience on every screen." },
-  { title: "Web apps", copy: "Useful tools, beautifully built. Portals, booking flows, and dashboards shaped around your business." },
-  { title: "Ongoing care", copy: "A website that keeps getting better. Updates, refinements, and a familiar person to call after launch." },
+  {
+    title: "Websites",
+    copy: "Custom-designed marketing sites for service businesses, shops and practices. Written and laid out around what your customers actually ask before they call you.",
+    detail: "From R499 a month",
+  },
+  {
+    title: "Web apps",
+    copy: "Booking systems, client portals, internal dashboards. The tools you currently run on spreadsheets and WhatsApp, built properly.",
+    detail: "Quoted per project",
+  },
+  {
+    title: "Looking after it",
+    copy: "Content updates, small fixes and speed checks after launch, so the site doesn't go stale.",
+    detail: "Included in the monthly plan",
+  },
 ];
-const previews = [
-  { title: "Nieu-Script", category: "Retail · Website design & development", image: "/work/nieu-script.webp", href: "https://nieu-script.com", tone: styles.workWarm },
-  { title: "Eloff Prokureurs", category: "Legal · Website design & development", image: "/work/eloff.webp", href: "https://eloffprokureurs.com", tone: styles.workGreen },
+
+const projects = [
+  {
+    title: "Nieu-Script",
+    summary: "Website for a retail store.",
+    domain: "nieu-script.com",
+    image: "/work/nieu-script.webp",
+    href: "https://nieu-script.com",
+    tone: styles.toneWarm,
+  },
+  {
+    title: "Eloff Prokureurs",
+    summary: "Website for a law firm in Riversdal.",
+    domain: "eloffprokureurs.com",
+    image: "/work/eloff.webp",
+    href: "https://eloffprokureurs.com",
+    tone: styles.toneGreen,
+  },
+  {
+    title: "Guestlink Connect",
+    summary: "Website and web app for hospitality.",
+    domain: "guestlink-connect.space",
+    image: "/work/guestlink.webp",
+    href: "https://guestlink-connect.space",
+    tone: styles.toneStone,
+  },
 ];
 
 export function V0Homepage() {
+  const { contact, cta, home } = siteContent;
+
   return (
     <div className={styles.page}>
       <main id="main">
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <h1 id="hero-title">Small studio.<br /><em>Extraordinary websites.</em></h1>
-            <p>Thoughtful websites and web apps for businesses ready for their next chapter.</p>
+            <h1 id="hero-title">I design and build websites for small businesses.</h1>
+            <p className={styles.lede}>
+              Watermelon Web is a one-person studio in South Africa. You talk to the person writing
+              the code, and most sites go live within four to six weeks.
+            </p>
             <div className={styles.actions}>
-              <a href={siteContent.contact.buyNowHref} className={styles.button}>Contact Me <ArrowUpRight size={17} aria-hidden="true" /></a>
-              <a href="#work" className={styles.textLink}>Explore our work <ArrowRight size={18} aria-hidden="true" /></a>
+              <Link href={contact.buyNowHref} className={styles.button}>
+                {contact.buyNowLabel} <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+              <a href="#work" className={styles.textLink}>
+                See recent work <ArrowRight size={18} aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <div className={styles.heroArt}><AsciiMelon /></div>
+          <div className={styles.heroArt}>
+            <AsciiMelon />
+          </div>
         </section>
 
-        <section id="work" className={`${styles.section} ${styles.workSection}`} aria-labelledby="work-title">
-          <div className={styles.sectionLine}><h2 id="work-title">Selected work</h2><span /></div>
+        <section id="work" className={styles.work} aria-labelledby="work-title">
+          <div className={styles.sectionTop}>
+            <h2 id="work-title">Recent work</h2>
+            <p>Three live sites. Click through, they&apos;re real.</p>
+          </div>
           <div className={styles.workGrid}>
-            {previews.map(project => (
-              <a key={project.title} href={project.href} target="_blank" rel="noopener noreferrer" className={styles.project}>
+            {projects.map((project) => (
+              <a
+                key={project.title}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.project}
+              >
                 <div className={`${styles.projectImage} ${project.tone}`}>
-                  <Image src={project.image} alt={`${project.title} website homepage`} width={1348} height={926} sizes="(max-width: 700px) 90vw, 45vw" />
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} website homepage`}
+                    width={1348}
+                    height={926}
+                    sizes="(max-width: 760px) 92vw, 50vw"
+                  />
                 </div>
-                <div className={styles.projectMeta}><div><h3>{project.title}</h3><p>{project.category}</p></div><ArrowUpRight aria-hidden="true" size={23} /></div>
+                <div className={styles.projectMeta}>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <span className={styles.domain}>
+                    {project.domain} <ArrowUpRight size={15} aria-hidden="true" />
+                  </span>
+                </div>
               </a>
             ))}
           </div>
-          <a href="https://guestlink-connect.space" target="_blank" rel="noopener noreferrer" className={styles.additionalProject}>
-            <div className={styles.additionalImage}><Image src="/work/guestlink.webp" alt="Guestlink Connect website homepage" width={1348} height={926} sizes="(max-width: 700px) 90vw, 30vw" /></div>
-            <div className={styles.additionalCopy}><p className={styles.label}>More from the studio · 03</p><h3>Guestlink Connect</h3><p>Hospitality · Website &amp; web app</p><span>Explore project <ArrowUpRight size={18} aria-hidden="true" /></span></div>
-          </a>
         </section>
 
         <section id="services" className={styles.services} aria-labelledby="services-title">
-          <div className={`${styles.section} ${styles.servicesInner}`}>
-            <div className={styles.servicesLead}><p className={styles.label}>Our services</p><h2 id="services-title">Considered design.<br /><em>Capable development.</em></h2><p>From the first conversation to the finishing touches. Everything your next website needs, in one place.</p><Link href="/#services" className={styles.textLink}>Discover our services <ArrowRight size={18} aria-hidden="true" /></Link></div>
-            <div className={styles.serviceList}>{services.map((service,index)=><Link href="/#services" key={service.title} className={styles.serviceRow}><span className={styles.serviceNumber}>0{index+1}</span><div><h3>{service.title}</h3><p>{service.copy}</p></div><ArrowUpRight size={22} aria-hidden="true" /></Link>)}</div>
+          <div className={styles.servicesInner}>
+            <h2 id="services-title">What I can build for you</h2>
+            <dl className={styles.serviceList}>
+              {services.map((service) => (
+                <div key={service.title} className={styles.service}>
+                  <dt>{service.title}</dt>
+                  <dd>
+                    <p>{service.copy}</p>
+                    <span>{service.detail}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        <section id="about" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title">
-          <div><p className={styles.label}>The studio</p><h2 id="about-title">One point of contact.<br /><em>Every detail considered.</em></h2></div>
-          <div className={styles.aboutCopy}><p>Watermelon Web is an independent, one-person studio in South Africa. You work directly with the person designing, building, and looking after your website.</p><p>A small studio by choice. Personal attention from the first idea to the day you go live — and beyond.</p><Link href="/about" className={styles.textLink}>Meet the studio <ArrowRight size={18} aria-hidden="true" /></Link></div>
+        <section id="about" className={styles.about} aria-labelledby="about-title">
+          <h2 id="about-title">You&apos;d be working with me.</h2>
+          <div className={styles.aboutCopy}>
+            <p>
+              There&apos;s no sales team and no account manager. I&apos;m the one who answers your
+              email, sketches the layout, writes the code and puts it live. If something breaks,
+              I&apos;m also the one who fixes it.
+            </p>
+            <p>
+              I keep the client list small on purpose, so every site gets proper attention instead
+              of a template with your logo swapped in.
+            </p>
+            <Link href="/about" className={styles.textLink}>
+              More about how I work <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
-        <section id="pricing" className={`${styles.section} ${styles.pricing}`} aria-labelledby="pricing-title">
-          <div className={styles.sectionHead}><div><p className={styles.label}>Pricing</p><h2 id="pricing-title">Great work.<br /><em>Grounded pricing.</em></h2></div><p>A clear starting point.<br />A proper conversation about what you need.</p></div>
-          <div className={styles.priceGrid}>{siteContent.cta.pricing.map((plan,index)=><article className={styles.priceCard} key={plan.slug}><span className={styles.label}>0{index+1}</span><h3>{plan.label}</h3><div className={styles.priceValue}><strong>{plan.priceAmount === null ? "Let’s talk" : plan.value}</strong>{plan.priceAmount !== null && <span> / {index===0 ? "month" : "once-off"}</span>}</div><p className={styles.priceDetail}>{plan.detail}</p><ul>{plan.features.map(feature=><li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>)}</ul><PricingCtaLink plan={plan} className={styles.priceCta}>{plan.cta}<ArrowUpRight size={17} aria-hidden="true" /></PricingCtaLink></article>)}</div>
-          <p className={styles.priceNote}>Hosting and domain costs are separate. Web apps are quoted to scope. <Link href="/pricing">Explore the details <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
+        <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
+          <div className={styles.sectionTop}>
+            <h2 id="pricing-title">Pricing</h2>
+            <p>Hosting and domain costs are separate. Web apps are quoted to scope.</p>
+          </div>
+          <div className={styles.priceGrid}>
+            {cta.pricing.map((plan) => (
+              <article
+                className={`${styles.priceCard}${plan.featured ? ` ${styles.priceFeatured}` : ""}`}
+                key={plan.slug}
+              >
+                <h3>{plan.label}</h3>
+                <p className={styles.priceValue}>
+                  <strong>{plan.priceAmount === null ? "Quoted" : plan.value}</strong>
+                  {plan.priceAmount !== null ? (
+                    <span>{plan.unitText === "month" ? "per month" : "once-off"}</span>
+                  ) : null}
+                </p>
+                <p className={styles.priceDetail}>{plan.detail}</p>
+                <ul>
+                  {plan.features.map((feature) => (
+                    <li key={feature}>
+                      <Check size={16} aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <PricingCtaLink plan={plan} className={styles.priceCta}>
+                  {plan.cta}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </PricingCtaLink>
+              </article>
+            ))}
+          </div>
+          <p className={styles.priceNote}>
+            Want the details first? <Link href="/pricing">Read the full pricing page</Link>.
+          </p>
         </section>
 
-        <section className={`${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div><p className={styles.label}>A little clarity</p><h2 id="faq-title">Good questions.<br /><em>Straight answers.</em></h2></div><StudioFaq items={siteContent.home.pricingPreview.faq} /></section>
+        <section className={styles.faq} aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions people ask</h2>
+          <StudioFaq items={home.pricingPreview.faq} />
+        </section>
 
-        <section className={styles.final} aria-labelledby="final-title"><p className={styles.label}>Ready when you are</p><h2 id="final-title">Your next chapter<br /><em>starts here.</em></h2><p>Tell me what you have in mind. Let’s make something that feels like you.</p><div className={styles.actions}><Link className={styles.button} href={siteContent.contact.projectStartHref}>Start a project <ArrowUpRight size={17} aria-hidden="true" /></Link><a href={siteContent.contact.emailHref} className={styles.textLink}>Email the studio <ArrowRight size={18} aria-hidden="true" /></a></div></section>
+        <section className={styles.final} aria-labelledby="final-title">
+          <h2 id="final-title">Have a project in mind?</h2>
+          <p>
+            Fill in the two-minute brief and I&apos;ll reply within one business day. Or just email{" "}
+            <a href={contact.emailHref}>{contact.email}</a>.
+          </p>
+          <Link className={styles.button} href={contact.projectStartHref}>
+            Start the brief <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </section>
       </main>
       <SiteFooter />
     </div>

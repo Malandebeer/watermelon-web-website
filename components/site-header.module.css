@@ -328,6 +328,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header,
   .inner,
   .cta,
   .desktopNav a,
@@ -360,15 +361,20 @@
 
 
 /* Editorial studio navigation, shared by every public page. */
-.header{padding:0 56px;background:rgba(245,243,237,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.inner{width:min(1280px,100%);min-height:88px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;gap:28px}
-.headerScrolled{border-bottom:1px solid var(--line)}
-.headerScrolled .inner{background:transparent;border:0}
-.brand{font-family:var(--font-display);font-size:23px;font-weight:400;gap:12px}
-.brandText{letter-spacing:-.045em}
+/* The frosted background lives on ::before: a backdrop-filter on .header itself would trap the
+   position:fixed scrim inside the header box instead of letting it cover the viewport. */
+.header{padding:0 56px;border-bottom:1px solid transparent;transition:border-color 220ms ease}
+.header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(245,243,237,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);pointer-events:none}
+.inner{width:min(1280px,100%);min-height:88px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;gap:28px}
+.headerScrolled{border-bottom-color:var(--line)}
+.headerScrolled .inner{background:transparent;border:0;box-shadow:none}
+/* Sits below the header's own background so the bar stays crisp while the page dims. */
+.scrim{z-index:-2}
+.brand{font-family:var(--font-display);font-size:21px;font-weight:600;gap:12px}
+.brandText{letter-spacing:-.035em}
 .desktopNav{margin-inline:auto;gap:5px}
-.desktopNav a{font-size:12px;font-weight:400;color:var(--ink);padding:10px 13px;border-radius:4px}
-.cta{border-radius:5px;padding:0 18px;min-height:43px;font-size:12px;font-weight:400;gap:16px}
+.desktopNav a{font-size:15px;font-weight:450;color:var(--ink);padding:10px 14px;border-radius:4px}
+.cta{border-radius:6px;padding:0 18px;min-height:46px;font-size:15px;font-weight:500;gap:12px}
 .ctaIcon{background:none;color:inherit;width:16px;height:16px}
 @media(max-width:1000px){.header{padding-inline:32px}.inner{gap:12px}.brand{font-size:21px}.desktopNav a{padding-inline:8px}}
-@media(max-width:900px){.header{padding:0 20px}.inner{min-height:74px;padding:0}.brandText{font-size:22px}.brand{gap:10px}.menuButton{border:0;border-radius:5px}.mobileNav{border-radius:7px;background:var(--paper)}.mobileNav a{border-radius:4px;font-weight:400}.mobileNav .mobileCta{border-radius:4px}.headerMenuOpen .inner{background:var(--paper)}}
+@media(max-width:900px){.header{padding:0 20px}.inner{min-height:74px;padding:0}.brandText{font-size:20px;max-width:none}.brand{gap:10px}.menuButton{border:0;border-radius:5px}.mobileNav{border-radius:7px;background:var(--paper)}.mobileNav a{border-radius:4px;font-size:1.0625rem;font-weight:450}.mobileNav .mobileCta{font-size:1rem;font-weight:500}.mobileNav .mobileCta{border-radius:4px}}

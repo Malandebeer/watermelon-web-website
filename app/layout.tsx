@@ -1,12 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
 import { ThemeRegistry } from "@/components/theme-registry";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
+
+const sans = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans-loaded",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono-loaded",
+  display: "swap",
+});
 
 const description = siteContent.seo.description;
 
@@ -73,7 +87,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" data-scroll-behavior="smooth">
+    <html lang="en-ZA" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteChrome />

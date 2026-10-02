@@ -29,7 +29,7 @@ export function SiteFooter() {
 
           <div className={styles.footerCol}>
             <p className={styles.footerLabel}>Contact</p>
-            <Link href={contact.projectStartHref}>Start a project ↗</Link>
+            <Link href={contact.projectStartHref}>Start a project</Link>
             <a href={contact.emailHref}>{contact.email}</a>
           </div>
 
@@ -46,7 +46,6 @@ export function SiteFooter() {
         <div className={styles.footerBottom}>
           <span>© {year} Watermelon Web</span>
           <span>{footer.note}</span>
-          <span>Grown with care · Built with intent</span>
         </div>
       </div>
     </footer>
