@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import { RollText } from "@/components/fx/roll-text";
 import { Logo } from "@/components/logo";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { siteContent } from "@/data/site";
@@ -88,7 +89,7 @@ export function SiteHeader() {
         </nav>
 
         <CtaTag className={styles.cta} href={ctaHref}>
-          {siteContent.contact.buyNowLabel}
+          <RollText>{siteContent.contact.buyNowLabel}</RollText>
           <span className={styles.ctaIcon}>
             <ArrowUpRight aria-hidden="true" />
           </span>

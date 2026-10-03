@@ -61,12 +61,23 @@
   color: var(--paper) !important;
   font-size: 1rem;
   font-weight: 500;
-  transition: background-color 200ms ease, transform 200ms ease;
+  transition: background-color 200ms ease, transform 160ms var(--fx-ease-out);
 }
 
 .button:hover {
   background: #334b3d;
-  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button svg {
+  transition: transform 400ms var(--fx-ease-out);
+}
+
+.button:hover svg {
+  transform: translate(2px, -2px) rotate(45deg);
 }
 
 .textLink {
@@ -143,6 +154,48 @@
   height: clamp(380px, 46vw, 580px);
 }
 
+/* Hero entrance: headline words rise out of their line masks, then the
+   supporting copy and the melon settle in. CSS only, so it runs before hydration. */
+
+.riseMask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.riseWord {
+  display: inline-block;
+  animation: riseWord 1s var(--fx-ease-out) both;
+  animation-delay: calc(80ms + var(--i) * 55ms);
+}
+
+.heroFade {
+  animation: fadeUp 900ms var(--fx-ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.heroArtIn {
+  animation: artIn 1400ms var(--fx-ease-out) 200ms both;
+}
+
+@keyframes riseWord {
+  from { transform: translateY(110%) rotate(3deg); }
+  to { transform: none; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes artIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
 .heroArt canvas {
   width: 100%;
   height: 100%;
@@ -209,6 +262,34 @@
   transform: translateY(-6px) scale(1.02);
 }
 
+/* Scroll-driven: the frame opens from a clipped inset as it enters, and the
+   screenshot drifts a little slower than the page while it crosses. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .projectImage {
+      animation: frameOpen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .projectImage img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes frameOpen {
+  from { clip-path: inset(14% 8% 14% 8% round 18px); }
+  to { clip-path: inset(0 round 4px); }
+}
+
+@keyframes drift {
+  from { translate: 0 22px; }
+  to { translate: 0 -22px; }
+}
+
 .projectMeta {
   padding-top: 20px;
 }
@@ -271,6 +352,22 @@
   font-size: 1.5rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  transition: transform 450ms var(--fx-ease-out), color 250ms ease;
+}
+
+.service dd span {
+  transition: transform 450ms var(--fx-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover dt {
+    transform: translateX(10px);
+    color: #f0c4b3;
+  }
+
+  .service:hover dd span {
+    transform: translateX(6px);
+  }
 }
 
 .service dd p {
@@ -300,6 +397,26 @@
 .aboutCopy p {
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   line-height: 1.55;
+}
+
+/* Words light up in reading order as the paragraph scrolls past. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .litText {
+      view-timeline-name: --lit;
+    }
+
+    .litWord {
+      animation: litWord linear both;
+      animation-timeline: --lit;
+      animation-range: cover var(--lit-start) cover var(--lit-end);
+    }
+  }
+}
+
+@keyframes litWord {
+  from { opacity: 0.16; }
+  to { opacity: 1; }
 }
 
 .aboutCopy p + p {
@@ -334,6 +451,8 @@
 }
 
 .priceFeatured {
+  --spot-ring: rgba(240, 196, 179, 0.95);
+  --spot-wash: rgba(240, 196, 179, 0.09);
   border-color: var(--forest);
   background: var(--forest);
   color: #f5f3ed;
@@ -410,12 +529,16 @@
   padding: 0 18px;
   font-size: 1rem;
   font-weight: 500;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--fx-ease-out);
 }
 
 .priceCta:hover {
   background: var(--ink);
   color: var(--paper) !important;
+}
+
+.priceCta:active {
+  transform: scale(0.98);
 }
 
 .priceFeatured .priceCta {
@@ -481,6 +604,17 @@
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.final h2 {
+  cursor: default;
+}
+
+.emailLine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
 }
 
 /* Tablet */
@@ -565,6 +699,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .riseWord,
+  .heroFade,
+  .heroArtIn {
+    animation: none;
+  }
+
   .projectImage img,
   .button,
   .textLink svg,

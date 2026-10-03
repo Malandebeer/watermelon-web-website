@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { FooterWordmark } from "@/components/fx/footer-wordmark";
+import { LocalTime } from "@/components/fx/local-time";
 import { legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
 import styles from "@/components/site-footer.module.css";
@@ -45,8 +47,12 @@ export function SiteFooter() {
 
         <div className={styles.footerBottom}>
           <span>© {year} Watermelon Web</span>
+          <LocalTime />
           <span>{footer.note}</span>
         </div>
+      </div>
+      <div className={styles.wordmarkWrap}>
+        <FooterWordmark text="Watermelon" />
       </div>
     </footer>
   );
