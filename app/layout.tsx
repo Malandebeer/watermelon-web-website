@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Archivo_Black, IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
-import { SmoothScroll } from "@/components/fx/smooth-scroll";
 import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
 import { ThemeRegistry } from "@/components/theme-registry";
@@ -95,10 +94,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" className={`${sans.variable} ${mono.variable} ${marquee.variable}`}>
+    <html lang="en-ZA" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${marquee.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <SmoothScroll />
         <SiteChrome />
         <ThemeRegistry>{children}</ThemeRegistry>
         <Analytics />
