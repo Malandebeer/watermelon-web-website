@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
@@ -8,11 +7,14 @@ import { StudioFaq } from "@/components/studio-faq";
 import { AsciiMelon } from "@/components/ascii-melon";
 import { CopyEmail } from "@/components/fx/copy-email";
 import { CursorLabel } from "@/components/fx/cursor-label";
+import { ExpandSection } from "@/components/fx/expand-section";
 import { Magnetic } from "@/components/fx/magnetic";
+import { Odometer } from "@/components/fx/odometer";
+import { ProjectStack, type StackProject } from "@/components/fx/project-stack";
 import { ProximityHeading } from "@/components/fx/proximity-heading";
 import { RollText } from "@/components/fx/roll-text";
-import { ScrambleText } from "@/components/fx/scramble-text";
 import { SpotlightGroup } from "@/components/fx/spotlight-group";
+import { VelocityMarquee } from "@/components/fx/velocity-marquee";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { SiteFooter } from "@/components/site-footer";
 import { siteContent } from "@/data/site";
@@ -36,14 +38,14 @@ const services = [
   },
 ];
 
-const projects = [
+const projects: StackProject[] = [
   {
     title: "Nieu-Script",
     summary: "Website for a retail store.",
     domain: "nieu-script.com",
     image: "/work/nieu-script.webp",
     href: "https://nieu-script.com",
-    tone: styles.toneWarm,
+    tone: "#e8dfd0",
   },
   {
     title: "Eloff Prokureurs",
@@ -51,7 +53,7 @@ const projects = [
     domain: "eloffprokureurs.com",
     image: "/work/eloff.webp",
     href: "https://eloffprokureurs.com",
-    tone: styles.toneGreen,
+    tone: "#d6e0d4",
   },
   {
     title: "Guestlink Connect",
@@ -59,9 +61,26 @@ const projects = [
     domain: "guestlink-connect.space",
     image: "/work/guestlink.webp",
     href: "https://guestlink-connect.space",
-    tone: styles.toneStone,
+    tone: "#e4e3db",
   },
 ];
+
+const marqueeRows = [
+  { items: ["Websites", "Web apps", "Booking systems", "Client portals"], direction: -1 as const },
+  { items: ["Online shops", "Dashboards", "Landing pages", "Looking after it"], direction: 1 as const, outline: true },
+];
+
+const stackClasses = {
+  stack: styles.stack,
+  slot: styles.stackSlot,
+  card: styles.stackCard,
+  meta: styles.stackMeta,
+  title: styles.stackTitle,
+  summary: styles.stackSummary,
+  domain: styles.domain,
+  shot: styles.stackShot,
+  shade: styles.stackShade,
+};
 
 const heroTitle = "I design and build websites for small businesses.";
 
@@ -128,7 +147,7 @@ export function V0Homepage() {
             </p>
             <div className={`${styles.actions} ${styles.heroFade}`} style={{ "--d": "640ms" } as CSSProperties}>
               <Magnetic>
-                <Link href={contact.buyNowHref} className={styles.button}>
+                <Link href={contact.buyNowHref} className={`${styles.button} fx-fill`}>
                   <RollText>{contact.buyNowLabel}</RollText>
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
@@ -143,42 +162,20 @@ export function V0Homepage() {
           </div>
         </section>
 
+        <VelocityMarquee
+          rows={marqueeRows}
+          label="Websites, web apps, booking systems, client portals, online shops, dashboards, landing pages and ongoing care."
+        />
+
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.sectionTop}>
             <h2 id="work-title">Recent work</h2>
             <p>Three live sites. Click through, they&apos;re real.</p>
           </div>
-          <div className={styles.workGrid}>
-            {projects.map((project) => (
-              <a
-                key={project.title}
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.project}
-              >
-                <div className={`${styles.projectImage} ${project.tone}`} data-cursor-label="Visit site">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} website homepage`}
-                    width={1348}
-                    height={926}
-                    sizes="(max-width: 760px) 92vw, 50vw"
-                  />
-                </div>
-                <div className={styles.projectMeta}>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <span className={styles.domain}>
-                    <ScrambleText text={project.domain} /> <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+          <ProjectStack projects={projects} classes={stackClasses} />
         </section>
 
-        <section id="services" className={styles.services} aria-labelledby="services-title">
+        <ExpandSection id="services" className={styles.services} labelledBy="services-title">
           <div className={styles.servicesInner}>
             <h2 id="services-title">What I can build for you</h2>
             <dl className={styles.serviceList}>
@@ -193,7 +190,7 @@ export function V0Homepage() {
               ))}
             </dl>
           </div>
-        </section>
+        </ExpandSection>
 
         <section id="about" className={styles.about} aria-labelledby="about-title">
           <h2 id="about-title">You&apos;d be working with me.</h2>
@@ -225,7 +222,7 @@ export function V0Homepage() {
               >
                 <h3>{plan.label}</h3>
                 <p className={styles.priceValue}>
-                  <strong>{plan.priceAmount === null ? "Quoted" : plan.value}</strong>
+                  <strong>{plan.priceAmount === null ? "Quoted" : <Odometer value={plan.value} />}</strong>
                   {plan.priceAmount !== null ? (
                     <span>{plan.unitText === "month" ? "per month" : "once-off"}</span>
                   ) : null}
@@ -266,7 +263,7 @@ export function V0Homepage() {
             </span>
           </p>
           <Magnetic>
-            <Link className={styles.button} href={contact.projectStartHref}>
+            <Link className={`${styles.button} ${styles.buttonLarge} fx-fill`} href={contact.projectStartHref}>
               <RollText>Start the brief</RollText>
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>

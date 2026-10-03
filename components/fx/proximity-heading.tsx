@@ -13,15 +13,16 @@ type ProximityHeadingProps = {
 };
 
 /**
- * A heading whose letters swell in weight as the pointer passes near them,
- * using the variable weight axis of the site font. Letter positions are
- * measured at rest so the effect never chases its own layout shifts.
+ * A heading whose letters swell in weight, rise and blush toward the melon
+ * red as the pointer passes near them, using the variable weight axis of the
+ * site font. Letter positions are measured at rest so the effect never chases
+ * its own layout shifts.
  */
 export function ProximityHeading({
   text,
   id,
   className,
-  radius = 170,
+  radius = 260,
   minWeight = 600,
   maxWeight = 900,
 }: ProximityHeadingProps) {
@@ -44,7 +45,10 @@ export function ProximityHeading({
 
     function measure() {
       if (!heading) return;
-      letters.forEach((letter) => (letter.style.fontWeight = ""));
+      letters.forEach((letter) => {
+        letter.style.fontWeight = "";
+        letter.style.transform = "";
+      });
       weights.fill(minWeight);
       const base = heading.getBoundingClientRect();
       centres = letters.map((letter) => {
@@ -70,7 +74,10 @@ export function ProximityHeading({
         const next = weights[index] + (target - weights[index]) * 0.22;
         weights[index] = Math.abs(target - next) < 1 ? target : next;
         if (weights[index] !== target) moving = true;
+        const amount = (weights[index] - minWeight) / (maxWeight - minWeight);
         letter.style.fontWeight = String(Math.round(weights[index]));
+        letter.style.transform = amount > 0.01 ? `translateY(${(-amount * 0.09).toFixed(3)}em)` : "";
+        letter.style.setProperty("--heat", amount.toFixed(3));
       });
       if (moving) frame = requestAnimationFrame(render);
     }

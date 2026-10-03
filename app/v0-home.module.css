@@ -72,6 +72,12 @@
   transform: scale(0.97);
 }
 
+.buttonLarge {
+  min-height: 68px;
+  padding: 0 32px;
+  font-size: 1.125rem;
+}
+
 .button svg {
   transition: transform 400ms var(--fx-ease-out);
 }
@@ -152,6 +158,7 @@
 .heroArt {
   position: relative;
   height: clamp(380px, 46vw, 580px);
+  margin-bottom: 32px;
 }
 
 /* Hero entrance: headline words rise out of their line masks, then the
@@ -262,34 +269,6 @@
   transform: translateY(-6px) scale(1.02);
 }
 
-/* Scroll-driven: the frame opens from a clipped inset as it enters, and the
-   screenshot drifts a little slower than the page while it crosses. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .projectImage {
-      animation: frameOpen linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-
-    .projectImage img {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-  }
-}
-
-@keyframes frameOpen {
-  from { clip-path: inset(14% 8% 14% 8% round 18px); }
-  to { clip-path: inset(0 round 4px); }
-}
-
-@keyframes drift {
-  from { translate: 0 22px; }
-  to { translate: 0 -22px; }
-}
-
 .projectMeta {
   padding-top: 20px;
 }
@@ -320,6 +299,91 @@
   transform: translate(2px, -2px);
 }
 
+/* Work: a deck of pinned cards (components/fx/project-stack.tsx) */
+
+.stack {
+  position: relative;
+  padding-bottom: 8vh;
+}
+
+.stackSlot {
+  position: sticky;
+  height: min(78vh, 720px);
+  margin-bottom: 14vh;
+}
+
+.stackSlot:last-child {
+  margin-bottom: 0;
+}
+
+.stackCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 48px);
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(21, 21, 21, 0.08);
+  border-radius: 18px;
+  padding: clamp(22px, 3.2vw, 48px);
+  transform-origin: 50% 0%;
+  box-shadow: 0 -24px 60px -40px rgba(22, 38, 29, 0.45);
+}
+
+.stackMeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.page .stackTitle {
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.stackSummary {
+  margin-top: 16px !important;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.stackMeta .domain {
+  margin-top: 22px;
+}
+
+.stackShot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.stackShot > div {
+  width: 100%;
+}
+
+.stackShot img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px -30px rgba(22, 38, 29, 0.55);
+}
+
+.stackShade {
+  position: absolute;
+  inset: 0;
+  background: #0f1a14;
+  pointer-events: none;
+}
+
+.stackCard:hover .domain svg {
+  transform: translate(2px, -2px);
+}
+
 /* Services */
 
 .services {
@@ -341,11 +405,27 @@
 }
 
 .service {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(150px, 2fr) minmax(0, 5fr);
   gap: 12px 32px;
-  padding-block: 32px;
+  margin-inline: -20px;
+  padding: 32px 20px;
   border-bottom: 1px solid rgba(245, 243, 237, 0.24);
+  transition: color 300ms ease;
+}
+
+/* Hover: the row floods with paper from the bottom and the type inverts. */
+.service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4px;
+  background: #f5f3ed;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 550ms var(--fx-ease-out);
 }
 
 .service dt {
@@ -356,16 +436,28 @@
 }
 
 .service dd span {
-  transition: transform 450ms var(--fx-ease-out);
+  transition: transform 450ms var(--fx-ease-out), color 300ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .service:hover {
+    color: var(--forest);
+  }
+
+  .service:hover::before {
+    clip-path: inset(0 0 0 0);
+  }
+
   .service:hover dt {
-    transform: translateX(10px);
-    color: #f0c4b3;
+    transform: translateX(14px);
+  }
+
+  .service:hover dd p {
+    color: var(--forest);
   }
 
   .service:hover dd span {
+    color: var(--melon);
     transform: translateX(6px);
   }
 }
@@ -373,6 +465,7 @@
 .service dd p {
   color: #d3dbd4;
   font-size: 1.0625rem;
+  transition: color 300ms ease;
 }
 
 .service dd span {
@@ -399,6 +492,13 @@
   line-height: 1.55;
 }
 
+.page .litText {
+  font-size: clamp(1.625rem, 2.7vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
 /* Words light up in reading order as the paragraph scrolls past. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -415,8 +515,8 @@
 }
 
 @keyframes litWord {
-  from { opacity: 0.16; }
-  to { opacity: 1; }
+  from { opacity: 0.12; filter: blur(2px); }
+  to { opacity: 1; filter: none; }
 }
 
 .aboutCopy p + p {
@@ -587,10 +687,10 @@
 }
 
 .final h2 {
-  max-width: 14ch;
-  font-size: clamp(2.75rem, 6.4vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  max-width: 11ch;
+  font-size: clamp(3.25rem, 10.5vw, 10.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
 }
 
 .final p {
@@ -637,6 +737,20 @@
     gap: 32px;
   }
 
+  .stackSlot {
+    height: auto;
+    margin-bottom: 10vh;
+  }
+
+  .stackCard {
+    grid-template-columns: 1fr;
+  }
+
+  .stackMeta {
+    order: 2;
+    justify-content: flex-start;
+  }
+
   .priceGrid {
     grid-template-columns: 1fr;
   }
@@ -672,6 +786,10 @@
 
   .project:nth-child(3) {
     display: block;
+  }
+
+  .stackSlot {
+    margin-bottom: 8vh;
   }
 
   .servicesInner,

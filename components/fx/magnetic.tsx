@@ -14,9 +14,10 @@ type MagneticProps = {
 
 /**
  * Pulls its child toward the pointer when it comes close, then springs back.
- * Only runs on fine pointers with motion allowed; otherwise it is a plain span.
+ * Also records where the pointer entered (--fx/--fy) so a `.fx-fill` child can
+ * flood from that spot. Only runs on fine pointers with motion allowed.
  */
-export function Magnetic({ children, strength = 0.32, reach = 36, className }: MagneticProps) {
+export function Magnetic({ children, strength = 0.45, reach = 60, className }: MagneticProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
@@ -63,9 +64,20 @@ export function Magnetic({ children, strength = 0.32, reach = 36, className }: M
       y.set(0);
     }
 
+    function onEnter(event: PointerEvent) {
+      if (!element) return;
+      const rect = element.getBoundingClientRect();
+      element.style.setProperty("--fx", `${event.clientX - rect.left}px`);
+      element.style.setProperty("--fy", `${event.clientY - rect.top}px`);
+    }
+
     window.addEventListener("pointermove", onMove, { passive: true });
+    element.addEventListener("pointerenter", onEnter);
+    element.addEventListener("pointerleave", onEnter);
     document.documentElement.addEventListener("pointerleave", reset);
     return () => {
+      element.removeEventListener("pointerenter", onEnter);
+      element.removeEventListener("pointerleave", onEnter);
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", reset);

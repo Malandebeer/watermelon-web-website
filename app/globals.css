@@ -157,9 +157,15 @@ svg {
 
 /* Shared art direction: ivory, dark ink, restrained forest accents. */
 :root{--paper:#f5f3ed;--paper-soft:#ece9e0;--card:#faf9f5;--ink:#20241f;--ink-soft:#62675e;--line:#d4d6cc;--melon:#a34838;--lime:#dce5d3}
-.ascii-motion-control{position:absolute;right:0;bottom:18px;border:0;background:transparent;color:var(--ink-soft);font:13px var(--font-code);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
-@media(max-width:700px){.ascii-motion-control{right:12px;bottom:0;font-size:12px}}
+.ascii-motion-control{position:absolute;right:0;bottom:-30px;border:0;background:transparent;color:var(--ink-soft);font:13px var(--font-code);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
+@media(max-width:700px){.ascii-motion-control{right:0;bottom:-40px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ascii-motion-control{display:none}}
+.ascii-melon-canvas{touch-action:pan-y;cursor:grab}
+.ascii-melon-canvas:active{cursor:grabbing}
+.ascii-hint{position:absolute;left:0;bottom:-30px;margin:0;padding:12px 0;color:var(--ink-soft);font:13px var(--font-code);letter-spacing:.02em;pointer-events:none}
+@media(max-width:700px){.ascii-hint{left:0;bottom:-40px;font-size:12px}}
+@media(hover:none){.ascii-hint{font-size:0}.ascii-hint::after{content:"Swipe to spin · tap to slice";font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ascii-hint{display:none}}
 
 /* ------------------------------------------------------------------
    Interaction layer (components/fx). Motion only uses transform,
@@ -255,10 +261,10 @@ svg {
   /* The ring: a radial light masked down to the 1px border. */
   .fx-spotlight::before {
     inset: -1px;
-    padding: 1px;
+    padding: 1.5px;
     background: radial-gradient(
-      280px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      var(--spot-ring, rgba(163, 72, 56, 0.85)),
+      320px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+      var(--spot-ring, rgba(163, 72, 56, 1)),
       transparent 70%
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -272,7 +278,7 @@ svg {
     z-index: -1;
     background: radial-gradient(
       420px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      var(--spot-wash, rgba(163, 72, 56, 0.07)),
+      var(--spot-wash, rgba(163, 72, 56, 0.11)),
       transparent 65%
     );
   }
@@ -280,6 +286,22 @@ svg {
   .fx-spotlight-group:hover .fx-spotlight::before,
   .fx-spotlight-group:hover .fx-spotlight::after {
     opacity: 1;
+  }
+
+  .fx-spotlight-group {
+    position: relative;
+    perspective: 1200px;
+  }
+
+  .fx-spotlight {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 700ms var(--fx-ease-out), box-shadow 400ms ease;
+  }
+
+  .fx-spotlight[data-tilting] {
+    transition: transform 140ms linear, box-shadow 400ms ease;
+    box-shadow: 0 40px 60px -40px rgba(22, 38, 29, 0.55);
   }
 }
 
@@ -422,47 +444,186 @@ svg {
   }
 }
 
-/* Footer wordmark (components/fx/footer-wordmark.tsx). Size it from a container query on its parent. */
+/* Footer wordmark (components/fx/footer-wordmark.tsx). Sized from a container query on its parent. */
+.fx-wordmark-wrap {
+  position: relative;
+}
+
 .fx-wordmark {
+  position: relative;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
+  /* Sized so "Watermelon" spans the container; space-between absorbs the last few px. */
+  height: 1.7em;
+  overflow: clip;
   color: var(--forest-ink, #1d3529);
   font-family: var(--font-display);
-  /* Sized so "Watermelon" spans the container; space-between absorbs the last few px. */
   font-size: 18.1cqi;
   font-weight: 700;
-  line-height: 0.82;
+  line-height: 1;
   letter-spacing: -0.06em;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .fx-wordmark-letter {
   display: inline-block;
-  clip-path: inset(-60% -20% -2% -20%);
+  will-change: transform;
 }
 
-.fx-wordmark-letter > span {
+.fx-wordmark[data-physics] .fx-wordmark-letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.fx-wordmark[data-grabbing] .fx-wordmark-letter {
+  cursor: grabbing;
+}
+
+.fx-wordmark-reset {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 13px var(--font-code);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  animation: fx-fade-in 600ms ease 1.6s both;
+}
+
+@keyframes fx-fade-in {
+  from { opacity: 0; }
+}
+
+/* Velocity marquee (components/fx/velocity-marquee.tsx) */
+.fx-marquee {
+  overflow: hidden;
+  padding-block: clamp(28px, 5vw, 64px);
+  border-block: 1px solid var(--ink);
+}
+
+.fx-marquee-row {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.fx-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  will-change: transform;
+}
+
+.fx-marquee-strip {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.fx-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-right: 0.35em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.fx-marquee-outline .fx-marquee-item {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.fx-marquee-mark {
   display: inline-block;
-  transition: translate 450ms var(--fx-ease-out), color 250ms ease;
+  color: var(--melon);
+  -webkit-text-stroke: 0;
+  font-size: 0.5em;
+  animation: fx-spin 9s linear infinite;
 }
 
-.fx-wordmark[data-armed]:not([data-shown]) .fx-wordmark-letter > span {
-  transform: translateY(105%);
+@keyframes fx-spin {
+  to { transform: rotate(360deg); }
 }
 
-.fx-wordmark[data-shown] .fx-wordmark-letter > span {
-  animation: fx-letter-rise 1.1s var(--fx-ease-out) both;
-  animation-delay: calc(var(--i) * 45ms);
+/* Odometer digits (components/fx/odometer.tsx) */
+.fx-odo {
+  font-variant-numeric: tabular-nums;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .fx-wordmark-letter:hover > span {
-    translate: 0 -12%;
-    color: var(--melon);
+.fx-odo-row {
+  display: inline-flex;
+}
+
+.fx-odo-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  /* Soft top and bottom edges, so passing digits blur out like a reel window. */
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+
+.fx-odo-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc((var(--d) + 20) * -1em));
+}
+
+.fx-odo[data-armed]:not([data-shown]) .fx-odo-reel {
+  transform: none;
+}
+
+.fx-odo[data-shown] .fx-odo-reel {
+  transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--o) * 110ms);
+}
+
+/* Buttons fill with melon from wherever the pointer came in (set by Magnetic). */
+.fx-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.fx-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--melon);
+  clip-path: circle(0% at var(--fx, 50%) var(--fy, 50%));
+  transition: clip-path 600ms var(--fx-ease-out);
+}
+
+.fx-fill:is(:hover, :focus-visible)::before {
+  clip-path: circle(150% at var(--fx, 50%) var(--fy, 50%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee-mark {
+    animation: none;
+  }
+
+  .fx-odo-reel {
+    transition: none !important;
   }
 }
 
-@keyframes fx-letter-rise {
-  from { transform: translateY(105%); }
-  to { transform: translateY(0); }
+[data-letter] {
+  display: inline-block;
+  color: color-mix(in oklab, currentColor, var(--melon) calc(var(--heat, 0) * 100%));
 }
