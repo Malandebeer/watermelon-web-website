@@ -396,35 +396,6 @@ svg {
   50% { opacity: 0.25; }
 }
 
-/* Reading progress hairline, driven by the scroll position itself. */
-.fx-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 120;
-  height: 2px;
-  background: var(--melon);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  pointer-events: none;
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .fx-progress {
-      display: block;
-      animation: fx-progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-@keyframes fx-progress {
-  to { transform: scaleX(1); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fx-roll-line > span {
     transition: none;

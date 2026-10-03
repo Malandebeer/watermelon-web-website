@@ -133,7 +133,6 @@ export function V0Homepage() {
 
   return (
     <div className={styles.page}>
-      <div className="fx-progress" aria-hidden="true" />
       <CursorLabel />
       <main id="main">
         <section className={styles.hero} aria-labelledby="hero-title">
