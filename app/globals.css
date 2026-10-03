@@ -547,15 +547,19 @@ svg {
 }
 
 .fx-marquee-mark {
-  display: inline-block;
-  color: var(--melon);
-  -webkit-text-stroke: 0;
-  font-size: 0.5em;
-  animation: fx-spin 9s linear infinite;
+  display: block;
+  flex-shrink: 0;
+  width: 0.78em;
+  height: auto;
+  margin-inline: 0.06em;
+  transform-origin: 50% 20%;
+  animation: fx-rock 2.6s ease-in-out infinite alternate;
 }
 
-@keyframes fx-spin {
-  to { transform: rotate(360deg); }
+/* The slice rocks like a wedge balanced on its rind. */
+@keyframes fx-rock {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
 }
 
 /* Odometer digits (components/fx/odometer.tsx) */

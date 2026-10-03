@@ -135,8 +135,7 @@
 }
 
 .mobileRoot,
-.menuButton,
-.scrim {
+.menuButton {
   display: none;
 }
 
@@ -185,21 +184,6 @@
     margin-left: auto;
     flex-shrink: 0;
     z-index: 2;
-  }
-
-  .scrim {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    border: 0;
-    margin: 0;
-    padding: 0;
-    background: rgba(21, 21, 21, 0.22);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    pointer-events: auto;
-    cursor: pointer;
   }
 
   .menuButton {
@@ -368,8 +352,6 @@
 .inner{width:min(1280px,100%);min-height:88px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;gap:28px}
 .headerScrolled{border-bottom-color:var(--line)}
 .headerScrolled .inner{background:transparent;border:0;box-shadow:none}
-/* Sits below the header's own background so the bar stays crisp while the page dims. */
-.scrim{z-index:-2}
 .brand{font-family:var(--font-display);font-size:21px;font-weight:600;gap:12px}
 .brandText{letter-spacing:-.035em}
 .desktopNav{margin-inline:auto;gap:5px}
@@ -378,3 +360,326 @@
 .ctaIcon{background:none;color:inherit;width:16px;height:16px}
 @media(max-width:1000px){.header{padding-inline:32px}.inner{gap:12px}.brand{font-size:21px}.desktopNav a{padding-inline:8px}}
 @media(max-width:900px){.header{padding:0 20px}.inner{min-height:74px;padding:0}.brandText{font-size:20px;max-width:none}.brand{gap:10px}.menuButton{border:0;border-radius:5px}.mobileNav{border-radius:7px;background:var(--paper)}.mobileNav a{border-radius:4px;font-size:1.0625rem;font-weight:450}.mobileNav .mobileCta{font-size:1rem;font-weight:500}.mobileNav .mobileCta{border-radius:4px}}
+
+
+/* Mobile menu: a full-screen forest panel that opens as a circle growing out of the
+   hamburger button. Links rise out of their own line masks, one after another. */
+@media (max-width: 900px) {
+  .mobileRoot {
+    position: static;
+    z-index: auto;
+  }
+
+  .brand,
+  .menuButton {
+    position: relative;
+  }
+
+  .brand {
+    z-index: 2;
+    transition: color 300ms ease 100ms;
+  }
+
+  .menuButton {
+    z-index: 3;
+    transition: background 200ms ease, color 300ms ease 100ms, border-color 200ms ease;
+  }
+
+  .mark img {
+    transition: filter 300ms ease 100ms;
+  }
+
+  .headerMenuOpen {
+    border-bottom-color: transparent;
+  }
+
+  .headerMenuOpen .brand {
+    color: #f5f3ed;
+  }
+
+  .headerMenuOpen .mark img {
+    filter: invert(1) brightness(1.15);
+  }
+
+  .headerMenuOpen .menuButton {
+    border: 1px solid rgba(245, 243, 237, 0.32);
+    border-radius: 50%;
+    background: transparent;
+    color: #f5f3ed;
+  }
+
+  .mobileNav {
+    --menu-origin: calc(100% - 41px) 37px;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    width: auto;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0;
+    padding: 104px 20px max(28px, env(safe-area-inset-bottom));
+    background: #1d3529;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #f5f3ed;
+    clip-path: circle(0px at var(--menu-origin));
+    visibility: hidden;
+    transition: clip-path 650ms cubic-bezier(0.77, 0, 0.175, 1), visibility 0s linear 650ms;
+  }
+
+  .mobileNav[data-open] {
+    clip-path: circle(160vmax at var(--menu-origin));
+    visibility: visible;
+    transition: clip-path 900ms cubic-bezier(0.77, 0, 0.175, 1), visibility 0s;
+  }
+
+  .mobileLinks {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(245, 243, 237, 0.18);
+  }
+
+  .mobileNav a.mobileLink {
+    position: relative;
+    display: flex;
+    min-height: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border: 0;
+    border-radius: 0;
+    padding: 14px 0 12px;
+    background: transparent;
+    color: #f5f3ed;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 12.5vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    transition: color 200ms ease;
+  }
+
+  /* The divider draws itself in from the left. */
+  .mobileNav a.mobileLink::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(245, 243, 237, 0.18);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 500ms var(--fx-ease-out);
+  }
+
+  .mobileNav[data-open] a.mobileLink::before {
+    transform: scaleX(1);
+    transition: transform 900ms var(--fx-ease-out);
+    transition-delay: calc(240ms + var(--i) * 70ms);
+  }
+
+  .mobileWord {
+    display: block;
+    min-width: 0;
+    transition: transform 450ms var(--fx-ease-out);
+  }
+
+  .mobileMask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .mobileLabel {
+    display: block;
+    transform: translateY(112%);
+    transition: transform 350ms var(--fx-ease-out);
+  }
+
+  .mobileNav[data-open] .mobileLabel {
+    transform: none;
+    transition: transform 900ms var(--fx-ease-out);
+    transition-delay: calc(260ms + var(--i) * 70ms);
+  }
+
+  .mobileNav a.mobileLink svg.mobileArrow {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    color: #f0c4b3;
+    opacity: 0;
+    transform: translate(-8px, 8px);
+    transition: opacity 400ms ease, transform 500ms var(--fx-ease-out);
+  }
+
+  .mobileNav[data-open] a.mobileLink svg.mobileArrow {
+    opacity: 0.7;
+    transform: none;
+    transition-delay: calc(440ms + var(--i) * 70ms);
+  }
+
+  .mobileNav a.mobileLink:is(:active, :focus-visible) {
+    color: #f0c4b3;
+    outline-offset: -2px;
+  }
+
+  .mobileArt {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    place-items: center end;
+    padding-right: 6px;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .mobileArt img {
+    width: clamp(110px, 38vw, 170px);
+    height: auto;
+    transform-origin: 50% 20%;
+    animation: menuRock 2.8s ease-in-out infinite alternate;
+  }
+
+  .mobileNav[data-open] .mobileArt {
+    opacity: 1;
+    transition: opacity 800ms ease;
+    transition-delay: calc(420ms + var(--i) * 70ms);
+  }
+
+  @keyframes menuRock {
+    from { transform: rotate(-12deg); }
+    to { transform: rotate(12deg); }
+  }
+
+  .mobileFoot {
+    display: grid;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 250ms ease, transform 250ms ease;
+  }
+
+  .mobileNav[data-open] .mobileFoot {
+    opacity: 1;
+    transform: none;
+    transition: opacity 700ms ease, transform 900ms var(--fx-ease-out);
+    transition-delay: calc(300ms + var(--i) * 70ms);
+  }
+
+  .mobileNav a.mobileCta {
+    min-height: 62px;
+    margin: 0;
+    border-radius: 6px;
+    padding: 0 22px;
+    background: #f5f3ed;
+    color: #1d3529;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: transform 160ms var(--fx-ease-out), background-color 200ms ease;
+  }
+
+  .mobileNav a.mobileCta:active {
+    transform: scale(0.98);
+    background: #f0c4b3;
+  }
+
+  .mobileCta svg {
+    width: 20px;
+    transition: transform 400ms var(--fx-ease-out);
+  }
+
+  .mobileMeta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    color: rgba(245, 243, 237, 0.62);
+    font: 13px/1.5 var(--font-code);
+  }
+
+  .mobileNav a.mobileMail {
+    display: inline;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    color: #f5f3ed;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 900px) and (hover: hover) and (pointer: fine) {
+  .mobileNav a.mobileLink:hover {
+    color: #f0c4b3;
+  }
+
+  .mobileNav a.mobileLink:hover .mobileWord {
+    transform: translateX(14px);
+  }
+
+  .mobileNav[data-open] a.mobileLink:hover svg.mobileArrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+    transition-delay: 0ms;
+  }
+}
+
+/* Reduced motion: a plain fade instead of the circle and the rising lines. */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .mobileNav,
+  .mobileNav[data-open] {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms ease, visibility 0s linear 150ms;
+  }
+
+  .mobileNav[data-open] {
+    opacity: 1;
+    transition: opacity 150ms ease, visibility 0s;
+  }
+
+  .mobileLabel,
+  .mobileNav[data-open] .mobileLabel,
+  .mobileFoot,
+  .mobileNav[data-open] .mobileFoot,
+  .mobileArt,
+  .mobileNav[data-open] .mobileArt,
+  .mobileNav a.mobileLink svg.mobileArrow,
+  .mobileNav[data-open] a.mobileLink svg.mobileArrow {
+    transform: none;
+    transition: none;
+  }
+
+  .mobileNav a.mobileLink::before {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .mobileFoot {
+    opacity: 1;
+  }
+
+  .mobileArt {
+    opacity: 1;
+  }
+
+  .mobileArt img {
+    animation: none;
+  }
+
+  .mobileNav a.mobileLink svg.mobileArrow {
+    opacity: 0.7;
+  }
+}

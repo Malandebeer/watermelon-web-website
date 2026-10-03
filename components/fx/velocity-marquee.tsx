@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import {
   motion,
   useAnimationFrame,
@@ -49,9 +50,15 @@ function MarqueeRow({ items, direction, outline }: Row) {
       {items.map((item) => (
         <span key={item} className="fx-marquee-item">
           {item}
-          <span className="fx-marquee-mark" aria-hidden="true">
-            ✳
-          </span>
+          <Image
+            className="fx-marquee-mark"
+            src="/icons/melon-slice.svg"
+            width={64}
+            height={38}
+            alt=""
+            aria-hidden="true"
+            unoptimized
+          />
         </span>
       ))}
     </span>

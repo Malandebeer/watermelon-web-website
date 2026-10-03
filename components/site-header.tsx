@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { RollText } from "@/components/fx/roll-text";
 import { Logo } from "@/components/logo";
@@ -12,7 +11,6 @@ import styles from "./site-header.module.css";
 
 /** Frosted blur pill nav — always visible. */
 export function SiteHeader() {
-  const reduce = useReducedMotion();
   const navigation = siteContent.navigation.map((item) => ({
     label: item.label,
     href: item.href,
@@ -56,22 +54,6 @@ export function SiteHeader() {
 
   return (
     <header className={[styles.header, scrolled ? styles.headerScrolled : "", menuOpen ? styles.headerMenuOpen : ""].filter(Boolean).join(" ")}>
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.button
-            key="nav-scrim"
-            type="button"
-            className={styles.scrim}
-            aria-label="Close navigation"
-            onClick={() => setMenuOpen(false)}
-            initial={reduce ? { opacity: 0 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={reduce ? { duration: 0.12 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          />
-        ) : null}
-      </AnimatePresence>
-
       <div className={styles.inner}>
         <Link className={styles.brand} href="/" aria-label="Watermelon Web home">
           <span className={styles.mark}>

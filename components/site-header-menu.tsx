@@ -1,22 +1,16 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, type CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
 type NavigationItem = { label: string; href: string };
 
 const iconSpring = { type: "spring" as const, stiffness: 560, damping: 38, mass: 0.65 };
-const panelSpring = { type: "spring" as const, stiffness: 280, damping: 30, mass: 0.82 };
-const itemSpring = (index: number) => ({
-  type: "spring" as const,
-  stiffness: 360,
-  damping: 28,
-  mass: 0.7,
-  delay: 0.05 + index * 0.05,
-});
 
 const LINE = 5.5;
 
@@ -39,12 +33,13 @@ export function SiteHeaderMenu({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isMailto = ctaHref.startsWith("mailto:");
   const instant = reduce ? { duration: 0 } : undefined;
+  const { contact } = siteContent;
 
   useEffect(() => {
     if (!open) return;
 
     const firstLink = rootRef.current?.querySelector<HTMLAnchorElement>("a");
-    firstLink?.focus();
+    firstLink?.focus({ preventScroll: true });
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -56,6 +51,13 @@ export function SiteHeaderMenu({
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open, onOpenChange]);
+
+  const cta = (
+    <>
+      <span>{ctaLabel}</span>
+      <ArrowUpRight aria-hidden="true" />
+    </>
+  );
 
   return (
     <div className={styles.mobileRoot} ref={rootRef}>
@@ -92,48 +94,55 @@ export function SiteHeaderMenu({
         </span>
       </motion.button>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.nav
-            id={menuId}
-            className={styles.mobileNav}
-            aria-label="Mobile navigation"
-            initial={reduce ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
-            transition={reduce ? { duration: 0.14 } : panelSpring}
-            style={{ transformOrigin: "100% 0%" }}
-          >
-            {navigation.map((item, index) => (
-              <motion.div
-                key={item.href}
-                initial={reduce ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={reduce ? { duration: 0 } : itemSpring(index)}
-              >
-                <Link href={item.href} onClick={() => onOpenChange(false)}>
-                  {item.label}
-                </Link>
-              </motion.div>
-            ))}
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reduce ? { duration: 0 } : itemSpring(navigation.length)}
+      {/* Always mounted so the reveal and the close can both run in CSS. */}
+      <nav
+        id={menuId}
+        className={styles.mobileNav}
+        aria-label="Mobile navigation"
+        data-open={open || undefined}
+        inert={!open}
+      >
+        <div className={styles.mobileLinks}>
+          {navigation.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.mobileLink}
+              style={{ "--i": index } as CSSProperties}
+              onClick={() => onOpenChange(false)}
             >
-              {isMailto ? (
-                <a className={styles.mobileCta} href={ctaHref} onClick={() => onOpenChange(false)}>
-                  {ctaLabel} <ArrowUpRight aria-hidden="true" />
-                </a>
-              ) : (
-                <Link className={styles.mobileCta} href={ctaHref} onClick={() => onOpenChange(false)}>
-                  {ctaLabel} <ArrowUpRight aria-hidden="true" />
-                </Link>
-              )}
-            </motion.div>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
+              <span className={styles.mobileWord}>
+                <span className={styles.mobileMask}>
+                  <span className={styles.mobileLabel}>{item.label}</span>
+                </span>
+              </span>
+              <ArrowUpRight className={styles.mobileArrow} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+
+        <div className={styles.mobileArt} style={{ "--i": navigation.length } as CSSProperties} aria-hidden="true">
+          <Image src="/icons/melon-slice.svg" width={64} height={38} alt="" unoptimized />
+        </div>
+
+        <div className={styles.mobileFoot} style={{ "--i": navigation.length } as CSSProperties}>
+          {isMailto ? (
+            <a className={styles.mobileCta} href={ctaHref} onClick={() => onOpenChange(false)}>
+              {cta}
+            </a>
+          ) : (
+            <Link className={styles.mobileCta} href={ctaHref} onClick={() => onOpenChange(false)}>
+              {cta}
+            </Link>
+          )}
+          <div className={styles.mobileMeta}>
+            <a className={styles.mobileMail} href={contact.emailHref} onClick={() => onOpenChange(false)}>
+              {contact.email}
+            </a>
+            <span>Based in South Africa</span>
+          </div>
+        </div>
+      </nav>
     </div>
   );
 }

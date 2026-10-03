@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 38" width="64" height="38" fill="none">
+  <title>Watermelon slice</title>
+  <path d="M2 5h60a30 30 0 0 1-60 0Z" fill="#1d3529" stroke="#1d3529" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M6 5h52a26 26 0 0 1-52 0Z" fill="#b7d3a4"/>
+  <path d="M8.5 5h47a23.5 23.5 0 0 1-47 0Z" fill="#e5483f"/>
+  <path d="M14 5h36a18 18 0 0 1-8 15" stroke="#f08a80" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <g fill="#14201a">
+    <ellipse cx="18" cy="11" rx="1.7" ry="2.6" transform="rotate(-50 18 11)"/>
+    <ellipse cx="25.5" cy="17.5" rx="1.7" ry="2.6" transform="rotate(-20 25.5 17.5)"/>
+    <ellipse cx="32" cy="21" rx="1.7" ry="2.6"/>
+    <ellipse cx="38.5" cy="17.5" rx="1.7" ry="2.6" transform="rotate(20 38.5 17.5)"/>
+    <ellipse cx="46" cy="11" rx="1.7" ry="2.6" transform="rotate(50 46 11)"/>
+  </g>
+</svg>

@@ -361,7 +361,7 @@ export function AsciiMelon() {
           vx: nx * side * (2 + Math.random() * 4) + (Math.random() - 0.5) * 2,
           vy: ny * side * (2 + Math.random() * 4) - 4 - Math.random() * 3,
           life: 70 + Math.random() * 40,
-          char: Math.random() > 0.3 ? "o" : "•",
+          char: "o",
         });
       }
       resume();
