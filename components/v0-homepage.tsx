@@ -107,7 +107,7 @@ function RisingWords({ text }: { text: string }) {
  */
 function ScrollLitWords({ text }: { text: string }) {
   const words = text.split(" ");
-  const from = 12;
+  const from = 22;
   const span = 36;
   const step = span / words.length;
   return words.map((word, index) => (

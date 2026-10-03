@@ -1,48 +1,60 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import {
-  motion,
   useAnimationFrame,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
   useVelocity,
 } from "motion/react";
 
 type Row = { items: readonly string[]; direction: 1 | -1; outline?: boolean };
 
-const wrap = (min: number, max: number, value: number) => {
-  const range = max - min;
-  return ((((value - min) % range) + range) % range) + min;
-};
 
 /**
  * Oversized type that drifts on its own, then speeds up, reverses and leans
  * with the reader's scroll. Each row is the same strip repeated four times
- * and wrapped, so it never runs out.
+ * and wrapped, so it never runs out. The track is moved with a pixel
+ * translate3d written straight to the element (no skew, no React renders),
+ * which keeps Safari on the compositor and the text from re-rasterising.
  */
 function MarqueeRow({ items, direction, outline }: Row) {
   const reduce = useReducedMotion();
-  const baseX = useMotionValue(0);
+  const track = useRef<HTMLDivElement>(null);
+  const offset = useRef(0);
+  const period = useRef(0);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const smooth = useSpring(velocity, { damping: 50, stiffness: 400 });
-  const boost = useTransform(smooth, [-2400, 0, 2400], [-6, 0, 6], { clamp: false });
-  const skew = useTransform(smooth, [-2400, 0, 2400], [10, 0, -10]);
-  const x = useTransform(baseX, (v) => `${wrap(-25, -50, v)}%`);
   const heading = useRef<1 | -1>(direction);
 
+  useLayoutEffect(() => {
+    const el = track.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    const measure = () => {
+      period.current = first.getBoundingClientRect().width;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(first);
+    return () => ro.disconnect();
+  }, []);
+
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
-    const b = boost.get();
-    if (b < -0.05) heading.current = (-direction as 1 | -1);
-    else if (b > 0.05) heading.current = direction;
-    const step = heading.current * 1.4 * (delta / 1000) * (1 + Math.abs(b));
-    baseX.set(baseX.get() + step);
+    const el = track.current;
+    const width = period.current;
+    if (reduce || !el || !width) return;
+    const boost = Math.max(-6, Math.min(6, (smooth.get() / 2400) * 6));
+    if (boost < -0.05) heading.current = (-direction as 1 | -1);
+    else if (boost > 0.05) heading.current = direction;
+    // Cap the step so a dropped frame never makes the strip jump.
+    const dt = Math.min(delta, 50) / 1000;
+    const speed = width * 0.056 * (1 + Math.abs(boost));
+    offset.current = (((offset.current + heading.current * speed * dt) % width) + width) % width;
+    el.style.transform = `translate3d(${-(width + offset.current)}px, 0, 0)`;
   });
 
   const strip = (
@@ -66,12 +78,12 @@ function MarqueeRow({ items, direction, outline }: Row) {
 
   return (
     <div className={`fx-marquee-row${outline ? " fx-marquee-outline" : ""}`}>
-      <motion.div className="fx-marquee-track" style={{ x, skewX: reduce ? 0 : skew }}>
+      <div className="fx-marquee-track" ref={track}>
         {strip}
         {strip}
         {strip}
         {strip}
-      </motion.div>
+      </div>
     </div>
   );
 }
