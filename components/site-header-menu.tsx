@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import { SliceGradient } from "@/components/fx/slice-gradient";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
@@ -11,6 +13,7 @@ type NavigationItem = { readonly label: string; readonly href: string };
 
 const iconSpring = { type: "spring" as const, stiffness: 560, damping: 38, mass: 0.65 };
 const LINE = 4;
+const subscribeNever = () => () => {};
 
 export function SiteHeaderMenu({
   navigation,
@@ -27,14 +30,28 @@ export function SiteHeaderMenu({
 }) {
   const reduce = useReducedMotion();
   const menuId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
+  // Keep the shader alive through the close animation, then release the GL context.
+  const [tail, setTail] = useState(false);
+  const live = open || tail;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const instant = reduce ? { duration: 0 } : undefined;
   const { contact } = siteContent;
 
   useEffect(() => {
     if (!open) return;
-    rootRef.current?.querySelector<HTMLAnchorElement>("nav a")?.focus({ preventScroll: true });
+    let timer = 0;
+    return () => {
+      setTail(true);
+      timer = window.setTimeout(() => setTail(false), 900);
+      void timer;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    sheetRef.current?.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -48,7 +65,7 @@ export function SiteHeaderMenu({
   }, [open, onOpenChange]);
 
   return (
-    <div className={styles.mobileRoot} ref={rootRef}>
+    <div className={styles.mobileRoot}>
       <motion.button
         ref={buttonRef}
         className={styles.menuButton}
@@ -75,40 +92,55 @@ export function SiteHeaderMenu({
         </span>
       </motion.button>
 
-      {/* Always mounted so the open and close can both run in CSS. */}
-      <nav
-        id={menuId}
-        className={styles.sheet}
-        aria-label="Mobile navigation"
-        data-open={open || undefined}
-        inert={!open}
-      >
-        <div className={styles.sheetLinks}>
-          {navigation.map((item, index) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={styles.sheetLink}
-              style={{ "--i": index } as CSSProperties}
-              onClick={() => onOpenChange(false)}
+      {/* Portalled so the header's backdrop-filter can't trap it; always mounted so open and close both animate. */}
+      {mounted
+        ? createPortal(
+            <nav
+              ref={sheetRef}
+              id={menuId}
+              className={styles.sheet}
+              aria-label="Mobile navigation"
+              data-open={open || undefined}
+              inert={!open}
             >
-              <span className={styles.sheetMask}>
-                <span className={styles.sheetLabel}>{item.label}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
+              <div className={styles.sheetBg} aria-hidden="true">
+                {live ? <SliceGradient className={styles.sheetCanvas} seed={2} /> : null}
+              </div>
 
-        <div className={styles.sheetFoot} style={{ "--i": navigation.length } as CSSProperties}>
-          <Link className={styles.sheetCta} href={ctaHref} onClick={() => onOpenChange(false)}>
-            {ctaLabel}
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-          <a className={styles.sheetMail} href={contact.emailHref} onClick={() => onOpenChange(false)}>
-            {contact.email}
-          </a>
-        </div>
-      </nav>
+              <div className={styles.sheetLinks}>
+                {navigation.map((item, index) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={styles.sheetLink}
+                    style={{ "--i": index } as CSSProperties}
+                    onClick={() => onOpenChange(false)}
+                  >
+                    <span className={styles.sheetMask}>
+                      <span className={styles.sheetLabel}>
+                        {item.label}
+                        <ArrowUpRight aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className={styles.sheetFoot} style={{ "--i": navigation.length } as CSSProperties}>
+                <Link className={styles.sheetCta} href={ctaHref} onClick={() => onOpenChange(false)}>
+                  {ctaLabel}
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+                <a className={styles.sheetMail} href={contact.emailHref} onClick={() => onOpenChange(false)}>
+                  {contact.email}
+                </a>
+              </div>
+
+              <span className={styles.sheetRind} aria-hidden="true" />
+            </nav>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

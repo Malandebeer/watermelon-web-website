@@ -125,9 +125,9 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
 }
 
-/* Both edges slanted: a cut slab of melon for closing sections. */
+/* Closing sections: flat edges, with the rind stripes running straight along the bottom. */
 .sliceSlab .sliceLayer {
-  clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+  clip-path: none;
 }
 
 .sliceRind {

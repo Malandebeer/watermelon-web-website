@@ -222,6 +222,12 @@
   }
 }
 
+@media (max-width: 600px) {
+  .grid {
+    gap: 20px;
+  }
+}
+
 @media (max-width: 480px) {
   .featured .features,
   .plan:not(.featured) .features {

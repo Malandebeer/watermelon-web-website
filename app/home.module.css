@@ -829,3 +829,53 @@
     animation: none;
   }
 }
+
+
+/* ================= Phones: breathing room ================= */
+@media (max-width: 600px) {
+  .heroLede {
+    margin-top: 28px;
+    line-height: 1.5;
+  }
+
+  .heroActions {
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .stack {
+    gap: 72px;
+  }
+
+  .bento {
+    gap: 20px;
+  }
+
+  .tile {
+    padding: 30px 26px;
+  }
+
+  .tileCopy {
+    gap: 14px;
+  }
+
+  .careList {
+    gap: 10px;
+  }
+
+  .steps {
+    gap: 48px;
+  }
+
+  .priceNote {
+    margin-top: 36px;
+  }
+
+  .faq {
+    gap: 40px;
+  }
+
+  .finalInner {
+    gap: 32px;
+  }
+}

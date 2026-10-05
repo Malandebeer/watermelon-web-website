@@ -78,6 +78,14 @@
   --radius: 1.25rem;
 }
 
+/* Phones: more air at the edges and between sections. */
+@media (max-width: 600px) {
+  :root {
+    --gutter: 22px;
+    --section: 136px;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --canvas: #060608;
@@ -375,17 +383,30 @@ canvas {
 .fx-wordmark-reset {
   position: absolute;
   z-index: 1;
-  top: 0;
-  right: 0;
-  border: 0;
-  padding: 12px 0;
-  background: transparent;
-  color: var(--ink-2);
-  font: 500 13px var(--font-ui);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  top: 12px;
+  left: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 500 13px/1 var(--font-ui);
   cursor: pointer;
   animation: fx-fade-in 600ms ease 1.6s both;
+  transition: border-color 160ms ease, transform 120ms ease;
+}
+
+.fx-wordmark-reset:hover {
+  border-color: var(--ink);
+}
+
+.fx-wordmark-reset:active {
+  transform: scale(0.96);
+}
+
+.fx-wordmark-reset:focus-visible {
+  outline: 2px solid var(--melon);
+  outline-offset: 3px;
 }
 
 @keyframes fx-fade-in {

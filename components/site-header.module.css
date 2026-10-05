@@ -20,7 +20,7 @@
 
 .open {
   border-bottom-color: transparent;
-  background: var(--canvas);
+  background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -150,25 +150,50 @@
 }
 
 .sheet {
+  --cx: calc(100% - 38px);
+  --cy: 32px;
   position: fixed;
-  inset: var(--header-h) 0 0;
+  inset: 0;
+  z-index: 99;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
-  padding: 24px var(--gutter) max(32px, env(safe-area-inset-bottom));
+  padding: calc(var(--header-h) + 28px) var(--gutter) max(40px, env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--canvas);
+  background: linear-gradient(160deg, #ff6a5c 0%, #ff3358 55%, #ff4f8b 100%);
+  color: #1d1d1f;
   visibility: hidden;
-  opacity: 0;
-  transition: opacity 260ms ease, visibility 0s linear 260ms;
+  clip-path: circle(0 at var(--cx) var(--cy));
+  transition:
+    clip-path 620ms cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s linear 620ms;
 }
 
 .sheet[data-open] {
   visibility: visible;
-  opacity: 1;
-  transition: opacity 200ms ease;
+  clip-path: circle(150vmax at var(--cx) var(--cy));
+  transition: clip-path 800ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.sheetBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sheetCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sheetLinks,
+.sheetFoot {
+  position: relative;
+  z-index: 1;
 }
 
 .sheetLinks {
@@ -178,14 +203,18 @@
 
 .sheetLink {
   display: block;
-  border-bottom: 1px solid var(--hairline);
-  padding: 14px 0;
-  color: var(--ink);
-  font-size: clamp(2rem, 9vw, 2.75rem);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.16);
+  padding: 16px 0;
+  color: #1d1d1f;
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
   font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
   text-decoration: none;
+}
+
+.sheetLink:first-child {
+  border-top: 1px solid rgba(29, 29, 31, 0.16);
 }
 
 .sheetMask {
@@ -195,28 +224,46 @@
 }
 
 .sheetLabel {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   transform: translateY(110%);
   transition: transform 520ms var(--ease);
 }
 
+.sheetLabel svg {
+  width: 0.55em;
+  height: 0.55em;
+  flex: none;
+  opacity: 0.55;
+  transition: transform 320ms var(--ease), opacity 200ms ease;
+}
+
+.sheetLink:active .sheetLabel svg {
+  transform: translate(3px, -3px);
+  opacity: 1;
+}
+
 .sheet[data-open] .sheetLabel {
   transform: none;
-  transition-delay: calc(80ms + var(--i) * 45ms);
+  transition: transform 760ms var(--ease);
+  transition-delay: calc(260ms + var(--i) * 60ms);
 }
 
 .sheetFoot {
   display: grid;
   gap: 18px;
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 400ms ease, transform 500ms var(--ease);
+  transform: translateY(16px);
+  transition: opacity 240ms ease, transform 400ms var(--ease);
 }
 
 .sheet[data-open] .sheetFoot {
   opacity: 1;
   transform: none;
-  transition-delay: calc(80ms + var(--i) * 45ms);
+  transition: opacity 500ms ease, transform 700ms var(--ease);
+  transition-delay: calc(260ms + var(--i) * 60ms);
 }
 
 .sheetCta {
@@ -226,11 +273,16 @@
   gap: 10px;
   min-height: 56px;
   border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--on-ink);
+  background: #1d1d1f;
+  color: #fbfbfd;
   font-size: 1.0625rem;
   font-weight: 550;
   text-decoration: none;
+  transition: transform 220ms var(--ease);
+}
+
+.sheetCta:active {
+  transform: scale(0.97);
 }
 
 .sheetCta svg {
@@ -241,14 +293,41 @@
 .sheetMail {
   justify-self: center;
   padding: 10px;
-  color: var(--ink-2);
+  color: rgba(29, 29, 31, 0.78);
   font-size: 0.9375rem;
   text-decoration: none;
 }
 
+/* The slice's cut edge: pale rind, then green. */
+.sheetRind {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 14px;
+  background: linear-gradient(to bottom, #d9f2c6 0 6px, #0f8a4e 6px);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet[data-open] {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+
+  .sheet[data-open] {
+    opacity: 1;
+    transition: opacity 200ms ease;
+  }
+
   .sheetLabel,
   .sheetFoot {
     transform: none;
+    transition: none;
+  }
+
+  .sheetFoot {
+    opacity: 1;
   }
 }
