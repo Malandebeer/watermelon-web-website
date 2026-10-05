@@ -243,6 +243,7 @@
   padding: clamp(24px, 4vw, 56px);
   background: var(--surface);
   transform-origin: 50% 0%;
+  will-change: transform;
 }
 
 .stackMeta {
@@ -358,8 +359,10 @@
       view-timeline-axis: block;
     }
 
+    /* Opacity (not colour) so the scroll timeline runs on the compositor, off the main thread. */
     .litWord {
-      color: color-mix(in oklab, var(--ink) 22%, var(--canvas));
+      display: inline-block;
+      opacity: 0.22;
       animation: light linear both;
       animation-timeline: --lit;
       animation-range: cover var(--lit-start) cover var(--lit-end);
@@ -369,7 +372,7 @@
 
 @keyframes light {
   to {
-    color: var(--ink);
+    opacity: 1;
   }
 }
 

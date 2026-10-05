@@ -14,8 +14,8 @@
 .scrolled {
   border-bottom-color: color-mix(in oklab, var(--hairline) 80%, transparent);
   background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .open {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BrowserFrame } from "@/components/ui/primitives";
 import type { Project } from "@/components/home/projects";
 import styles from "@/app/home.module.css";
@@ -14,8 +14,8 @@ import styles from "@/app/home.module.css";
 export function HeroFan({ projects }: { projects: readonly Project[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  // Tied straight to scroll: a spring on top adds lag and a second animation loop on the main thread.
+  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
   const tilt = useTransform(progress, [0.2, 0.55], [18, 0]);
   const lift = useTransform(progress, [0.2, 0.55], [40, 0]);

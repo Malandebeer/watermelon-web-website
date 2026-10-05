@@ -28,7 +28,7 @@
   --rind: #0f8a4e;
   --rind-pale: #d9f2c6;
   --on-ink: #fbfbfd;
-  --glass: rgba(251, 251, 253, 0.72);
+  --glass: rgba(251, 251, 253, 0.82);
   --shot-shadow:
     0 1px 0 rgba(255, 255, 255, 0.6) inset,
     0 40px 80px -32px rgba(40, 20, 40, 0.3),
@@ -99,7 +99,7 @@
     --melon-ink: #ff5a78;
     --rind: #2fbf71;
     --on-ink: #060608;
-    --glass: rgba(6, 6, 8, 0.66);
+    --glass: rgba(6, 6, 8, 0.78);
     --shot-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.06),
       0 40px 80px -32px rgba(0, 0, 0, 0.8),

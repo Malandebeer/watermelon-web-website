@@ -8,7 +8,8 @@ import { useEffect, useRef } from "react";
  * (the field is soft, so nobody can tell), pauses offscreen and in hidden tabs,
  * leans gently away from the pointer, and draws a single still frame when the
  * visitor prefers reduced motion. Without WebGL the CSS fallback underneath
- * simply stays visible.
+ * simply stays visible. It also draws at 30fps and holds still while the page
+ * is scrolling, so the GPU is free to composite the scroll itself.
  */
 
 const LIGHT = ["#ff3358", "#ff6a5c", "#ff9a7a", "#ff4f8b", "#ffd2c2"];
@@ -165,8 +166,8 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
     }
     applyPalette();
 
-    // The field is blurry by nature, so a third of the pixels is plenty.
-    const scale = 0.34;
+    // The field is blurry by nature, so under a third of the pixels is plenty.
+    const scale = 0.3;
     function resize() {
       const rect = canvas!.getBoundingClientRect();
       const width = Math.max(1, Math.round(rect.width * scale));
@@ -185,6 +186,17 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
     let frame = 0;
     let visible = true;
     let drawn = false;
+    let lastDraw = 0;
+    let scrolling = false;
+    let scrollTimer = 0;
+
+    function onScroll() {
+      scrolling = true;
+      clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+      }, 140);
+    }
 
     function draw(now: number) {
       pointer.x += (pointer.tx - pointer.x) * 0.04;
@@ -199,7 +211,11 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
     }
 
     function loop(now: number) {
-      draw(now);
+      // The field drifts slowly, so 30fps is indistinguishable and halves the shader cost.
+      if (!scrolling && now - lastDraw >= 30) {
+        lastDraw = now;
+        draw(now);
+      }
       frame = visible && !document.hidden && !motionQuery.matches ? requestAnimationFrame(loop) : 0;
     }
 
@@ -232,6 +248,8 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (finePointer) window.addEventListener("pointermove", onPointer, { passive: true });
 
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     function onScheme() {
       applyPalette();
       draw(performance.now());
@@ -243,6 +261,8 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
 
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(scrollTimer);
+      window.removeEventListener("scroll", onScroll);
       observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", onPointer);
