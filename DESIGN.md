@@ -12,7 +12,7 @@ description: >
 
 sources:
   - awesome-design-md/apple      # type scale, negative tracking, product-as-hero, quiet chrome
-  - awesome-design-md/linear.app # hairline borders, dense precision, surface ladder (dark mode)
+  - awesome-design-md/linear.app # hairline borders, dense precision, surface ladder
   - awesome-design-md/stripe     # skewed gradient band at the top of every page, tabular numerals
   - awesome-design-md/vercel     # ink #1d1d1f primary, mono-free neutral greys, Geist
   - awesome-design-md/framer     # pill CTAs, poster-tight section titles
@@ -32,14 +32,6 @@ colors:
   melon-ink: "#d1123a"     # melon for text/links on light (5.1:1)
   rind: "#0f8a4e"          # rind green. Gradient + success only.
   rind-pale: "#d9f2c6"     # the pale inner rind stripe
-  # Dark (prefers-color-scheme: dark)
-  dark-canvas: "#060608"
-  dark-surface: "#111114"
-  dark-raised: "#17171b"
-  dark-ink: "#f5f5f7"
-  dark-ink-2: "#a1a1a8"
-  dark-hairline: "#232328"
-  dark-melon-ink: "#ff5a78"
 
 gradient:
   slice: ["#ff3358", "#ff6a5c", "#ff9a7a", "#ff4f8b", "#ffd2c2"]  # flesh, coral, peach, pink, pale
@@ -91,7 +83,7 @@ motion:
   rule: "Everything above collapses to static under prefers-reduced-motion."
 
 components:
-  button-primary: "ink pill, canvas text, 52px tall, 0 26px padding, arrow icon. Dark mode inverts."
+  button-primary: "ink pill, canvas text, 52px tall, 0 26px padding, arrow icon."
   button-secondary: "transparent pill, hairline-strong border, ink text."
   header: "64px frosted bar (saturate(180%) blur(20px)), hairline bottom border once scrolled."
   card: "raised surface, 1px hairline, radius lg. Used only for pricing and forms."

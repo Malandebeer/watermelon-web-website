@@ -6,10 +6,10 @@
 
 /* ==================================================================
    Watermelon Web. Tokens follow DESIGN.md (Apple x Linear x Stripe x
-   Vercel blend). Light by default, dark follows the system setting.
+   Vercel blend). Light only.
    ================================================================== */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --font-ui: var(--font-geist), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-ui);
@@ -83,28 +83,6 @@
   :root {
     --gutter: 22px;
     --section: 136px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #060608;
-    --surface: #111114;
-    --raised: #17171b;
-    --ink: #f5f5f7;
-    --ink-2: #a1a1a8;
-    --ink-3: #7c7c84;
-    --hairline: #232328;
-    --hairline-strong: #34343b;
-    --melon-ink: #ff5a78;
-    --rind: #2fbf71;
-    --on-ink: #060608;
-    --glass: rgba(6, 6, 8, 0.66);
-    --shot-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.06),
-      0 40px 80px -32px rgba(0, 0, 0, 0.8),
-      0 12px 24px -12px rgba(0, 0, 0, 0.6);
-    --destructive: #ff5a6e;
   }
 }
 

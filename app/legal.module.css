@@ -51,21 +51,6 @@
   font-weight: 550;
 }
 
-@media (prefers-color-scheme: dark) {
-  .heroInner {
-    color: #fbfbfd;
-  }
-
-  .lede {
-    color: #f1dfe3;
-  }
-
-  .updated {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fbfbfd;
-  }
-}
-
 /* ---------- Layout ---------- */
 .layout {
   display: grid;

@@ -83,21 +83,6 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .heroInner {
-    color: #fbfbfd;
-  }
-
-  .lede {
-    color: #f1dfe3;
-  }
-
-  .pills li {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fbfbfd;
-  }
-}
-
 /* ================= Sections ================= */
 .section {
   padding: clamp(72px, 10vw, 140px) 0;
@@ -573,12 +558,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .ctaInner {
-    color: #fbfbfd;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

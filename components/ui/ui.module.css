@@ -163,24 +163,6 @@
   opacity: 1;
 }
 
-@media (prefers-color-scheme: dark) {
-  .sliceRind {
-    background: linear-gradient(90deg, #07432a, #0b5d36 40%, #0f7343);
-  }
-
-  .slicePale {
-    background: linear-gradient(90deg, #3c5a32, #4d7240 50%, #3a5c30);
-  }
-
-  .sliceFlesh {
-    background:
-      radial-gradient(60% 80% at 18% 30%, #6e0a27 0%, transparent 60%),
-      radial-gradient(50% 70% at 82% 20%, #a8124a 0%, transparent 62%),
-      radial-gradient(70% 90% at 60% 90%, #c81e3f 0%, transparent 70%),
-      linear-gradient(180deg, #24040d 0%, #8a0c2c 55%, #b80f30 100%);
-  }
-}
-
 /* ---------- Browser frame around real client screenshots ---------- */
 .frame {
   position: relative;

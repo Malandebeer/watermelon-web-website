@@ -12,7 +12,6 @@ import { useEffect, useRef } from "react";
  */
 
 const LIGHT = ["#ff3358", "#ff6a5c", "#ff9a7a", "#ff4f8b", "#ffd2c2"];
-const DARK = ["#b80f30", "#c81e3f", "#6e0a27", "#a8124a", "#24040d"];
 
 const vertex = `
 attribute vec2 a_pos;
@@ -156,14 +155,9 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
     const uPointer = gl.getUniformLocation(program, "u_pointer");
     const uColors = [0, 1, 2, 3, 4].map((i) => gl.getUniformLocation(program, `u_c${i}`));
 
-    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function applyPalette() {
-      const palette = darkQuery.matches ? DARK : LIGHT;
-      palette.forEach((hex, i) => gl!.uniform3fv(uColors[i], hexToRgb(hex)));
-    }
-    applyPalette();
+    LIGHT.forEach((hex, i) => gl!.uniform3fv(uColors[i], hexToRgb(hex)));
 
     // The field is blurry by nature, so a third of the pixels is plenty.
     const scale = 0.34;
@@ -232,11 +226,6 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (finePointer) window.addEventListener("pointermove", onPointer, { passive: true });
 
-    function onScheme() {
-      applyPalette();
-      draw(performance.now());
-    }
-    darkQuery.addEventListener("change", onScheme);
     document.addEventListener("visibilitychange", wake);
     motionQuery.addEventListener("change", wake);
     wake();
@@ -246,7 +235,6 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
       observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", onPointer);
-      darkQuery.removeEventListener("change", onScheme);
       document.removeEventListener("visibilitychange", wake);
       motionQuery.removeEventListener("change", wake);
       gl.getExtension("WEBGL_lose_context")?.loseContext();

@@ -42,13 +42,6 @@
   filter: blur(40px);
 }
 
-@media (prefers-color-scheme: dark) {
-  .featured {
-    border-color: var(--hairline-strong);
-    background: #121216;
-  }
-}
-
 .head {
   display: flex;
   flex-wrap: wrap;

@@ -18,11 +18,8 @@ const sans = Geist({
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#060608" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#fbfbfd",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {

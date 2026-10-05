@@ -54,21 +54,6 @@
   font-weight: 550;
 }
 
-@media (prefers-color-scheme: dark) {
-  .heroInner {
-    color: #fbfbfd;
-  }
-
-  .lede {
-    color: #f1dfe3;
-  }
-
-  .trustRow li {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fbfbfd;
-  }
-}
-
 /* ---------- Main ---------- */
 .main {
   padding: clamp(48px, 6vw, 80px) 0 0;

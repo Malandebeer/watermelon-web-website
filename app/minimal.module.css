@@ -1,5 +1,5 @@
 .page {
-  /* Mapped onto the DESIGN.md tokens so these utility pages follow light/dark. */
+  /* Mapped onto the DESIGN.md tokens so these utility pages follow the light theme. */
   --page-bg: var(--canvas);
   --page-ink: var(--ink);
   --page-muted: var(--ink-2);

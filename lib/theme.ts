@@ -5,7 +5,7 @@ import { createTheme } from "@mui/material/styles";
 /**
  * Watermelon Web Material theme. Palette values are the light hexes MUI needs
  * for its own maths; every visible colour in the overrides points at the CSS
- * variables in app/globals.css so light and dark mode both follow DESIGN.md.
+ * variables in app/globals.css so the light theme follows DESIGN.md.
  */
 const ink = "#1d1d1f";
 const inkSoft = "#55555c";
