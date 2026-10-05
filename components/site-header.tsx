@@ -2,24 +2,31 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import { RollText } from "@/components/fx/roll-text";
+import { usePathname } from "next/navigation";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "@/components/logo";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
-/** Frosted blur pill nav — always visible. */
+/** 64px bar. Transparent over the slice band, frosted glass once the page moves. */
 export function SiteHeader() {
-  const navigation = siteContent.navigation.map((item) => ({
-    label: item.label,
-    href: item.href,
-  }));
-  const ctaHref = siteContent.contact.buyNowHref;
-  const ctaIsMailto = ctaHref.startsWith("mailto:");
-
+  const pathname = usePathname();
+  const { navigation, contact } = siteContent;
+  const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (value) => {
+    const next = value > 8;
+    if (next !== scrolled) setScrolled(next);
+  });
+
+  // Pages can load mid-scroll (back/forward, anchors); read the position once painted.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setScrolled(window.scrollY > 8));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -30,57 +37,39 @@ export function SiteHeader() {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    let ticking = false;
-
-    function update() {
-      setScrolled(window.scrollY > 12);
-      ticking = false;
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const CtaTag = ctaIsMailto ? "a" : Link;
+  const className = [styles.header, scrolled ? styles.scrolled : "", menuOpen ? styles.open : ""]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <header className={[styles.header, scrolled ? styles.headerScrolled : "", menuOpen ? styles.headerMenuOpen : ""].filter(Boolean).join(" ")}>
+    <header className={className}>
       <div className={styles.inner}>
         <Link className={styles.brand} href="/" aria-label="Watermelon Web home">
-          <span className={styles.mark}>
-            <Logo size={42} title="" priority />
+          <Logo size={40} title="" />
+          <span className={styles.brandText} translate="no">
+            Watermelon Web
           </span>
-          <span className={styles.brandText}>Watermelon Web</span>
         </Link>
 
-        <nav className={styles.desktopNav} aria-label="Primary navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
+        <nav className={styles.nav} aria-label="Primary navigation">
+          {navigation.map((item) => {
+            const active = !item.href.includes("#") && pathname === item.href;
+            return (
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <CtaTag className={styles.cta} href={ctaHref}>
-          <RollText>{siteContent.contact.buyNowLabel}</RollText>
-          <span className={styles.ctaIcon}>
-            <ArrowUpRight aria-hidden="true" />
-          </span>
-        </CtaTag>
+        <Link className={styles.cta} href={contact.buyNowHref}>
+          {contact.buyNowLabel}
+        </Link>
 
         <SiteHeaderMenu
           navigation={navigation}
-          ctaHref={ctaHref}
-          ctaLabel={siteContent.contact.buyNowLabel}
+          ctaHref={contact.buyNowHref}
+          ctaLabel={contact.buyNowLabel}
           open={menuOpen}
           onOpenChange={setMenuOpen}
         />

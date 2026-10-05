@@ -1,6 +1,5 @@
-import Link from "next/link";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { SiteFooter } from "@/components/site-footer";
+import { Button, SliceBand } from "@/components/ui/primitives";
 import { siteContent } from "@/data/site";
 import styles from "@/app/studio.module.css";
 
@@ -12,19 +11,22 @@ type PageHeroProps = {
   pills?: string[];
 };
 
+/** Inner-page hero: the slice band, a big title and one short paragraph. */
 export function PageHero({ title, description, actions, pills }: PageHeroProps) {
   return (
     <section className={styles.hero}>
+      <SliceBand />
       <div className={`${styles.shell} ${styles.heroInner}`}>
-        {/* Rendered immediately (no scroll reveal) so the page heading is visible before hydration. */}
-        <div>
-          <h1>{title}</h1>
-          <p className={styles.lede}>{description}</p>
-          {pills?.length ? (
-            <p className={styles.pills}>{pills.join(" · ")}</p>
-          ) : null}
-          {actions ? <div className={styles.heroActions}>{actions}</div> : null}
-        </div>
+        <h1 className={styles.heroTitle}>{title}</h1>
+        <p className={styles.lede}>{description}</p>
+        {pills?.length ? (
+          <ul className={styles.pills}>
+            {pills.map((pill) => (
+              <li key={pill}>{pill}</li>
+            ))}
+          </ul>
+        ) : null}
+        {actions ? <div className={styles.heroActions}>{actions}</div> : null}
       </div>
     </section>
   );
@@ -40,19 +42,10 @@ type PageSectionProps = {
 };
 
 export function PageSection({ children, id, alt, dark, melon, wide }: PageSectionProps) {
-  const tone = dark
-    ? styles.sectionDark
-    : melon
-      ? styles.sectionMelon
-      : alt
-        ? styles.sectionAlt
-        : "";
+  const tone = dark ? styles.sectionDark : melon ? styles.sectionMelon : alt ? styles.sectionAlt : "";
 
   return (
-    <section
-      id={id}
-      className={`${styles.section}${tone ? ` ${tone}` : ""}`}
-    >
+    <section id={id} className={`${styles.section}${tone ? ` ${tone}` : ""}`}>
       <div className={wide ? styles.shellWide : styles.shell}>{children}</div>
     </section>
   );
@@ -80,27 +73,20 @@ type FinalCtaProps = {
   secondaryLabel?: string;
 };
 
-export function FinalCta({
-  title,
-  secondaryHref = "/#services",
-  secondaryLabel = "See services",
-}: FinalCtaProps) {
+/** Closing slab: the slice again, with the one primary action. */
+export function FinalCta({ title, secondaryHref = "/#work", secondaryLabel = "See the work" }: FinalCtaProps) {
   return (
     <section className={styles.ctaBand}>
+      <SliceBand slab seed={2} />
       <div className={`${styles.shell} ${styles.ctaInner}`}>
-        <div>
-          <h2>{title}</h2>
-        </div>
+        <h2>{title}</h2>
         <div className={styles.ctaActions}>
-          <Link
-            className={`${styles.btn} ${styles.btnCoral}`}
-            href={siteContent.contact.buyNowHref}
-          >
-            {siteContent.contact.buyNowLabel} <ArrowUpRight aria-hidden="true" />
-          </Link>
-          <Link className={`${styles.btn} ${styles.btnGhostLight}`} href={secondaryHref}>
+          <Button href={siteContent.contact.buyNowHref} size="large" magnetic>
+            {siteContent.contact.buyNowLabel}
+          </Button>
+          <Button href={secondaryHref} variant="secondary" size="large" icon={false} onSlice>
             {secondaryLabel}
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

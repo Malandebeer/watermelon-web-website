@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection, SectionHeading } from "@/components/page-shell";
+import { Button, SliceBand } from "@/components/ui/primitives";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
@@ -55,76 +54,61 @@ export default function StartProjectPage() {
   return (
     <MarketingPage>
       <PageHero
-        overline="Start your 2-minute brief"
         title="Tell me about your project."
         description="What you need, where you are now, and what the website has to do. I’ll reply within one business day with next steps."
         pills={["Takes about two minutes", "Reply within one business day"]}
         actions={
           <>
-            <Link
-              className={`${styles.btn} ${styles.btnPrimary}`}
-              href={contact.projectFormHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Start the 2-minute brief <ArrowUpRight aria-hidden="true" />
-            </Link>
-            <Link className={`${styles.btn} ${styles.btnGhost}`} href={contact.emailHref}>
+            <Button href={contact.projectFormHref} external size="large" magnetic>
+              Start the brief
+            </Button>
+            <Button href={contact.emailHref} variant="secondary" size="large" icon={false} onSlice>
               Email directly
-            </Link>
+            </Button>
           </>
         }
       />
 
       <PageSection>
-        <div className={styles.cardGrid2}>
-          <div>
-            <SectionHeading overline="01" title="What happens next" />
-            <div className={styles.rowList}>
-              {nextSteps.map((step, index) => (
-                <div key={step.title} className={styles.row}>
-                  <span className={styles.rowNum}>{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <strong>{step.title}</strong>
-                    <span>{step.copy}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <SectionHeading overline="02" title="Best fit projects" />
-            <div className={styles.rowList}>
-              {fitChecks.map((item) => (
-                <div key={item.title} className={styles.row}>
-                  <div>
-                    <strong>{item.title}</strong>
-                    <span>{item.copy}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className={styles.split}>
+          <SectionHeading
+            title="What happens next"
+            description="You hear back from the person who would design and build it."
+          />
+          <ol className={styles.timeline}>
+            {nextSteps.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>
+                <span>{step.copy}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </PageSection>
 
       <PageSection alt>
-        <SectionHeading
-          overline="Ready"
-          title="It takes about two minutes."
-          description="You’ll get a reply from me within one business day."
-        />
-        <div className={styles.heroActions}>
-          <Link
-            className={`${styles.btn} ${styles.btnCoral}`}
-            href={contact.projectFormHref}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open the brief <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </div>
+        <SectionHeading title="Best fit projects" />
+        <ul className={styles.statementList} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+          {fitChecks.map((item) => (
+            <li key={item.title}>
+              {item.title}
+              <span>{item.copy}</span>
+            </li>
+          ))}
+        </ul>
       </PageSection>
+
+      <section className={styles.ctaBand} aria-labelledby="brief-cta-title">
+        <SliceBand slab seed={5} />
+        <div className={`${styles.shell} ${styles.ctaInner}`}>
+          <h2 id="brief-cta-title">It takes about two minutes.</h2>
+          <div className={styles.ctaActions}>
+            <Button href={contact.projectFormHref} external size="large" magnetic>
+              Open the brief
+            </Button>
+          </div>
+        </div>
+      </section>
 
       <JsonLd
         id="watermelon-start-project-page-structured-data"

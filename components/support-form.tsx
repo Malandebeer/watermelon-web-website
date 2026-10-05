@@ -116,8 +116,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
           </p>
         </div>
         <span className={styles.regionBadge} title="Detected from your connection">
-          <span className={styles.regionDot} aria-hidden />
-          {currency.countryCode} · {currency.currency}
+          {currency.countryCode} {currency.currency}
         </span>
       </div>
 
@@ -212,7 +211,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
           {submitting
             ? "Opening secure checkout…"
             : selectedLabel
-              ? `Support me · ${selectedLabel}`
+              ? `Support with ${selectedLabel}`
               : "Support me"}
         </Button>
 

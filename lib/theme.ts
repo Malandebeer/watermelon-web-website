@@ -1,46 +1,45 @@
 "use client";
 
-import { createTheme, alpha } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
 
 /**
- * Watermelon Web — light editorial Material theme.
- * Tokens mirror the live site: warm paper, near-black ink, forest green and a rust accent.
+ * Watermelon Web Material theme. Palette values are the light hexes MUI needs
+ * for its own maths; every visible colour in the overrides points at the CSS
+ * variables in app/globals.css so light and dark mode both follow DESIGN.md.
  */
-const ink = "#20241f";
-const inkSoft = "#62675e";
-const paper = "#f5f3ed";
-const card = "#faf9f5";
-const line = "#d4d6cc";
-const forest = "#1d3529";
-const forestLight = "#334b3d";
-const rust = "#a34838";
-const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+const ink = "#1d1d1f";
+const inkSoft = "#55555c";
+const paper = "#fbfbfd";
+const card = "#ffffff";
+const line = "#d2d2d8";
+const melon = "#ff3358";
+const ease = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 export const theme = createTheme({
   cssVariables: true,
   palette: {
     mode: "light",
-    primary: { main: ink, light: forestLight, dark: forest, contrastText: paper },
-    secondary: { main: rust, light: "#c0614f", dark: "#86392c", contrastText: "#fff" },
+    primary: { main: ink, light: "#3a3a3f", dark: "#000000", contrastText: paper },
+    secondary: { main: melon, light: "#ff6a7f", dark: "#d1123a", contrastText: ink },
     background: { default: paper, paper: card },
-    text: { primary: ink, secondary: inkSoft, disabled: alpha(ink, 0.38) },
+    text: { primary: ink, secondary: inkSoft, disabled: "rgba(29,29,31,0.38)" },
     divider: line,
-    success: { main: "#3d9b6e" },
-    error: { main: "#bd3a32" },
+    success: { main: "#0f8a4e" },
+    error: { main: "#c4142f" },
   },
-  shape: { borderRadius: 4 },
+  shape: { borderRadius: 14 },
   typography: {
     fontFamily: ["var(--font-ui)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"].join(","),
-    h1: { fontFamily: "var(--font-display)", fontWeight: 400, letterSpacing: "-0.035em" },
-    h2: { fontFamily: "var(--font-display)", fontWeight: 400, letterSpacing: "-0.03em" },
-    h3: { fontFamily: "var(--font-display)", fontWeight: 400, letterSpacing: "-0.02em" },
-    button: { textTransform: "none", fontWeight: 750, letterSpacing: "-0.01em" },
-    overline: { fontFamily: "var(--font-code)", fontSize: "0.65rem", letterSpacing: "0.16em" },
+    h1: { fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "-0.045em" },
+    h2: { fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "-0.04em" },
+    h3: { fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "-0.025em" },
+    button: { textTransform: "none", fontWeight: 550, letterSpacing: "-0.01em" },
+    overline: { fontSize: "0.8125rem", letterSpacing: 0, textTransform: "none" },
   },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
-        body: { backgroundColor: paper, color: ink },
+        body: { backgroundColor: "var(--canvas)", color: "var(--ink)" },
         "img, svg": { display: "block", maxWidth: "100%" },
       },
     },
@@ -57,19 +56,21 @@ export const theme = createTheme({
           fontSize: "0.92rem",
           transition: `transform 200ms ${ease}, background-color 200ms ease, border-color 200ms ease, color 200ms ease`,
           "&:hover": { transform: "translateY(-1px)" },
-          "&:focus-visible": { outline: `2px solid ${ink}`, outlineOffset: 3 },
+          "&:focus-visible": { outline: "2px solid var(--melon)", outlineOffset: 3 },
           "& .MuiButton-endIcon, & .MuiButton-startIcon": { transition: `transform 220ms ${ease}` },
           "&:hover .MuiButton-endIcon": { transform: "translateX(4px)" },
-          "&.MuiButton-containedPrimary:hover": { backgroundColor: forestLight },
+          "&.MuiButton-containedPrimary": { backgroundColor: "var(--ink)", color: "var(--on-ink)" },
+          "&.MuiButton-containedPrimary:hover": { backgroundColor: "var(--ink)", opacity: 0.88 },
+          "&.Mui-disabled": { backgroundColor: "var(--surface)", color: "var(--ink-3)" },
           "@media (prefers-reduced-motion: reduce)": {
             transition: "background-color 120ms ease, border-color 120ms ease",
             "&:hover, &:hover .MuiButton-endIcon": { transform: "none" },
           },
         },
         outlined: {
-          borderColor: alpha(ink, 0.28),
-          color: ink,
-          "&:hover": { borderColor: alpha(ink, 0.5), backgroundColor: alpha(ink, 0.04) },
+          borderColor: "var(--hairline-strong)",
+          color: "var(--ink)",
+          "&:hover": { borderColor: "var(--ink)", backgroundColor: "transparent" },
         },
         sizeLarge: { minHeight: 54, paddingInline: 24 },
       },
@@ -83,7 +84,7 @@ export const theme = createTheme({
         },
         grouped: {
           // Undo MUI's joined-group borders so each preset reads as its own tile.
-          "&&": { margin: 0, border: `1px solid ${line}`, borderRadius: 4 },
+          "&&": { margin: 0, border: "1px solid var(--hairline-strong)", borderRadius: 999 },
         },
       },
     },
@@ -91,16 +92,16 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           minHeight: 52,
-          backgroundColor: paper,
-          color: ink,
-          fontSize: "0.92rem",
-          fontWeight: 750,
+          backgroundColor: "var(--raised)",
+          color: "var(--ink)",
+          fontSize: "0.95rem",
+          fontWeight: 550,
           letterSpacing: "-0.02em",
           textTransform: "none",
           transition: `background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ${ease}`,
-          "&:hover": { backgroundColor: alpha(ink, 0.04), borderColor: alpha(ink, 0.3), transform: "translateY(-1px)" },
-          "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: rust, borderColor: rust, color: "#fff" },
-          "&.Mui-focusVisible": { outline: `2px solid ${ink}`, outlineOffset: 2 },
+          "&:hover": { backgroundColor: "var(--surface)", transform: "translateY(-1px)" },
+          "&&.Mui-selected, &&.Mui-selected:hover": { backgroundColor: "var(--ink)", borderColor: "var(--ink)", color: "var(--on-ink)" },
+          "&.Mui-focusVisible": { outline: "2px solid var(--melon)", outlineOffset: 2 },
           "@media (prefers-reduced-motion: reduce)": { "&:hover": { transform: "none" } },
         },
       },
@@ -112,12 +113,11 @@ export const theme = createTheme({
           position: "static",
           transform: "none",
           marginBottom: 7,
-          color: inkSoft,
-          fontSize: "0.72rem",
-          fontWeight: 700,
-          letterSpacing: "0.04em",
-          textTransform: "uppercase",
-          "&.Mui-focused": { color: ink },
+          color: "var(--ink-2)",
+          fontSize: "0.875rem",
+          fontWeight: 550,
+          letterSpacing: "-0.005em",
+          "&.Mui-focused": { color: "var(--ink)" },
         },
       },
     },
@@ -125,27 +125,29 @@ export const theme = createTheme({
       defaultProps: { notched: false },
       styleOverrides: {
         root: {
-          backgroundColor: "#fff",
+          backgroundColor: "var(--raised)",
+          color: "var(--ink)",
+          borderRadius: 14,
           fontSize: "1rem",
-          fontWeight: 600,
-          "& .MuiOutlinedInput-notchedOutline": { borderColor: line, top: 0 },
+          fontWeight: 500,
+          "& .MuiOutlinedInput-notchedOutline": { borderColor: "var(--hairline-strong)", top: 0 },
           "& .MuiOutlinedInput-notchedOutline legend": { display: "none" },
-          "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: alpha(ink, 0.35) },
-          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: ink, borderWidth: 1 },
-          "&.Mui-focused": { boxShadow: `0 0 0 3px ${alpha(ink, 0.08)}` },
+          "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "var(--ink-3)" },
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "var(--ink)", borderWidth: 1 },
+          "&.Mui-focused": { boxShadow: "0 0 0 4px color-mix(in oklab, var(--melon) 18%, transparent)" },
         },
         input: {
           minHeight: 48,
           boxSizing: "border-box",
           paddingBlock: 0,
           paddingInline: 14,
-          "&::placeholder": { color: alpha(ink, 0.4), opacity: 1, fontWeight: 500 },
+          "&::placeholder": { color: "var(--ink-3)", opacity: 1, fontWeight: 400 },
         },
       },
     },
     MuiFormHelperText: {
       styleOverrides: {
-        root: { marginInline: 0, marginTop: 7, color: inkSoft, fontSize: "0.75rem" },
+        root: { marginInline: 0, marginTop: 7, color: "var(--ink-2)", fontSize: "0.8125rem" },
       },
     },
     MuiAccordion: {

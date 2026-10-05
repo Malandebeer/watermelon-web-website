@@ -4,42 +4,100 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Watermelon Web — unified light editorial system */
+/* ==================================================================
+   Watermelon Web. Tokens follow DESIGN.md (Apple x Linear x Stripe x
+   Vercel blend). Light by default, dark follows the system setting.
+   ================================================================== */
 :root {
-  --font-ui: var(--font-sans-loaded), "Helvetica Neue", Arial, sans-serif;
-  /* One family for headings and text; contrast comes from size and weight, not a second face. */
+  color-scheme: light dark;
+
+  --font-ui: var(--font-geist), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-ui);
-  --font-code: var(--font-mono-loaded), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --ink: #151515;
-  --ink-soft: #69665f;
-  --paper: #f4f1e8;
-  --paper-soft: #ebe6da;
-  --card: #fffdf7;
-  --melon: #ef474b;
-  --melon-soft: #ff6b6e;
-  --lime: #b8e24a;
-  --line: #c9c4b9;
-  --line-soft: rgba(21, 21, 21, 0.1);
+  --canvas: #fbfbfd;
+  --surface: #f3f3f6;
+  --raised: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #55555c;
+  --ink-3: #86868b;
+  --hairline: #e4e4e9;
+  --hairline-strong: #d2d2d8;
+  --melon: #ff3358;
+  --melon-ink: #d1123a;
+  --rind: #0f8a4e;
+  --rind-pale: #d9f2c6;
+  --on-ink: #fbfbfd;
+  --glass: rgba(251, 251, 253, 0.72);
+  --shot-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 40px 80px -32px rgba(40, 20, 40, 0.3),
+    0 12px 24px -12px rgba(40, 20, 40, 0.16);
 
-  --background: var(--paper);
+  --radius-pill: 999px;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-input: 14px;
+
+  --gutter: clamp(16px, 4vw, 40px);
+  --container: min(1240px, 100% - 2 * var(--gutter));
+  --section: clamp(96px, 14vw, 180px);
+  --header-h: 64px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fx-ease-out: var(--ease);
+
+  /* Legacy aliases so older modules keep resolving. */
+  --paper: var(--canvas);
+  --paper-soft: var(--surface);
+  --card: var(--raised);
+  --ink-soft: var(--ink-2);
+  --line: var(--hairline-strong);
+  --line-soft: var(--hairline);
+  --lime: var(--rind-pale);
+  --melon-soft: #ff6a7f;
+
+  /* shadcn mapping */
+  --background: var(--canvas);
   --foreground: var(--ink);
   --card-foreground: var(--ink);
-  --popover: var(--card);
+  --popover: var(--raised);
   --popover-foreground: var(--ink);
-  --primary: var(--melon);
-  --primary-foreground: #fffdf7;
-  --secondary: var(--paper-soft);
+  --primary: var(--ink);
+  --primary-foreground: var(--on-ink);
+  --secondary: var(--surface);
   --secondary-foreground: var(--ink);
-  --muted: var(--paper-soft);
-  --muted-foreground: var(--ink-soft);
-  --accent: var(--lime);
+  --muted: var(--surface);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--surface);
   --accent-foreground: var(--ink);
-  --destructive: #bd3a32;
-  --border: var(--line);
-  --input: var(--line);
+  --destructive: #c4142f;
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
   --ring: var(--melon);
-  --radius: 1rem;
+  --radius: 1.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #060608;
+    --surface: #111114;
+    --raised: #17171b;
+    --ink: #f5f5f7;
+    --ink-2: #a1a1a8;
+    --ink-3: #7c7c84;
+    --hairline: #232328;
+    --hairline-strong: #34343b;
+    --melon-ink: #ff5a78;
+    --rind: #2fbf71;
+    --on-ink: #060608;
+    --glass: rgba(6, 6, 8, 0.66);
+    --shot-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 40px 80px -32px rgba(0, 0, 0, 0.8),
+      0 12px 24px -12px rgba(0, 0, 0, 0.6);
+    --destructive: #ff5a6e;
+  }
 }
 
 @theme inline {
@@ -64,11 +122,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-sm: calc(var(--radius) * 0.7);
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) * 1.15);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.7);
+  --radius-lg: calc(var(--radius) * 1.4);
+  --radius-xl: calc(var(--radius) * 1.6);
+  --radius-2xl: calc(var(--radius) * 2);
 }
 
 @layer theme, base, mui, components, utilities;
@@ -79,27 +137,50 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: calc(var(--header-h) + 24px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-@media (max-width: 900px) {
-  html {
-    scroll-padding-top: 76px;
-  }
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.6;
   min-height: 100dvh;
   overflow-x: clip;
-  font-family: var(--font-ui);
-  background: var(--paper);
+  background: var(--canvas);
   color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+  font-feature-settings: "ss01", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -107,11 +188,17 @@ body {
   color: #fff;
 }
 
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--melon);
+:focus-visible {
+  outline: 2px solid var(--melon);
   outline-offset: 3px;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
 }
 
 .skip-link {
@@ -120,12 +207,12 @@ summary:focus-visible {
   left: 12px;
   z-index: 2000;
   transform: translateY(-160%);
-  border-radius: 999px;
-  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: transform 160ms ease;
 }
@@ -134,10 +221,18 @@ summary:focus-visible {
   transform: translateY(0);
 }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
+.shell {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,30 +249,12 @@ svg {
   }
 }
 
-
-/* Shared art direction: ivory, dark ink, restrained forest accents. */
-:root{--paper:#f5f3ed;--paper-soft:#ece9e0;--card:#faf9f5;--ink:#20241f;--ink-soft:#62675e;--line:#d4d6cc;--melon:#a34838;--lime:#dce5d3}
-.ascii-motion-control{position:absolute;right:0;bottom:-30px;border:0;background:transparent;color:var(--ink-soft);font:13px var(--font-code);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
-@media(max-width:700px){.ascii-motion-control{right:0;bottom:-40px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.ascii-motion-control{display:none}}
-.ascii-melon-canvas{touch-action:pan-y;cursor:grab}
-.ascii-melon-canvas:active{cursor:grabbing}
-.ascii-hint{position:absolute;left:0;bottom:-30px;margin:0;padding:12px 0;color:var(--ink-soft);font:13px var(--font-code);letter-spacing:.02em;pointer-events:none}
-@media(max-width:700px){.ascii-hint{left:0;bottom:-40px;font-size:12px}}
-@media(hover:none){.ascii-hint{font-size:0}.ascii-hint::after{content:"Swipe to spin · tap to slice";font-size:12px}}
-@media(prefers-reduced-motion:reduce){.ascii-hint{display:none}}
-
 /* ------------------------------------------------------------------
-   Interaction layer (components/fx). Motion only uses transform,
-   opacity and clip-path, honours reduced motion, and the pointer-led
-   effects only switch on for fine pointers.
+   Interaction layer (components/fx). Only transform, opacity and
+   clip-path animate. Pointer effects only run on fine pointers.
    ------------------------------------------------------------------ */
-:root {
-  --fx-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --fx-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-}
 
-/* Roll-up button label, staggered per letter */
+/* Roll text: the label slides up and a copy slides in beneath it. */
 .fx-roll {
   position: relative;
   display: inline-grid;
@@ -193,7 +270,7 @@ svg {
 
 .fx-roll-line > span {
   display: inline-block;
-  transition: transform 520ms var(--fx-ease-out);
+  transition: transform 520ms var(--ease);
   transition-delay: calc(var(--i) * 18ms);
 }
 
@@ -209,120 +286,18 @@ svg {
   transform: translateY(0);
 }
 
-/* Trailing pointer label (components/fx/cursor-label.tsx) */
-.fx-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 150;
-  pointer-events: none;
-}
-
-.fx-cursor-bubble {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  width: 96px;
-  height: 96px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  font: 500 12px/1.2 var(--font-code);
-  letter-spacing: 0.02em;
-}
-
-:root[data-cursor-ready] [data-cursor-label] {
-  cursor: none;
-}
-
-/* Card border light that follows the pointer (components/fx/spotlight-group.tsx) */
-@media (hover: hover) and (pointer: fine) {
-  .fx-spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .fx-spotlight::before,
-  .fx-spotlight::after {
-    content: "";
-    position: absolute;
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 400ms ease;
-  }
-
-  /* The ring: a radial light masked down to the 1px border. */
-  .fx-spotlight::before {
-    inset: -1px;
-    padding: 1.5px;
-    background: radial-gradient(
-      320px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      var(--spot-ring, rgba(163, 72, 56, 1)),
-      transparent 70%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-
-  /* A faint wash inside the card, under its content. */
-  .fx-spotlight::after {
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      420px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      var(--spot-wash, rgba(163, 72, 56, 0.11)),
-      transparent 65%
-    );
-  }
-
-  .fx-spotlight-group:hover .fx-spotlight::before,
-  .fx-spotlight-group:hover .fx-spotlight::after {
-    opacity: 1;
-  }
-
-  .fx-spotlight-group {
-    position: relative;
-    perspective: 1200px;
-  }
-
-  .fx-spotlight {
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transform-style: preserve-3d;
-    transition: transform 700ms var(--fx-ease-out), box-shadow 400ms ease;
-  }
-
-  .fx-spotlight[data-tilting] {
-    transition: transform 140ms linear, box-shadow 400ms ease;
-    box-shadow: 0 40px 60px -40px rgba(22, 38, 29, 0.55);
-  }
-}
-
-/* Variable-weight heading (components/fx/proximity-heading.tsx) */
-.fx-proximity-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
 /* Copy-to-clipboard button */
 .fx-copy {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0 10px 0 8px;
+  min-height: 34px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  padding: 0 12px 0 10px;
   background: transparent;
-  color: var(--ink-soft);
-  font: 500 13px/1 var(--font-code);
+  color: var(--ink-2);
+  font: 500 13px/1 var(--font-ui);
   cursor: pointer;
   vertical-align: middle;
   transition: border-color 160ms ease, color 160ms ease, transform 120ms ease;
@@ -338,8 +313,8 @@ svg {
 }
 
 .fx-copy[data-copied] {
-  border-color: #4f6b55;
-  color: #2f4a37;
+  border-color: var(--rind);
+  color: var(--rind);
 }
 
 .fx-copy-icon {
@@ -358,63 +333,6 @@ svg {
   text-align: left;
 }
 
-/* Studio clock */
-.fx-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.fx-time-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4f8a5b;
-}
-
-.fx-time-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: inherit;
-  animation: fx-ping 2.4s var(--fx-ease-out) infinite;
-}
-
-.fx-time-colon {
-  animation: fx-blink 2s steps(1) infinite;
-}
-
-@keyframes fx-ping {
-  0% { transform: scale(1); opacity: 0.6; }
-  70%, 100% { transform: scale(3); opacity: 0; }
-}
-
-@keyframes fx-blink {
-  50% { opacity: 0.25; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-roll-line > span {
-    transition: none;
-  }
-
-  .fx-roll-line + .fx-roll-line {
-    display: none;
-  }
-
-  :is(a, button):is(:hover, :focus-visible) .fx-roll-line > span {
-    transform: none;
-  }
-
-  .fx-time-dot::after,
-  .fx-time-colon {
-    animation: none;
-  }
-}
-
 /* Footer wordmark (components/fx/footer-wordmark.tsx). Sized from a container query on its parent. */
 .fx-wordmark-wrap {
   position: relative;
@@ -425,15 +343,14 @@ svg {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  /* Sized so "Watermelon" spans the container; space-between absorbs the last few px. */
   height: 1.7em;
   overflow: clip;
-  color: var(--forest-ink, #1d3529);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 18.1cqi;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.065em;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -461,10 +378,10 @@ svg {
   top: 0;
   right: 0;
   border: 0;
-  padding: 8px 0;
+  padding: 12px 0;
   background: transparent;
-  color: var(--ink-soft);
-  font: 13px var(--font-code);
+  color: var(--ink-2);
+  font: 500 13px var(--font-ui);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -473,68 +390,6 @@ svg {
 
 @keyframes fx-fade-in {
   from { opacity: 0; }
-}
-
-/* Velocity marquee (components/fx/velocity-marquee.tsx) */
-.fx-marquee {
-  overflow: hidden;
-  padding-block: clamp(28px, 5vw, 64px);
-  border-block: 1px solid var(--ink);
-}
-
-.fx-marquee-row {
-  display: flex;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.fx-marquee-track {
-  display: flex;
-  flex-wrap: nowrap;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-}
-
-.fx-marquee-strip {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.fx-marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  padding-right: 0.35em;
-  font-family: var(--font-marquee-loaded), var(--font-display);
-  font-size: clamp(2.5rem, 7.5vw, 6.75rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeSpeed;
-}
-
-.fx-marquee-outline .fx-marquee-item {
-  color: var(--line);
-}
-
-.fx-marquee-mark {
-  display: block;
-  flex-shrink: 0;
-  width: 0.78em;
-  height: auto;
-  margin-inline: 0.06em;
-  transform-origin: 50% 20%;
-  animation: fx-rock 2.6s ease-in-out infinite alternate;
-}
-
-/* The slice rocks like a wedge balanced on its rind. */
-@keyframes fx-rock {
-  from { transform: rotate(-14deg); }
-  to { transform: rotate(14deg); }
 }
 
 /* Odometer digits (components/fx/odometer.tsx) */
@@ -551,7 +406,6 @@ svg {
   height: 1em;
   overflow: hidden;
   line-height: 1;
-  /* Soft top and bottom edges, so passing digits blur out like a reel window. */
   -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
   mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
 }
@@ -567,11 +421,11 @@ svg {
 }
 
 .fx-odo[data-shown] .fx-odo-reel {
-  transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 2s var(--ease);
   transition-delay: calc(var(--o) * 110ms);
 }
 
-/* Buttons fill with melon from wherever the pointer came in (set by Magnetic). */
+/* Pill buttons flood with melon from wherever the pointer came in (set by Magnetic). */
 .fx-fill {
   position: relative;
   isolation: isolate;
@@ -585,7 +439,7 @@ svg {
   z-index: -1;
   background: var(--melon);
   clip-path: circle(0% at var(--fx, 50%) var(--fy, 50%));
-  transition: clip-path 600ms var(--fx-ease-out);
+  transition: clip-path 600ms var(--ease);
 }
 
 .fx-fill:is(:hover, :focus-visible)::before {
@@ -593,16 +447,19 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-marquee-mark {
-    animation: none;
+  .fx-roll-line > span {
+    transition: none;
+  }
+
+  .fx-roll-line + .fx-roll-line {
+    display: none;
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .fx-roll-line > span {
+    transform: none;
   }
 
   .fx-odo-reel {
     transition: none !important;
   }
-}
-
-[data-letter] {
-  display: inline-block;
-  color: color-mix(in oklab, currentColor, var(--melon) calc(var(--heat, 0) * 100%));
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -9,7 +8,7 @@ import {
   PageSection,
   SectionHeading,
 } from "@/components/page-shell";
-import { PricingCtaLink } from "@/components/pricing-cta-link";
+import { PricingPlans } from "@/components/pricing-plans";
 import { StudioFaq } from "@/components/studio-faq";
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
@@ -29,11 +28,11 @@ export const metadata: Metadata = createSeoMetadata({
 
 const includedItems = [
   "Direct work with the person designing and building the site.",
-  "Modern stack: Next.js, Tailwind, accessible, fast by default.",
+  "Modern stack: Next.js and Tailwind, accessible and fast by default.",
   "Mobile-first layouts and clean, considered interactions.",
-  "Indexable structure, metadata, sitemap, OG tags, robots: handled.",
+  "Search basics handled: structure, metadata, sitemap, social cards and robots.",
   "One revision round per stage, more if the work needs it.",
-  "Launch support, domain setup, deploy, post-launch tidy-up.",
+  "Launch support: domain setup, deploy and a post-launch tidy-up.",
 ];
 
 export default function PricingPage() {
@@ -41,83 +40,35 @@ export default function PricingPage() {
 
   return (
     <MarketingPage>
-      <PageHero
-        overline={cta.eyebrow}
-        title="What a website costs."
-        description={cta.description}
-      />
+      <PageHero title="What a website costs." description={cta.description} />
 
       <PageSection>
-        <div className={styles.priceGrid}>
-          {cta.pricing.map((tier) => (
-            <article
-              key={tier.slug}
-              className={`${styles.priceCard}${tier.featured ? ` ${styles.priceFeatured}` : ""}`}
-            >
-              {tier.featured ? (
-                <div className={styles.priceTop}>
-                  <span className={styles.priceBadge}>Most common</span>
-                </div>
-              ) : null}
-              <h3>{tier.label}</h3>
-              <div className={styles.priceValue}>
-                <strong>{tier.value}</strong>
-                <span>{tier.valueSuffix}</span>
-              </div>
-              <p>{tier.detail}</p>
-              <ul>
-                {tier.features.map((feature) => (
-                  <li key={feature}>
-                    <Check aria-hidden="true" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <PricingCtaLink plan={tier}>
-                {tier.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
-              </PricingCtaLink>
-            </article>
-          ))}
-        </div>
+        <PricingPlans headingLevel="h2" />
       </PageSection>
 
-      <PageSection alt>
+      <PageSection>
         <SectionHeading
-          overline="What's included"
           title="Included in every project"
           description="Every website covers planning, design, a responsive build, search basics and launch."
         />
-        <div className={styles.cardGrid2}>
+        <ul className={styles.checkGrid}>
           {includedItems.map((line) => (
-            <article key={line} className={styles.card}>
-              <p style={{ margin: 0, color: "inherit", fontSize: "1.0625rem", lineHeight: 1.6 }}>
-                {line}
-              </p>
-            </article>
+            <li key={line}>
+              <Check aria-hidden="true" />
+              {line}
+            </li>
           ))}
-        </div>
+        </ul>
       </PageSection>
 
-      <PageSection>
-        <div className={styles.faqGrid}>
-          <SectionHeading
-            overline="Common questions"
-            title={
-              <>
-                Pricing questions
-              </>
-            }
-          />
+      <PageSection alt>
+        <div className={styles.split}>
+          <SectionHeading title="Pricing questions" />
           <StudioFaq items={home.pricingPreview.faq} />
         </div>
       </PageSection>
 
-      <FinalCta
-        overline="Need a custom scope?"
-        title="Let's talk it through."
-        secondaryHref="/#services"
-        secondaryLabel="See services"
-      />
+      <FinalCta title="Let’s talk it through." secondaryHref="/#services" secondaryLabel="See services" />
 
       <JsonLd id="watermelon-pricing-page-structured-data" data={getPricingPageStructuredData()} />
     </MarketingPage>

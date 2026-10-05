@@ -159,6 +159,11 @@ export const siteContent = {
         domain: "guestlink-connect.space",
         href: "https://guestlink-connect.space",
       },
+      {
+        title: "Watermelon Live Audio",
+        domain: "watermelonaudio.store",
+        href: "https://www.watermelonaudio.store",
+      },
     ],
   },
   process: {
@@ -268,6 +273,10 @@ export const siteContent = {
     blurb:
       "Websites and web apps, designed and built by one person in South Africa.",
     note: "Based in South Africa. Available worldwide.",
+    sister: {
+      name: "Watermelon Live Audio",
+      href: "https://www.watermelonaudio.store",
+    },
   },
   socialProof: {
     eyebrow: "Why this feels current",

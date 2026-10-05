@@ -28,42 +28,29 @@ export default function AboutPage() {
 
   return (
     <MarketingPage>
-      <PageHero
-        overline={about.eyebrow}
-        title="One person, start to finish."
-        description={about.description}
-      />
+      <PageHero title="One person, start to finish." description={about.description} />
 
       <PageSection>
-        <SectionHeading
-          overline="Why solo"
-          title="Why work with a one-person studio"
-          description="You deal directly with the person designing and building your site, so nothing gets lost between a salesperson, a designer and a developer."
-        />
-        <div className={styles.cardGrid}>
-          {about.points.map((point) => (
-            <article key={point} className={styles.card}>
-              <h3>{point}</h3>
-            </article>
-          ))}
+        <div className={styles.split}>
+          <SectionHeading
+            title="Why work with a one-person studio"
+            description="You deal directly with the person designing and building your site, so nothing gets lost between a salesperson, a designer and a developer."
+          />
+          <ul className={styles.statementList} style={{ gridTemplateColumns: "1fr" }}>
+            {about.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </div>
       </PageSection>
 
       <PageSection alt>
-        <SectionHeading
-          overline="How I work"
-          title="Rules I stick to"
-          description="These shape every project, big or small."
-        />
-        <div className={styles.rowList}>
+        <SectionHeading title="Rules I stick to" description="These shape every project, big or small." />
+        <ul className={styles.statementList}>
           {about.manifesto.map((line) => (
-            <div key={line} className={styles.row}>
-              <div>
-                <strong>{line}</strong>
-              </div>
-            </div>
+            <li key={line}>{line}</li>
           ))}
-        </div>
+        </ul>
       </PageSection>
 
       <FinalCta title="Want to work together?" />

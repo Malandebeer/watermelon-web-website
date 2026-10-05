@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { headers } from "next/headers";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import Heart from "lucide-react/dist/esm/icons/heart.mjs";
-import Lock from "lucide-react/dist/esm/icons/lock.mjs";
-import Globe from "lucide-react/dist/esm/icons/globe.mjs";
-import Sparkles from "lucide-react/dist/esm/icons/sparkles.mjs";
+import Info from "lucide-react/dist/esm/icons/info.mjs";
 import { SiteFooter } from "@/components/site-footer";
 import { SupportForm } from "@/components/support-form";
+import { Button, SliceBand } from "@/components/ui/primitives";
 import { createSeoMetadata } from "@/data/seo";
 import { siteContent } from "@/data/site";
 import { getCurrencyContext, SUPPORT_PRESETS_ZAR } from "@/lib/currency";
@@ -55,25 +51,18 @@ export default async function SupportPage({
     <>
       <main id="main" className={styles.page}>
         <section className={styles.hero} aria-labelledby="support-title">
+          <SliceBand />
           <div className={`${styles.shell} ${styles.heroInner}`}>
-            <h1 id="support-title">
-              If the work helped, <em>you can support it.</em>
-            </h1>
+            <h1 id="support-title">If the work helped, you can support it.</h1>
             <p className={styles.lede}>
               Optional. No strings. A small contribution keeps a one-person studio going: tools,
               experiments, and the freedom to ship careful work.
             </p>
-            <div className={styles.trustRow}>
-              <span className={styles.trustPill}>
-                <Heart aria-hidden="true" /> Optional · no obligation
-              </span>
-              <span className={styles.trustPill}>
-                <Globe aria-hidden="true" /> Local currency display
-              </span>
-              <span className={styles.trustPill}>
-                <Lock aria-hidden="true" /> PayFast secure checkout
-              </span>
-            </div>
+            <ul className={styles.trustRow}>
+              <li>Optional</li>
+              <li>Shown in your currency</li>
+              <li>Secure PayFast checkout</li>
+            </ul>
           </div>
         </section>
 
@@ -81,7 +70,7 @@ export default async function SupportPage({
           <div className={styles.shell}>
             {cancelled ? (
               <div className={styles.banner} role="status">
-                <Sparkles aria-hidden="true" width={18} height={18} />
+                <Info aria-hidden="true" width={18} height={18} />
                 <p>
                   <strong>Payment cancelled.</strong> Nothing was charged. You can try again whenever
                   you like.
@@ -133,13 +122,12 @@ export default async function SupportPage({
               <h2>Need a website instead?</h2>
             </div>
             <div className={styles.bottomActions}>
-              <Link className={styles.btnPrimary} href={siteContent.contact.buyNowHref}>
-                {siteContent.contact.buyNowLabel}{" "}
-                <ArrowUpRight aria-hidden="true" width={16} height={16} />
-              </Link>
-              <Link className={styles.btnGhost} href="/pricing">
+              <Button href={siteContent.contact.buyNowHref} size="large">
+                {siteContent.contact.buyNowLabel}
+              </Button>
+              <Button href="/pricing" variant="secondary" size="large" icon={false}>
                 See pricing
-              </Link>
+              </Button>
             </div>
           </div>
         </section>

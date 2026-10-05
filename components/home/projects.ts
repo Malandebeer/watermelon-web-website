@@ -1,0 +1,47 @@
+export type Project = {
+  title: string;
+  summary: string;
+  domain: string;
+  image: string;
+  href: string;
+  kind: string;
+  /** Watermelon's own brands, shown with the client work but labelled as ours. */
+  sister?: boolean;
+};
+
+/** Live work. Screenshots live in /public/work (1348x926 frame, captured at 2x). */
+export const projects: readonly Project[] = [
+  {
+    title: "Nieu-Script",
+    summary: "Website for a stationery, book and gift store in Riversdale.",
+    domain: "nieu-script.com",
+    image: "/work/nieu-script.webp",
+    href: "https://nieu-script.com",
+    kind: "Retail website",
+  },
+  {
+    title: "Eloff Prokureurs",
+    summary: "Website for a law firm in Riversdal.",
+    domain: "eloffprokureurs.com",
+    image: "/work/eloff.webp",
+    href: "https://eloffprokureurs.com",
+    kind: "Law firm website",
+  },
+  {
+    title: "Guestlink Connect",
+    summary: "Website and booking web app for independent guesthouses.",
+    domain: "guestlink-connect.space",
+    image: "/work/guestlink.webp",
+    href: "https://guestlink-connect.space",
+    kind: "Website and web app",
+  },
+  {
+    title: "Watermelon Live Audio",
+    summary: "Website and booking form for event sound and PA hire in Riversdale.",
+    domain: "watermelonaudio.store",
+    image: "/work/audio.webp",
+    href: "https://www.watermelonaudio.store",
+    kind: "Sister brand",
+    sister: true,
+  },
+];

@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
+import { Button, SliceBand } from "@/components/ui/primitives";
 import { legalConfig, legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
@@ -18,36 +17,18 @@ type LegalPageProps = {
   children: ReactNode;
 };
 
-export function LegalPage({
-  title,
-  eyebrow,
-  description,
-  path,
-  heading,
-  children,
-}: LegalPageProps) {
+/** Docs-style policy page: short slice band, sticky policy switcher, readable article. */
+export function LegalPage({ title, description, path, heading, children }: LegalPageProps) {
   return (
     <div className={styles.page}>
       <main id="main">
         <header className={styles.hero}>
+          <SliceBand />
           <div className={styles.shell}>
             <div className={styles.heroInner}>
-              <p className={styles.label}>{eyebrow}</p>
               <h1>{heading ?? title}</h1>
-              <span className={styles.updated}>Last updated · {legalConfig.lastUpdated}</span>
               <p className={styles.lede}>{description}</p>
-              <aside className={styles.note} aria-label="Important legal note">
-                <p className={styles.label}>Plain-language note</p>
-                <p>
-                  This page explains Watermelon Web’s standard business terms in plain language. It does not
-                  limit any rights you may have under South African law.
-                </p>
-                <p>
-                  Watermelon Web currently operates as a sole proprietorship. Formal business
-                  registration is planned for a later stage, and these policies will be updated when
-                  that registration is complete.
-                </p>
-              </aside>
+              <p className={styles.updated}>Last updated {legalConfig.lastUpdated}</p>
             </div>
           </div>
         </header>
@@ -55,7 +36,7 @@ export function LegalPage({
         <div className={styles.shell}>
           <div className={styles.layout}>
             <nav className={styles.nav} aria-label="Legal pages">
-              <p className={styles.label}>Policies</p>
+              <p className={styles.navTitle}>Policies</p>
               <ul className={styles.navList}>
                 {legalPages.map((page) => {
                   const active = page.href === path;
@@ -70,31 +51,41 @@ export function LegalPage({
               </ul>
               <a className={styles.navMail} href={legalConfig.contactEmailHref}>
                 Questions? Email me
-                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </nav>
 
-            <article className={styles.article}>{children}</article>
+            <div className={styles.content}>
+              <aside className={styles.note} aria-label="Plain-language note">
+                <h2>Plain-language note</h2>
+                <p>
+                  This page explains Watermelon Web’s standard business terms in plain
+                  language. It does not limit any rights you may have under South African law.
+                </p>
+                <p>
+                  Watermelon Web currently operates as a sole proprietorship. Formal business
+                  registration is planned for a later stage, and these policies will be updated
+                  when that registration is complete.
+                </p>
+              </aside>
+              <article className={styles.article}>{children}</article>
+            </div>
           </div>
         </div>
 
         <section className={styles.final} aria-labelledby="legal-cta-title">
-          <p className={styles.label}>Need clarity?</p>
-          <h2 id="legal-cta-title">
-            Questions about
-            <br />
-            <em>these terms?</em>
-          </h2>
-          <p>If anything here is unclear, write to me and I’ll walk you through it.</p>
-          <div className={styles.actions}>
-            <a className={styles.button} href={legalConfig.contactEmailHref}>
-              Email Watermelon Web
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <Link className={styles.textLink} href={siteContent.contact.projectStartHref}>
-              Start a project
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+          <div className={styles.shell}>
+            <div className={styles.finalInner}>
+              <h2 id="legal-cta-title">Questions about these terms?</h2>
+              <p>If anything here is unclear, write to me and I’ll walk you through it.</p>
+              <div className={styles.actions}>
+                <Button href={legalConfig.contactEmailHref} size="large">
+                  Email Watermelon Web
+                </Button>
+                <Button href={siteContent.contact.projectStartHref} variant="secondary" size="large" icon={false}>
+                  {siteContent.contact.buyNowLabel}
+                </Button>
+              </div>
+            </div>
           </div>
         </section>
       </main>

@@ -34,16 +34,13 @@ export default async function SupportThanksPage({
           <div className={styles.thanksIcon} aria-hidden="true">
             <CheckCircle2 />
           </div>
-          <p className={styles.kicker} style={{ justifyContent: "center" }}>
-            {isSuccess ? "Payment complete" : "Support"}
-          </p>
           <h1>{isSuccess ? "Thank you, really." : "Thank you."}</h1>
           <p>
             {isSuccess
               ? "PayFast sent you back here after checkout. Your contribution keeps a small studio independent and the work careful."
               : "If you just paid via PayFast, you’re in the right place. Your contribution means a lot."}
           </p>
-          {ref ? <p className={styles.thanksRef}>Reference · {ref}</p> : null}
+          {ref ? <p className={styles.thanksRef}>Reference {ref}</p> : null}
           <div className={styles.thanksActions}>
             <Link className={styles.thanksPrimary} href="/">
               Back home

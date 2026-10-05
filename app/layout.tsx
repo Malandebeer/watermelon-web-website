@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo_Black, IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Geist } from "next/font/google";
 import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
 import { ThemeRegistry } from "@/components/theme-registry";
@@ -9,31 +9,20 @@ import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans-loaded",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-loaded",
-  display: "swap",
-});
-
-const marquee = Archivo_Black({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-marquee-loaded",
+  variable: "--font-geist",
   display: "swap",
 });
 
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#f5f3ed",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#060608" },
+  ],
+  colorScheme: "light dark",
 };
 
 export const metadata: Metadata = {
@@ -94,7 +83,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${marquee.variable}`}>
+    <html lang="en-ZA" data-scroll-behavior="smooth" className={sans.variable}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteChrome />
