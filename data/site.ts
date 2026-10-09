@@ -160,6 +160,11 @@ export const siteContent = {
         href: "https://guestlink-connect.space",
       },
       {
+        title: "WayCoTa Phakamisa",
+        domain: "1phakamisa.co.za",
+        href: "https://www.1phakamisa.co.za",
+      },
+      {
         title: "Watermelon Live Audio",
         domain: "watermelonaudio.store",
         href: "https://www.watermelonaudio.store",

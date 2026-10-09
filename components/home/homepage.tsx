@@ -113,7 +113,7 @@ export function Homepage() {
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.sectionHead}>
             <h2 id="work-title">Recent work</h2>
-            <p>Four live sites, one of them mine. Click through, they’re real.</p>
+            <p>Five live sites, one of them mine. Click through, they’re real.</p>
           </div>
           <WorkStack projects={projects} />
         </section>

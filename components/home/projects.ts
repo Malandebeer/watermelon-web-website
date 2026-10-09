@@ -36,6 +36,14 @@ export const projects: readonly Project[] = [
     kind: "Website and web app",
   },
   {
+    title: "WayCoTa Phakamisa",
+    summary: "Website for a transport and relocations business in the Vaal Triangle.",
+    domain: "1phakamisa.co.za",
+    image: "/work/phakamisa.webp",
+    href: "https://www.1phakamisa.co.za",
+    kind: "Transport website",
+  },
+  {
     title: "Watermelon Live Audio",
     summary: "Website and booking form for event sound and PA hire in Riversdale.",
     domain: "watermelonaudio.store",
