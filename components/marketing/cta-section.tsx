@@ -21,7 +21,7 @@ export function CTASection() {
           </Link>
           <Separator className="my-1 opacity-20" />
           <a href={contact.emailHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}>
-            <MailIcon data-icon="inline-start" aria-hidden="true" /> Email me
+            <MailIcon data-icon="inline-start" aria-hidden="true" /> {contact.emailLabel}
           </a>
         </div>
       </div>

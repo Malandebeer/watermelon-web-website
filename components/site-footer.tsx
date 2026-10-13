@@ -23,9 +23,7 @@ export function SiteFooter() {
             </Link>
             <p className={styles.statement}>{footer.blurb}</p>
             <div className={styles.mail}>
-              <a href={contact.emailHref} translate="no">
-                {contact.email}
-              </a>
+              <a href={contact.emailHref}>{contact.emailLabel}</a>
               <CopyEmail email={contact.email} />
             </div>
             <a
@@ -52,7 +50,7 @@ export function SiteFooter() {
           <div className={styles.col}>
             <h2>Contact</h2>
             <Link href={contact.projectStartHref}>{contact.buyNowLabel}</Link>
-            <a href={contact.emailHref}>Email me</a>
+            <a href={contact.emailHref}>{contact.emailLabel}</a>
           </div>
 
           <nav className={styles.col} aria-label="Legal">

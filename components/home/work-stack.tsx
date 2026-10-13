@@ -9,8 +9,7 @@ import type { Project } from "@/components/home/projects";
 import styles from "@/app/home.module.css";
 
 /**
- * Each project pins near the top of the viewport. As the next one slides up
- * over it, the one underneath eases back and dims, like a deck being dealt.
+ * Featured sites pin and stack on fine viewports. Sticky collapses under 900px.
  */
 export function WorkStack({ projects }: { projects: readonly Project[] }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -53,7 +52,11 @@ function StackCard({
   const shotY = useTransform(arrive, [0, 1], ["14%", "0%"]);
 
   return (
-    <li ref={ref} className={styles.stackSlot} style={{ top: `calc(var(--header-h) + 24px + ${index * 18}px)` }}>
+    <li
+      ref={ref}
+      className={styles.stackSlot}
+      style={{ top: `calc(var(--header-h) + 24px + ${index * 18}px)` }}
+    >
       <motion.article className={styles.stackCard} style={reduce ? undefined : { scale }}>
         <div className={styles.stackMeta}>
           <p className={`${styles.stackKind}${project.sister ? ` ${styles.stackSister}` : ""}`}>

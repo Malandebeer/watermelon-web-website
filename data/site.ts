@@ -30,7 +30,7 @@ const projectFormHref = resolveProjectFormHref();
 
 /** Plan CTAs open the project brief rather than an email draft. */
 const projectAction = {
-  cta: "Get started",
+  cta: "Start a project",
   href: projectStartHref,
   external: false as const,
 };
@@ -65,8 +65,8 @@ export const siteContent = {
     titleA11y: "Clean websites that get to the point.",
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Contact Me", href: contactEmailHref },
-    secondaryAction: { label: "See the work", href: "#work-preview" },
+    primaryAction: { label: "Start a project", href: projectStartHref },
+    secondaryAction: { label: "See the work", href: "#work" },
     posterTags: ["Strategy", "Design", "Build", "Launch"],
     proof: [
       { value: "4-6 wks", label: "typical launch" },
@@ -254,15 +254,15 @@ export const siteContent = {
         tagFeatured: false,
         featured: false,
         features: ["Discovery", "Interface design", "Build", "Deploy + iterate"],
-        cta: "Let's chat",
-        href: projectStartHref,
-        external: false as const,
+        ...projectAction,
       },
     ],
   },
   contact: {
     email: contactEmail,
     emailHref: contactEmailHref,
+    /** Visible marketing label — never surface the raw Gmail string. */
+    emailLabel: "Email me",
     projectStartHref,
     projectStartIsExternal: false,
     projectFormHref,
@@ -309,7 +309,7 @@ export const siteContent = {
     title: "A clean website that gets straight to the point.",
     description:
       "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Contact Me", href: contactEmailHref },
+    primaryAction: { label: "Start a project", href: projectStartHref },
     secondaryAction: { label: "See services", href: "/#services" },
     statement: {
       kicker: "The idea",
@@ -374,7 +374,7 @@ export const siteContent = {
     final: {
       kicker: "Start",
       title: "Tell me what you need. I'll make it clear.",
-      action: { label: "Contact Me", href: contactEmailHref },
+      action: { label: "Start a project", href: projectStartHref },
     },
   },
 } as const;

@@ -10,9 +10,13 @@ import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
 type NavigationItem = { readonly label: string; readonly href: string };
+type SheetPhase = "closed" | "open" | "closing";
 
-const iconSpring = { type: "spring" as const, stiffness: 560, damping: 38, mass: 0.65 };
+/** Snappy X morph — Linear-tight, almost no overshoot. */
+const iconSpring = { type: "spring" as const, stiffness: 520, damping: 36, mass: 0.55 };
 const LINE = 4;
+/** Must match `--sheet-close` in the stylesheet. */
+const SHEET_CLOSE_MS = 380;
 const subscribeNever = () => () => {};
 
 export function SiteHeaderMenu({
@@ -32,25 +36,40 @@ export function SiteHeaderMenu({
   const menuId = useId();
   const sheetRef = useRef<HTMLElement>(null);
   const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
-  // Keep the shader alive through the close animation, then release the GL context.
-  const [tail, setTail] = useState(false);
-  const live = open || tail;
+  const [phase, setPhase] = useState<SheetPhase>("closed");
   const buttonRef = useRef<HTMLButtonElement>(null);
   const instant = reduce ? { duration: 0 } : undefined;
   const { contact } = siteContent;
 
+  const live = phase !== "closed";
+  const interactive = phase === "open";
+
   useEffect(() => {
-    if (!open) return;
-    let timer = 0;
-    return () => {
-      setTail(true);
-      timer = window.setTimeout(() => setTail(false), 900);
-      void timer;
-    };
+    if (open) {
+      setPhase("open");
+      return;
+    }
+    setPhase((current) => (current === "closed" ? "closed" : "closing"));
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (phase !== "closing") return;
+    const timer = window.setTimeout(() => setPhase("closed"), reduce ? 0 : SHEET_CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [phase, reduce]);
+
+  // Hold scroll lock through the close fade so the page doesn’t jump under the veil.
+  useEffect(() => {
+    if (!live) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [live]);
+
+  useEffect(() => {
+    if (!interactive) return;
     sheetRef.current?.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -62,7 +81,7 @@ export function SiteHeaderMenu({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, onOpenChange]);
+  }, [interactive, onOpenChange]);
 
   return (
     <div className={styles.mobileRoot}>
@@ -100,8 +119,8 @@ export function SiteHeaderMenu({
               id={menuId}
               className={styles.sheet}
               aria-label="Mobile navigation"
-              data-open={open || undefined}
-              inert={!open}
+              data-phase={phase}
+              inert={!interactive}
             >
               <div className={styles.sheetBg} aria-hidden="true">
                 {live ? <SliceGradient className={styles.sheetCanvas} seed={2} /> : null}
@@ -132,11 +151,9 @@ export function SiteHeaderMenu({
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
                 <a className={styles.sheetMail} href={contact.emailHref} onClick={() => onOpenChange(false)}>
-                  {contact.email}
+                  {contact.emailLabel}
                 </a>
               </div>
-
-              <span className={styles.sheetRind} aria-hidden="true" />
             </nav>,
             document.body,
           )

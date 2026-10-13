@@ -75,7 +75,7 @@ export function MobileMenu() {
             onClick={() => setOpen(false)}
             className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/15 text-sm font-medium text-white/80 transition hover:bg-white/5"
           >
-            Email me
+            {siteContent.contact.emailLabel}
           </a>
         </SheetFooter>
       </SheetContent>

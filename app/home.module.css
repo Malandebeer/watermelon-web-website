@@ -28,9 +28,9 @@
 
 /* ================= Hero ================= */
 .hero {
-  /* The band always ends partway down the screenshot fan, so the rind
-     reads behind the work at every screen size. */
-  --hero-band: calc(100% - clamp(120px, 26vw, 400px));
+  /* Band ends through the fan so the pale + green rind stay visible in the
+     first viewport — the brand signal that survives without the nav. */
+  --hero-band: calc(100% - clamp(88px, 18vw, 280px));
   position: relative;
   padding-top: calc(var(--header-h) + clamp(40px, 8vh, 96px));
 }
@@ -226,7 +226,7 @@
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
   overflow: hidden;
-  min-height: min(640px, calc(100svh - var(--header-h) - 80px));
+  min-height: min(560px, calc(100svh - var(--header-h) - 96px));
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   padding: clamp(24px, 4vw, 56px);
@@ -306,6 +306,16 @@
 }
 
 @media (max-width: 900px) {
+  /* Sticky stack is a desktop proof moment — on phones it is just scroll tax. */
+  .stackSlot {
+    position: static;
+    top: auto;
+  }
+
+  .stack {
+    gap: 28px;
+  }
+
   .stackCard {
     grid-template-columns: 1fr;
     align-content: start;
@@ -375,6 +385,14 @@
   color: var(--ink-2);
   font-size: 1.1875rem;
   line-height: 1.55;
+}
+
+.processLine {
+  max-width: 40ch;
+  padding-top: 4px;
+  border-top: 1px solid var(--hairline);
+  font-size: 1.0625rem !important;
+  line-height: 1.5 !important;
 }
 
 /* ================= Services bento ================= */
@@ -543,136 +561,6 @@
   }
 }
 
-/* ================= Process ================= */
-.process {
-  width: var(--container);
-  margin: var(--section) auto 0;
-}
-
-.steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  view-timeline-name: --steps;
-}
-
-/* The rail: a hairline that fills with melon as the steps scroll by. */
-.steps::before,
-.steps::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  border-radius: 2px;
-}
-
-.steps::before {
-  background: var(--hairline);
-}
-
-.steps::after {
-  background: linear-gradient(90deg, var(--melon), #ff9a7a);
-  transform-origin: 0 50%;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .steps::after {
-      animation: fill linear both;
-      animation-timeline: --steps;
-      animation-range: entry 60% cover 55%;
-    }
-
-    .stepNode {
-      animation: node linear both;
-      animation-timeline: --steps;
-      animation-range: entry calc(60% + var(--i) * 6%) cover calc(20% + var(--i) * 8%);
-    }
-  }
-}
-
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes node {
-  from {
-    background: var(--canvas);
-    border-color: var(--hairline-strong);
-  }
-}
-
-.step {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-}
-
-.stepNode {
-  position: relative;
-  z-index: 1;
-  width: 16px;
-  height: 16px;
-  margin-bottom: 18px;
-  border: 2px solid var(--melon);
-  border-radius: 50%;
-  background: var(--melon);
-  box-shadow: 0 0 0 6px var(--canvas);
-}
-
-.step h3 {
-  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
-  letter-spacing: -0.035em;
-}
-
-.step p {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-@media (max-width: 900px) {
-  .steps {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-left: 40px;
-  }
-
-  .steps::before,
-  .steps::after {
-    top: 0;
-    bottom: 0;
-    left: 7px;
-    right: auto;
-    width: 2px;
-    height: auto;
-    transform-origin: 50% 0;
-  }
-
-  .stepNode {
-    position: absolute;
-    top: 6px;
-    left: -40px;
-    margin: 0;
-  }
-
-  @keyframes fill {
-    from {
-      transform: scaleY(0);
-    }
-  }
-}
-
 /* ================= Pricing ================= */
 .pricing {
   width: var(--container);
@@ -698,10 +586,27 @@
   margin: var(--section) auto 0;
 }
 
-.faq h2 {
+.faqHead {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.faq h2,
+.faqHead h2 {
   position: sticky;
   top: calc(var(--header-h) + 32px);
   max-width: 10ch;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  letter-spacing: -0.048em;
+  line-height: 1;
+}
+
+.faqMore {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 900px) {
@@ -710,7 +615,8 @@
     gap: 32px;
   }
 
-  .faq h2 {
+  .faq h2,
+  .faqHead h2 {
     position: static;
   }
 }
@@ -791,7 +697,7 @@
   }
 
   .stack {
-    gap: 72px;
+    gap: 32px;
   }
 
   .bento {
@@ -808,10 +714,6 @@
 
   .careList {
     gap: 10px;
-  }
-
-  .steps {
-    gap: 48px;
   }
 
   .priceNote {
