@@ -136,10 +136,6 @@
   transform-origin: 50% 100%;
 }
 
-.fanItem {
-  will-change: transform;
-}
-
 .fanCenter {
   position: relative;
   z-index: 3;
@@ -339,16 +335,28 @@
   letter-spacing: -0.045em;
   line-height: 1.04;
   text-wrap: pretty;
-  /* Keep filter work in one paint subtree so scroll stays at display Hz. */
-  isolation: isolate;
-  contain: paint;
 }
 
+/*
+  Crossfade soft→sharp instead of animating blur/transform.
+  Changing filter radius mid-scroll re-rasters glyphs and reads as jitter.
+*/
 .litWord {
+  display: inline-grid;
   color: var(--ink);
-  display: inline-block;
-  /* Transform/filter stay on the compositor; no layout thrash. */
-  backface-visibility: hidden;
+}
+
+.litSoft,
+.litHard {
+  grid-area: 1 / 1;
+}
+
+.litSoft {
+  display: none;
+}
+
+.litHard {
+  color: var(--ink);
 }
 
 @supports (animation-timeline: view()) {
@@ -358,51 +366,48 @@
       view-timeline-axis: block;
     }
 
-    .litWord {
-      /*
-        Scroll-driven (not time-driven): samples every display frame as you
-        scroll — 60/120Hz — without JS scroll listeners that choke the main thread.
-        Keep blur modest + short so few words are soft at once.
-      */
+    .litSoft {
+      display: block;
       color: var(--ink-2);
       filter: blur(5px);
-      transform: translate3d(0, 0.12em, 0);
-      animation: light linear both;
+      opacity: 1;
+      animation: litFadeOut linear both;
+      animation-timeline: --lit;
+      animation-range: cover var(--lit-start) cover var(--lit-end);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .litHard {
+      opacity: 0;
+      animation: litFadeIn linear both;
       animation-timeline: --lit;
       animation-range: cover var(--lit-start) cover var(--lit-end);
     }
   }
 
-  /* Low-refresh / e-ink: drop blur, keep color lift only. */
   @media (prefers-reduced-motion: no-preference) and (update: slow) {
-    .litWord {
+    .litSoft {
       filter: none;
-      animation-name: light-soft;
     }
   }
 }
 
-@keyframes light {
+@keyframes litFadeOut {
   from {
-    color: var(--ink-2);
-    filter: blur(5px);
-    transform: translate3d(0, 0.12em, 0);
+    opacity: 1;
   }
   to {
-    color: var(--ink);
-    filter: blur(0);
-    transform: translate3d(0, 0, 0);
+    opacity: 0;
   }
 }
 
-@keyframes light-soft {
+@keyframes litFadeIn {
   from {
-    color: var(--ink-2);
-    transform: translate3d(0, 0.08em, 0);
+    opacity: 0;
   }
   to {
-    color: var(--ink);
-    transform: translate3d(0, 0, 0);
+    opacity: 1;
   }
 }
 

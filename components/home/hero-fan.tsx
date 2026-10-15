@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BrowserFrame } from "@/components/ui/primitives";
 import type { Project } from "@/components/home/projects";
 import styles from "@/app/home.module.css";
@@ -10,16 +10,16 @@ import styles from "@/app/home.module.css";
  * Three real client sites, fanned like a product line-up. The fan arrives
  * tilted back (CSS load animation), then flattens and opens up as the visitor
  * scrolls into the page, so the work comes forward to meet them.
+ * Scroll progress is 1:1 (no spring) so the fan never overshoots / jitters.
  */
 export function HeroFan({ projects }: { projects: readonly Project[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
-  const tilt = useTransform(progress, [0.2, 0.55], [18, 0]);
-  const lift = useTransform(progress, [0.2, 0.55], [40, 0]);
-  const spread = useTransform(progress, [0.2, 0.6], [0, 1]);
+  const tilt = useTransform(scrollYProgress, [0.2, 0.55], [18, 0]);
+  const lift = useTransform(scrollYProgress, [0.2, 0.55], [40, 0]);
+  const spread = useTransform(scrollYProgress, [0.2, 0.6], [0, 1]);
   const sideX = useTransform(spread, [0, 1], ["0%", "6%"]);
   const sideXNeg = useTransform(spread, [0, 1], ["0%", "-6%"]);
   const sideRotate = useTransform(spread, [0, 1], [0, 4]);
