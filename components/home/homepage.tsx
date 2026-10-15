@@ -36,9 +36,9 @@ function RisingLines({ lines }: { lines: string[] }) {
  */
 function ScrollLitWords({ text }: { text: string }) {
   const words = text.split(" ");
-  /* Longer per-word window so blur→sharp has room to feel cinematic. */
-  const from = 10;
-  const span = 52;
+  /* Tight windows = fewer concurrent blurs, scroll stays at display refresh. */
+  const from = 14;
+  const span = 46;
   const step = span / words.length;
   return words.map((word, index) => (
     <span key={index}>
@@ -48,7 +48,7 @@ function ScrollLitWords({ text }: { text: string }) {
         style={
           {
             "--lit-start": `${(from + index * step).toFixed(2)}%`,
-            "--lit-end": `${(from + (index + 3.8) * step).toFixed(2)}%`,
+            "--lit-end": `${(from + (index + 1.65) * step).toFixed(2)}%`,
           } as CSSProperties
         }
       >

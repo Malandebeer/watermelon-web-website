@@ -339,11 +339,16 @@
   letter-spacing: -0.045em;
   line-height: 1.04;
   text-wrap: pretty;
+  /* Keep filter work in one paint subtree so scroll stays at display Hz. */
+  isolation: isolate;
+  contain: paint;
 }
 
 .litWord {
   color: var(--ink);
   display: inline-block;
+  /* Transform/filter stay on the compositor; no layout thrash. */
+  backface-visibility: hidden;
 }
 
 @supports (animation-timeline: view()) {
@@ -354,29 +359,49 @@
     }
 
     .litWord {
-      /* Unread stays AA at full ink-2. Blur + lift do the drama, not fade. */
+      /*
+        Scroll-driven (not time-driven): samples every display frame as you
+        scroll — 60/120Hz — without JS scroll listeners that choke the main thread.
+        Keep blur modest + short so few words are soft at once.
+      */
       color: var(--ink-2);
-      filter: blur(14px);
-      transform: translate3d(0, 0.2em, 0);
+      filter: blur(5px);
+      transform: translate3d(0, 0.12em, 0);
       animation: light linear both;
       animation-timeline: --lit;
       animation-range: cover var(--lit-start) cover var(--lit-end);
     }
   }
+
+  /* Low-refresh / e-ink: drop blur, keep color lift only. */
+  @media (prefers-reduced-motion: no-preference) and (update: slow) {
+    .litWord {
+      filter: none;
+      animation-name: light-soft;
+    }
+  }
 }
 
 @keyframes light {
-  0% {
+  from {
     color: var(--ink-2);
-    filter: blur(14px);
-    transform: translate3d(0, 0.2em, 0);
+    filter: blur(5px);
+    transform: translate3d(0, 0.12em, 0);
   }
-  45% {
-    filter: blur(4px);
-  }
-  100% {
+  to {
     color: var(--ink);
     filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes light-soft {
+  from {
+    color: var(--ink-2);
+    transform: translate3d(0, 0.08em, 0);
+  }
+  to {
+    color: var(--ink);
     transform: translate3d(0, 0, 0);
   }
 }
