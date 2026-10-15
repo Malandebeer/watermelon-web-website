@@ -17,9 +17,10 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Functional update avoids stale closures thrashing React on every scroll tick.
   useMotionValueEvent(scrollY, "change", (value) => {
     const next = value > 8;
-    if (next !== scrolled) setScrolled(next);
+    setScrolled((prev) => (prev === next ? prev : next));
   });
 
   // Pages can load mid-scroll (back/forward, anchors); read the position once painted.

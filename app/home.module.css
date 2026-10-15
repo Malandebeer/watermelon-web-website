@@ -136,6 +136,10 @@
   transform-origin: 50% 100%;
 }
 
+.fanItem {
+  will-change: transform;
+}
+
 .fanCenter {
   position: relative;
   z-index: 3;
@@ -337,26 +341,9 @@
   text-wrap: pretty;
 }
 
-/*
-  Crossfade soft→sharp instead of animating blur/transform.
-  Changing filter radius mid-scroll re-rasters glyphs and reads as jitter.
-*/
 .litWord {
-  display: inline-grid;
   color: var(--ink);
-}
-
-.litSoft,
-.litHard {
-  grid-area: 1 / 1;
-}
-
-.litSoft {
-  display: none;
-}
-
-.litHard {
-  color: var(--ink);
+  display: inline-block;
 }
 
 @supports (animation-timeline: view()) {
@@ -366,48 +353,31 @@
       view-timeline-axis: block;
     }
 
-    .litSoft {
-      display: block;
+    .litWord {
+      /* Unread stays AA at full ink-2. Blur + lift do the drama, not fade. */
       color: var(--ink-2);
-      filter: blur(5px);
-      opacity: 1;
-      animation: litFadeOut linear both;
-      animation-timeline: --lit;
-      animation-range: cover var(--lit-start) cover var(--lit-end);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .litHard {
-      opacity: 0;
-      animation: litFadeIn linear both;
+      filter: blur(14px);
+      transform: translate3d(0, 0.2em, 0);
+      animation: light linear both;
       animation-timeline: --lit;
       animation-range: cover var(--lit-start) cover var(--lit-end);
     }
   }
-
-  @media (prefers-reduced-motion: no-preference) and (update: slow) {
-    .litSoft {
-      filter: none;
-    }
-  }
 }
 
-@keyframes litFadeOut {
-  from {
-    opacity: 1;
+@keyframes light {
+  0% {
+    color: var(--ink-2);
+    filter: blur(14px);
+    transform: translate3d(0, 0.2em, 0);
   }
-  to {
-    opacity: 0;
+  45% {
+    filter: blur(4px);
   }
-}
-
-@keyframes litFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+  100% {
+    color: var(--ink);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

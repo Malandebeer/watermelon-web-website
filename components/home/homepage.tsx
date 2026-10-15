@@ -36,27 +36,26 @@ function RisingLines({ lines }: { lines: string[] }) {
  */
 function ScrollLitWords({ text }: { text: string }) {
   const words = text.split(" ");
-  /* Tight windows; only opacity is scroll-driven (static blur = no raster jitter). */
-  const from = 14;
-  const span = 46;
+  /* Longer per-word window so blur→sharp has room to feel cinematic. */
+  const from = 10;
+  const span = 52;
   const step = span / words.length;
-  return words.map((word, index) => {
-    const range = {
-      "--lit-start": `${(from + index * step).toFixed(2)}%`,
-      "--lit-end": `${(from + (index + 1.65) * step).toFixed(2)}%`,
-    } as CSSProperties;
-    return (
-      <span key={index}>
-        {index > 0 ? " " : null}
-        <span className={styles.litWord} style={range}>
-          <span className={styles.litSoft} aria-hidden="true">
-            {word}
-          </span>
-          <span className={styles.litHard}>{word}</span>
-        </span>
+  return words.map((word, index) => (
+    <span key={index}>
+      {index > 0 ? " " : null}
+      <span
+        className={styles.litWord}
+        style={
+          {
+            "--lit-start": `${(from + index * step).toFixed(2)}%`,
+            "--lit-end": `${(from + (index + 3.8) * step).toFixed(2)}%`,
+          } as CSSProperties
+        }
+      >
+        {word}
       </span>
-    );
-  });
+    </span>
+  ));
 }
 
 export function Homepage() {
