@@ -60,7 +60,7 @@ export default function StartProjectPage() {
         actions={
           <>
             <Button href={contact.projectFormHref} external size="large" magnetic>
-              Start the brief
+              Start a project
             </Button>
             <Button href={contact.emailHref} variant="secondary" size="large" icon={false} onSlice>
               Email directly
@@ -104,7 +104,7 @@ export default function StartProjectPage() {
           <h2 id="brief-cta-title">It takes about two minutes.</h2>
           <div className={styles.ctaActions}>
             <Button href={contact.projectFormHref} external size="large" magnetic>
-              Open the brief
+              Start a project
             </Button>
           </div>
         </div>

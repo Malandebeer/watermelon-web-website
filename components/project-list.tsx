@@ -66,13 +66,15 @@ export function ProjectList({ projects }: ProjectListProps) {
                 left: 0,
                 top: 0,
                 bottom: 0,
-                width: 0,
+                width: "100%",
                 bgcolor: "rgba(240, 90, 82, 0.08)",
-                transition: "width 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+                transform: "scaleX(0)",
+                transformOrigin: "left center",
+                transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
                 zIndex: 0,
               },
               "&:hover::before": {
-                width: "100%",
+                transform: "scaleX(1)",
               },
               "&:hover .project-arrow": {
                 color: "primary.main",

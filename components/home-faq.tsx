@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import styles from "@/app/home.module.css";
 
 type FaqItem = readonly [string, string];
@@ -10,9 +10,7 @@ type HomeFaqProps = {
   items: readonly FaqItem[];
 };
 
-/**
- * Buttery FAQ accordion — height + opacity animated open/close.
- */
+/** FAQ accordion — grid-template-rows + opacity (no height layout thrash). */
 export function HomeFaq({ items }: HomeFaqProps) {
   const baseId = useId();
   const reduce = useReducedMotion();
@@ -42,28 +40,30 @@ export function HomeFaq({ items }: HomeFaqProps) {
               </span>
             </button>
 
-            <AnimatePresence initial={false}>
-              {open ? (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className={styles.faqPanel}
-                  initial={reduce ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { height: { duration: 0.42, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.28 } }
-                  }
-                >
-                  <div className={styles.faqPanelInner}>
-                    <p>{answer}</p>
-                  </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!open}
+              inert={!open ? true : undefined}
+              className={styles.faqPanel}
+              initial={false}
+              animate={
+                open
+                  ? { gridTemplateRows: "1fr", opacity: 1 }
+                  : { gridTemplateRows: "0fr", opacity: 0 }
+              }
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+              }
+              style={{ display: "grid" }}
+            >
+              <div className={styles.faqPanelInner}>
+                <p>{answer}</p>
+              </div>
+            </motion.div>
           </div>
         );
       })}

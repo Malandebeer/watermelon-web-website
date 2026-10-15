@@ -77,7 +77,7 @@
   justify-self: end;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   border-radius: var(--radius-pill);
   padding: 0 18px;
   background: var(--ink);

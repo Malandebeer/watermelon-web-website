@@ -1,12 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Heart from "lucide-react/dist/esm/icons/heart.mjs";
 import ShieldCheck from "lucide-react/dist/esm/icons/shield-check.mjs";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import {
   formatMoney,
   localToZar,
@@ -42,6 +38,8 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  const amountRef = useRef<HTMLInputElement>(null);
 
   const amountLocal = useMemo(() => {
     const parsed = Number(amountInput);
@@ -62,6 +60,11 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
     [presetsZar, currency.rateFromZar, currency.currency],
   );
 
+  useEffect(() => {
+    if (!error) return;
+    errorRef.current?.focus();
+  }, [error]);
+
   function validate() {
     if (!configured) {
       setError("Payments aren’t available right now. Please try again later.");
@@ -69,6 +72,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
     }
     if (!Number.isFinite(amountLocal) || amountLocal <= 0) {
       setError("Enter an amount you’d like to contribute.");
+      amountRef.current?.focus();
       return false;
     }
     if (!Number.isFinite(amountZar) || amountZar < SUPPORT_MIN_ZAR) {
@@ -79,10 +83,12 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
           currency.locale,
         )}.`,
       );
+      amountRef.current?.focus();
       return false;
     }
     if (amountZar > SUPPORT_MAX_ZAR) {
       setError("That’s a bit high for this form. Email me for larger contributions.");
+      amountRef.current?.focus();
       return false;
     }
     setError(null);
@@ -126,38 +132,57 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
         method="post"
         acceptCharset="utf-8"
         onSubmit={handleSubmit}
+        noValidate
       >
         <input type="hidden" name="currency" value={currency.currency} />
 
-        <ToggleButtonGroup
-          exclusive
-          aria-label="Suggested amounts"
-          value={selectedPreset ?? null}
-          onChange={(_, value: number | null) => {
-            if (value !== null) setAmountInput(String(value));
-          }}
-        >
-          {presetLocals.map((preset) => (
-            <ToggleButton key={preset.zar} value={preset.local}>
-              {formatMoney(preset.local, currency.currency, currency.locale)}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
+        <div className={styles.presets} role="group" aria-label="Suggested amounts">
+          {presetLocals.map((preset) => {
+            const selected = selectedPreset === preset.local;
+            return (
+              <button
+                key={preset.zar}
+                type="button"
+                className={`${styles.preset}${selected ? ` ${styles.presetSelected}` : ""}`}
+                aria-pressed={selected}
+                onClick={() => {
+                  setAmountInput(String(preset.local));
+                  setError(null);
+                }}
+              >
+                {formatMoney(preset.local, currency.currency, currency.locale)}
+              </button>
+            );
+          })}
+        </div>
 
-        <TextField
-          id="support-amount"
-          name="amount"
-          type="number"
-          label={`Custom amount (${currency.currency})`}
-          value={amountInput}
-          onChange={(event) => setAmountInput(event.target.value)}
-          required
-          placeholder="0"
-          helperText="Any amount is fine."
-          slotProps={{
-            htmlInput: { inputMode: "decimal", min: 0, step: currency.currency === "JPY" ? 1 : 0.01 },
-          }}
-        />
+        <div className={styles.field}>
+          <label htmlFor="support-amount">
+            Custom amount ({currency.currency})
+          </label>
+          <input
+            ref={amountRef}
+            id="support-amount"
+            name="amount"
+            type="number"
+            inputMode="decimal"
+            autoComplete="transaction-amount"
+            min={0}
+            step={currency.currency === "JPY" ? 1 : 0.01}
+            required
+            placeholder="50…"
+            value={amountInput}
+            onChange={(event) => {
+              setAmountInput(event.target.value);
+              if (error) setError(null);
+            }}
+            aria-invalid={Boolean(error)}
+            aria-describedby="support-amount-hint"
+          />
+          <span id="support-amount-hint" className={styles.hint}>
+            Any amount is fine.
+          </span>
+        </div>
 
         {Number.isFinite(amountZar) && currency.currency !== "ZAR" ? (
           <div className={styles.conversion}>
@@ -167,29 +192,39 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
         ) : null}
 
         <div className={styles.fieldRow}>
-          <TextField
-            id="support-name"
-            name="name"
-            label={<>Name <span style={{ fontWeight: 500, opacity: 0.55 }}>(optional)</span></>}
-            autoComplete="given-name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Your name"
-          />
-          <TextField
-            id="support-email"
-            name="email"
-            type="email"
-            label={<>Email <span style={{ fontWeight: 500, opacity: 0.55 }}>(optional)</span></>}
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@email.com"
-          />
+          <div className={styles.field}>
+            <label htmlFor="support-name">
+              Name <span className={styles.optional}>(optional)</span>
+            </label>
+            <input
+              id="support-name"
+              name="name"
+              type="text"
+              autoComplete="given-name"
+              placeholder="Jordan…"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="support-email">
+              Email <span className={styles.optional}>(optional)</span>
+            </label>
+            <input
+              id="support-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              spellCheck={false}
+              placeholder="you@studio.com…"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </div>
         </div>
 
         {error ? (
-          <p className={styles.error} role="alert">
+          <p ref={errorRef} className={styles.error} role="alert" tabIndex={-1}>
             {error}
           </p>
         ) : null}
@@ -198,22 +233,19 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
           <p className={styles.warn}>Checkout isn’t configured on this environment yet.</p>
         ) : null}
 
-        <Button
+        <button
           type="submit"
-          variant="contained"
-          size="large"
-          fullWidth
-          startIcon={<Heart aria-hidden="true" />}
-          loading={submitting}
-          loadingPosition="start"
-          disabled={!configured}
+          className={styles.submit}
+          disabled={!configured || submitting}
+          aria-busy={submitting}
         >
+          <Heart aria-hidden="true" />
           {submitting
             ? "Opening secure checkout…"
             : selectedLabel
               ? `Support with ${selectedLabel}`
               : "Support me"}
-        </Button>
+        </button>
 
         <p className={styles.secure}>
           <ShieldCheck aria-hidden="true" />

@@ -283,6 +283,11 @@
   overflow: hidden;
 }
 
+.faqPanelClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .faqAnswer {
   max-width: 38rem;
   margin: 0;

@@ -1,13 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Plus from "lucide-react/dist/esm/icons/plus.mjs";
 import styles from "@/components/ui/ui.module.css";
 
 type FaqItem = { readonly question: string; readonly answer: string };
 
-/** One-open-at-a-time FAQ. Buttons carry aria-expanded; panels animate their height. */
+/** One-open-at-a-time FAQ. Panels animate via grid-template-rows (no layout thrash). */
 export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
   const reduce = useReducedMotion();
   const baseId = useId();
@@ -36,22 +36,26 @@ export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {open ? (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className={styles.faqPanel}
-                  initial={reduce ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  transition={{ duration: reduce ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <p className={styles.faqAnswer}>{item.answer}</p>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!open}
+              inert={!open ? true : undefined}
+              className={styles.faqPanel}
+              initial={false}
+              animate={
+                open
+                  ? { gridTemplateRows: "1fr", opacity: 1 }
+                  : { gridTemplateRows: "0fr", opacity: 0 }
+              }
+              transition={{ duration: reduce ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+              style={{ display: "grid" }}
+            >
+              <div className={styles.faqPanelClip}>
+                <p className={styles.faqAnswer}>{item.answer}</p>
+              </div>
+            </motion.div>
           </div>
         );
       })}

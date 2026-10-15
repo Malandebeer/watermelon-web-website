@@ -20,7 +20,7 @@
   --raised: #ffffff;
   --ink: #1d1d1f;
   --ink-2: #55555c;
-  --ink-3: #86868b;
+  --ink-3: #6e6e73; /* ≥4.5:1 on canvas — safe for caption/meta text */
   --hairline: #e4e4e9;
   --hairline-strong: #d2d2d8;
   --melon: #ff3358;
@@ -277,10 +277,10 @@ canvas {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
+  min-height: 44px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
-  padding: 0 12px 0 10px;
+  padding: 0 14px 0 12px;
   background: transparent;
   color: var(--ink-2);
   font: 500 13px/1 var(--font-ui);

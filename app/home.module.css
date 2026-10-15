@@ -43,13 +43,24 @@
 }
 
 .heroTitle {
-  max-width: 15ch;
+  max-width: 12ch;
   color: #1d1d1f;
   font-size: clamp(3rem, 7.6vw, 7.25rem);
   font-weight: 600;
   letter-spacing: -0.058em;
   line-height: 0.94;
   text-wrap: initial;
+}
+
+.heroClaim {
+  max-width: 22ch;
+  margin: clamp(18px, 2.4vw, 26px) 0 0;
+  color: #1d1d1f;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-wrap: pretty;
 }
 
 .riseMask {
@@ -216,7 +227,7 @@
 }
 
 .stackSlot {
-  position: sticky;
+  position: static;
 }
 
 .stackCard {
@@ -226,12 +237,10 @@
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
   overflow: hidden;
-  min-height: min(560px, calc(100svh - var(--header-h) - 96px));
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   padding: clamp(24px, 4vw, 56px);
   background: var(--surface);
-  transform-origin: 50% 0%;
 }
 
 .stackMeta {
@@ -295,23 +304,10 @@
 }
 
 .stackShot {
-  will-change: transform;
-}
-
-.stackDim {
-  position: absolute;
-  inset: 0;
-  background: var(--canvas);
-  pointer-events: none;
+  min-width: 0;
 }
 
 @media (max-width: 900px) {
-  /* Sticky stack is a desktop proof moment — on phones it is just scroll tax. */
-  .stackSlot {
-    position: static;
-    top: auto;
-  }
-
   .stack {
     gap: 28px;
   }
@@ -319,7 +315,6 @@
   .stackCard {
     grid-template-columns: 1fr;
     align-content: start;
-    min-height: 0;
   }
 }
 
@@ -348,6 +343,7 @@
 
 .litWord {
   color: var(--ink);
+  display: inline-block;
 }
 
 @supports (animation-timeline: view()) {
@@ -358,7 +354,10 @@
     }
 
     .litWord {
-      color: color-mix(in oklab, var(--ink) 22%, var(--canvas));
+      /* Unread stays AA at full ink-2. Blur + lift do the drama, not fade. */
+      color: var(--ink-2);
+      filter: blur(14px);
+      transform: translate3d(0, 0.2em, 0);
       animation: light linear both;
       animation-timeline: --lit;
       animation-range: cover var(--lit-start) cover var(--lit-end);
@@ -367,8 +366,18 @@
 }
 
 @keyframes light {
-  to {
+  0% {
+    color: var(--ink-2);
+    filter: blur(14px);
+    transform: translate3d(0, 0.2em, 0);
+  }
+  45% {
+    filter: blur(4px);
+  }
+  100% {
     color: var(--ink);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

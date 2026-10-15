@@ -10,7 +10,8 @@ import { BrowserFrame, Button, SliceBand, TextLink } from "@/components/ui/primi
 import { siteContent } from "@/data/site";
 import styles from "@/app/home.module.css";
 
-const heroLines = ["Big-company websites", "for small businesses."];
+const heroBrand = "Watermelon Web";
+const heroClaim = "Big-company websites for small businesses.";
 
 const aboutLead =
   "There’s no sales team and no account manager. I’m the one who answers your email, sketches the layout, writes the code and puts it live. If something breaks, I’m also the one who fixes it.";
@@ -35,8 +36,9 @@ function RisingLines({ lines }: { lines: string[] }) {
  */
 function ScrollLitWords({ text }: { text: string }) {
   const words = text.split(" ");
-  const from = 18;
-  const span = 40;
+  /* Longer per-word window so blur→sharp has room to feel cinematic. */
+  const from = 10;
+  const span = 52;
   const step = span / words.length;
   return words.map((word, index) => (
     <span key={index}>
@@ -46,7 +48,7 @@ function ScrollLitWords({ text }: { text: string }) {
         style={
           {
             "--lit-start": `${(from + index * step).toFixed(2)}%`,
-            "--lit-end": `${(from + (index + 2.5) * step).toFixed(2)}%`,
+            "--lit-end": `${(from + (index + 3.8) * step).toFixed(2)}%`,
           } as CSSProperties
         }
       >
@@ -68,11 +70,11 @@ export function Homepage() {
           <SliceBand height="var(--hero-band)" />
           <div className={styles.heroCopy}>
             <h1 id="hero-title" className={styles.heroTitle}>
-              <span className="visually-hidden">{heroLines.join(" ")}</span>
-              <span aria-hidden="true">
-                <RisingLines lines={heroLines} />
-              </span>
+              <RisingLines lines={[heroBrand]} />
             </h1>
+            <p className={`${styles.heroClaim} ${styles.heroFade}`} style={{ "--d": "320ms" } as CSSProperties}>
+              {heroClaim}
+            </p>
             <p className={`${styles.heroLede} ${styles.heroFade}`} style={{ "--d": "420ms" } as CSSProperties}>
               I’m a one-person studio in South Africa. You work directly with the person who
               designs and builds your site.
@@ -117,18 +119,6 @@ export function Homepage() {
             </p>
             <TextLink href="/about">More about how I work</TextLink>
           </div>
-        </section>
-
-        {/* ---------------- Pricing (trust → money before more catalogue) ---------------- */}
-        <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
-          <div className={styles.sectionHead}>
-            <h2 id="pricing-title">Pricing</h2>
-            <p>Hosting and domain costs are separate. Web apps are quoted to scope.</p>
-          </div>
-          <PricingPlans />
-          <p className={styles.priceNote}>
-            Want the details first? <TextLink href="/pricing">Read the full pricing page</TextLink>
-          </p>
         </section>
 
         {/* ---------------- Services ---------------- */}
@@ -191,6 +181,18 @@ export function Homepage() {
               <span className={styles.tilePrice}>Included in the monthly plan</span>
             </article>
           </div>
+        </section>
+
+        {/* ---------------- Pricing ---------------- */}
+        <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
+          <div className={styles.sectionHead}>
+            <h2 id="pricing-title">Pricing</h2>
+            <p>Hosting and domain costs are separate. Web apps are quoted to scope.</p>
+          </div>
+          <PricingPlans />
+          <p className={styles.priceNote}>
+            Want the details first? <TextLink href="/pricing">Read the full pricing page</TextLink>
+          </p>
         </section>
 
         {/* ---------------- FAQ (short) ---------------- */}
