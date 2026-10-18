@@ -16,7 +16,7 @@ import {
   Text,
 } from "react-email";
 import type { ProjectEnquiry } from "@/lib/project-enquiry";
-import { ASSETS, C, FONT, SITE_URL } from "@/lib/email/brand";
+import { ASSETS, C, FONT, SITE_URL, STUDIO_ADDRESS } from "@/lib/email/brand";
 
 function formatWhen(iso: string) {
   try {
@@ -305,6 +305,17 @@ function EmailFooter() {
       >
         One-person studio in South Africa
       </Text>
+      <Text
+        style={{
+          margin: "8px 0 0",
+          fontFamily: FONT,
+          fontSize: 12,
+          lineHeight: "1.5",
+          color: C.ink3,
+        }}
+      >
+        {STUDIO_ADDRESS}
+      </Text>
     </Section>
   );
 }
@@ -519,11 +530,6 @@ export function ClientConfirmationEmail({
       >
         Watermelon Web
       </Text>
-      <Section style={{ marginTop: 24 }}>
-        <Button href={SITE_URL} style={ctaStyle}>
-          Visit the studio site
-        </Button>
-      </Section>
     </EmailShell>
   );
 }
@@ -545,6 +551,9 @@ export function ownerPlainText(enquiry: ProjectEnquiry) {
     "",
     "Brief:",
     enquiry.message,
+    "",
+    SITE_URL,
+    STUDIO_ADDRESS,
   ].join("\n");
 }
 
@@ -565,5 +574,6 @@ export function clientPlainText(enquiry: ProjectEnquiry) {
     "",
     "Watermelon Web",
     SITE_URL,
+    STUDIO_ADDRESS,
   ].join("\n");
 }
