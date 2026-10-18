@@ -1,5 +1,5 @@
 const DEFAULT_OWNER_EMAIL = "watermelon.web.build@gmail.com";
-const DEFAULT_FROM = "Watermelon Web <onboarding@resend.dev>";
+const DEFAULT_FROM = "Watermelon Web <hello@send.watermelon-web.com>";
 
 export type EmailConfig = {
   apiKey: string | null;

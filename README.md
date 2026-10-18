@@ -26,7 +26,7 @@ Create a `.env.local` file for project-brief email delivery:
 ```bash
 RESEND_API_KEY=re_xxxxx
 CONTACT_EMAIL=watermelon.web.build@gmail.com
-CONTACT_FROM_EMAIL="Watermelon Web <onboarding@resend.dev>"
+CONTACT_FROM_EMAIL="Watermelon Web <hello@send.watermelon-web.com>"
 ```
 
 | Variable | Purpose |
