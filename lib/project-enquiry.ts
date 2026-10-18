@@ -43,7 +43,7 @@ const LIMITS = {
   business: { max: 120 },
   website: { max: 200 },
   timeline: { max: 80 },
-  message: { min: 20, max: 4000 },
+  message: { max: 4000 },
 } as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -140,10 +140,10 @@ export function parseProjectEnquiryPayload(
     };
   }
 
-  if (message.length < LIMITS.message.min) {
+  if (!message) {
     return {
       ok: false,
-      message: "Add a little more about what you need (at least a short paragraph).",
+      message: "Please tell me what you need.",
       field: "message",
     };
   }

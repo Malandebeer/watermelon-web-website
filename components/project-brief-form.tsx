@@ -52,8 +52,8 @@ export function ProjectBriefForm() {
       setErrorField("projectType");
       return false;
     }
-    if (values.message.trim().length < 20) {
-      setError("Add a little more about what you need (at least a short paragraph).");
+    if (!values.message.trim()) {
+      setError("Please tell me what you need.");
       setErrorField("message");
       return false;
     }
@@ -261,7 +261,7 @@ export function ProjectBriefForm() {
             }}
             onChange={(event) => update("message", event.target.value)}
           />
-          <p className={styles.hint}>A short paragraph is enough. I’ll ask for more if needed.</p>
+          <p className={styles.hint}>A sentence is fine. I’ll ask for more if needed.</p>
         </div>
 
         {error ? (
