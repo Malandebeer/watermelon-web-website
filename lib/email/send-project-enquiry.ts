@@ -35,8 +35,10 @@ export async function sendProjectEnquiryEmails(
   }
 
   const resend = new Resend(config.apiKey);
-  const owner = buildOwnerNotificationEmail(enquiry);
-  const client = buildClientConfirmationEmail(enquiry);
+  const [owner, client] = await Promise.all([
+    buildOwnerNotificationEmail(enquiry),
+    buildClientConfirmationEmail(enquiry),
+  ]);
 
   const { data, error } = await resend.batch.send(
     [
