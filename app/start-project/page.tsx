@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProjectBriefForm } from "@/components/project-brief-form";
 import { MarketingPage, PageHero, PageSection, SectionHeading } from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
+import { projectBriefSteps } from "@/data/project-brief";
 import { createSeoMetadata } from "@/data/seo";
 import styles from "@/app/studio.module.css";
 import briefStyles from "./brief.module.css";
@@ -17,21 +18,6 @@ export const metadata: Metadata = createSeoMetadata({
   description: pageDescription,
   path: pagePath,
 });
-
-const nextSteps = [
-  {
-    title: "Share the brief",
-    copy: "Goals, pages, timeline and where you are now. It takes about two minutes.",
-  },
-  {
-    title: "Get a direct reply",
-    copy: "In the coming days: an honest read and the clearest next step.",
-  },
-  {
-    title: "Kick off cleanly",
-    copy: "A written scope, timeline and price before any work starts.",
-  },
-];
 
 const fitChecks = [
   {
@@ -53,8 +39,8 @@ export default function StartProjectPage() {
     <MarketingPage>
       <PageHero
         title="Tell me about your project."
-        description="What you need, where you are now, and what the website has to do. I’ll reply in the coming days with next steps."
-        pills={["Takes about two minutes", "Reply in the coming days"]}
+        description="A few lines about what you need is enough. You’ll hear back from the person who would design and build it."
+        pills={["About two minutes", "Reply in the coming days", "Written price before any work"]}
       />
 
       <section className={briefStyles.main} aria-label="Project brief form">
@@ -63,10 +49,10 @@ export default function StartProjectPage() {
             <aside className={briefStyles.story}>
               <div className={briefStyles.storyBlock}>
                 <h2>What happens next</h2>
-                <p>You hear back from the person who would design and build it.</p>
+                <p>One person reads it, plans it and builds it. Here’s how it goes.</p>
               </div>
               <ol className={briefStyles.points}>
-                {nextSteps.map((step) => (
+                {projectBriefSteps.map((step) => (
                   <li key={step.title}>
                     <strong>{step.title}</strong>
                     <span>{step.copy}</span>

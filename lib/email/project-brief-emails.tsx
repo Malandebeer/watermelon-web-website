@@ -16,6 +16,7 @@ import {
   Text,
 } from "react-email";
 import type { ProjectEnquiry } from "@/lib/project-enquiry";
+import { projectBriefSteps } from "@/data/project-brief";
 import { ASSETS, C, FONT, SITE_URL, STUDIO_ADDRESS } from "@/lib/email/brand";
 
 function formatWhen(iso: string) {
@@ -32,6 +33,16 @@ function formatWhen(iso: string) {
 
 function displayOrDash(value: string) {
   return value.trim() ? value : "Not provided";
+}
+
+export function shortReference(id: string) {
+  return id.slice(0, 8).toUpperCase();
+}
+
+function websiteHref(website: string) {
+  const trimmed = website.trim();
+  if (!trimmed) return undefined;
+  return trimmed.includes("://") ? trimmed : `https://${trimmed}`;
 }
 
 function firstName(name: string) {
@@ -120,7 +131,7 @@ function BrandLockup() {
               src={ASSETS.logo}
               width={52}
               height={27}
-              alt="Watermelon Web"
+              alt=""
               style={{ display: "block", border: 0, outline: "none" }}
             />
           </Link>
@@ -216,10 +227,10 @@ function DetailPanel({
   );
 }
 
-function BriefQuote({ children }: { children: string }) {
+function BriefQuote({ title, children }: { title: string; children: string }) {
   const lines = children.split("\n");
   return (
-    <Section style={{ margin: "0 0 8px" }}>
+    <Section style={{ margin: "0 0 16px" }}>
       <Heading
         as="h2"
         style={{
@@ -232,7 +243,7 @@ function BriefQuote({ children }: { children: string }) {
           color: C.ink,
         }}
       >
-        Brief
+        {title}
       </Heading>
       <Section
         style={{
@@ -332,6 +343,8 @@ function EmailShell({
   return (
     <Html lang="en" dir="ltr">
       <Head>
+        <meta name="color-scheme" content="light only" />
+        <meta name="supported-color-schemes" content="light" />
         <title>{title}</title>
       </Head>
       <Preview>{preview}</Preview>
@@ -425,6 +438,77 @@ const ctaStyle = {
   display: "inline-block",
 } as const;
 
+/** Numbered steps, table-based so they line up in every client. */
+function StepList() {
+  return (
+    <Section style={{ margin: "0 0 28px" }}>
+      <Heading as="h2" style={sectionLabelStyle}>
+        What happens next
+      </Heading>
+      {projectBriefSteps.map((step, index) => (
+        <Row key={step.title} style={{ marginBottom: index === projectBriefSteps.length - 1 ? 0 : 14 }}>
+          <Column style={{ width: 36, verticalAlign: "top" }}>
+            <div
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: "999px",
+                backgroundColor: index === 0 ? C.rind : C.surface,
+                color: index === 0 ? "#ffffff" : C.ink,
+                fontFamily: FONT,
+                fontSize: 12,
+                fontWeight: 600,
+                lineHeight: "24px",
+                textAlign: "center",
+              }}
+            >
+              {index === 0 ? "✓" : index + 1}
+            </div>
+          </Column>
+          <Column style={{ verticalAlign: "top" }}>
+            <Text
+              style={{
+                margin: 0,
+                fontFamily: FONT,
+                fontSize: 15,
+                lineHeight: "1.45",
+                letterSpacing: "-0.01em",
+                fontWeight: 600,
+                color: C.ink,
+              }}
+            >
+              {index === 0 ? "Brief shared. Done." : step.title}
+            </Text>
+            {index === 0 ? null : (
+              <Text
+                style={{
+                  margin: "2px 0 0",
+                  fontFamily: FONT,
+                  fontSize: 14,
+                  lineHeight: "1.5",
+                  color: C.ink2,
+                }}
+              >
+                {step.copy}
+              </Text>
+            )}
+          </Column>
+        </Row>
+      ))}
+    </Section>
+  );
+}
+
+const sectionLabelStyle = {
+  margin: "0 0 12px",
+  fontFamily: FONT,
+  fontSize: 13,
+  lineHeight: "1.4",
+  fontWeight: 600,
+  letterSpacing: "-0.01em",
+  color: C.ink,
+} as const;
+
 export function OwnerNotificationEmail({
   enquiry,
 }: {
@@ -433,28 +517,42 @@ export function OwnerNotificationEmail({
   const replyHref = `mailto:${enquiry.email}?subject=${encodeURIComponent(
     `Re: ${enquiry.projectTypeLabel} | ${enquiry.name}`,
   )}`;
-  const websiteHref = enquiry.website.trim()
-    ? enquiry.website.includes("://")
-      ? enquiry.website
-      : `https://${enquiry.website}`
-    : undefined;
+  const summary = [enquiry.projectTypeLabel, enquiry.timeline.trim(), enquiry.business.trim()]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <EmailShell
-      preview={`${enquiry.projectTypeLabel}. Reply to answer ${enquiry.name}.`}
+      preview={`${summary}. ${enquiry.message.replace(/\s+/g, " ").slice(0, 90)}`}
       title="New project brief"
     >
       <StatusChip label="New enquiry" />
       <Heading as="h1" style={titleStyle}>
-        New project brief
+        {enquiry.name}
       </Heading>
-      <Text style={leadStyle}>
-        {enquiry.name} submitted the on-site brief. Reply to this email to
-        answer them directly.
-      </Text>
+      <Text style={leadStyle}>{summary}</Text>
+      <BriefQuote title="What they need">{enquiry.message}</BriefQuote>
+      <Section style={{ margin: "24px 0 32px" }}>
+        <Button href={replyHref} style={ctaStyle}>
+          {`Reply to ${firstName(enquiry.name)}`}
+        </Button>
+        <Text
+          style={{
+            margin: "10px 0 0",
+            fontFamily: FONT,
+            fontSize: 13,
+            lineHeight: "1.5",
+            color: C.ink3,
+          }}
+        >
+          Or just hit reply. It goes straight to {enquiry.email}.
+        </Text>
+      </Section>
+      <Heading as="h2" style={sectionLabelStyle}>
+        Details
+      </Heading>
       <DetailPanel
         rows={[
-          { label: "Name", value: enquiry.name },
           {
             label: "Email",
             value: enquiry.email,
@@ -465,19 +563,13 @@ export function OwnerNotificationEmail({
           {
             label: "Website",
             value: enquiry.website,
-            href: websiteHref,
+            href: websiteHref(enquiry.website),
           },
           { label: "Timeline", value: enquiry.timeline },
           { label: "Submitted", value: formatWhen(enquiry.submittedAt) },
-          { label: "Reference", value: enquiry.id },
+          { label: "Reference", value: shortReference(enquiry.id) },
         ]}
       />
-      <BriefQuote>{enquiry.message}</BriefQuote>
-      <Section style={{ marginTop: 28 }}>
-        <Button href={replyHref} style={ctaStyle}>
-          {`Reply to ${firstName(enquiry.name)}`}
-        </Button>
-      </Section>
     </EmailShell>
   );
 }
@@ -487,35 +579,35 @@ export function ClientConfirmationEmail({
 }: {
   enquiry: ProjectEnquiry;
 }) {
-  const shortRef = enquiry.id.slice(0, 8).toUpperCase();
   const name = firstName(enquiry.name);
 
   return (
     <EmailShell
-      preview="Thanks. I’ll reply in the coming days with a clear next step."
+      preview="It’s in my inbox. I’ll reply in the coming days with a clear next step."
       title="Thanks. Your brief is in."
     >
       <StatusChip label="Brief received" />
       <Heading as="h1" style={titleStyle}>
-        Thanks. Your brief is in.
+        {`Thanks, ${name}. Your brief is in.`}
       </Heading>
-      <Text style={{ ...leadStyle, marginBottom: 16 }}>Hi {name},</Text>
-      <Text style={{ ...leadStyle, marginBottom: 16 }}>
-        Thanks for sending your project details. I’ve received your brief and
-        will reply in the coming days with a clear next step.
-      </Text>
       <Text style={leadStyle}>
-        You’re dealing with me directly. One person for planning, design, and
-        build.
+        I’ll read it properly and reply in the coming days. You’re dealing with
+        me directly: one person for planning, design and build.
       </Text>
+      <StepList />
+      <BriefQuote title="What you sent">{enquiry.message}</BriefQuote>
       <DetailPanel
         rows={[
           { label: "Project", value: enquiry.projectTypeLabel },
-          { label: "Reference", value: shortRef },
+          ...(enquiry.timeline.trim()
+            ? [{ label: "Timeline", value: enquiry.timeline }]
+            : []),
+          { label: "Reference", value: shortReference(enquiry.id) },
         ]}
       />
       <Text style={{ ...leadStyle, marginBottom: 0 }}>
-        If anything is urgent, reply to this email and I’ll see it.
+        Forgot something, or it’s urgent? Just reply to this email. It comes
+        straight to me.
       </Text>
       <Text
         style={{
@@ -536,21 +628,20 @@ export function ClientConfirmationEmail({
 
 export function ownerPlainText(enquiry: ProjectEnquiry) {
   return [
-    "New project brief · Watermelon Web",
+    `New project brief from ${enquiry.name}`,
     "",
-    `${enquiry.name} submitted the on-site brief. Reply to this email to answer them directly.`,
+    "What they need:",
+    enquiry.message,
     "",
-    `Name: ${enquiry.name}`,
+    `Reply to this email to answer ${firstName(enquiry.name)} directly.`,
+    "",
     `Email: ${enquiry.email}`,
     `Business: ${enquiry.business || "Not provided"}`,
     `Project: ${enquiry.projectTypeLabel}`,
     `Website: ${enquiry.website || "Not provided"}`,
     `Timeline: ${enquiry.timeline || "Not provided"}`,
     `Submitted: ${formatWhen(enquiry.submittedAt)}`,
-    `Reference: ${enquiry.id}`,
-    "",
-    "Brief:",
-    enquiry.message,
+    `Reference: ${shortReference(enquiry.id)}`,
     "",
     SITE_URL,
     STUDIO_ADDRESS,
@@ -559,18 +650,23 @@ export function ownerPlainText(enquiry: ProjectEnquiry) {
 
 export function clientPlainText(enquiry: ProjectEnquiry) {
   const name = firstName(enquiry.name);
-  const shortRef = enquiry.id.slice(0, 8).toUpperCase();
   return [
-    `Hi ${name},`,
+    `Thanks, ${name}. Your brief is in.`,
     "",
-    "Thanks for sending your project details. I’ve received your brief and will reply in the coming days with a clear next step.",
+    "I’ll read it properly and reply in the coming days. You’re dealing with me directly: one person for planning, design and build.",
     "",
-    "You’re dealing with me directly. One person for planning, design, and build.",
+    "What happens next:",
+    "1. Brief shared. Done.",
+    ...projectBriefSteps.slice(1).map((step, i) => `${i + 2}. ${step.title}: ${step.copy}`),
+    "",
+    "What you sent:",
+    enquiry.message,
     "",
     `Project: ${enquiry.projectTypeLabel}`,
-    `Reference: ${shortRef}`,
+    ...(enquiry.timeline.trim() ? [`Timeline: ${enquiry.timeline}`] : []),
+    `Reference: ${shortReference(enquiry.id)}`,
     "",
-    "If anything is urgent, reply to this email and I’ll see it.",
+    "Forgot something, or it’s urgent? Just reply to this email. It comes straight to me.",
     "",
     "Watermelon Web",
     SITE_URL,

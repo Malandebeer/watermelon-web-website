@@ -32,6 +32,10 @@ export function ProjectBriefForm() {
     errorRef.current?.focus();
   }, [error, errorField]);
 
+  const errorId = `${formId}-error`;
+  const describe = (field: FieldName, extra?: string) =>
+    [errorField === field ? errorId : null, extra].filter(Boolean).join(" ") || undefined;
+
   function update<K extends FieldName>(field: K, value: ProjectEnquiryInput[K]) {
     setValues((current) => ({ ...current, [field]: value }));
   }
@@ -98,7 +102,7 @@ export function ProjectBriefForm() {
     <div className={styles.card}>
       <div className={styles.cardHeader}>
         <h2 id={`${formId}-title`}>Project brief</h2>
-        <p>Two minutes. I read every one myself and reply in the coming days.</p>
+        <p>Only your name, email, project type and a line about it are needed. I read every one myself.</p>
       </div>
 
       <form
@@ -132,6 +136,7 @@ export function ProjectBriefForm() {
               maxLength={80}
               value={values.name}
               aria-invalid={errorField === "name"}
+              aria-describedby={describe("name")}
               ref={(node) => {
                 fieldRefs.current.name = node;
               }}
@@ -151,6 +156,7 @@ export function ProjectBriefForm() {
               maxLength={254}
               value={values.email}
               aria-invalid={errorField === "email"}
+              aria-describedby={describe("email")}
               ref={(node) => {
                 fieldRefs.current.email = node;
               }}
@@ -172,6 +178,7 @@ export function ProjectBriefForm() {
             placeholder="Studio, shop, practice…"
             value={values.business}
             aria-invalid={errorField === "business"}
+            aria-describedby={describe("business")}
             ref={(node) => {
               fieldRefs.current.business = node;
             }}
@@ -179,33 +186,37 @@ export function ProjectBriefForm() {
           />
         </div>
 
-        <div className={styles.fieldRow}>
-          <div className={styles.field}>
-            <label htmlFor={`${formId}-projectType`}>Project type</label>
-            <select
-              id={`${formId}-projectType`}
-              name="projectType"
-              required
-              value={values.projectType}
-              aria-invalid={errorField === "projectType"}
-              ref={(node) => {
-                fieldRefs.current.projectType = node;
-              }}
-              onChange={(event) =>
-                update("projectType", event.target.value as ProjectEnquiryInput["projectType"])
-              }
-            >
-              <option value="" disabled>
-                Choose one
-              </option>
-              {PROJECT_TYPES.map((type) => (
-                <option key={type.value} value={type.value}>
-                  {type.label}
-                </option>
-              ))}
-            </select>
+        <fieldset
+          className={styles.choiceGroup}
+          data-invalid={errorField === "projectType" || undefined}
+          aria-describedby={describe("projectType")}
+        >
+          <legend>Project type</legend>
+          <div className={styles.choices}>
+            {PROJECT_TYPES.map((type, index) => (
+              <label key={type.value} className={styles.choice}>
+                <input
+                  type="radio"
+                  name="projectType"
+                  value={type.value}
+                  required
+                  checked={values.projectType === type.value}
+                  ref={
+                    index === 0
+                      ? (node) => {
+                          fieldRefs.current.projectType = node;
+                        }
+                      : undefined
+                  }
+                  onChange={() => update("projectType", type.value)}
+                />
+                <span>{type.label}</span>
+              </label>
+            ))}
           </div>
+        </fieldset>
 
+        <div className={styles.fieldRow}>
           <div className={styles.field}>
             <label htmlFor={`${formId}-timeline`}>
               Timeline <span className={styles.optional}>(optional)</span>
@@ -218,32 +229,34 @@ export function ProjectBriefForm() {
               placeholder="ASAP, next month…"
               value={values.timeline}
               aria-invalid={errorField === "timeline"}
+              aria-describedby={describe("timeline")}
               ref={(node) => {
                 fieldRefs.current.timeline = node;
               }}
               onChange={(event) => update("timeline", event.target.value)}
             />
           </div>
-        </div>
 
-        <div className={styles.field}>
-          <label htmlFor={`${formId}-website`}>
-            Current website <span className={styles.optional}>(optional)</span>
-          </label>
-          <input
-            id={`${formId}-website`}
-            name="website"
-            type="url"
-            inputMode="url"
-            maxLength={200}
-            placeholder="https://"
-            value={values.website}
-            aria-invalid={errorField === "website"}
-            ref={(node) => {
-              fieldRefs.current.website = node;
-            }}
-            onChange={(event) => update("website", event.target.value)}
-          />
+          <div className={styles.field}>
+            <label htmlFor={`${formId}-website`}>
+              Current website <span className={styles.optional}>(optional)</span>
+            </label>
+            <input
+              id={`${formId}-website`}
+              name="website"
+              type="url"
+              inputMode="url"
+              maxLength={200}
+              placeholder="yoursite.co.za"
+              value={values.website}
+              aria-invalid={errorField === "website"}
+              aria-describedby={describe("website")}
+              ref={(node) => {
+                fieldRefs.current.website = node;
+              }}
+              onChange={(event) => update("website", event.target.value)}
+            />
+          </div>
         </div>
 
         <div className={styles.field}>
@@ -256,22 +269,23 @@ export function ProjectBriefForm() {
             placeholder="Goals, pages, audience, where you are now…"
             value={values.message}
             aria-invalid={errorField === "message"}
+            aria-describedby={describe("message", `${formId}-message-hint`)}
             ref={(node) => {
               fieldRefs.current.message = node;
             }}
             onChange={(event) => update("message", event.target.value)}
           />
-          <p className={styles.hint}>A sentence is fine. I’ll ask for more if needed.</p>
+          <p className={styles.hint} id={`${formId}-message-hint`}>A sentence is fine. I’ll ask for more if needed.</p>
         </div>
 
         {error ? (
-          <p className={styles.error} role="alert" tabIndex={-1} ref={errorRef}>
+          <p className={styles.error} id={errorId} role="alert" tabIndex={-1} ref={errorRef}>
             {error}{" "}
             <a href={siteContent.contact.emailHref}>Email me</a>
           </p>
         ) : null}
 
-        <button className={styles.submit} type="submit" disabled={pending}>
+        <button className={styles.submit} type="submit" disabled={pending} aria-busy={pending}>
           {pending ? "Sending…" : "Send project brief"}
           {pending ? null : <ArrowUpRight aria-hidden="true" />}
         </button>

@@ -70,4 +70,46 @@
   .story {
     position: static;
   }
+
+  /* On small screens the form is the task; the reassurance follows it. */
+  .formWrap {
+    order: -1;
+  }
+}
+
+/* Success page: the same three steps, with the first one ticked off. */
+.doneSteps {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.doneSteps li[data-done] {
+  border-top-color: var(--rind);
+}
+
+.doneSteps li[data-done]::before {
+  content: "✓" / "";
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  margin-right: 10px;
+  border-radius: 999px;
+  background: var(--rind);
+  color: #fff;
+  font-size: 0.6em;
+  vertical-align: 0.25em;
+}
+
+.doneNote {
+  max-width: 60ch;
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.doneNote a {
+  color: var(--melon-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
