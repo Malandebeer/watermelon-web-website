@@ -1,0 +1,194 @@
+/* Project brief form. DESIGN.md tokens — mirrors support form craft. */
+
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.4vw, 40px);
+  background: var(--raised);
+  box-shadow: 0 30px 60px -40px rgba(40, 20, 40, 0.25);
+}
+
+.cardHeader {
+  margin-bottom: 28px;
+}
+
+.cardHeader h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.cardHeader p {
+  max-width: 40ch;
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 22px;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.optional {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-input);
+  padding: 0 16px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 450 1rem/1.4 var(--font-ui);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.field input,
+.field select {
+  min-height: 52px;
+}
+
+.field textarea {
+  min-height: 140px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355555c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-3);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--melon);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--destructive, var(--melon-ink));
+}
+
+.hint {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.error {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--destructive) 35%, var(--hairline));
+  border-radius: var(--radius-input);
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--destructive) 8%, var(--raised));
+  color: var(--destructive);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 550 1.0625rem/1 var(--font-ui);
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  transition: transform 220ms var(--ease), opacity 180ms ease;
+}
+
+.submit svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.submit:hover:not(:disabled) {
+  transform: scale(1.01);
+}
+
+.submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--melon);
+  outline-offset: 3px;
+}
+
+.footnote {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.footnote a {
+  color: var(--melon-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+}

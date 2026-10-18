@@ -1,0 +1,73 @@
+/* Start-project layout: story + brief form. DESIGN.md. */
+
+.main {
+  padding: 0 0 clamp(72px, 10vw, 140px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.story {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+  display: grid;
+  gap: 32px;
+}
+
+.storyBlock h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.storyBlock p {
+  max-width: 40ch;
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.points {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  border-top: 1px solid var(--hairline);
+  padding: 18px 0;
+}
+
+.points strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.points span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.formWrap {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story {
+    position: static;
+  }
+}

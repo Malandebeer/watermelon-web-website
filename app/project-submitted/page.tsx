@@ -7,7 +7,7 @@ import { createSeoMetadata } from "@/data/seo";
 export const metadata: Metadata = createSeoMetadata({
   title: "Enquiry received",
   description:
-    "Thanks for sending the Watermelon Web project brief. Reply within one business day.",
+    "Thanks for sending the Watermelon Web project brief. I’ll reply in the coming days.",
   path: "/project-submitted",
   noIndex: true,
 });
@@ -18,7 +18,7 @@ export default function ProjectSubmittedPage() {
       <PageHero
         overline="Enquiry received"
         title="Thanks. I'll be in touch."
-        description="Your project enquiry has landed. I'll review the details and reply within one business day. If anything is urgent, email is the fastest way to reach me."
+        description="Your project brief has landed in my inbox, and you should get a confirmation email shortly. I’ll review the details and reply in the coming days. If anything is urgent, email is the fastest way to reach me."
         actions={
           <>
             <Button href="/" size="large" icon={false}>

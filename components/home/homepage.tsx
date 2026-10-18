@@ -212,7 +212,7 @@ export function Homepage() {
           <div className={styles.finalInner}>
             <h2 id="final-title">Have a project in mind?</h2>
             <p>
-              Fill in the two-minute brief and I’ll reply within one business day.
+              Fill in the two-minute brief and I’ll reply in the coming days.
             </p>
             <Button href={contact.projectStartHref} size="large" magnetic>
               {contact.buyNowLabel}

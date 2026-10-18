@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
+import { ProjectBriefForm } from "@/components/project-brief-form";
 import { MarketingPage, PageHero, PageSection, SectionHeading } from "@/components/page-shell";
-import { Button, SliceBand } from "@/components/ui/primitives";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
-import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
 import styles from "@/app/studio.module.css";
+import briefStyles from "./brief.module.css";
 
 const pageTitle = "Start a 2-Minute Website Project Brief";
 const pageDescription =
-  "Take two minutes to share your website or web app brief and get a clear next step from Watermelon Web within one business day.";
+  "Share your website or web app brief and get a clear next step from Watermelon Web in the coming days.";
 const pagePath = "/start-project";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -25,7 +25,7 @@ const nextSteps = [
   },
   {
     title: "Get a direct reply",
-    copy: "Within one business day: an honest read and the clearest next step.",
+    copy: "In the coming days: an honest read and the clearest next step.",
   },
   {
     title: "Kick off cleanly",
@@ -49,46 +49,45 @@ const fitChecks = [
 ];
 
 export default function StartProjectPage() {
-  const { contact } = siteContent;
-
   return (
     <MarketingPage>
       <PageHero
         title="Tell me about your project."
-        description="What you need, where you are now, and what the website has to do. I’ll reply within one business day with next steps."
-        pills={["Takes about two minutes", "Reply within one business day"]}
-        actions={
-          <>
-            <Button href={contact.projectFormHref} external size="large" magnetic>
-              Start a project
-            </Button>
-            <Button href={contact.emailHref} variant="secondary" size="large" icon={false} onSlice>
-              Email directly
-            </Button>
-          </>
-        }
+        description="What you need, where you are now, and what the website has to do. I’ll reply in the coming days with next steps."
+        pills={["Takes about two minutes", "Reply in the coming days"]}
       />
 
-      <PageSection>
-        <div className={styles.split}>
-          <SectionHeading
-            title="What happens next"
-            description="You hear back from the person who would design and build it."
-          />
-          <ol className={styles.timeline}>
-            {nextSteps.map((step) => (
-              <li key={step.title}>
-                <strong>{step.title}</strong>
-                <span>{step.copy}</span>
-              </li>
-            ))}
-          </ol>
+      <section className={briefStyles.main} aria-label="Project brief form">
+        <div className={styles.shell}>
+          <div className={briefStyles.grid}>
+            <aside className={briefStyles.story}>
+              <div className={briefStyles.storyBlock}>
+                <h2>What happens next</h2>
+                <p>You hear back from the person who would design and build it.</p>
+              </div>
+              <ol className={briefStyles.points}>
+                {nextSteps.map((step) => (
+                  <li key={step.title}>
+                    <strong>{step.title}</strong>
+                    <span>{step.copy}</span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+
+            <div className={briefStyles.formWrap}>
+              <ProjectBriefForm />
+            </div>
+          </div>
         </div>
-      </PageSection>
+      </section>
 
       <PageSection alt>
         <SectionHeading title="Best fit projects" />
-        <ul className={styles.statementList} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+        <ul
+          className={styles.statementList}
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}
+        >
           {fitChecks.map((item) => (
             <li key={item.title}>
               {item.title}
@@ -97,18 +96,6 @@ export default function StartProjectPage() {
           ))}
         </ul>
       </PageSection>
-
-      <section className={styles.ctaBand} aria-labelledby="brief-cta-title">
-        <SliceBand slab seed={5} />
-        <div className={`${styles.shell} ${styles.ctaInner}`}>
-          <h2 id="brief-cta-title">It takes about two minutes.</h2>
-          <div className={styles.ctaActions}>
-            <Button href={contact.projectFormHref} external size="large" magnetic>
-              Start a project
-            </Button>
-          </div>
-        </div>
-      </section>
 
       <JsonLd
         id="watermelon-start-project-page-structured-data"
