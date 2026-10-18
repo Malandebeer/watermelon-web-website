@@ -80,8 +80,8 @@ export default function PrivacyPage() {
       <LegalSection id="sharing" title="5. When information is shared">
         <p>
           We do not sell personal information. We share it only where reasonably needed with service
-          providers such as hosting platforms, domain providers, payment processors, email and form
-          tools, analytics providers, accountants, or technical suppliers. We may also share it when
+          providers such as hosting platforms, domain providers, payment processors, email delivery
+          providers, analytics providers, accountants, or technical suppliers. We may also share it when
           required by law, to protect legal rights, or with your instruction or permission.
         </p>
         <p>
@@ -92,8 +92,9 @@ export default function PrivacyPage() {
 
       <LegalSection id="cookies" title="6. Cookies, forms, and analytics">
         <p>
-          Our site may use essential cookies, analytics, embedded services, and contact-form tools
+          Our site may use essential cookies, analytics, and the on-site project brief form
           to keep the site working, understand general usage, prevent abuse, and receive enquiries.
+          Project briefs are emailed to us (and confirmed to you) through our email delivery provider.
           The tools in use may change as the website develops. You can control non-essential cookies
           through available site settings or your browser, although blocking some technology may
           affect how the site works.

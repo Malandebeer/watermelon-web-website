@@ -5,28 +5,7 @@ const siteUrl = "https://www.watermelon-web.com";
 const projectStartPath = "/start-project";
 const projectSubmittedPath = "/project-submitted";
 const projectSubmittedHref = new URL(projectSubmittedPath, siteUrl).toString();
-const defaultFilloutHref = "https://watermelonweb.fillout.com/t/6wJL5xuFrjus";
-const filloutHref = process.env.NEXT_PUBLIC_FILLOUT_URL?.trim();
-const rawProjectFormHref = filloutHref
-  ? filloutHref.startsWith("http")
-    ? filloutHref
-    : `https://${filloutHref}`
-  : defaultFilloutHref;
 const projectStartHref = new URL(projectStartPath, siteUrl).pathname;
-
-function resolveProjectFormHref() {
-  try {
-    const projectFormUrl = new URL(rawProjectFormHref);
-    projectFormUrl.searchParams.set("redirect_url", projectSubmittedHref);
-    return projectFormUrl.toString();
-  } catch {
-    const fallbackFormUrl = new URL(defaultFilloutHref);
-    fallbackFormUrl.searchParams.set("redirect_url", projectSubmittedHref);
-    return fallbackFormUrl.toString();
-  }
-}
-
-const projectFormHref = resolveProjectFormHref();
 
 /** Plan CTAs open the project brief rather than an email draft. */
 const projectAction = {
@@ -265,13 +244,12 @@ export const siteContent = {
     emailLabel: "Email me",
     projectStartHref,
     projectStartIsExternal: false,
-    projectFormHref,
     projectSubmittedHref,
     /** Primary conversion CTA — header, hero, footer. Opens the project brief. */
     buyNowLabel: "Start a project",
     buyNowHref: projectStartHref,
     location: "Based in South Africa. Working anywhere.",
-    responseTime: "I usually reply within one business day.",
+    responseTime: "I usually reply in the coming days.",
     availability: "Websites. Web apps. Upgrades. Ongoing care.",
   },
   footer: {
