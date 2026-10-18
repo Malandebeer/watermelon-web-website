@@ -40,6 +40,14 @@ export async function sendProjectEnquiryEmails(
     buildClientConfirmationEmail(enquiry),
   ]);
 
+  // Transactional headers: mark as auto-generated, keep Gmail from threading
+  // confirmations together, and avoid vacation-bot loops.
+  const transactionalHeaders = {
+    "Auto-Submitted": "auto-replied",
+    "X-Auto-Response-Suppress": "OOF, AutoReply",
+    "X-Entity-Ref-ID": enquiry.id,
+  };
+
   const { data, error } = await resend.batch.send(
     [
       {
@@ -49,6 +57,7 @@ export async function sendProjectEnquiryEmails(
         subject: owner.subject,
         html: owner.html,
         text: owner.text,
+        headers: transactionalHeaders,
         tags: [
           { name: "category", value: "project-enquiry" },
           { name: "role", value: "owner" },
@@ -61,6 +70,7 @@ export async function sendProjectEnquiryEmails(
         subject: client.subject,
         html: client.html,
         text: client.text,
+        headers: transactionalHeaders,
         tags: [
           { name: "category", value: "project-enquiry" },
           { name: "role", value: "client" },
