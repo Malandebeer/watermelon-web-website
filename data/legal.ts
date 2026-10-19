@@ -7,7 +7,11 @@ export const legalConfig = {
   businessDetails: [
     { label: "Trading name", value: "WATERMELON WEB" },
     { label: "Legal status", value: "Sole proprietorship" },
-    { label: "Physical / legal address", value: "11 Gazania Street, Riversdale, 6670" },
+    {
+      label: "Physical / legal address",
+      value:
+        "Aalwyn Fleur area, Riversdale — exact street address not published (residential).",
+    },
     { label: "VAT number", value: "Not applicable" },
     { label: "Tax number", value: "9381684233" },
     {

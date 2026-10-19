@@ -1,8 +1,9 @@
 /** Brand tokens from DESIGN.md, flattened for email clients. */
 export const SITE_URL = "https://www.watermelon-web.com";
 
-/** Legal address for CAN-SPAM / deliverability footers. */
-export const STUDIO_ADDRESS = "11 Gazania Street, Riversdale, 6670, South Africa";
+/** Location note for CAN-SPAM / deliverability footers (no street address — residential). */
+export const STUDIO_ADDRESS =
+  "Aalwyn Fleur area, Riversdale, South Africa — exact street address not published (residential)";
 
 export const ASSETS = {
   sliceBand: `${SITE_URL}/email/slice-band.png`,
