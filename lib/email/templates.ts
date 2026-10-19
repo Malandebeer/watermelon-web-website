@@ -8,14 +8,14 @@ import {
 } from "@/lib/email/project-brief-emails";
 
 export async function buildOwnerNotificationEmail(enquiry: ProjectEnquiry) {
-  const subject = `New brief: ${enquiry.projectTypeLabel} from ${enquiry.name.slice(0, 80)}`;
+  const subject = `Project brief from ${enquiry.name.slice(0, 80)} (${enquiry.projectTypeLabel})`;
   const html = await render(OwnerNotificationEmail({ enquiry }));
   const text = ownerPlainText(enquiry);
   return { subject, html, text };
 }
 
 export async function buildClientConfirmationEmail(enquiry: ProjectEnquiry) {
-  const subject = "Thanks, your project brief is in";
+  const subject = "Got your project brief";
   const html = await render(ClientConfirmationEmail({ enquiry }));
   const text = clientPlainText(enquiry);
   return { subject, html, text };
