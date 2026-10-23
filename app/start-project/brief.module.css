@@ -1,79 +1,112 @@
 /* Start-project layout: story + brief form. DESIGN.md. */
 
-.main {
-  padding: 0 0 clamp(72px, 10vw, 140px);
+/* The form is the hero: the slice band carries the headline and the top of
+   the form card, so the first field is on screen without scrolling. */
+.top {
+  --brief-band: clamp(420px, 44vw, 600px);
+  position: relative;
+  padding: calc(var(--header-h) + clamp(40px, 6vw, 88px)) 0 clamp(72px, 10vw, 140px);
 }
 
 .grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: start;
-  gap: clamp(32px, 6vw, 96px);
+  grid-template-areas:
+    "intro form"
+    "story form";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 6vw, 96px);
 }
 
+.intro {
+  grid-area: intro;
+  color: #1d1d1f;
+}
+
+.intro h1 {
+  max-width: 11ch;
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34ch;
+  margin: clamp(18px, 2vw, 26px) 0 0;
+  color: #2b1a1e;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.formWrap {
+  grid-area: form;
+  min-width: 0;
+}
+
+/* Starts below the band's lower edge, which slants down to the left. */
 .story {
-  position: sticky;
-  top: calc(var(--header-h) + 32px);
-  display: grid;
-  gap: 32px;
+  grid-area: story;
+  align-self: start;
+  margin-top: clamp(150px, 16vw, 230px);
 }
 
-.storyBlock h2 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-}
-
-.storyBlock p {
-  max-width: 40ch;
-  margin: 16px 0 0;
-  color: var(--ink-2);
-  font-size: 1.125rem;
-  line-height: 1.55;
+.story h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  letter-spacing: -0.035em;
 }
 
 .points {
   display: grid;
-  margin: 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .points li {
   border-top: 1px solid var(--hairline);
-  padding: 18px 0;
+  padding: 16px 0;
 }
 
 .points strong {
   display: block;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .points span {
   display: block;
+  max-width: 44ch;
   margin-top: 4px;
   color: var(--ink-2);
   line-height: 1.5;
 }
 
-.formWrap {
-  min-width: 0;
-}
-
 @media (max-width: 900px) {
+  .top {
+    --brief-band: clamp(340px, 78vw, 460px);
+  }
+
   .grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "form"
+      "story";
+    grid-template-rows: none;
+  }
+
+  .formWrap {
+    margin-top: clamp(32px, 7vw, 48px);
   }
 
   .story {
-    position: static;
-  }
-
-  /* On small screens the form is the task; the reassurance follows it. */
-  .formWrap {
-    order: -1;
+    margin-top: 56px;
   }
 }
 
