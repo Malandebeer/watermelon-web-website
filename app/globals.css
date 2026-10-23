@@ -391,39 +391,6 @@ canvas {
   from { opacity: 0; }
 }
 
-/* Odometer digits (components/fx/odometer.tsx) */
-.fx-odo {
-  font-variant-numeric: tabular-nums;
-}
-
-.fx-odo-row {
-  display: inline-flex;
-}
-
-.fx-odo-digit {
-  display: inline-block;
-  height: 1em;
-  overflow: hidden;
-  line-height: 1;
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-}
-
-.fx-odo-reel {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(calc((var(--d) + 20) * -1em));
-}
-
-.fx-odo[data-armed]:not([data-shown]) .fx-odo-reel {
-  transform: none;
-}
-
-.fx-odo[data-shown] .fx-odo-reel {
-  transition: transform 2s var(--ease);
-  transition-delay: calc(var(--o) * 110ms);
-}
-
 /* Pill buttons flood with melon from wherever the pointer came in (set by Magnetic). */
 .fx-fill {
   position: relative;
@@ -456,9 +423,5 @@ canvas {
 
   :is(a, button):is(:hover, :focus-visible) .fx-roll-line > span {
     transform: none;
-  }
-
-  .fx-odo-reel {
-    transition: none !important;
   }
 }

@@ -21,7 +21,7 @@ export const projects: readonly Project[] = [
   },
   {
     title: "Eloff Prokureurs",
-    summary: "Website for a law firm in Riversdal.",
+    summary: "Website for a law firm in Riversdale.",
     domain: "eloffprokureurs.com",
     image: "/work/eloff.webp",
     href: "https://eloffprokureurs.com",

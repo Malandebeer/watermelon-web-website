@@ -9,7 +9,7 @@ import styles from "@/app/studio.module.css";
 export const metadata: Metadata = createSeoMetadata({
   title: "Payment received",
   description:
-    "Thanks for your Watermelon Web order. Payment confirmed — next steps are on this page.",
+    "Thanks for your Watermelon Web order. Payment confirmed. Next steps are on this page.",
   path: "/checkout/success",
   noIndex: true,
 });

@@ -1,20 +1,39 @@
 import type { CSSProperties } from "react";
-import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { HeroFan } from "@/components/home/hero-fan";
 import { projects } from "@/components/home/projects";
 import { WorkStack } from "@/components/home/work-stack";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
-import { BrowserFrame, Button, SliceBand, TextLink } from "@/components/ui/primitives";
+import { Button, SliceBand, TextLink } from "@/components/ui/primitives";
 import { siteContent } from "@/data/site";
 import styles from "@/app/home.module.css";
 
 const heroBrand = "Watermelon Web";
-const heroClaim = "Big-company websites for small businesses.";
+const heroClaim =
+  "Websites for small businesses, designed and built by one person in South Africa.";
 
 const aboutLead =
   "There’s no sales team and no account manager. I’m the one who answers your email, sketches the layout, writes the code and puts it live. If something breaks, I’m also the one who fixes it.";
+
+const services = [
+  {
+    title: "New websites",
+    copy: "A site for your shop, practice or service business, designed from scratch. I write the pages around the questions customers ask before they phone you.",
+  },
+  {
+    title: "Upgrades",
+    copy: "Your current site, reworked so it reads properly on a phone, loads faster and stops looking ten years old.",
+  },
+  {
+    title: "Web apps",
+    copy: "Booking systems, client portals and internal tools for the jobs you currently run on spreadsheets and WhatsApp.",
+  },
+  {
+    title: "Looking after it",
+    copy: "Content updates, small fixes and speed checks after launch. Included in the monthly plan.",
+  },
+] as const;
 
 /** Homepage FAQ stays short; the rest lives on /pricing. */
 const HOME_FAQ_COUNT = 2;
@@ -75,11 +94,7 @@ export function Homepage() {
             <p className={`${styles.heroClaim} ${styles.heroFade}`} style={{ "--d": "320ms" } as CSSProperties}>
               {heroClaim}
             </p>
-            <p className={`${styles.heroLede} ${styles.heroFade}`} style={{ "--d": "420ms" } as CSSProperties}>
-              I’m a one-person studio in South Africa. You work directly with the person who
-              designs and builds your site.
-            </p>
-            <div className={`${styles.heroActions} ${styles.heroFade}`} style={{ "--d": "540ms" } as CSSProperties}>
+            <div className={`${styles.heroActions} ${styles.heroFade}`} style={{ "--d": "460ms" } as CSSProperties}>
               <Button href={contact.buyNowHref} size="large" magnetic>
                 {contact.buyNowLabel}
               </Button>
@@ -95,9 +110,8 @@ export function Homepage() {
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.sectionHead}>
             <h2 id="work-title">Recent work</h2>
-            <p>Three live client sites. Click through, they’re real.</p>
           </div>
-          <WorkStack projects={projects.slice(0, 3)} />
+          <WorkStack projects={projects.filter((project) => !project.sister)} />
         </section>
 
         {/* ---------------- About ---------------- */}
@@ -124,63 +138,16 @@ export function Homepage() {
         {/* ---------------- Services ---------------- */}
         <section id="services" className={styles.services} aria-labelledby="services-title">
           <div className={styles.sectionHead}>
-            <h2 id="services-title">What I can build for you</h2>
+            <h2 id="services-title">What I do</h2>
           </div>
-          <div className={styles.bento}>
-            <article className={`${styles.tile} ${styles.tileSites}`}>
-              <div className={styles.tileCopy}>
-                <h3>Websites</h3>
-                <p>
-                  Custom-designed marketing sites for service businesses, shops and practices.
-                  Written and laid out around what your customers actually ask before they call you.
-                </p>
-                <span className={styles.tilePrice}>From R499 a month</span>
+          <dl className={styles.serviceList}>
+            {services.map((service) => (
+              <div key={service.title} className={styles.serviceRow}>
+                <dt>{service.title}</dt>
+                <dd>{service.copy}</dd>
               </div>
-              <div className={styles.tileShot}>
-                <BrowserFrame
-                  src={projects[1].image}
-                  domain={projects[1].domain}
-                  alt={`${projects[1].title} website`}
-                  sizes="(max-width: 900px) 80vw, 40vw"
-                />
-              </div>
-            </article>
-
-            <article className={`${styles.tile} ${styles.tileApps}`}>
-              <div className={styles.tileCopy}>
-                <h3>Web apps</h3>
-                <p>
-                  Booking systems, client portals, internal dashboards. The tools you currently run
-                  on spreadsheets and WhatsApp, built properly.
-                </p>
-                <span className={styles.tilePrice}>Quoted per project</span>
-              </div>
-              <div className={styles.tileShot}>
-                <BrowserFrame
-                  src={projects[2].image}
-                  domain={projects[2].domain}
-                  alt={`${projects[2].title} booking web app`}
-                  sizes="(max-width: 900px) 80vw, 34vw"
-                />
-              </div>
-            </article>
-
-            <article className={`${styles.tile} ${styles.tileCare}`}>
-              <div className={styles.tileCopy}>
-                <h3>Looking after it</h3>
-                <p>After launch, the site doesn’t go stale.</p>
-              </div>
-              <ul className={styles.careList}>
-                {["Content updates", "Small fixes", "Speed checks"].map((item) => (
-                  <li key={item}>
-                    <Check aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <span className={styles.tilePrice}>Included in the monthly plan</span>
-            </article>
-          </div>
+            ))}
+          </dl>
         </section>
 
         {/* ---------------- Pricing ---------------- */}
@@ -190,9 +157,6 @@ export function Homepage() {
             <p>Hosting and domain costs are separate. Web apps are quoted to scope.</p>
           </div>
           <PricingPlans />
-          <p className={styles.priceNote}>
-            Want the details first? <TextLink href="/pricing">Read the full pricing page</TextLink>
-          </p>
         </section>
 
         {/* ---------------- FAQ (short) ---------------- */}
@@ -210,7 +174,7 @@ export function Homepage() {
         <section className={styles.final} aria-labelledby="final-title">
           <SliceBand slab seed={3} />
           <div className={styles.finalInner}>
-            <h2 id="final-title">Have a project in mind?</h2>
+            <h2 id="final-title">Tell me about your business.</h2>
             <p>
               Fill in the two-minute brief and I’ll reply in the coming days.
             </p>

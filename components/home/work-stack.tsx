@@ -4,7 +4,7 @@ import { BrowserFrame } from "@/components/ui/primitives";
 import type { Project } from "@/components/home/projects";
 import styles from "@/app/home.module.css";
 
-/** Featured client sites as a simple scroll list — proof without sticky tax. */
+/** Client sites as a plain list: screenshot, name, one line, a link to the live site. */
 export function WorkStack({ projects }: { projects: readonly Project[] }) {
   return (
     <ol className={styles.stack}>
@@ -12,10 +12,12 @@ export function WorkStack({ projects }: { projects: readonly Project[] }) {
         <li key={project.title} className={styles.stackSlot}>
           <article className={styles.stackCard}>
             <div className={styles.stackMeta}>
-              <p className={`${styles.stackKind}${project.sister ? ` ${styles.stackSister}` : ""}`}>
-                {project.sister ? <Logo size={26} title="" /> : null}
-                {project.kind}
-              </p>
+              {project.sister ? (
+                <p className={`${styles.stackKind} ${styles.stackSister}`}>
+                  <Logo size={26} title="" />
+                  {project.kind}
+                </p>
+              ) : null}
               <h3 className={styles.stackTitle}>{project.title}</h3>
               <p className={styles.stackSummary}>{project.summary}</p>
               <a

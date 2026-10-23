@@ -28,7 +28,7 @@ export const siteContent = {
     ogImage: "/og-v2.png",
     ogImageWidth: 1731,
     ogImageHeight: 909,
-    ogImageAlt: "Watermelon Web — make your business hard to scroll past",
+    ogImageAlt: "Watermelon Web: websites for small businesses",
     lastModified: "2026-07-12T00:00:00+02:00",
   },
   navigation: [
@@ -174,10 +174,10 @@ export const siteContent = {
       "Straight answers from the person doing the work.",
     ],
     manifesto: [
-      "Look sharper than the category expects.",
-      "Make the offer obvious in the first five seconds.",
-      "Treat speed, accessibility, and SEO as part of the design.",
-      "Ship work that still feels good six months later.",
+      "Your site should look better than your competitors’ sites.",
+      "A visitor should know what you do before they scroll.",
+      "Fast loading, readable text and search setup are part of the job, not extras.",
+      "Build it so it’s easy to change later.",
     ],
   },
   cta: {
@@ -200,7 +200,7 @@ export const siteContent = {
         tag: "Most common",
         tagFeatured: true,
         featured: true,
-        features: ["Strategy and direction", "Design and build", "SEO setup", "Launch support"],
+        features: ["Custom design, no template", "Pages written with you", "Google search setup", "Updates and fixes after launch"],
         ...projectAction,
       },
       {
@@ -216,7 +216,7 @@ export const siteContent = {
         tag: "Upgrade",
         tagFeatured: false,
         featured: false,
-        features: ["UX audit", "Layout polish", "Performance pass", "Fresh finish"],
+        features: ["A review of what isn’t working", "Rebuilt layout for phones", "Faster loading", "A cleaner, current look"],
         ...projectAction,
       },
       {
@@ -232,7 +232,7 @@ export const siteContent = {
         tag: "Custom",
         tagFeatured: false,
         featured: false,
-        features: ["Discovery", "Interface design", "Build", "Deploy + iterate"],
+        features: ["Scoping call and written quote", "Design and build", "Set up on your domain", "Changes as you use it"],
         ...projectAction,
       },
     ],
