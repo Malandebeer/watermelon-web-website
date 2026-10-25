@@ -13,6 +13,8 @@ import {
 } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
+import { formatZarPrice, isRandPriced } from "@/lib/currency";
+import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/studio.module.css";
 
 type ProductPageProps = {
@@ -50,6 +52,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!plan) {
     notFound();
   }
+
+  const currency = await getRequestCurrency();
 
   return (
     <MarketingPage>
@@ -93,8 +97,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
             ) : null}
             <link itemProp="availability" href="https://schema.org/InStock" />
             <div className={styles.priceValue}>
-              <strong>{plan.value}</strong>
-              <span>{plan.valueSuffix}</span>
+              <strong>
+                {plan.priceAmount === null || isRandPriced(currency)
+                  ? plan.value
+                  : formatZarPrice(plan.priceAmount, currency)}
+              </strong>
+              <span>
+                {plan.valueSuffix}
+                {plan.priceAmount === null || isRandPriced(currency)
+                  ? null
+                  : ` · ${plan.value} in rand`}
+              </span>
             </div>
           </div>
 

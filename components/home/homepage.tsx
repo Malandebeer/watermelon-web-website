@@ -7,6 +7,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
 import { Button, SliceBand, TextLink } from "@/components/ui/primitives";
 import { siteContent } from "@/data/site";
+import { localizeRandText } from "@/lib/currency";
+import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/home.module.css";
 
 const heroBrand = "Watermelon Web";
@@ -77,9 +79,13 @@ function ScrollLitWords({ text }: { text: string }) {
   ));
 }
 
-export function Homepage() {
+export async function Homepage() {
   const { contact, home } = siteContent;
-  const homeFaq = home.pricingPreview.faq.slice(0, HOME_FAQ_COUNT);
+  const currency = await getRequestCurrency();
+  const homeFaq = home.pricingPreview.faq.slice(0, HOME_FAQ_COUNT).map((item) => ({
+    question: localizeRandText(item.question, currency),
+    answer: localizeRandText(item.answer, currency),
+  }));
 
   return (
     <div className={styles.page}>

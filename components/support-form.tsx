@@ -8,6 +8,7 @@ import {
   localToZar,
   SUPPORT_MAX_ZAR,
   SUPPORT_MIN_ZAR,
+  zarToFriendlyLocal,
   zarToLocal,
   type CurrencyContext,
 } from "@/lib/currency";
@@ -19,20 +20,12 @@ type SupportFormProps = {
   configured: boolean;
 };
 
-function roundLocal(amount: number, currency: string) {
-  if (currency === "JPY") return Math.round(amount);
-  return Math.round(amount * 100) / 100;
-}
-
 /**
  * Posts amount to /api/support/checkout → auto-submit HTML → PayFast.
  * After payment, PayFast redirects to /support/thanks.
  */
 export function SupportForm({ currency, presetsZar, configured }: SupportFormProps) {
-  const defaultLocal = roundLocal(
-    zarToLocal(presetsZar[1] ?? 100, currency.rateFromZar),
-    currency.currency,
-  );
+  const defaultLocal = zarToFriendlyLocal(presetsZar[1] ?? 100, currency);
   const [amountInput, setAmountInput] = useState(String(defaultLocal));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -55,9 +48,9 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
     () =>
       presetsZar.map((zar) => ({
         zar,
-        local: roundLocal(zarToLocal(zar, currency.rateFromZar), currency.currency),
+        local: zarToFriendlyLocal(zar, currency),
       })),
-    [presetsZar, currency.rateFromZar, currency.currency],
+    [presetsZar, currency],
   );
 
   useEffect(() => {

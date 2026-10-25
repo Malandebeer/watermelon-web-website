@@ -144,6 +144,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.note {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .cta {
   display: inline-flex;
   align-items: center;

@@ -13,6 +13,8 @@ import { StudioFaq } from "@/components/studio-faq";
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
+import { localizeRandText } from "@/lib/currency";
+import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/studio.module.css";
 
 const pageTitle = "Website Pricing";
@@ -35,8 +37,13 @@ const includedItems = [
   "Launch support: domain setup, deploy and a post-launch tidy-up.",
 ];
 
-export default function PricingPage() {
+export default async function PricingPage() {
   const { cta, home } = siteContent;
+  const currency = await getRequestCurrency();
+  const faq = home.pricingPreview.faq.map((item) => ({
+    question: localizeRandText(item.question, currency),
+    answer: localizeRandText(item.answer, currency),
+  }));
 
   return (
     <MarketingPage>
@@ -64,7 +71,7 @@ export default function PricingPage() {
       <PageSection alt>
         <div className={styles.split}>
           <SectionHeading title="Pricing questions" />
-          <StudioFaq items={home.pricingPreview.faq} />
+          <StudioFaq items={faq} />
         </div>
       </PageSection>
 
