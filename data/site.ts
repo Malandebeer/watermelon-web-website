@@ -36,7 +36,6 @@ export const siteContent = {
     { label: "Work", href: "/#work" },
     { label: "About", href: "/#about" },
     { label: "Pricing", href: "/#pricing" },
-    { label: "Support", href: "/support" },
   ],
   hero: {
     eyebrow: "Minimal website studio",
@@ -196,11 +195,11 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "month",
         detail:
-          "A custom site that I design, build, launch and keep updated, for one monthly fee.",
+          "Your new website, domain, hosting and all future website changes, for one monthly fee.",
         tag: "Most common",
         tagFeatured: true,
         featured: true,
-        features: ["Custom design, no template", "Pages written with you", "Google search setup", "Updates and fixes after launch"],
+        features: ["Custom design and build", "Domain and hosting included", "Google search setup", "All future website changes included", "No minimum term", "Cancel with 30 days’ written notice"],
         ...projectAction,
       },
       {
@@ -330,17 +329,22 @@ export const siteContent = {
         {
           question: "What does R499 per month include?",
           answer:
-            "Strategy, design, build, SEO setup, launch support, and ongoing care. One predictable fee instead of a pile of add-ons.",
+            "Your new website, design and build, domain, hosting, Google search setup, launch and all future website changes are included in R499 per month.",
         },
         {
           question: "Is there a minimum term?",
           answer:
-            "Websites are built to stay useful, so the monthly plan assumes an ongoing relationship. If you need a different setup, say so in the brief.",
+            "No. The website plan is month to month, with no minimum term. You can cancel at any time with 30 days’ written notice. The service and billing end on the confirmed cancellation date.",
         },
         {
           question: "What about hosting and domains?",
           answer:
-            "Launch support covers setup guidance. Hosting and domain costs stay separate so you always know what you are paying for.",
+            "Your domain and hosting are included in the R499 monthly website plan, along with your new site and all future website changes.",
+        },
+        {
+          question: "Who owns the website?",
+          answer:
+            "Watermelon Web owns the website. You can use it for your business and request all the changes you need for as long as your subscription is paid. Your own content remains yours. The subscription does not transfer ownership of the website.",
         },
         {
           question: "When is the R2000 upgrade the right fit?",

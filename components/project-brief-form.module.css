@@ -41,6 +41,7 @@
 
 .field {
   display: grid;
+  align-content: start;
   gap: 8px;
   min-width: 0;
 }
@@ -53,13 +54,14 @@
 }
 
 .optional {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-weight: 500;
 }
 
 .field input,
 .field select,
 .field textarea {
+  scroll-margin-top: calc(var(--header-h) + 24px);
   width: 100%;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-input);
@@ -109,7 +111,7 @@
 }
 
 .hint {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -144,6 +146,7 @@
 }
 
 .choice input {
+  scroll-margin-top: calc(var(--header-h) + 24px);
   position: absolute;
   inset: 0;
   margin: 0;
@@ -204,6 +207,17 @@
   line-height: 1.45;
 }
 
+.fieldError {
+  margin: 0;
+  color: var(--destructive);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.choiceGroup .fieldError {
+  margin-top: 8px;
+}
+
 .submit {
   display: inline-flex;
   align-items: center;
@@ -248,7 +262,7 @@
 
 .footnote {
   margin: 0;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: 0.8125rem;
   line-height: 1.45;
   text-align: center;

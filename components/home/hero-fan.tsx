@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useReducedMotionPreference } from "@/lib/use-reduced-motion-preference";
 import { BrowserFrame } from "@/components/ui/primitives";
 import type { Project } from "@/components/home/projects";
 import styles from "@/app/home.module.css";
@@ -13,7 +14,7 @@ import styles from "@/app/home.module.css";
  */
 export function HeroFan({ projects }: { projects: readonly Project[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPreference();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 

@@ -108,6 +108,10 @@ export async function Homepage() {
                 See the work
               </Button>
             </div>
+            <p className={styles.heroPlan}>
+              <a href="#pricing">{localizeRandText("R499 per month", currency)}</a>
+              {" "}includes your domain, hosting and future website changes.
+            </p>
           </div>
           <HeroFan projects={projects} />
         </section>
@@ -118,6 +122,15 @@ export async function Homepage() {
             <h2 id="work-title">Recent work</h2>
           </div>
           <WorkStack projects={projects.filter((project) => !project.sister)} />
+        </section>
+
+        {/* ---------------- Pricing ---------------- */}
+        <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
+          <div className={styles.sectionHead}>
+            <h2 id="pricing-title">Pricing</h2>
+            <p>Your domain, hosting and all future website changes are included in the monthly plan. Web apps are quoted to scope.</p>
+          </div>
+          <PricingPlans />
         </section>
 
         {/* ---------------- About ---------------- */}
@@ -154,15 +167,6 @@ export async function Homepage() {
               </div>
             ))}
           </dl>
-        </section>
-
-        {/* ---------------- Pricing ---------------- */}
-        <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
-          <div className={styles.sectionHead}>
-            <h2 id="pricing-title">Pricing</h2>
-            <p>Hosting and domain costs are separate. Web apps are quoted to scope.</p>
-          </div>
-          <PricingPlans />
         </section>
 
         {/* ---------------- FAQ (short) ---------------- */}

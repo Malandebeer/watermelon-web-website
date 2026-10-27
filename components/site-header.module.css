@@ -159,8 +159,14 @@
   --sheet-exit: cubic-bezier(0.4, 0, 0.2, 1);
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
   z-index: 99;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
@@ -177,6 +183,38 @@
     opacity var(--sheet-close) var(--sheet-exit),
     transform var(--sheet-close) var(--sheet-exit),
     visibility 0s linear var(--sheet-close);
+}
+
+.sheet[open] {
+  display: flex;
+}
+
+.sheet::backdrop {
+  background: transparent;
+}
+
+.sheet :focus-visible {
+  outline-color: var(--ink);
+}
+
+.sheetHeader {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.sheetContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
 }
 
 .sheet[data-phase="open"],

@@ -44,7 +44,7 @@ export function SiteFooter() {
             <Link href="/#work">Work</Link>
             <Link href="/about">About</Link>
             <Link href="/pricing">Pricing</Link>
-            <Link href="/support">Support</Link>
+            <Link href="/support">Support my work</Link>
           </nav>
 
           <div className={styles.col}>

@@ -19,6 +19,7 @@ export function ProjectBriefForm() {
   const [values, setValues] = useState<ProjectEnquiryInput>(emptyProjectEnquiryInput);
   const [error, setError] = useState<string | null>(null);
   const [errorField, setErrorField] = useState<FieldName | null>(null);
+  const [submitAttempt, setSubmitAttempt] = useState(0);
   const [pending, startTransition] = useTransition();
   const errorRef = useRef<HTMLParagraphElement>(null);
   const fieldRefs = useRef<Partial<Record<FieldName, HTMLElement | null>>>({});
@@ -30,11 +31,17 @@ export function ProjectBriefForm() {
       return;
     }
     errorRef.current?.focus();
-  }, [error, errorField]);
+  }, [error, errorField, submitAttempt]);
 
   const errorId = `${formId}-error`;
   const describe = (field: FieldName, extra?: string) =>
     [errorField === field ? errorId : null, extra].filter(Boolean).join(" ") || undefined;
+
+  function fieldError(field: FieldName) {
+    return error && errorField === field ? (
+      <p className={styles.fieldError} id={errorId} role="alert">{error}</p>
+    ) : null;
+  }
 
   function update<K extends FieldName>(field: K, value: ProjectEnquiryInput[K]) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -69,6 +76,7 @@ export function ProjectBriefForm() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
+    setSubmitAttempt((attempt) => attempt + 1);
     if (!validateClient()) return;
 
     startTransition(async () => {
@@ -142,6 +150,7 @@ export function ProjectBriefForm() {
               }}
               onChange={(event) => update("name", event.target.value)}
             />
+            {fieldError("name")}
           </div>
 
           <div className={styles.field}>
@@ -152,6 +161,7 @@ export function ProjectBriefForm() {
               type="email"
               autoComplete="email"
               inputMode="email"
+              spellCheck={false}
               required
               maxLength={254}
               value={values.email}
@@ -162,6 +172,7 @@ export function ProjectBriefForm() {
               }}
               onChange={(event) => update("email", event.target.value)}
             />
+            {fieldError("email")}
           </div>
         </div>
 
@@ -184,12 +195,14 @@ export function ProjectBriefForm() {
             }}
             onChange={(event) => update("business", event.target.value)}
           />
+          {fieldError("business")}
         </div>
 
         <fieldset
           className={styles.choiceGroup}
           data-invalid={errorField === "projectType" || undefined}
           aria-describedby={describe("projectType")}
+          aria-invalid={errorField === "projectType"}
         >
           <legend>Project type</legend>
           <div className={styles.choices}>
@@ -214,6 +227,7 @@ export function ProjectBriefForm() {
               </label>
             ))}
           </div>
+          {fieldError("projectType")}
         </fieldset>
 
         <div className={styles.fieldRow}>
@@ -235,6 +249,7 @@ export function ProjectBriefForm() {
               }}
               onChange={(event) => update("timeline", event.target.value)}
             />
+            {fieldError("timeline")}
           </div>
 
           <div className={styles.field}>
@@ -256,6 +271,7 @@ export function ProjectBriefForm() {
               }}
               onChange={(event) => update("website", event.target.value)}
             />
+            {fieldError("website")}
           </div>
         </div>
 
@@ -275,10 +291,11 @@ export function ProjectBriefForm() {
             }}
             onChange={(event) => update("message", event.target.value)}
           />
+          {fieldError("message")}
           <p className={styles.hint} id={`${formId}-message-hint`}>A sentence is fine. I’ll ask for more if needed.</p>
         </div>
 
-        {error ? (
+        {error && (!errorField || errorField === "company") ? (
           <p className={styles.error} id={errorId} role="alert" tabIndex={-1} ref={errorRef}>
             {error}{" "}
             <a href={siteContent.contact.emailHref}>Email me</a>

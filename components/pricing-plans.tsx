@@ -52,7 +52,16 @@ export async function PricingPlans({ headingLevel = "h3" }: { headingLevel?: "h2
             </span>
           </p>
 
-          <p className={styles.detail}>{plan.detail}</p>
+          <div className={styles.description}>
+            <p className={styles.detail}>{plan.detail}</p>
+            {plan.unitText === "month" ? (
+              <p className={styles.terms}>
+                Watermelon Web owns the website. You can use it for your business and request
+                changes for as long as your subscription is paid. No minimum term; cancel with
+                30 days’ written notice.
+              </p>
+            ) : null}
+          </div>
 
           <ul className={styles.features}>
             {plan.features.map((feature) => (

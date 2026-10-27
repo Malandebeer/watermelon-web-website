@@ -72,7 +72,7 @@
   margin-top: 28px;
 }
 
-.featured .detail {
+.featured .description {
   grid-area: detail;
 }
 
@@ -101,6 +101,14 @@
 .featured .detail {
   color: #c9c9cf;
   font-size: 1.125rem;
+}
+
+.terms {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: #c9c9cf;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .features {

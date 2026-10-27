@@ -29,15 +29,6 @@ export function SiteHeader() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [menuOpen]);
-
   const className = [styles.header, scrolled ? styles.scrolled : "", menuOpen ? styles.open : ""]
     .filter(Boolean)
     .join(" ");

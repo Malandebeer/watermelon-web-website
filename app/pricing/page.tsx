@@ -34,11 +34,11 @@ const includedItems = [
   "Mobile-first layouts and clean, considered interactions.",
   "Search basics handled: structure, metadata, sitemap, social cards and robots.",
   "One revision round per stage, more if the work needs it.",
-  "Launch support: domain setup, deploy and a post-launch tidy-up.",
+  "Launch support and a post-launch tidy-up. The monthly website plan also includes your domain, hosting and all future website changes.",
 ];
 
 export default async function PricingPage() {
-  const { cta, home } = siteContent;
+  const { home } = siteContent;
   const currency = await getRequestCurrency();
   const faq = home.pricingPreview.faq.map((item) => ({
     question: localizeRandText(item.question, currency),
@@ -47,7 +47,7 @@ export default async function PricingPage() {
 
   return (
     <MarketingPage>
-      <PageHero title="What a website costs." description={cta.description} />
+      <PageHero title="What a website costs." description="The monthly website plan includes your new site, domain, hosting and all future website changes. No minimum term, with 30 days’ written notice to cancel." />
 
       <PageSection>
         <PricingPlans headingLevel="h2" />

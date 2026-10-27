@@ -30,8 +30,8 @@ export default function RefundsCancellationsPage() {
     >
       <LegalSection id="summary" title="1. The short version">
         <p className={styles.summary}>
-          We keep cancellation simple: tell us in writing, we confirm the end date, and we stop
-          future billing where applicable.
+          The monthly website plan has no minimum term. Give 30 days&apos; written notice to cancel.
+          We confirm the end date and stop recurring billing from that date.
         </p>
       </LegalSection>
 
@@ -62,8 +62,9 @@ export default function RefundsCancellationsPage() {
 
       <LegalSection id="notice" title="4. Notice periods">
         <p>
-          For month-to-month services, we ask for written notice before the next billing date so we
-          can stop the next payment and plan a clean handover.
+          The monthly website plan can be cancelled at any time with 30 days&apos; written notice.
+          There is no minimum term. The service continues through the notice period, and amounts
+          due up to the confirmed cancellation date remain payable.
         </p>
         <p>
           Where the Consumer Protection Act applies to a fixed-term agreement, the client may cancel
@@ -108,8 +109,9 @@ export default function RefundsCancellationsPage() {
 
       <LegalSection id="after-cancellation" title="8. What happens after cancellation">
         <ul>
-          <li>Future recurring billing stops once the cancellation is processed.</li>
+          <li>Recurring billing stops from the confirmed cancellation date.</li>
           <li>Support and included updates stop on the confirmed cancellation date.</li>
+          <li>Use of the website under the monthly plan ends on that date. Ownership remains with Watermelon Web.</li>
           <li>Invoices and other amounts already due remain payable.</li>
           <li>Hosting, domain transfer, and a site export or handover can be discussed.</li>
           <li>The client may need to arrange and pay for replacement hosting or third-party accounts.</li>

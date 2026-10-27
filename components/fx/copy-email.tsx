@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotionPreference } from "@/lib/use-reduced-motion-preference";
 import Copy from "lucide-react/dist/esm/icons/copy.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 
 /** Small icon button that copies an address and confirms in place. */
 export function CopyEmail({ email, className }: { email: string; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPreference();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 

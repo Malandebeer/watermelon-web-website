@@ -94,6 +94,11 @@ export default function TermsPage() {
           PayFast subscription or payment request, or another method agreed in writing.
         </p>
         <p>
+          The monthly website plan has no minimum term. It includes the new website, domain,
+          hosting and all future website changes for the monthly fee. The client can cancel
+          with 30 days&apos; written notice.
+        </p>
+        <p>
           Approving a subscription authorises recurring billing at the agreed amount and frequency
           until it is cancelled in line with the applicable agreement and our Refunds &amp;
           Cancellation Policy. PayFast or another payment provider processes payment details;
@@ -112,9 +117,8 @@ export default function TermsPage() {
 
       <LegalSection id="domains-hosting" title="7. Domains, hosting, and third-party costs">
         <p>
-          Domains and hosting are included only when the accepted package or quote says so. Domain
-          registrations, hosting, email, plugins, templates, APIs, paid software, and third-party
-          apps may be billed separately unless expressly included.
+          The monthly website plan includes the domain and hosting. For once-off projects and
+          custom web apps, domain, hosting and other third-party costs follow the accepted quote.
         </p>
         <p>
           If a client cancels, we can discuss a reasonable domain transfer or site export where the
@@ -125,10 +129,9 @@ export default function TermsPage() {
 
       <LegalSection id="revisions" title="8. Revisions and ongoing updates">
         <p>
-          Subscription plans include reasonable monthly updates only where the plan says they are
-          included. Major redesigns, new pages, complex functionality, e-commerce, booking systems,
-          dashboards, integrations, copywriting, large content uploads, and urgent work may be
-          quoted separately unless already included in the scope.
+          All future changes to the website are included while the monthly website subscription
+          is paid. Once-off upgrades and custom web apps follow their agreed scope and revision
+          arrangements.
         </p>
       </LegalSection>
 
@@ -143,9 +146,15 @@ export default function TermsPage() {
 
       <LegalSection id="ownership" title="10. Ownership and intellectual property">
         <p>
-          The client keeps ownership of content they supply. Once all amounts for the affected work
-          are paid in full, the client may use the final website content and design delivered for
-          their business.
+          The client keeps ownership of content they supply. Watermelon Web owns the website
+          provided through the monthly plan. The client can use it for their business and request
+          changes for as long as the subscription is paid. The monthly subscription does not
+          transfer ownership of the website. Use under this plan ends on the confirmed
+          cancellation date.
+        </p>
+        <p>
+          For once-off projects and custom web apps, use and ownership arrangements follow the
+          accepted written quote.
         </p>
         <p>
           Watermelon Web may keep ownership of reusable code, frameworks, templates, components,
