@@ -41,6 +41,24 @@ export function navigateToSection(event: MouseEvent<HTMLAnchorElement>, href: st
   const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
   if (url.hash && !target) return;
   event.preventDefault();
+  const about = document.getElementById("about");
+  about?.classList.remove("navigation-revealed");
+  if (url.hash === "#about" && about) {
+    about.classList.add("navigation-revealed");
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        const leaveObserver = new IntersectionObserver((changes) => {
+          if (changes.every((entry) => !entry.isIntersecting)) {
+            about.classList.remove("navigation-revealed");
+            leaveObserver.disconnect();
+          }
+        });
+        leaveObserver.observe(about);
+      }
+    });
+    observer.observe(about);
+  }
   if (location.hash !== url.hash) history.pushState(null, "", url.pathname + url.search + url.hash);
   window.setTimeout(() => {
     const go = () => {

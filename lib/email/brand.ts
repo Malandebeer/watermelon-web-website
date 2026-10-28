@@ -3,7 +3,7 @@ export const SITE_URL = "https://www.watermelon-web.com";
 
 /** Location note for CAN-SPAM / deliverability footers (no street address — residential). */
 export const STUDIO_ADDRESS =
-  "Aalwyn Fleur area, Riversdale, South Africa — exact street address not published (residential)";
+  "Aalwyn Fleur, Riversdale, South Africa";
 
 export const ASSETS = {
   sliceBand: `${SITE_URL}/email/slice-band.png`,

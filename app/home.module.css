@@ -366,6 +366,13 @@
   }
 }
 
+:global(.navigation-revealed) .litWord {
+  animation: none;
+  filter: none;
+  transform: none;
+  color: var(--ink);
+}
+
 @keyframes light {
   0% {
     color: var(--ink-2);
