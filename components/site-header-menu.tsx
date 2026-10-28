@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import X from "lucide-react/dist/esm/icons/x.mjs";
@@ -11,6 +12,7 @@ import { SliceGradient } from "@/components/fx/slice-gradient";
 import { siteContent } from "@/data/site";
 import { useReducedMotionPreference } from "@/lib/use-reduced-motion-preference";
 import styles from "./site-header.module.css";
+import { navigateToSection } from "@/lib/navigation-scroll";
 
 type NavigationItem = { readonly label: string; readonly href: string };
 type SheetPhase = "closed" | "open" | "closing";
@@ -35,6 +37,7 @@ export function SiteHeaderMenu({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const router = useRouter();
   const reduce = useReducedMotionPreference();
   const menuId = useId();
   const sheetRef = useRef<HTMLDialogElement>(null);
@@ -44,6 +47,7 @@ export function SiteHeaderMenu({
   if (open && !present) setPresent(true);
   const phase: SheetPhase = open ? "open" : present ? "closing" : "closed";
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const instant = reduce ? { duration: 0 } : undefined;
   const { contact } = siteContent;
 
@@ -76,7 +80,7 @@ export function SiteHeaderMenu({
 
   useEffect(() => {
     if (!interactive) return;
-    sheetRef.current?.querySelector<HTMLAnchorElement>("nav a")?.focus({ preventScroll: true });
+    closeButtonRef.current?.focus({ preventScroll: true });
   }, [interactive]);
 
   useEffect(() => {
@@ -135,11 +139,11 @@ export function SiteHeaderMenu({
               </div>
 
               <div className={styles.sheetHeader}>
-                <Link href="/" className={styles.brand} aria-label="Watermelon Web home" onClick={() => onOpenChange(false)}>
+                <Link href="/" className={styles.brand} aria-label="Watermelon Web home" onClick={(event) => { navigateToSection(event, "/", reduce ? 0 : SHEET_CLOSE_MS, () => router.push("/")); onOpenChange(false); }}>
                   <Logo size={40} title="" />
                   <span translate="no">Watermelon Web</span>
                 </Link>
-                <button type="button" className={styles.menuButton} aria-label="Close menu" onClick={() => onOpenChange(false)}>
+                <button ref={closeButtonRef} type="button" className={styles.menuButton} aria-label="Close menu" onClick={() => onOpenChange(false)}>
                   <X size={20} aria-hidden="true" />
                 </button>
               </div>
@@ -152,7 +156,10 @@ export function SiteHeaderMenu({
                       href={item.href}
                       className={styles.sheetLink}
                       style={{ "--i": index } as CSSProperties}
-                      onClick={() => onOpenChange(false)}
+                      onClick={(event) => {
+                        navigateToSection(event, item.href, reduce ? 0 : SHEET_CLOSE_MS);
+                        onOpenChange(false);
+                      }}
                     >
                       <span className={styles.sheetMask}>
                         <span className={styles.sheetLabel}>

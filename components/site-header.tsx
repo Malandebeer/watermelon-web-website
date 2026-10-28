@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "@/components/logo";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
+import { navigateToSection } from "@/lib/navigation-scroll";
 
 /** 64px bar. Transparent over the slice band, frosted glass once the page moves. */
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const { navigation, contact } = siteContent;
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -36,7 +38,7 @@ export function SiteHeader() {
   return (
     <header className={className}>
       <div className={styles.inner}>
-        <Link className={styles.brand} href="/" aria-label="Watermelon Web home">
+        <Link className={styles.brand} href="/" aria-label="Watermelon Web home" onClick={(event) => navigateToSection(event, "/", 0, () => router.push("/"))}>
           <Logo size={40} title="" />
           <span className={styles.brandText} translate="no">
             Watermelon Web
@@ -47,7 +49,7 @@ export function SiteHeader() {
           {navigation.map((item) => {
             const active = !item.href.includes("#") && pathname === item.href;
             return (
-              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}>
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} onClick={(event) => navigateToSection(event, item.href)}>
                 {item.label}
               </Link>
             );
