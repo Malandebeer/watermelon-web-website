@@ -149,12 +149,12 @@
   background: currentColor;
 }
 
-/* Full-screen veil: fade + micro-scale settle (Linear / Vercel overlay grammar).
+/* Full-screen veil: fade + gentle glide into place.
    Phases: closed → open → closing → closed. Content stays painted while closing
    so only the veil eases out (no child opacity snap). */
 .sheet {
   /* Exit uses ease-in-out, not --ease (ease-out dumps opacity in the first frames). */
-  --sheet-open: 400ms;
+  --sheet-open: 480ms;
   --sheet-close: 380ms;
   --sheet-exit: cubic-bezier(0.4, 0, 0.2, 1);
   position: fixed;
@@ -177,7 +177,7 @@
   color: #1d1d1f;
   visibility: hidden;
   opacity: 0;
-  transform: scale(1.012);
+  transform: translate3d(0, -18px, 0) scale(1.012);
   transform-origin: 50% 0%;
   transition:
     opacity var(--sheet-close) var(--sheet-exit),
@@ -226,8 +226,8 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--sheet-open) ease,
-    transform 480ms var(--ease),
+    opacity var(--sheet-open) var(--ease),
+    transform 560ms var(--ease),
     visibility 0s linear 0s;
 }
 
@@ -282,6 +282,7 @@
 
 .sheetMask {
   display: block;
+  overflow: hidden;
   padding-bottom: 0.08em;
 }
 
@@ -291,7 +292,7 @@
   justify-content: space-between;
   gap: 16px;
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 105%, 0);
   transition: none;
 }
 
@@ -314,8 +315,8 @@
   transform: none;
   transition:
     opacity 360ms ease,
-    transform 440ms var(--ease);
-  transition-delay: calc(70ms + var(--i) * 40ms);
+    transform 560ms var(--ease);
+  transition-delay: calc(90ms + var(--i) * 55ms);
 }
 
 .sheet[data-phase="closing"] .sheetLabel {
@@ -338,7 +339,7 @@
   transition:
     opacity 340ms ease,
     transform 420ms var(--ease);
-  transition-delay: calc(140ms + var(--i) * 40ms);
+  transition-delay: calc(120ms + var(--i) * 55ms);
 }
 
 .sheet[data-phase="closing"] .sheetFoot {
@@ -379,6 +380,25 @@
   text-decoration: none;
 }
 
+/* showModal() changes display from none to flex. Supply an explicit first
+   frame so the browser transitions on every opening, including the first. */
+@starting-style {
+  .sheet[data-phase="open"] {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(1.012);
+  }
+
+  .sheet[data-phase="open"] .sheetLabel {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+
+  .sheet[data-phase="open"] .sheetFoot {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sheet {
     transform: none;
@@ -387,6 +407,7 @@
 
   .sheet[data-phase="open"] {
     opacity: 1;
+    transform: none;
     transition: opacity 160ms ease;
   }
 
@@ -403,5 +424,18 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  @starting-style {
+    .sheet[data-phase="open"] {
+      opacity: 1;
+      transform: none;
+    }
+
+    .sheet[data-phase="open"] .sheetLabel,
+    .sheet[data-phase="open"] .sheetFoot {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
