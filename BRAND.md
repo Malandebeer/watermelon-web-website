@@ -51,7 +51,7 @@ Photography should feel spacious, natural and grounded in South Africa: coastlin
 
 The current lead photograph is the Cape of Good Hope Peninsula by Bernd Dittrich, used under the Unsplash licence. Source: https://unsplash.com/photos/a-view-of-the-ocean-from-the-top-of-a-mountain-YPUSlssQHEA. Local file: `public/photography/cape-coast.jpg`.
 
-Portfolio imagery must show real work. Use flat screenshots, consistent crops and descriptive project captions. The lead project may be larger; supporting projects align on a shared grid. Do not put them in tilted browsers, decorative device mockups or unrelated coloured mats. No generated imagery is required or authorised for this identity.
+Portfolio imagery must show real work. Use flat screenshots, consistent crops and descriptive project captions. Projects sit in a compact native-scroll card gallery with consistent crops, a next-card preview and accessible previous/next controls. Do not put them in tilted browsers, decorative device mockups or unrelated coloured mats. No generated imagery is required or authorised for this identity.
 
 ## Layout and interface
 
@@ -64,10 +64,10 @@ Controls have modest 4px corners. The brief prompt and inset menu panel use 12px
 Motion is calm and decisive. Use natural deceleration (`cubic-bezier(0.16, 1, 0.3, 1)`) and a faster exit than entrance. Avoid springy bouncing, physics, cursor tricks and animation for every piece of text.
 
 - Controls: 160–240ms for feedback and small icon movement.
-- Menu: 420ms arrival, 180ms departure; short, bounded sequencing for the links.
-- Portfolio: one 800ms reveal as a preview enters the viewport.
-- Selected headings: one 650ms settling motion.
-- Studio steps: 550ms movement with 90ms offsets between the three steps.
+- Menu: 280ms arrival, 180ms departure; one unified panel movement; keep lettering at its final scale.
+- Portfolio: one 500ms reveal as a preview enters the viewport.
+- Selected headings: one 360ms settling motion.
+- Studio steps: 360ms movement with 50ms offsets between the three steps.
 - Reduced motion: direct state changes, complete visible content and native scrolling.
 
 Scroll stays native. An effect runs once per arrival, and the page remains useful without JavaScript. Meaningful content must never rely on animation to become accessible.

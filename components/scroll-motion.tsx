@@ -36,40 +36,44 @@ export function ScrollMotion() {
             animate(
               node,
               [
-                { clipPath: "inset(0 0 24% 0)", transform: "translateY(20px)" },
-                { clipPath: "inset(0 0 0% 0)", transform: "none" },
+                { opacity: 0.86, transform: "translateY(12px)" },
+                { opacity: 1, transform: "none" },
               ],
-              800,
+              500,
             );
           } else if (node.dataset.motion === "sequence") {
             Array.from(node.children).forEach((child, i) =>
               animate(
                 child as HTMLElement,
                 [
-                  { opacity: 0.2, transform: "translateX(16px)" },
+                  { opacity: 0.85, transform: "translateY(8px)" },
                   { opacity: 1, transform: "none" },
                 ],
-                550,
-                Math.min(i, 3) * 90,
+                360,
+                Math.min(i, 3) * 50,
               ),
             );
           } else {
             animate(
               node,
               [
-                { opacity: 0.25, transform: "translateY(18px)" },
+                { opacity: 0.85, transform: "translateY(8px)" },
                 { opacity: 1, transform: "none" },
               ],
-              650,
+              360,
             );
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -5% 0px" },
+      { threshold: 0, rootMargin: "0px 0px 60px 0px" },
     );
     document
       .querySelectorAll<HTMLElement>("[data-motion]")
-      .forEach((node) => observer.observe(node));
+      .forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        // Never rewind something the visitor can already read on arrival.
+        if (rect.top >= window.innerHeight) observer.observe(node);
+      });
     const stop = () => {
       if (preference.matches) {
         observer.disconnect();

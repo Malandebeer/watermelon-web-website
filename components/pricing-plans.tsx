@@ -13,8 +13,10 @@ import styles from "./pricing-plans.module.css";
  */
 export async function PricingPlans({
   headingLevel = "h3",
+  compact = false,
 }: {
   headingLevel?: "h2" | "h3";
+  compact?: boolean;
 }) {
   const Heading = headingLevel;
   const plans = siteContent.cta.pricing;
@@ -28,7 +30,7 @@ export async function PricingPlans({
     .join(", ");
 
   return (
-    <div className={styles.grid}>
+    <div className={`${styles.grid} ${compact ? styles.compact : ""}`}>
       {plans.map((plan) => (
         <article
           key={plan.slug}
@@ -38,14 +40,14 @@ export async function PricingPlans({
             <Heading className={styles.name}>{plan.label}</Heading>
             <p className={styles.detail}>{plan.detail}</p>
           </div>
-          <ul className={styles.features}>
+          {!compact ? <ul className={styles.features}>
             {plan.features.map((feature) => (
               <li key={feature}>
                 <Check aria-hidden="true" />
                 <span>{feature}</span>
               </li>
             ))}
-          </ul>
+          </ul> : null}
           <div className={styles.decision}>
             <p className={styles.price}>
               <strong>

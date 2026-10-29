@@ -81,10 +81,10 @@ export function SiteHeaderMenu({
         [
           alreadyOpen
             ? current
-            : { opacity: 0, transform: "translateY(-18px) scale(.97)" },
+            : { opacity: 0, transform: "translateY(-8px)" },
           { opacity: 1, transform: "none" },
         ],
-        { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" },
+        { duration: 280, easing: "cubic-bezier(.16,1,.3,1)" },
       );
       arrival.onfinish = () => {
         sheet.dataset.state = "open";
@@ -93,27 +93,9 @@ export function SiteHeaderMenu({
         arrival,
         veil.animate(
           [{ opacity: alreadyOpen ? veilOpacity : 0 }, { opacity: 1 }],
-          { duration: 240, easing: "ease-out" },
+          { duration: 180, easing: "ease-out" },
         ),
       );
-      card
-        .querySelectorAll<HTMLElement>("[data-menu-item]")
-        .forEach((item, index) => {
-          animations.current.push(
-            item.animate(
-              [
-                { opacity: 0.2, transform: "translateY(12px)" },
-                { opacity: 1, transform: "none" },
-              ],
-              {
-                duration: 360,
-                delay: 50 + Math.min(index, 4) * 35,
-                easing: "cubic-bezier(.16,1,.3,1)",
-                fill: "backwards",
-              },
-            ),
-          );
-        });
     } else if (sheet.open) {
       const finish = () => {
         const action = nextAction.current;
@@ -127,7 +109,7 @@ export function SiteHeaderMenu({
         return;
       }
       const departure = card.animate(
-        [current, { opacity: 0, transform: "translateY(-10px) scale(.985)" }],
+        [current, { opacity: 0, transform: "translateY(-6px)" }],
         { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" },
       );
       departure.onfinish = finish;

@@ -6,15 +6,15 @@ import styles from "@/components/ui/ui.module.css";
 
 type FaqItem = { readonly question: string; readonly answer: string };
 
-/** One open answer at a time, without moving the page through an animation. */
+/** Independent answers keep the clicked question anchored in place. */
 export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
   const baseId = useId();
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set([0]));
 
   return (
     <div className={styles.faq}>
       {items.map((item, index) => {
-        const open = openIndex === index;
+        const open = openItems.has(index);
         const buttonId = `${baseId}-q${index}`;
         const panelId = `${baseId}-a${index}`;
         return (
@@ -26,7 +26,12 @@ export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
                 className={styles.faqButton}
                 aria-expanded={open}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(open ? null : index)}
+                onClick={() => setOpenItems((current) => {
+                  const next = new Set(current);
+                  if (next.has(index)) next.delete(index);
+                  else next.add(index);
+                  return next;
+                })}
               >
                 {item.question}
                 <span className={styles.faqIcon} aria-hidden="true">
@@ -38,7 +43,9 @@ export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!open}
+              aria-hidden={!open}
+              inert={!open}
+              data-open={open}
               className={styles.faqPanel}
             >
               <div className={styles.faqPanelClip}>

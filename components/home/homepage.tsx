@@ -3,7 +3,8 @@ import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import Plus from "lucide-react/dist/esm/icons/plus.mjs";
-import { projects } from "@/components/home/projects";
+import { ProjectGallery } from "@/components/home/project-gallery";
+import { MotionDetails } from "@/components/motion-details";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
@@ -104,54 +105,7 @@ export async function Homepage() {
               Selected work
             </h2>
           </div>
-          <div className={styles.projectGrid}>
-            {projects.slice(0, 3).map((project, i) => (
-              <a
-                key={project.title}
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.project} ${i === 0 ? styles.projectLead : ""}`}
-              >
-                <div className={styles.projectImage} data-motion="image">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} website`}
-                    width={1348}
-                    height={926}
-                    sizes={
-                      i === 0
-                        ? "(max-width: 767px) 100vw, 900px"
-                        : "(max-width: 767px) 100vw, 660px"
-                    }
-                  />
-                </div>
-                <div className={styles.projectCaption}>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <span className={styles.projectVisit}>
-                    View website <ArrowUpRight aria-hidden="true" />
-                    <span className="visually-hidden">
-                      {" "}
-                      (opens in a new tab)
-                    </span>
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-          <a
-            className={styles.moreWork}
-            href={projects[3].href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <strong>WayCoTa Phakamisa</strong>
-            <span>
-              Transport & relocations <ArrowUpRight aria-hidden="true" />
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </span>
-          </a>
+          <ProjectGallery />
         </section>
 
         <section
@@ -166,11 +120,7 @@ export async function Homepage() {
           </div>
           <div className={styles.serviceList}>
             {services.map((service, i) => (
-              <details
-                key={service.title}
-                name="studio-services"
-                open={i === 0}
-              >
+              <MotionDetails key={service.title} initiallyOpen={i === 0}>
                 <summary>
                   {service.title}
                   <Plus aria-hidden="true" />
@@ -182,7 +132,7 @@ export async function Homepage() {
                     Discuss your project <ArrowUpRight aria-hidden="true" />
                   </Link>
                 </div>
-              </details>
+              </MotionDetails>
             ))}
           </div>
         </section>
@@ -243,7 +193,8 @@ export async function Homepage() {
               Website pricing
             </h2>
           </div>
-          <PricingPlans />
+          <PricingPlans compact />
+          <Link href="/pricing" className={styles.pricingLink}>Compare plans and inclusions <ArrowUpRight aria-hidden="true" /></Link>
         </section>
         <section className={styles.questions} aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>

@@ -3,17 +3,27 @@
   z-index: 100;
   inset: 0 0 auto;
   height: var(--header-h);
-  background: var(--canvas);
+  isolation: isolate;
+  background: transparent;
   color: var(--ink);
+  transition: color 180ms ease;
+}
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--canvas);
   border-bottom: 1px solid var(--hairline);
-  transition:
-    background-color 220ms ease,
-    border-color 220ms ease;
+  opacity: 1;
+  transition: opacity 220ms ease;
+  pointer-events: none;
 }
 .overPhoto {
-  background: transparent;
-  border-color: #ffffff38;
   color: white;
+}
+.overPhoto::before {
+  opacity: 0;
 }
 .inner {
   width: var(--container);
@@ -295,18 +305,13 @@
 @supports (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
-  .header {
-    background: #f7f7f2b8;
+  .header::before {
+    background: #f7f7f2d6;
     -webkit-backdrop-filter: blur(20px) saturate(125%);
     backdrop-filter: blur(20px) saturate(125%);
     border-bottom-color: #bec8ba66;
   }
-  .header.overPhoto {
-    background: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border-bottom-color: #ffffff38;
-  }
+
 }
 @media (max-width: 1050px) {
   .nav,

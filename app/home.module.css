@@ -119,6 +119,8 @@
   font-size: var(--text-label);
 }
 .heroFoot a {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -138,7 +140,7 @@
 .questions,
 .contact {
   width: var(--container);
-  margin: 140px auto;
+  margin: clamp(88px, 9vw, 130px) auto;
 }
 .workIntro {
   display: flex;
@@ -157,142 +159,6 @@
   line-height: 1.02;
   letter-spacing: -0.02em;
 }
-.projectGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px 40px;
-}
-.project {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-  text-decoration: none;
-}
-.projectImage {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.5;
-  background: var(--surface);
-}
-.projectImage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 600ms var(--ease);
-}
-.projectCaption {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 24px;
-  align-items: start;
-}
-.projectCaption h3 {
-  grid-column: 1;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 2.75rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-.projectCaption p {
-  grid-column: 1 / -1;
-  max-width: 48ch;
-  margin: 12px 0 0;
-  color: var(--ink-2);
-  font-size: var(--text-secondary);
-  line-height: 1.6;
-}
-.projectVisit {
-  grid-column: 2;
-  grid-row: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  align-self: center;
-  font-size: var(--text-label);
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--hairline-strong);
-  text-underline-offset: 6px;
-}
-.projectVisit svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.4;
-  transition: transform 240ms var(--ease);
-}
-.projectLead {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
-  align-items: center;
-  gap: 64px;
-  padding-bottom: 56px;
-  border-bottom: 1px solid var(--hairline);
-}
-.projectLead .projectImage {
-  grid-column: 2;
-  grid-row: 1;
-  aspect-ratio: 1.46;
-}
-.projectLead .projectCaption {
-  grid-column: 1;
-  grid-row: 1;
-  display: block;
-}
-.projectLead h3 {
-  font-size: clamp(3rem, 4.2vw, 4rem);
-}
-.projectLead .projectCaption p {
-  font-size: var(--text-body);
-  max-width: 32ch;
-  margin-top: 20px;
-}
-.projectLead .projectVisit {
-  margin-top: 26px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .project:hover .projectImage img {
-    transform: scale(1.025);
-  }
-  .project:hover .projectVisit {
-    text-decoration-color: var(--ink);
-  }
-  .project:hover .projectVisit svg {
-    transform: translate(3px, -3px);
-  }
-}
-.moreWork {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  margin-top: 60px;
-  padding: 24px 0;
-  border-block: 1px solid var(--hairline);
-  text-decoration: none;
-}
-.moreWork strong {
-  font-weight: 500;
-}
-.moreWork > span:last-child {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-left: auto;
-  font-size: var(--text-secondary);
-}
-.moreWork svg {
-  width: 18px;
-  height: 18px;
-}
-.moreWork:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 .services {
   display: grid;
   grid-template-columns: 4fr 6fr;
@@ -304,6 +170,7 @@
   top: 130px;
 }
 .serviceList details {
+  overflow: clip;
   border-top: 1px solid var(--hairline-strong);
 }
 .serviceList details:last-child {
@@ -495,12 +362,6 @@
   .hero h1 {
     font-size: 9vw;
   }
-  .projectGrid {
-    gap: 48px 24px;
-  }
-  .projectLead {
-    gap: 32px;
-  }
   .services {
     gap: 6%;
   }
@@ -574,50 +435,6 @@
   .questions h2 {
     font-size: clamp(2.75rem, 10.6vw, 4rem);
   }
-  .projectGrid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .project {
-    gap: 20px;
-  }
-  .projectLead {
-    display: flex;
-    padding-bottom: 36px;
-  }
-  .projectImage,
-  .projectLead .projectImage {
-    aspect-ratio: 1.46;
-  }
-  .projectCaption,
-  .projectLead .projectCaption {
-    display: block;
-  }
-  .projectCaption h3,
-  .projectLead h3 {
-    font-size: 2.25rem;
-  }
-  .projectCaption p,
-  .projectLead .projectCaption p {
-    font-size: var(--text-secondary);
-    max-width: 36ch;
-    margin-top: 12px;
-  }
-  .projectVisit,
-  .projectLead .projectVisit {
-    margin-top: 12px;
-  }
-  .moreWork {
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 40px;
-  }
-  .moreWork > span:last-child {
-    margin-left: 0;
-    width: 100%;
-    justify-content: space-between;
-    font-size: var(--text-label);
-  }
   .services {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -663,30 +480,16 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .projectImage img,
-  .projectVisit svg,
   .contactLink > svg {
     transition: none;
   }
-  .project:hover .projectImage img,
-  .project:hover .projectVisit svg,
   .contactLink:hover > svg {
     transform: none;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .serviceList details[open] .serviceBody {
-    animation: answerIn 260ms var(--ease) both;
-  }
-}
-@keyframes answerIn {
-  from {
-    opacity: 0.25;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+.pricing { max-width: 1120px; }
+.pricingIntro { margin-bottom: 28px; }
+.pricing h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+.pricingLink { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 20px; font-size: var(--text-label); text-underline-offset: 5px; }
+.pricingLink svg { width: 17px; height: 17px; }

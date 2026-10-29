@@ -21,7 +21,7 @@ export function navigateToSection(event: MouseEvent<HTMLAnchorElement>, href: st
       top: target ? window.scrollY + target.getBoundingClientRect().top - margin : 0,
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
-    if (target) {
+    if (target && event.detail === 0) {
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     }

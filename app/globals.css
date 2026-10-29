@@ -130,6 +130,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   /* Each destination owns its offset; avoid counting the fixed header twice. */
   scroll-padding-top: 0;
