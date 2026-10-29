@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import Info from "lucide-react/dist/esm/icons/info.mjs";
 import { SiteFooter } from "@/components/site-footer";
 import { SupportForm } from "@/components/support-form";
-import { Button, SliceBand } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { createSeoMetadata } from "@/data/seo";
 import { siteContent } from "@/data/site";
 import { getCurrencyContext, SUPPORT_PRESETS_ZAR } from "@/lib/currency";
@@ -51,7 +51,6 @@ export default async function SupportPage({
     <>
       <main id="main" className={styles.page}>
         <section className={styles.hero} aria-labelledby="support-title">
-          <SliceBand />
           <div className={`${styles.shell} ${styles.heroInner}`}>
             <h1 id="support-title">If the work helped, you can support it.</h1>
             <p className={styles.lede}>
@@ -79,9 +78,9 @@ export default async function SupportPage({
             ) : null}
 
             <div className={styles.grid}>
-              <aside className={styles.story}>
+              <section className={styles.story} aria-labelledby="support-story-title">
                 <div className={styles.storyBlock}>
-                  <h2>Where the money goes</h2>
+                  <h2 id="support-story-title">Where the money goes</h2>
                   <p>
                     Watermelon Web is a solo design-and-build studio. Tips fund the unglamorous
                     bits: hosting experiments, better tools, and time to keep free work useful.
@@ -103,7 +102,7 @@ export default async function SupportPage({
                   Prefer to hire instead? A project brief is always welcome. Support is just an
                   extra door, not the main one.
                 </p>
-              </aside>
+              </section>
 
               <div className={styles.cardWrap}>
                 <SupportForm

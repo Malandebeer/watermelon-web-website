@@ -1,77 +1,70 @@
 import Link from "next/link";
-import { FooterWordmark } from "@/components/fx/footer-wordmark";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import { CopyEmail } from "@/components/fx/copy-email";
 import { Logo } from "@/components/logo";
-import { SliceBand } from "@/components/ui/primitives";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
-import styles from "@/components/site-footer.module.css";
+import styles from "./site-footer.module.css";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-  const { contact, footer } = siteContent;
-
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <div className={styles.grid}>
-          <div className={styles.lead}>
-            <Link href="/" className={styles.brand} aria-label="Watermelon Web home">
-              <Logo size={44} title="" />
-              <span translate="no">Watermelon Web</span>
-            </Link>
-            <p className={styles.statement}>{footer.blurb}</p>
-            <div className={styles.mail}>
-              <a href={contact.emailHref}>{contact.emailLabel}</a>
-              <CopyEmail email={contact.email} />
-            </div>
-            <a
-              className={styles.sister}
-              href={footer.sister.href}
-              target="_blank"
-              rel="noopener noreferrer"
+        <div className={styles.top}>
+          <div>
+            <Link
+              href="/"
+              className={styles.brand}
+              aria-label="Watermelon Web home"
+              translate="no"
             >
-              Sister brand: <span translate="no">{footer.sister.name}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
+              <Logo size={96} title="" tone="light" />
+              <span>watermelon web</span>
+            </Link>
+            <p>
+              Independent web design and development.
+              <br />
+              Based in South Africa.
+            </p>
           </div>
-
-          <nav className={styles.col} aria-label="Studio">
-            <h2>Studio</h2>
-            <Link href="/#services">Services</Link>
+          <nav aria-label="Footer navigation">
             <Link href="/#work">Work</Link>
-            <Link href="/about">About</Link>
+            <Link href="/#services">Services</Link>
+            <Link href="/about">Studio</Link>
             <Link href="/pricing">Pricing</Link>
-            <Link href="/support">Support my work</Link>
+            <Link href="/start-project">Start a project</Link>
+            <a href={siteContent.contact.emailHref}>
+              Email me <ArrowUpRight aria-hidden="true" />
+            </a>
           </nav>
-
-          <div className={styles.col}>
-            <h2>Contact</h2>
-            <Link href={contact.projectStartHref}>{contact.buyNowLabel}</Link>
-            <a href={contact.emailHref}>{contact.emailLabel}</a>
-          </div>
-
-          <nav className={styles.col} aria-label="Legal">
-            <h2>Legal</h2>
+        </div>
+        <div className={styles.bottom}>
+          <span>© {new Date().getFullYear()} Watermelon Web</span>
+          <nav aria-label="Legal">
             {legalPages.map((page) => (
               <Link key={page.href} href={page.href}>
                 {page.label}
               </Link>
             ))}
+            <Link href="/support">Support my work</Link>
           </nav>
         </div>
-
-        <div className={styles.bottom}>
-          <span>© {year} Watermelon Web</span>
-          <span>{footer.note}</span>
-        </div>
-      </div>
-      <div className={styles.stage}>
-        <SliceBand className={styles.floor} height="calc(var(--wm) * 0.82 + var(--slant) + 40px)" seed={3} />
-        <div className={styles.wordmark}>
-          <FooterWordmark text="Watermelon" />
+        <div className={styles.credits}>
+          <a
+            href={siteContent.footer.sister.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Our sister brand: Watermelon Live Audio
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a
+            href="https://unsplash.com/photos/YPUSlssQHEA"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Coastal photograph by Bernd Dittrich
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </footer>

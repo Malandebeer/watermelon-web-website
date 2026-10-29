@@ -1,11 +1,11 @@
 /* Start-project layout: story + brief form. DESIGN.md. */
 
-/* The form is the hero: the slice band carries the headline and the top of
-   the form card, so the first field is on screen without scrolling. */
+/* A clear introduction alongside the project brief. */
 .top {
   --brief-band: clamp(420px, 44vw, 600px);
   position: relative;
-  padding: calc(var(--header-h) + clamp(40px, 6vw, 88px)) 0 clamp(72px, 10vw, 140px);
+  padding: calc(var(--header-h) + clamp(40px, 6vw, 88px)) 0
+    clamp(72px, 10vw, 140px);
 }
 
 .grid {
@@ -22,7 +22,7 @@
 
 .intro {
   grid-area: intro;
-  color: #1d1d1f;
+  color: var(--ink);
 }
 
 .intro h1 {
@@ -48,7 +48,7 @@
   min-width: 0;
 }
 
-/* Starts below the band's lower edge, which slants down to the left. */
+/* The next steps follow the introduction. */
 .story {
   grid-area: story;
   align-self: start;
@@ -145,4 +145,27 @@
   color: var(--melon-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.top {
+  background: var(--canvas);
+}
+.intro h1 {
+  font-weight: 400;
+  font-size: clamp(3.25rem, 6vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.lede {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.story {
+  margin-top: 64px;
+}
+.story h2 {
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: -0.015em;
 }

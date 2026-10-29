@@ -1,15 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import Plus from "lucide-react/dist/esm/icons/plus.mjs";
 import styles from "@/components/ui/ui.module.css";
 
 type FaqItem = { readonly question: string; readonly answer: string };
 
-/** One-open-at-a-time FAQ. Panels animate via grid-template-rows (no layout thrash). */
+/** One open answer at a time, without moving the page through an animation. */
 export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
-  const reduce = useReducedMotion();
   const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -36,26 +34,17 @@ export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
                 </span>
               </button>
             </h3>
-            <motion.div
+            <div
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              aria-hidden={!open}
-              inert={!open ? true : undefined}
+              hidden={!open}
               className={styles.faqPanel}
-              initial={false}
-              animate={
-                open
-                  ? { gridTemplateRows: "1fr", opacity: 1 }
-                  : { gridTemplateRows: "0fr", opacity: 0 }
-              }
-              transition={{ duration: reduce ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-              style={{ display: "grid" }}
             >
               <div className={styles.faqPanelClip}>
                 <p className={styles.faqAnswer}>{item.answer}</p>
               </div>
-            </motion.div>
+            </div>
           </div>
         );
       })}

@@ -199,7 +199,9 @@ export function SliceGradient({ className, seed = 0 }: { className?: string; see
 
     function wake() {
       if (motionQuery.matches) {
-        draw(start + 4000);
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (!drawn) draw(start + 4000);
         return;
       }
       if (!frame && visible && !document.hidden) frame = requestAnimationFrame(loop);

@@ -13,10 +13,20 @@ import styles from "./project-brief-form.module.css";
 
 type FieldName = keyof ProjectEnquiryInput;
 
-export function ProjectBriefForm() {
+export function ProjectBriefForm({
+  initialIdea = "",
+  initialType = "",
+}: {
+  initialIdea?: string;
+  initialType?: ProjectEnquiryInput["projectType"];
+}) {
   const router = useRouter();
   const formId = useId();
-  const [values, setValues] = useState<ProjectEnquiryInput>(emptyProjectEnquiryInput);
+  const [values, setValues] = useState<ProjectEnquiryInput>(() => ({
+    ...emptyProjectEnquiryInput(),
+    message: initialIdea,
+    projectType: initialType,
+  }));
   const [error, setError] = useState<string | null>(null);
   const [errorField, setErrorField] = useState<FieldName | null>(null);
   const [submitAttempt, setSubmitAttempt] = useState(0);
@@ -35,15 +45,21 @@ export function ProjectBriefForm() {
 
   const errorId = `${formId}-error`;
   const describe = (field: FieldName, extra?: string) =>
-    [errorField === field ? errorId : null, extra].filter(Boolean).join(" ") || undefined;
+    [errorField === field ? errorId : null, extra].filter(Boolean).join(" ") ||
+    undefined;
 
   function fieldError(field: FieldName) {
     return error && errorField === field ? (
-      <p className={styles.fieldError} id={errorId} role="alert">{error}</p>
+      <p className={styles.fieldError} id={errorId} role="alert">
+        {error}
+      </p>
     ) : null;
   }
 
-  function update<K extends FieldName>(field: K, value: ProjectEnquiryInput[K]) {
+  function update<K extends FieldName>(
+    field: K,
+    value: ProjectEnquiryInput[K],
+  ) {
     setValues((current) => ({ ...current, [field]: value }));
   }
 
@@ -83,7 +99,10 @@ export function ProjectBriefForm() {
       try {
         const response = await fetch("/api/contact", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
           body: JSON.stringify(values),
         });
 
@@ -93,7 +112,10 @@ export function ProjectBriefForm() {
         } | null;
 
         if (!response.ok) {
-          setError(payload?.message || "Something went wrong. Please try again or email me directly.");
+          setError(
+            payload?.message ||
+              "Something went wrong. Please try again or email me directly.",
+          );
           setErrorField(payload?.field ?? null);
           return;
         }
@@ -110,7 +132,10 @@ export function ProjectBriefForm() {
     <div className={styles.card}>
       <div className={styles.cardHeader}>
         <h2 id={`${formId}-title`}>Project brief</h2>
-        <p>Only your name, email, project type and a line about it are needed. I read every one myself.</p>
+        <p>
+          Only your name, email, project type and a line about it are needed. I
+          read every one myself.
+        </p>
       </div>
 
       <form
@@ -254,7 +279,8 @@ export function ProjectBriefForm() {
 
           <div className={styles.field}>
             <label htmlFor={`${formId}-website`}>
-              Current website <span className={styles.optional}>(optional)</span>
+              Current website{" "}
+              <span className={styles.optional}>(optional)</span>
             </label>
             <input
               id={`${formId}-website`}
@@ -292,24 +318,38 @@ export function ProjectBriefForm() {
             onChange={(event) => update("message", event.target.value)}
           />
           {fieldError("message")}
-          <p className={styles.hint} id={`${formId}-message-hint`}>A sentence is fine. I’ll ask for more if needed.</p>
+          <p className={styles.hint} id={`${formId}-message-hint`}>
+            A sentence is fine. I’ll ask for more if needed.
+          </p>
         </div>
 
         {error && (!errorField || errorField === "company") ? (
-          <p className={styles.error} id={errorId} role="alert" tabIndex={-1} ref={errorRef}>
-            {error}{" "}
-            <a href={siteContent.contact.emailHref}>Email me</a>
+          <p
+            className={styles.error}
+            id={errorId}
+            role="alert"
+            tabIndex={-1}
+            ref={errorRef}
+          >
+            {error} <a href={siteContent.contact.emailHref}>Email me</a>
           </p>
         ) : null}
 
-        <button className={styles.submit} type="submit" disabled={pending} aria-busy={pending}>
+        <button
+          className={styles.submit}
+          type="submit"
+          disabled={pending}
+          aria-busy={pending}
+        >
           {pending ? "Sending…" : "Send project brief"}
           {pending ? null : <ArrowUpRight aria-hidden="true" />}
         </button>
 
         <p className={styles.footnote}>
           Prefer email?{" "}
-          <a href={siteContent.contact.emailHref}>{siteContent.contact.emailLabel}</a>
+          <a href={siteContent.contact.emailHref}>
+            {siteContent.contact.emailLabel}
+          </a>
         </p>
       </form>
     </div>

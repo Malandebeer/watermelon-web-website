@@ -18,7 +18,8 @@
 /* ================= Hero ================= */
 .hero {
   position: relative;
-  padding: calc(var(--header-h) + clamp(48px, 9vw, 120px)) 0 clamp(120px, 15vw, 210px);
+  padding: calc(var(--header-h) + clamp(48px, 9vw, 120px)) 0
+    clamp(120px, 15vw, 210px);
 }
 
 .heroInner {
@@ -224,7 +225,10 @@
   left: 19px;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(var(--melon), color-mix(in oklab, var(--melon) 15%, transparent));
+  background: linear-gradient(
+    var(--melon),
+    color-mix(in oklab, var(--melon) 15%, transparent)
+  );
 }
 
 .timeline strong {
@@ -387,7 +391,10 @@
   letter-spacing: -0.012em;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 220ms var(--ease), opacity 200ms ease, border-color 200ms ease;
+  transition:
+    transform 220ms var(--ease),
+    opacity 200ms ease,
+    border-color 200ms ease;
 }
 
 .btn svg {
@@ -565,5 +572,61 @@
   .lede,
   .heroActions {
     animation: none;
+  }
+}
+
+/* Open horizons: shared editorial pages. */
+.hero {
+  padding: calc(var(--header-h) + 80px) 0 90px;
+  background: var(--rind-pale);
+}
+.heroTitle {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  animation: none;
+}
+.lede {
+  color: var(--ink-2);
+  line-height: 1.65;
+  font-size: 1.125rem;
+  animation: none;
+}
+.heroActions {
+  animation: none;
+}
+.sectionHead h2 {
+  font-weight: 400;
+  font-size: clamp(2.75rem, 4.5vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.statementList li {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.statementList li span {
+  font-family: var(--font-ui);
+}
+.ctaBand {
+  background: var(--rind-pale);
+}
+.ctaInner h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 767px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 48px);
+    padding-bottom: 64px;
+  }
+  .lede {
+    font-size: 1rem;
   }
 }

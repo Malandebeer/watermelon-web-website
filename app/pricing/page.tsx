@@ -30,7 +30,7 @@ export const metadata: Metadata = createSeoMetadata({
 
 const includedItems = [
   "Direct work with the person designing and building the site.",
-  "Modern stack: Next.js and Tailwind, accessible and fast by default.",
+  "Fast-loading pages that work with keyboards and screen readers.",
   "Mobile-first layouts and clean, considered interactions.",
   "Search basics handled: structure, metadata, sitemap, social cards and robots.",
   "One revision round per stage, more if the work needs it.",
@@ -47,7 +47,10 @@ export default async function PricingPage() {
 
   return (
     <MarketingPage>
-      <PageHero title="What a website costs." description="The monthly website plan includes your new site, domain, hosting and all future website changes. No minimum term, with 30 days’ written notice to cancel." />
+      <PageHero
+        title="What a website costs."
+        description="The monthly website plan includes your new site, domain, hosting and all future website changes. No minimum term, with 30 days’ written notice to cancel."
+      />
 
       <PageSection>
         <PricingPlans headingLevel="h2" />
@@ -75,9 +78,16 @@ export default async function PricingPage() {
         </div>
       </PageSection>
 
-      <FinalCta title="Let’s talk it through." secondaryHref="/#services" secondaryLabel="See services" />
+      <FinalCta
+        title="Let’s talk it through."
+        secondaryHref="/#services"
+        secondaryLabel="See services"
+      />
 
-      <JsonLd id="watermelon-pricing-page-structured-data" data={getPricingPageStructuredData()} />
+      <JsonLd
+        id="watermelon-pricing-page-structured-data"
+        data={getPricingPageStructuredData()}
+      />
     </MarketingPage>
   );
 }

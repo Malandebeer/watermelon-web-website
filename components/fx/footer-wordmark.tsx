@@ -6,7 +6,7 @@ type Matter = typeof import("matter-js");
 
 /**
  * Oversized wordmark at the foot of every page. The first time it scrolls into
- * view the letters drop in one by one under real physics and land in a heap.
+ * activated, the letters drop in one by one under real physics.
  * They can then be grabbed and thrown, or knocked about with a quick swipe.
  * Without JS, or with reduced motion, it is simply the word, set large.
  * Decorative only: the footer already names the studio.
@@ -14,11 +14,12 @@ type Matter = typeof import("matter-js");
 export function FooterWordmark({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
+  const [enabled, setEnabled] = useState(false);
   const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
     const box = ref.current;
-    if (!box) return;
+    if (!box || !enabled) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let cancelled = false;
@@ -45,7 +46,7 @@ export function FooterWordmark({ text, className }: { text: string; className?: 
       observer.disconnect();
       stop?.();
     };
-  }, [resetKey]);
+  }, [resetKey, enabled]);
 
   return (
     <div className={`fx-wordmark-wrap ${className ?? ""}`}>
@@ -62,18 +63,19 @@ export function FooterWordmark({ text, className }: { text: string; className?: 
           </span>
         ))}
       </div>
-      {live ? (
+      <div className="fx-wordmark-play">
         <button
           type="button"
           className="fx-wordmark-reset"
           onClick={() => {
+            setEnabled(true);
             setLive(false);
             setResetKey((key) => key + 1);
           }}
         >
-          Drop it again
+          {live ? "Play again" : "Play with the letters"}
         </button>
-      ) : null}
+      </div>
     </div>
   );
 }

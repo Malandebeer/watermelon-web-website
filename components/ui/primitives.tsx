@@ -3,8 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import { RollText } from "@/components/fx/roll-text";
-import { SliceGradient } from "@/components/fx/slice-gradient";
 import styles from "./ui.module.css";
 
 type ButtonProps = {
@@ -14,22 +12,17 @@ type ButtonProps = {
   size?: "default" | "large";
   /** Opens in a new tab with rel=noopener. */
   external?: boolean;
-  /** Flood with melon and roll the label on hover. Primary CTAs only. */
-  magnetic?: boolean;
-  onSlice?: boolean;
   icon?: boolean;
   className?: string;
 };
 
-/** Pill link-button. Internal routes use next/link; mailto and external use <a>. */
+/** Link-button. Internal routes use next/link; mailto and external use <a>. */
 export function Button({
   href,
   children,
   variant = "primary",
   size = "default",
   external = false,
-  magnetic = false,
-  onSlice = false,
   icon = true,
   className,
 }: ButtonProps) {
@@ -37,15 +30,12 @@ export function Button({
     styles.button,
     variant === "primary" ? styles.primary : styles.secondary,
     size === "large" ? styles.large : "",
-    onSlice && variant === "secondary" ? styles.onSlice : "",
-    magnetic ? "fx-fill" : "",
     className ?? "",
   ]
     .filter(Boolean)
     .join(" ");
 
-  const label =
-    magnetic && typeof children === "string" ? <RollText>{children}</RollText> : <span>{children}</span>;
+  const label = <span>{children}</span>;
   const content = (
     <>
       {label}
@@ -53,7 +43,8 @@ export function Button({
     </>
   );
 
-  const isPlainAnchor = external || href.startsWith("mailto:") || href.startsWith("http");
+  const isPlainAnchor =
+    external || href.startsWith("mailto:") || href.startsWith("http");
   const element = isPlainAnchor ? (
     <a
       className={classes}
@@ -71,7 +62,13 @@ export function Button({
   return element;
 }
 
-export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+export function TextLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
   const isPlainAnchor = href.startsWith("mailto:") || href.startsWith("http");
   const content = (
     <>
@@ -87,37 +84,6 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
     <Link className={styles.textLink} href={href}>
       {content}
     </Link>
-  );
-}
-
-/**
- * The slanted watermelon band that opens every page: green rind, pale rind,
- * then the living gradient. `height` is any CSS length for the band's box.
- * `slab` slants the top edge too, for closing sections.
- */
-export function SliceBand({
-  height = "100%",
-  slab = false,
-  seed = 0,
-  className,
-}: {
-  height?: string;
-  slab?: boolean;
-  seed?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`${styles.slice}${slab ? ` ${styles.sliceSlab}` : ""}${className ? ` ${className}` : ""}`}
-      style={{ "--slice-h": height } as React.CSSProperties}
-      aria-hidden="true"
-    >
-      <div className={`${styles.sliceLayer} ${styles.sliceRind}`} />
-      <div className={`${styles.sliceLayer} ${styles.slicePale}`} />
-      <div className={`${styles.sliceLayer} ${styles.sliceFlesh}`}>
-        <SliceGradient className={styles.sliceCanvas} seed={seed} />
-      </div>
-    </div>
   );
 }
 
@@ -138,7 +104,10 @@ export function BrowserFrame({
   className?: string;
 }) {
   return (
-    <figure className={`${styles.frame}${className ? ` ${className}` : ""}`} style={{ margin: 0 }}>
+    <figure
+      className={`${styles.frame}${className ? ` ${className}` : ""}`}
+      style={{ margin: 0 }}
+    >
       <div className={styles.frameBar} aria-hidden="true">
         <span className={styles.frameDots}>
           <span />

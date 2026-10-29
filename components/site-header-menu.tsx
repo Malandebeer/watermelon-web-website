@@ -1,28 +1,28 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import X from "lucide-react/dist/esm/icons/x.mjs";
 import { Logo } from "@/components/logo";
-import { SliceGradient } from "@/components/fx/slice-gradient";
-import { siteContent } from "@/data/site";
-import { useReducedMotionPreference } from "@/lib/use-reduced-motion-preference";
-import styles from "./site-header.module.css";
+import { useRouter } from "next/navigation";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { navigateToSection } from "@/lib/navigation-scroll";
+import { siteContent } from "@/data/site";
+import styles from "./site-header.module.css";
 
-type NavigationItem = { readonly label: string; readonly href: string };
-type SheetPhase = "closed" | "open" | "closing";
-
-/** Snappy X morph — Linear-tight, almost no overshoot. */
-const iconSpring = { type: "spring" as const, stiffness: 520, damping: 36, mass: 0.55 };
-const LINE = 4;
-/** Must match `--sheet-close` in the stylesheet. */
-const SHEET_CLOSE_MS = 380;
-const subscribeNever = () => () => {};
+type Props = {
+  navigation: readonly { label: string; href: string }[];
+  ctaHref: string;
+  ctaLabel: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
 export function SiteHeaderMenu({
   navigation,
@@ -30,161 +30,257 @@ export function SiteHeaderMenu({
   ctaLabel,
   open,
   onOpenChange,
-}: {
-  navigation: readonly NavigationItem[];
-  ctaHref: string;
-  ctaLabel: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}) {
+}: Props) {
+  const id = useId();
   const router = useRouter();
-  const reduce = useReducedMotionPreference();
-  const menuId = useId();
-  const sheetRef = useRef<HTMLDialogElement>(null);
-  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
-  const [present, setPresent] = useState(open);
-  // Retain the modal through its close animation, including interrupted exits.
-  if (open && !present) setPresent(true);
-  const phase: SheetPhase = open ? "open" : present ? "closing" : "closed";
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const instant = reduce ? { duration: 0 } : undefined;
-  const { contact } = siteContent;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const scrim = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const animations = useRef<Animation[]>([]);
+  const savedOverflow = useRef<string | null>(null);
+  const nextAction = useRef<(() => void) | null>(null);
 
-  const live = phase !== "closed";
-  const interactive = phase === "open";
-
-  useEffect(() => {
-    if (phase !== "closing") return;
-    const timer = window.setTimeout(() => setPresent(false), reduce ? 0 : SHEET_CLOSE_MS);
-    return () => window.clearTimeout(timer);
-  }, [phase, reduce]);
-
-  // One owner keeps the modal and its scroll lock alive through the exit fade.
-  useEffect(() => {
-    if (!live) return;
-    const sheet = sheetRef.current;
-    if (!sheet) return;
-    const toggle = buttonRef.current;
-    const previous = document.body.style.overflow;
-    sheet.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-      sheet.close();
-      if (toggle?.getClientRects().length) {
-        toggle.focus({ preventScroll: true });
-      }
-    };
-  }, [live]);
-
-  useEffect(() => {
-    if (!interactive) return;
-    closeButtonRef.current?.focus({ preventScroll: true });
-  }, [interactive]);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 901px)");
-    function closeOnDesktop() {
-      if (desktop.matches) onOpenChange(false);
+  const release = useCallback((restoreFocus: boolean) => {
+    animations.current.forEach((animation) => animation.cancel());
+    animations.current = [];
+    if (dialog.current?.open) dialog.current.close();
+    if (savedOverflow.current !== null) {
+      document.body.style.overflow = savedOverflow.current;
+      savedOverflow.current = null;
     }
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, [onOpenChange]);
+    if (restoreFocus && trigger.current?.getClientRects().length)
+      trigger.current.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
+    const sheet = dialog.current;
+    const card = panel.current;
+    const veil = scrim.current;
+    if (!sheet || !card || !veil) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Read the current frame first so a quick reversal never snaps to an endpoint.
+    const current = {
+      opacity: getComputedStyle(card).opacity,
+      transform: getComputedStyle(card).transform,
+    };
+    const veilOpacity = getComputedStyle(veil).opacity;
+    animations.current.forEach((animation) => animation.cancel());
+    animations.current = [];
+
+    if (open) {
+      const alreadyOpen = sheet.open;
+      if (!alreadyOpen) {
+        savedOverflow.current = document.body.style.overflow;
+        sheet.showModal();
+        document.body.style.overflow = "hidden";
+      }
+      sheet.dataset.state = reduce ? "open" : "opening";
+      if (reduce) return;
+      const arrival = card.animate(
+        [
+          alreadyOpen
+            ? current
+            : { opacity: 0, transform: "translateY(-18px) scale(.97)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" },
+      );
+      arrival.onfinish = () => {
+        sheet.dataset.state = "open";
+      };
+      animations.current.push(
+        arrival,
+        veil.animate(
+          [{ opacity: alreadyOpen ? veilOpacity : 0 }, { opacity: 1 }],
+          { duration: 240, easing: "ease-out" },
+        ),
+      );
+      card
+        .querySelectorAll<HTMLElement>("[data-menu-item]")
+        .forEach((item, index) => {
+          animations.current.push(
+            item.animate(
+              [
+                { opacity: 0.2, transform: "translateY(12px)" },
+                { opacity: 1, transform: "none" },
+              ],
+              {
+                duration: 360,
+                delay: 50 + Math.min(index, 4) * 35,
+                easing: "cubic-bezier(.16,1,.3,1)",
+                fill: "backwards",
+              },
+            ),
+          );
+        });
+    } else if (sheet.open) {
+      const finish = () => {
+        const action = nextAction.current;
+        nextAction.current = null;
+        release(!action);
+        if (action) requestAnimationFrame(action);
+      };
+      sheet.dataset.state = "closing";
+      if (reduce) {
+        finish();
+        return;
+      }
+      const departure = card.animate(
+        [current, { opacity: 0, transform: "translateY(-10px) scale(.985)" }],
+        { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" },
+      );
+      departure.onfinish = finish;
+      animations.current.push(
+        departure,
+        veil.animate([{ opacity: veilOpacity }, { opacity: 0 }], {
+          duration: 180,
+          fill: "forwards",
+        }),
+      );
+    }
+  }, [open, release]);
+
+  useEffect(() => {
+    const query = matchMedia("(min-width: 1051px)");
+    const close = () => {
+      if (!query.matches) return;
+      nextAction.current = null;
+      release(false);
+      onOpenChange(false);
+    };
+    query.addEventListener("change", close);
+    return () => {
+      query.removeEventListener("change", close);
+      release(false);
+    };
+  }, [onOpenChange, release]);
+
+  function dismiss() {
+    nextAction.current = null;
+    onOpenChange(false);
+  }
+  function cycleFocus(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey)
+      return;
+    const controls = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>(
+        "a[href], button:not(:disabled)",
+      ),
+    ).filter(
+      (element) => element.tabIndex >= 0 && element.getClientRects().length > 0,
+    );
+    if (!controls.length) return;
+    const current = controls.indexOf(document.activeElement as HTMLElement);
+    const next =
+      (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+    event.preventDefault();
+    controls[next].focus();
+  }
+  function navigate(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    nextAction.current = () => {
+      const url = new URL(href, location.href);
+      if (url.pathname === location.pathname) navigateToSection(event, href);
+      else router.push(href);
+    };
+    onOpenChange(false);
+  }
 
   return (
     <div className={styles.mobileRoot}>
-      <motion.button
-        ref={buttonRef}
-        className={styles.menuButton}
+      <button
         type="button"
-        onClick={() => onOpenChange(!open)}
-        aria-controls={menuId}
-        aria-label={open ? "Close menu" : "Open menu"}
+        ref={trigger}
+        className={styles.menuButton}
+        onClick={() => onOpenChange(true)}
+        aria-label="Open menu"
         aria-expanded={open}
-        whileTap={reduce ? undefined : { scale: 0.92 }}
+        aria-controls={id}
       >
-        <span className={styles.menuIcon} aria-hidden="true">
-          <motion.span
-            className={styles.menuIconLine}
-            initial={false}
-            animate={open ? { y: 0, rotate: 45 } : { y: -LINE, rotate: 0 }}
-            transition={instant ?? iconSpring}
-          />
-          <motion.span
-            className={styles.menuIconLine}
-            initial={false}
-            animate={open ? { y: 0, rotate: -45 } : { y: LINE, rotate: 0 }}
-            transition={instant ?? iconSpring}
-          />
+        <span>Menu</span>
+        <span className={styles.menuGlyph} aria-hidden="true">
+          <i />
+          <i />
         </span>
-      </motion.button>
-
-      {/* Portalled so the header's backdrop-filter can't trap it; always mounted so open and close both animate. */}
-      {mounted
-        ? createPortal(
-            <dialog
-              ref={sheetRef}
-              id={menuId}
-              className={styles.sheet}
-              aria-label="Site menu"
-              data-phase={phase}
-              onCancel={(event) => {
-                event.preventDefault();
-                onOpenChange(false);
-              }}
+      </button>
+      <dialog
+        ref={dialog}
+        id={id}
+        className={styles.sheet}
+        aria-label="Site menu"
+        onKeyDown={cycleFocus}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismiss();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dismiss();
+        }}
+      >
+        <div ref={scrim} className={styles.sheetScrim} aria-hidden="true" />
+        <div ref={panel} className={styles.sheetPanel}>
+          <div className={styles.sheetHeader}>
+            <span className={styles.sheetBrand} translate="no">
+              <Logo size={64} title="" tone="light" />
+              <span>watermelon web</span>
+            </span>
+            <button
+              type="button"
+              className={styles.closeButton}
+              onClick={dismiss}
+              aria-label="Close menu"
             >
-              <div className={styles.sheetBg} aria-hidden="true">
-                {live ? <SliceGradient className={styles.sheetCanvas} seed={2} /> : null}
-              </div>
-
-              <div className={styles.sheetHeader}>
-                <Link href="/" className={styles.brand} aria-label="Watermelon Web home" onClick={(event) => { navigateToSection(event, "/", reduce ? 0 : SHEET_CLOSE_MS, () => router.push("/")); onOpenChange(false); }}>
-                  <Logo size={40} title="" />
-                  <span translate="no">Watermelon Web</span>
-                </Link>
-                <button ref={closeButtonRef} type="button" className={styles.menuButton} aria-label="Close menu" onClick={() => onOpenChange(false)}>
-                  <X size={20} aria-hidden="true" />
-                </button>
-              </div>
-
-              <nav className={styles.sheetContent} aria-label="Mobile navigation" inert={!interactive}>
-                <div className={styles.sheetLinks}>
-                  {navigation.map((item, index) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={styles.sheetLink}
-                      style={{ "--i": index } as CSSProperties}
-                      onClick={(event) => {
-                        navigateToSection(event, item.href, reduce ? 0 : SHEET_CLOSE_MS);
-                        onOpenChange(false);
-                      }}
-                    >
-                      <span className={styles.sheetMask}>
-                        <span className={styles.sheetLabel}>
-                          {item.label}
-                          <ArrowUpRight aria-hidden="true" />
-                        </span>
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-
-                <div className={styles.sheetFoot} style={{ "--i": navigation.length } as CSSProperties}>
-                  <Link className={styles.sheetCta} href={ctaHref} onClick={() => onOpenChange(false)}>
-                    {ctaLabel}
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                  <a className={styles.sheetMail} href={contact.emailHref} onClick={() => onOpenChange(false)}>
-                    {contact.emailLabel}
-                  </a>
-                </div>
-              </nav>
-            </dialog>,
-            document.body,
-          )
-        : null}
+              <span
+                className={`${styles.menuGlyph} ${styles.closeGlyph}`}
+                aria-hidden="true"
+              >
+                <i />
+                <i />
+              </span>
+            </button>
+          </div>
+          <nav aria-label="Mobile navigation" className={styles.sheetLinks}>
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={(event) => navigate(event, item.href)}
+              >
+                <span data-menu-item>{item.label}</span>
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+          <Link
+            href={ctaHref}
+            className={styles.sheetCta}
+            onClick={(event) => navigate(event, ctaHref)}
+            data-menu-item
+          >
+            {ctaLabel}
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+          <div className={styles.sheetFoot}>
+            <span>
+              South Africa.
+              <br />
+              Working anywhere.
+            </span>
+            <a href={siteContent.contact.emailHref}>
+              Email me <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

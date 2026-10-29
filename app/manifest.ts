@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f4f2ed",
-    theme_color: "#f4f2ed",
+    background_color: "#f7f7f2",
+    theme_color: "#f7f7f2",
     icons: [
       {
         src: "/watermelon-favicon.png",

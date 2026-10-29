@@ -1,69 +1,61 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useMotionValueEvent, useScroll } from "motion/react";
-import { Logo } from "@/components/logo";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
+import { Logo } from "@/components/logo";
 import { siteContent } from "@/data/site";
-import styles from "./site-header.module.css";
 import { navigateToSection } from "@/lib/navigation-scroll";
+import styles from "./site-header.module.css";
 
-/** 64px bar. Transparent over the slice band, frosted glass once the page moves. */
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const { navigation, contact } = siteContent;
-  const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  // Functional update avoids stale closures thrashing React on every scroll tick.
-  useMotionValueEvent(scrollY, "change", (value) => {
-    const next = value > 8;
-    setScrolled((prev) => (prev === next ? prev : next));
-  });
-
-  // Pages can load mid-scroll (back/forward, anchors); read the position once painted.
   useEffect(() => {
-    const id = requestAnimationFrame(() => setScrolled(window.scrollY > 8));
-    return () => cancelAnimationFrame(id);
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
-
-  const className = [styles.header, scrolled ? styles.scrolled : "", menuOpen ? styles.open : ""]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <header className={className}>
+    <header
+      className={`${styles.header} ${pathname === "/" && !scrolled ? styles.overPhoto : ""}`}
+    >
       <div className={styles.inner}>
-        <Link className={styles.brand} href="/" aria-label="Watermelon Web home" onClick={(event) => navigateToSection(event, "/", 0, () => router.push("/"))}>
-          <Logo size={40} title="" />
-          <span className={styles.brandText} translate="no">
-            Watermelon Web
+        <Link
+          href="/"
+          className={styles.brand}
+          aria-label="Watermelon Web home"
+          onClick={(event) =>
+            navigateToSection(event, "/", 0, () => router.push("/"))
+          }
+        >
+          <Logo size={80} title="" className={styles.brandMark} />
+          <span translate="no" className={styles.brandText}>
+            watermelon<span className={styles.brandWeb}>web</span>
           </span>
         </Link>
-
         <nav className={styles.nav} aria-label="Primary navigation">
-          {navigation.map((item) => {
-            const active = !item.href.includes("#") && pathname === item.href;
-            return (
-              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} onClick={(event) => navigateToSection(event, item.href)}>
-                {item.label}
-              </Link>
-            );
-          })}
+          {siteContent.navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={(event) => navigateToSection(event, item.href)}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
-
-        <Link className={styles.cta} href={contact.buyNowHref}>
-          {contact.buyNowLabel}
+        <Link href="/start-project" className={styles.cta}>
+          Start a project <ArrowUpRight aria-hidden="true" />
         </Link>
-
         <SiteHeaderMenu
-          navigation={navigation}
-          ctaHref={contact.buyNowHref}
-          ctaLabel={contact.buyNowLabel}
+          navigation={siteContent.navigation}
+          ctaHref="/start-project"
+          ctaLabel="Start a project"
           open={menuOpen}
           onOpenChange={setMenuOpen}
         />

@@ -1,174 +1,114 @@
 .footer {
-  position: relative;
-  border-top: 1px solid var(--hairline);
-  background: var(--canvas);
-  color: var(--ink);
+  background: #183c31;
+  color: #f7f7f2;
+  padding: 64px 0 28px;
 }
-
 .inner {
   width: var(--container);
-  margin-inline: auto;
-  padding-top: clamp(56px, 8vw, 96px);
+  margin: auto;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2.1fr) repeat(3, minmax(0, 1fr));
-  gap: 40px;
-}
-
-.lead .statement {
-  max-width: 24ch;
-  margin: 28px 0 0;
-  color: var(--ink);
-  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-.mail {
+.top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  margin-top: 22px;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 64px;
 }
-
-.mail a {
-  color: var(--ink);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-color: var(--melon);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-  transition: text-decoration-color 160ms ease;
-}
-
-.mail a:hover {
-  text-decoration-color: var(--ink);
-}
-
-.sister {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 18px;
-  color: var(--ink-2);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-decoration-color: var(--hairline-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 160ms ease, text-decoration-color 160ms ease;
-}
-
-.sister:hover {
-  color: var(--ink);
-  text-decoration-color: var(--melon);
-}
-
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
-
-.col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+.top p {
+  color: #c4d2c7;
+  font-size: var(--text-secondary);
+  line-height: 1.6;
+  margin: 24px 0 0;
 }
-
-.col h2 {
-  margin: 0 0 10px;
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.top nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 48px;
+  align-content: start;
 }
-
-.col a {
-  padding: 5px 0;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
+.top nav a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-secondary);
   text-decoration: none;
-  overflow-wrap: anywhere;
-  background: linear-gradient(var(--melon), var(--melon)) 0 calc(100% - 3px) / 0 1.5px no-repeat;
-  transition: color 160ms ease, background-size 360ms var(--ease);
 }
-
-.col a:hover {
-  color: var(--ink);
-  background-size: 100% 1.5px;
+.top svg {
+  width: 15px;
+  height: 15px;
 }
-
-.col a:focus-visible,
-.mail a:focus-visible,
-.sister:focus-visible,
-.brand:focus-visible {
-  outline: 2px solid var(--melon);
-  outline-offset: 4px;
-  border-radius: 4px;
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-
 .bottom {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: clamp(48px, 7vw, 88px);
-  border-top: 1px solid var(--hairline);
-  padding: 22px 0;
-  color: var(--ink-2);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
+  gap: 30px;
+  padding-block: 24px;
+  border-top: 1px solid #ffffff2b;
+  color: #c4d2c7;
+  font-size: var(--text-caption);
 }
-
-/* The wordmark's letters land on a cut slab of melon: the slice, flipped so
-   its rind stripes run along the top edge and the bottom sits flush. */
-.stage {
-  --wm: calc(min(1240px, 100vw - 2 * var(--gutter)) * 0.181);
-  position: relative;
-  overflow: clip;
-  margin-top: clamp(8px, 2vw, 24px);
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
-
-.floor.floor {
-  inset: auto 0 0;
-  transform: rotate(180deg);
+.bottom a,
+.credits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
 }
-
-.wordmark {
-  position: relative;
-  z-index: 1;
-  container-type: inline-size;
-  width: var(--container);
-  margin-inline: auto;
+.credits {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #b1c4b6;
+  font-size: var(--text-caption);
 }
-
-@media (max-width: 860px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.footer :focus-visible {
+  outline-color: white;
+}
+@media (max-width: 767px) {
+  .footer {
+    padding-top: 48px;
   }
-
-  .lead {
-    grid-column: 1 / -1;
+  .brand {
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+    font-size: 2.5rem;
   }
-}
-
-@media (max-width: 340px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .top {
+    display: block;
+    padding-bottom: 40px;
+  }
+  .top nav {
+    margin-top: 36px;
+    gap: 10px 24px;
+  }
+  .bottom {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bottom nav {
+    gap: 12px 20px;
+  }
+  .credits {
+    flex-direction: column;
   }
 }

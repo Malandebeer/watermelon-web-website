@@ -27,7 +27,7 @@ export default function ProjectSubmittedPage() {
             <Button href="/#work" size="large" icon={false}>
               See recent work
             </Button>
-            <Button href="/" variant="secondary" size="large" onSlice icon={false}>
+            <Button href="/" variant="secondary" size="large" icon={false}>
               Back to homepage
             </Button>
           </>

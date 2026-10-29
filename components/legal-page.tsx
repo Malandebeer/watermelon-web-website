@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
-import { Button, SliceBand } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { legalConfig, legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
@@ -17,13 +17,12 @@ type LegalPageProps = {
   children: ReactNode;
 };
 
-/** Docs-style policy page: short slice band, sticky policy switcher, readable article. */
+/** Policy page with a sticky policy switcher and readable article. */
 export function LegalPage({ title, description, path, heading, children }: LegalPageProps) {
   return (
     <div className={styles.page}>
       <main id="main">
         <header className={styles.hero}>
-          <SliceBand />
           <div className={styles.shell}>
             <div className={styles.heroInner}>
               <h1>{heading ?? title}</h1>

@@ -7,12 +7,15 @@ import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "./pricing-plans.module.css";
 
 /**
- * The featured monthly plan gets a full-width dark row; the upgrade and the
- * quoted web app plan sit side by side under it. Not three identical cards.
+ * Each plan is a comparison row with its scope, price and next step.
  *
  * Prices are set in rand and shown in the visitor's currency, rounded.
  */
-export async function PricingPlans({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
+export async function PricingPlans({
+  headingLevel = "h3",
+}: {
+  headingLevel?: "h2" | "h3";
+}) {
   const Heading = headingLevel;
   const plans = siteContent.cta.pricing;
   const currency = await getRequestCurrency();
@@ -33,49 +36,45 @@ export async function PricingPlans({ headingLevel = "h3" }: { headingLevel?: "h2
         >
           <div className={styles.head}>
             <Heading className={styles.name}>{plan.label}</Heading>
-          </div>
-
-          <p className={styles.price}>
-            <strong>
-              {plan.priceAmount === null
-                ? "Quoted"
-                : isRandPriced(currency)
-                  ? plan.value
-                  : formatZarPrice(plan.priceAmount, currency)}
-            </strong>
-            <span>
-              {plan.priceAmount === null
-                ? "after a short scoping call"
-                : plan.unitText === "month"
-                  ? "per month"
-                  : "once-off"}
-            </span>
-          </p>
-
-          <div className={styles.description}>
             <p className={styles.detail}>{plan.detail}</p>
-            {plan.unitText === "month" ? (
-              <p className={styles.terms}>
-                Watermelon Web owns the website. You can use it for your business and request
-                changes for as long as your subscription is paid. No minimum term; cancel with
-                30 days’ written notice.
-              </p>
-            ) : null}
           </div>
-
           <ul className={styles.features}>
             {plan.features.map((feature) => (
               <li key={feature}>
                 <Check aria-hidden="true" />
-                {feature}
+                <span>{feature}</span>
               </li>
             ))}
           </ul>
-
-          <PricingCtaLink plan={plan} className={styles.cta}>
-            {plan.cta}
-            <ArrowUpRight aria-hidden="true" />
-          </PricingCtaLink>
+          <div className={styles.decision}>
+            <p className={styles.price}>
+              <strong>
+                {plan.priceAmount === null
+                  ? "Quoted"
+                  : isRandPriced(currency)
+                    ? plan.value
+                    : formatZarPrice(plan.priceAmount, currency)}
+              </strong>
+              <span>
+                {plan.priceAmount === null
+                  ? "after a short scoping call"
+                  : plan.unitText === "month"
+                    ? "per month"
+                    : "once-off"}
+              </span>
+            </p>
+            <PricingCtaLink plan={plan} className={styles.cta}>
+              {plan.cta}
+              <ArrowUpRight aria-hidden="true" />
+            </PricingCtaLink>
+          </div>
+          {plan.unitText === "month" ? (
+            <p className={styles.terms}>
+              Watermelon Web owns the website. You can use it for your business
+              and request changes for as long as your subscription is paid. No
+              minimum term; cancel with 30 days’ written notice.
+            </p>
+          ) : null}
         </article>
       ))}
 

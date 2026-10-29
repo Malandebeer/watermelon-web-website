@@ -1,5 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
-import { Button, SliceBand } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { siteContent } from "@/data/site";
 import styles from "@/app/studio.module.css";
 
@@ -11,11 +11,15 @@ type PageHeroProps = {
   pills?: string[];
 };
 
-/** Inner-page hero: the slice band, a big title and one short paragraph. */
-export function PageHero({ title, description, actions, pills }: PageHeroProps) {
+/** Inner-page hero: a sage field, editorial title and short introduction. */
+export function PageHero({
+  title,
+  description,
+  actions,
+  pills,
+}: PageHeroProps) {
   return (
     <section className={styles.hero}>
-      <SliceBand />
       <div className={`${styles.shell} ${styles.heroInner}`}>
         <h1 className={styles.heroTitle}>{title}</h1>
         <p className={styles.lede}>{description}</p>
@@ -41,8 +45,21 @@ type PageSectionProps = {
   wide?: boolean;
 };
 
-export function PageSection({ children, id, alt, dark, melon, wide }: PageSectionProps) {
-  const tone = dark ? styles.sectionDark : melon ? styles.sectionMelon : alt ? styles.sectionAlt : "";
+export function PageSection({
+  children,
+  id,
+  alt,
+  dark,
+  melon,
+  wide,
+}: PageSectionProps) {
+  const tone = dark
+    ? styles.sectionDark
+    : melon
+      ? styles.sectionMelon
+      : alt
+        ? styles.sectionAlt
+        : "";
 
   return (
     <section id={id} className={`${styles.section}${tone ? ` ${tone}` : ""}`}>
@@ -60,7 +77,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ title, description }: SectionHeadingProps) {
   return (
     <div className={styles.sectionHead}>
-      <h2>{title}</h2>
+      <h2 data-motion="heading">{title}</h2>
       {description ? <p>{description}</p> : null}
     </div>
   );
@@ -73,18 +90,26 @@ type FinalCtaProps = {
   secondaryLabel?: string;
 };
 
-/** Closing slab: the slice again, with the one primary action. */
-export function FinalCta({ title, secondaryHref = "/#work", secondaryLabel = "See the work" }: FinalCtaProps) {
+/** A quiet closing invitation with the next step. */
+export function FinalCta({
+  title,
+  secondaryHref = "/#work",
+  secondaryLabel = "See the work",
+}: FinalCtaProps) {
   return (
     <section className={styles.ctaBand}>
-      <SliceBand slab seed={2} />
       <div className={`${styles.shell} ${styles.ctaInner}`}>
-        <h2>{title}</h2>
+        <h2 data-motion="heading">{title}</h2>
         <div className={styles.ctaActions}>
-          <Button href={siteContent.contact.buyNowHref} size="large" magnetic>
+          <Button href={siteContent.contact.buyNowHref} size="large">
             {siteContent.contact.buyNowLabel}
           </Button>
-          <Button href={secondaryHref} variant="secondary" size="large" icon={false} onSlice>
+          <Button
+            href={secondaryHref}
+            variant="secondary"
+            size="large"
+            icon={false}
+          >
             {secondaryLabel}
           </Button>
         </div>

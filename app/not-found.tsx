@@ -20,7 +20,7 @@ export default function NotFound() {
             <Button href="/" size="large" icon={false}>
               Back home
             </Button>
-            <Button href={siteContent.contact.buyNowHref} variant="secondary" size="large" onSlice>
+            <Button href={siteContent.contact.buyNowHref} variant="secondary" size="large">
               {siteContent.contact.buyNowLabel}
             </Button>
           </>

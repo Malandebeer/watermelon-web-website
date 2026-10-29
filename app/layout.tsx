@@ -1,24 +1,30 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist } from "next/font/google";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
-import { ThemeRegistry } from "@/components/theme-registry";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
 
-const sans = Geist({
+const sans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  fallback: ["Georgia", "serif"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#fbfbfd",
+  themeColor: "#f7f7f2",
   colorScheme: "light",
 };
 
@@ -36,9 +42,13 @@ export const metadata: Metadata = {
   publisher: siteContent.brand.name,
   category: "Website design and development",
   icons: {
-    icon: [{ url: "/watermelon-favicon.png", type: "image/png", sizes: "512x512" }],
+    icon: [
+      { url: "/watermelon-favicon.png", type: "image/png", sizes: "512x512" },
+    ],
     shortcut: ["/watermelon-favicon.png"],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   alternates: { canonical: absoluteSiteUrl("/") },
   openGraph: {
@@ -78,13 +88,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" data-scroll-behavior="smooth" className={sans.variable}>
+    <html
+      lang="en-ZA"
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${serif.variable}`}
+    >
       <body>
-        <a href="#main" className="skip-link">Skip to content</a>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <SiteChrome />
-        <ThemeRegistry>{children}</ThemeRegistry>
+        {children}
         <Analytics />
         {/* Suspense required: SpeedInsights uses useSearchParams */}
         <Suspense fallback={null}>
@@ -94,4 +112,3 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
-

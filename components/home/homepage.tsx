@@ -1,197 +1,264 @@
-import type { CSSProperties } from "react";
-import { HeroFan } from "@/components/home/hero-fan";
+import Image from "next/image";
+import Link from "next/link";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import Plus from "lucide-react/dist/esm/icons/plus.mjs";
 import { projects } from "@/components/home/projects";
-import { WorkStack } from "@/components/home/work-stack";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
-import { Button, SliceBand, TextLink } from "@/components/ui/primitives";
 import { siteContent } from "@/data/site";
 import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/home.module.css";
 
-const heroBrand = "Watermelon Web";
-const heroClaim =
-  "Websites for small businesses, designed and built by one person in South Africa.";
-
-const aboutLead =
-  "There’s no sales team and no account manager. I’m the one who answers your email, sketches the layout, writes the code and puts it live. If something breaks, I’m also the one who fixes it.";
-
 const services = [
   {
     title: "New websites",
-    copy: "A site for your shop, practice or service business, designed from scratch. I write the pages around the questions customers ask before they phone you.",
+    text: "A website designed around your business, with clear content and an easy way for customers to get in touch.",
+    detail: "Includes design, development, domain, hosting and ongoing changes.",
+    href: "/start-project?type=new-website",
   },
   {
-    title: "Upgrades",
-    copy: "Your current site, reworked so it reads properly on a phone, loads faster and stops looking ten years old.",
+    title: "Website redesigns",
+    text: "An update to your existing site, from its layout and content to the mobile experience and enquiry flow.",
+    detail: "A review, a redesigned layout and a faster, clearer website.",
+    href: "/start-project?type=upgrade",
   },
   {
-    title: "Web apps",
-    copy: "Booking systems, client portals and internal tools for the jobs you currently run on spreadsheets and WhatsApp.",
+    title: "Custom web apps",
+    text: "Booking systems, client portals and tools that simplify everyday work. Built around what your business needs.",
+    detail: "A scoping call, a written quote, design and development.",
+    href: "/start-project?type=web-app",
   },
   {
-    title: "Looking after it",
-    copy: "Content updates, small fixes and speed checks after launch. Included in the monthly plan.",
+    title: "Ongoing website care",
+    text: "New photos, updated opening hours or a new service. I keep your website current after launch.",
+    detail: "All future website changes are included in the monthly plan.",
+    href: "/pricing",
   },
-] as const;
-
-/** Homepage FAQ stays short; the rest lives on /pricing. */
-const HOME_FAQ_COUNT = 2;
-
-/** Headline lines that rise out of their own masks on load (CSS only). */
-function RisingLines({ lines }: { lines: string[] }) {
-  return lines.map((line, index) => (
-    <span key={line} className={styles.riseMask}>
-      <span className={styles.riseLine} style={{ "--i": index } as CSSProperties}>
-        {line}
-      </span>
-    </span>
-  ));
-}
-
-/**
- * Words that brighten one after another as the paragraph scrolls through the
- * viewport. Each word gets its own slice of the paragraph's view timeline.
- */
-function ScrollLitWords({ text }: { text: string }) {
-  const words = text.split(" ");
-  /* Longer per-word window so blur→sharp has room to feel cinematic. */
-  const from = 10;
-  const span = 52;
-  const step = span / words.length;
-  return words.map((word, index) => (
-    <span key={index}>
-      {index > 0 ? " " : null}
-      <span
-        className={styles.litWord}
-        style={
-          {
-            "--lit-start": `${(from + index * step).toFixed(2)}%`,
-            "--lit-end": `${(from + (index + 3.8) * step).toFixed(2)}%`,
-          } as CSSProperties
-        }
-      >
-        {word}
-      </span>
-    </span>
-  ));
-}
+];
 
 export async function Homepage() {
-  const { contact, home } = siteContent;
   const currency = await getRequestCurrency();
-  const homeFaq = home.pricingPreview.faq.slice(0, HOME_FAQ_COUNT).map((item) => ({
+  const faq = siteContent.home.pricingPreview.faq.slice(0, 3).map((item) => ({
     question: localizeRandText(item.question, currency),
     answer: localizeRandText(item.answer, currency),
   }));
-
   return (
     <div className={styles.page}>
       <main id="main">
-        {/* ---------------- Hero ---------------- */}
         <section className={styles.hero} aria-labelledby="hero-title">
-          <SliceBand height="var(--hero-band)" />
-          <div className={styles.heroCopy}>
-            <h1 id="hero-title" className={styles.heroTitle}>
-              <RisingLines lines={[heroBrand]} />
+          <Image
+            src="/photography/cape-coast.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className={styles.heroPhoto}
+          />
+          <div className={styles.heroShade} />
+          <div className={styles.heroContent}>
+            <h1 id="hero-title">
+              A fresh perspective.
+              <br />A better website.
             </h1>
-            <p className={`${styles.heroClaim} ${styles.heroFade}`} style={{ "--d": "320ms" } as CSSProperties}>
-              {heroClaim}
+            <p>
+              Thoughtful websites and useful web apps.
+              <br />
+              Made by one person, with your business in mind.
             </p>
-            <div className={`${styles.heroActions} ${styles.heroFade}`} style={{ "--d": "460ms" } as CSSProperties}>
-              <Button href={contact.buyNowHref} size="large" magnetic>
-                {contact.buyNowLabel}
-              </Button>
-              <Button href="#work" variant="secondary" size="large" icon={false} onSlice>
-                See the work
-              </Button>
-            </div>
-            <p className={styles.heroPlan}>
-              <a href="#pricing">{localizeRandText("R499 per month", currency)}</a>
-              {" "}includes your domain, hosting and future website changes.
-            </p>
+            <form action="/start-project" className={styles.briefEntry}>
+              <label htmlFor="project-idea">
+                What would you like to build?
+              </label>
+              <div className={styles.briefInput}>
+                <input
+                  id="project-idea"
+                  name="idea"
+                  type="text"
+                  maxLength={1000}
+                  placeholder="A website for my business…"
+                  autoComplete="off"
+                />
+                <button type="submit" aria-label="Start your project brief">
+                  <ArrowRight aria-hidden="true" />
+                </button>
+              </div>
+            </form>
+            <span className={styles.briefHint}>
+              A starting point. We’ll work out the details together.
+            </span>
           </div>
-          <HeroFan projects={projects} />
+          <div className={styles.heroFoot}>
+            <span>Independent studio, South Africa</span>
+            <a href="#work">
+              Explore the work <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </section>
 
-        {/* ---------------- Work ---------------- */}
         <section id="work" className={styles.work} aria-labelledby="work-title">
-          <div className={styles.sectionHead}>
-            <h2 id="work-title">Recent work</h2>
+          <div className={styles.workIntro}>
+            <h2 id="work-title" data-motion="heading">
+              Selected work
+            </h2>
           </div>
-          <WorkStack projects={projects.filter((project) => !project.sister)} />
+          <div className={styles.projectGrid}>
+            {projects.slice(0, 3).map((project, i) => (
+              <a
+                key={project.title}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.project} ${i === 0 ? styles.projectLead : ""}`}
+              >
+                <div className={styles.projectImage} data-motion="image">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} website`}
+                    width={1348}
+                    height={926}
+                    sizes={
+                      i === 0
+                        ? "(max-width: 767px) 100vw, 900px"
+                        : "(max-width: 767px) 100vw, 660px"
+                    }
+                  />
+                </div>
+                <div className={styles.projectCaption}>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <span className={styles.projectVisit}>
+                    View website <ArrowUpRight aria-hidden="true" />
+                    <span className="visually-hidden">
+                      {" "}
+                      (opens in a new tab)
+                    </span>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a
+            className={styles.moreWork}
+            href={projects[3].href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <strong>WayCoTa Phakamisa</strong>
+            <span>
+              Transport & relocations <ArrowUpRight aria-hidden="true" />
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </span>
+          </a>
         </section>
 
-        {/* ---------------- Pricing ---------------- */}
-        <section id="pricing" className={styles.pricing} aria-labelledby="pricing-title">
-          <div className={styles.sectionHead}>
-            <h2 id="pricing-title">Pricing</h2>
-            <p>Your domain, hosting and all future website changes are included in the monthly plan. Web apps are quoted to scope.</p>
+        <section
+          id="services"
+          className={styles.services}
+          aria-labelledby="services-title"
+        >
+          <div className={styles.servicesIntro}>
+            <h2 id="services-title">
+              What I build
+            </h2>
+          </div>
+          <div className={styles.serviceList}>
+            {services.map((service, i) => (
+              <details
+                key={service.title}
+                name="studio-services"
+                open={i === 0}
+              >
+                <summary>
+                  {service.title}
+                  <Plus aria-hidden="true" />
+                </summary>
+                <div className={styles.serviceBody}>
+                  <p>{service.text}</p>
+                  <p className={styles.serviceDetail}>{service.detail}</p>
+                  <Link href={service.href}>
+                    Discuss your project <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="about"
+          className={styles.studio}
+          aria-labelledby="studio-title"
+        >
+          <div className={styles.studioInner}>
+            <div className={styles.studioStory}>
+              <h2 id="studio-title" data-motion="heading">
+                Work directly with me
+              </h2>
+              <p>
+                I handle the design, development and ongoing updates myself.
+                You’ll work with the same person from your first email through
+                to launch and beyond.
+              </p>
+              <Link href="/about" className={styles.inlineLink}>
+                About the studio <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
+            <div className={styles.process}>
+              <h3>How a project works</h3>
+              <ol data-motion="sequence">
+                <li>
+                  <strong>Plan</strong>
+                  <span>
+                    We discuss your business and agree on the scope.
+                  </span>
+                </li>
+                <li>
+                  <strong>Design</strong>
+                  <span>
+                    I design the pages, with your feedback along the way.
+                  </span>
+                </li>
+                <li>
+                  <strong>Build & launch</strong>
+                  <span>
+                    I build and test the site. Most websites launch four to six
+                    weeks after kickoff.
+                  </span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="pricing"
+          className={styles.pricing}
+          aria-labelledby="pricing-title"
+        >
+          <div className={styles.pricingIntro}>
+            <h2 id="pricing-title" data-motion="heading">
+              Website pricing
+            </h2>
           </div>
           <PricingPlans />
         </section>
-
-        {/* ---------------- About ---------------- */}
-        <section id="about" className={styles.about} aria-labelledby="about-title">
-          <h2 id="about-title" className={styles.aboutTitle}>
-            You’d be working with me.
-          </h2>
-          <p className={styles.litText}>
-            <ScrollLitWords text={aboutLead} />
-          </p>
-          <div className={styles.aboutFoot}>
-            <p>
-              I keep the client list small on purpose, so every site gets proper attention instead
-              of a template with your logo swapped in.
-            </p>
-            <p className={styles.processLine}>
-              Most websites go live four to six weeks after kickoff: brief, scope, design, build,
-              launch.
-            </p>
-            <TextLink href="/about">More about how I work</TextLink>
-          </div>
+        <section className={styles.questions} aria-labelledby="questions-title">
+          <h2 id="questions-title">Common questions</h2>
+          <StudioFaq items={faq} />
+          <Link className={styles.inlineLink} href="/pricing">
+            All pricing questions <ArrowUpRight aria-hidden="true" />
+          </Link>
         </section>
-
-        {/* ---------------- Services ---------------- */}
-        <section id="services" className={styles.services} aria-labelledby="services-title">
-          <div className={styles.sectionHead}>
-            <h2 id="services-title">What I do</h2>
-          </div>
-          <dl className={styles.serviceList}>
-            {services.map((service) => (
-              <div key={service.title} className={styles.serviceRow}>
-                <dt>{service.title}</dt>
-                <dd>{service.copy}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* ---------------- FAQ (short) ---------------- */}
-        <section className={styles.faq} aria-labelledby="faq-title">
-          <div className={styles.faqHead}>
-            <h2 id="faq-title">Questions people ask</h2>
-            <p className={styles.faqMore}>
-              More answers on the <TextLink href="/pricing">pricing page</TextLink>.
-            </p>
-          </div>
-          <StudioFaq items={homeFaq} />
-        </section>
-
-        {/* ---------------- Closing ---------------- */}
-        <section className={styles.final} aria-labelledby="final-title">
-          <SliceBand slab seed={3} />
-          <div className={styles.finalInner}>
-            <h2 id="final-title">Tell me about your business.</h2>
-            <p>
-              Fill in the two-minute brief and I’ll reply in the coming days.
-            </p>
-            <Button href={contact.projectStartHref} size="large" magnetic>
-              {contact.buyNowLabel}
-            </Button>
-          </div>
+        <section className={styles.contact} aria-labelledby="contact-title">
+          <Link href="/start-project" className={styles.contactLink}>
+            <h2 id="contact-title" data-motion="heading">
+              Start your project
+            </h2>
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
         </section>
       </main>
       <SiteFooter />
