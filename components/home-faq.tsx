@@ -14,7 +14,7 @@ type HomeFaqProps = {
 export function HomeFaq({ items }: HomeFaqProps) {
   const baseId = useId();
   const reduce = useReducedMotion();
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   return (
     <div className={styles.questions}>

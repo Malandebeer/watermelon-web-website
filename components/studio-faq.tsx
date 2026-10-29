@@ -9,7 +9,7 @@ type FaqItem = { readonly question: string; readonly answer: string };
 /** Independent answers keep the clicked question anchored in place. */
 export function StudioFaq({ items }: { items: readonly FaqItem[] }) {
   const baseId = useId();
-  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set([0]));
+  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
 
   return (
     <div className={styles.faq}>
