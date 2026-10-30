@@ -112,7 +112,7 @@
 .sectionHead p {
   max-width: 48ch;
   margin: 0;
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
   line-height: 1.55;
 }
@@ -549,7 +549,7 @@
   animation: none;
 }
 .lede {
-  color: var(--ink-2);
+  color: var(--ink);
   line-height: 1.65;
   font-size: 1.125rem;
   animation: none;

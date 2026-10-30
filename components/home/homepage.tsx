@@ -14,37 +14,6 @@ import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/home.module.css";
 
-const services = [
-  {
-    title: "New websites",
-    text: "A website designed around your business, with clear content and an easy way for customers to get in touch.",
-    detail: "Includes design, development, domain, hosting and ongoing changes.",
-    href: "/start-project?type=new-website",
-    cta: "Discuss your project",
-  },
-  {
-    title: "Website upgrades",
-    text: "An update to your existing site, from its layout and content to the mobile experience and enquiry flow.",
-    detail: "A review, a redesigned layout and a faster, clearer website.",
-    href: "/start-project?type=upgrade",
-    cta: "Discuss your project",
-  },
-  {
-    title: "Custom web apps",
-    text: "Booking systems, client portals and tools that simplify everyday work. Built around what your business needs.",
-    detail: "A scoping call, a written quote, design and development.",
-    href: "/start-project?type=web-app",
-    cta: "Discuss your project",
-  },
-  {
-    title: "Ongoing website care",
-    text: "New photos, updated opening hours or a new service. I keep your website current after launch.",
-    detail: "All future website changes are included in the monthly plan.",
-    href: "/pricing",
-    cta: "See the monthly plan",
-  },
-];
-
 export async function Homepage() {
   const currency = await getRequestCurrency();
   const faq = siteContent.home.pricingPreview.faq.slice(0, 3).map((item) => ({
@@ -124,17 +93,18 @@ export async function Homepage() {
             </h2>
           </div>
           <div className={styles.serviceList}>
-            {services.map((service) => (
+            {siteContent.services.map((service) => (
               <MotionDetails key={service.title}>
                 <summary>
-                  {service.title}
+                  <span className={styles.serviceTitle}>{service.title}</span>
+                  <span className={styles.serviceNote}>{service.note}</span>
                   <Plus aria-hidden="true" />
                 </summary>
                 <div className={styles.serviceBody}>
                   <p>{service.text}</p>
                   <p className={styles.serviceDetail}>{service.detail}</p>
                   <Link href={service.href}>
-                    {service.cta} <ArrowRight aria-hidden="true" />
+                    {service.cta}
                   </Link>
                 </div>
               </MotionDetails>
@@ -149,7 +119,7 @@ export async function Homepage() {
         >
           <div className={styles.studioInner}>
             <div className={styles.studioStory}>
-              <h2 id="studio-title" data-motion="heading">
+              <h2 id="studio-title">
                 Work directly with me
               </h2>
               <p>
@@ -158,7 +128,7 @@ export async function Homepage() {
                 to launch and beyond.
               </p>
               <Link href="/about" className={styles.inlineLink}>
-                About the studio <ArrowRight aria-hidden="true" />
+                About the studio
               </Link>
             </div>
             <div className={styles.process}>
@@ -194,23 +164,23 @@ export async function Homepage() {
           aria-labelledby="pricing-title"
         >
           <div className={styles.pricingIntro}>
-            <h2 id="pricing-title" data-motion="heading">
+            <h2 id="pricing-title">
               Website pricing
             </h2>
           </div>
           <PricingPlans compact />
           <Link href="/pricing" className={styles.inlineLink}>
-            Compare plans and inclusions <ArrowRight aria-hidden="true" />
+            Compare plans and inclusions
           </Link>
         </section>
         <section className={styles.questions} aria-labelledby="questions-title">
-          <h2 id="questions-title" data-motion="heading">
+          <h2 id="questions-title">
             Common questions
           </h2>
           <div>
             <StudioFaq items={faq} />
             <Link className={styles.inlineLink} href="/pricing">
-              All pricing questions <ArrowRight aria-hidden="true" />
+              All pricing questions
             </Link>
           </div>
         </section>

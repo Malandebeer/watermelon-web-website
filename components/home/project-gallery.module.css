@@ -35,6 +35,7 @@
 .buttons button:disabled { opacity: .35; cursor: default; }
 .buttons svg { width: 20px; height: 20px; }
 @media (max-width: 1000px) { .card { flex-basis: 78%; } .card:last-child { margin-right: 22%; } }
-@media (max-width: 600px) { .rail { gap: 16px; } .card { flex-basis: 90%; } .card:last-child { margin-right: 10%; } .image { aspect-ratio: 1.4; } .caption { padding-top: 18px; } }
+/* Phones: crop each screenshot to its headline so the work reads at card size. */
+@media (max-width: 600px) { .rail { gap: 16px; } .card { flex-basis: 90%; } .card:last-child { margin-right: 10%; } .image { aspect-ratio: 0.95; } .image img { object-position: left top; } .caption { padding-top: 18px; } }
 @media (prefers-reduced-motion: reduce) { .card a:hover .caption svg { transform: none; } }
 @media print { .rail { display: block; overflow: visible; } .card { margin: 0 0 24px; } .controls { display: none; } }

@@ -237,7 +237,6 @@ export function SiteHeaderMenu({
                 onClick={(event) => navigate(event, item.href)}
               >
                 <span data-menu-item>{item.label}</span>
-                <ArrowRight aria-hidden="true" />
               </Link>
             ))}
           </nav>

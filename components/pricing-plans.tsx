@@ -1,4 +1,3 @@
-import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { siteContent } from "@/data/site";
@@ -32,10 +31,7 @@ export async function PricingPlans({
     .join(", ");
 
   return (
-    <div
-      className={`${styles.grid} ${compact ? styles.compact : ""}`}
-      data-motion="sequence"
-    >
+    <div className={`${styles.grid} ${compact ? styles.compact : ""}`}>
       {plans.map((plan) => (
         <article
           key={plan.slug}
@@ -70,7 +66,6 @@ export async function PricingPlans({
             </p>
             <PricingCtaLink plan={plan} className={styles.cta}>
               {plan.cta}
-              <ArrowRight aria-hidden="true" />
             </PricingCtaLink>
           </div>
           {plan.unitText === "month" ? (

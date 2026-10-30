@@ -226,20 +226,22 @@ function errorPage(message: string) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checkout error</title>
+  <title>Payment didn’t start · Watermelon Web</title>
   <style>
-    body { margin:0; min-height:100vh; display:grid; place-items:center;
-      font-family: system-ui, sans-serif; background:#f8f7f1; color:#17392e; }
-    .card { max-width:28rem; padding:2rem; text-align:center; }
-    a { color:#f17969; font-weight:700; }
+    body { margin:0; background:#f7f7f2; color:#202b25; font:1.0625rem/1.65 system-ui,sans-serif; }
+    main { max-width:38rem; margin:10vh auto; padding:24px; }
+    h1 { font:400 clamp(2.5rem,7vw,4rem)/1.08 Georgia,serif; }
+    a { display:inline-flex; align-items:center; min-height:44px; color:#183c31; text-underline-offset:4px; }
+    a:focus-visible { outline:2px solid #b84352; outline-offset:4px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Could not start payment</h1>
+  <main>
+    <h1>Payment didn’t start.</h1>
     <p>${safe}</p>
-    <p><a href="/support">← Back to support</a></p>
-  </div>
+    <p>Nothing was charged.</p>
+    <a href="/support">Back to the support page</a>
+  </main>
 </body>
 </html>`;
 }

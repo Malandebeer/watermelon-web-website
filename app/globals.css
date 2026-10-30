@@ -76,7 +76,7 @@
   --primary-foreground: var(--on-ink);
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
-  --muted: var(--surface);
+  --muted: var(--surface); /* avoid-ai-design-ignore: C9 (a surface colour, never text) */
   --muted-foreground: var(--ink-2);
   --accent: var(--surface);
   --accent-foreground: var(--ink);
@@ -132,6 +132,9 @@
 
 html {
   scrollbar-gutter: stable;
+  scrollbar-color: var(--hairline-strong) var(--canvas);
+  accent-color: var(--rind);
+  caret-color: var(--rind);
   scroll-behavior: smooth;
   /* Each destination owns its offset; avoid counting the fixed header twice. */
   scroll-padding-top: 0;
@@ -258,6 +261,14 @@ canvas {
 /* GSAP owns these arrows while active; native CSS is the no-JS fallback. */
 [data-gsap-feedback] svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-down) {
   transition: none;
+}
+/* Printing never waits for a scroll reveal. */
+@media print {
+  [data-motion],
+  [data-motion] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 [data-motion-underline], [data-project-title], [data-link-title] {
   --link-progress: 0;

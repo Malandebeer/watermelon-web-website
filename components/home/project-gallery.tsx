@@ -247,7 +247,7 @@ export function ProjectGallery() {
                   alt={`${project.title} website`}
                   width={1348}
                   height={926}
-                  sizes="(max-width: 600px) 85vw, (max-width: 1000px) 75vw, 900px"
+                  sizes="(max-width: 600px) 140vw, (max-width: 1000px) 75vw, 900px"
                   draggable={false}
                 />
               </div>

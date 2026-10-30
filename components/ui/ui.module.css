@@ -53,8 +53,6 @@
   border-color: var(--control-border);
   background: color-mix(in oklab, var(--canvas) 40%, transparent);
   color: var(--ink);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -187,33 +185,22 @@
   cursor: pointer;
 }
 
+/* The same bare plus as the services list; it turns to a cross when open. */
 .faqIcon {
-  position: relative;
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 20px;
+  height: 20px;
   flex: none;
   place-items: center;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 50%;
-  transition:
-    background-color 220ms ease,
-    border-color 220ms ease;
 }
 
 .faqIcon svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
-.faqButton:hover .faqIcon {
-  border-color: var(--ink);
-}
-
-.faqButton[aria-expanded="true"] .faqIcon {
-  border-color: var(--ink);
-  background: var(--rind);
-  color: var(--on-ink);
+.faqButton:hover {
+  color: var(--rind);
 }
 
 .faqPanel {
@@ -231,7 +218,7 @@
   max-width: 38rem;
   margin: 0;
   padding: 0 56px 28px 0;
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.65;
 }

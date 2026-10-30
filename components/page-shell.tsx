@@ -69,7 +69,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ title, description }: SectionHeadingProps) {
   return (
     <div className={styles.sectionHead}>
-      <h2 data-motion="heading">{title}</h2>
+      <h2>{title}</h2>
       {description ? <p>{description}</p> : null}
     </div>
   );
