@@ -1,50 +1,98 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { gsap, motion, useGSAP } from "@/lib/motion";
+import {
+  gsap,
+  motion,
+  ScrollTrigger,
+  SplitText,
+  useGSAP,
+} from "@/lib/motion";
 
-gsap.registerPlugin(ScrollTrigger);
-
-/** Visible by default; only offscreen content gets a single, quiet arrival. */
+/**
+ * Visible by default; only offscreen content gets a single, quiet arrival.
+ * Content in view on arrival never moves. Without JavaScript or with reduced
+ * motion, nothing is hidden.
+ */
 export function ScrollMotion() {
   const pathname = usePathname();
   useGSAP(
     () => {
       const media = gsap.matchMedia();
       media.add(motion.query, (context) => {
-        document
-          .querySelectorAll<HTMLElement>("[data-motion]")
-          .forEach((node) => {
-            if (node.getBoundingClientRect().top < innerHeight) return;
-            ScrollTrigger.create({
-              trigger: node,
-              start: "top bottom+=40",
-              once: true,
-              onEnter: () =>
-                context.add(() => {
-                  if (node.matches(":focus-within")) return;
-                  const sequence = node.dataset.motion === "sequence";
-                  const image = node.dataset.motion === "image";
-                  gsap.fromTo(
-                    sequence ? node.children : node,
-                    { y: image ? 12 : 8, opacity: 0.86 },
-                    {
-                      y: 0,
-                      opacity: 1,
-                      duration: image ? 0.5 : 0.36,
-                      stagger: sequence ? { amount: 0.1 } : 0,
-                      ease: motion.enter,
-                      clearProps: "transform,opacity",
-                    },
-                  );
-                }),
-            });
+        const pending = new Set(
+          Array.from(
+            document.querySelectorAll<HTMLElement>("[data-motion]"),
+          ).filter((node) => node.getBoundingClientRect().top >= innerHeight),
+        );
+        if (!pending.size) return;
+
+        const parts = (node: HTMLElement) =>
+          node.dataset.motion === "sequence"
+            ? Array.from(node.children)
+            : [node];
+
+        // Settle offscreen content into its starting position so the arrival
+        // plays where it can be seen.
+        pending.forEach((node) => {
+          const kind = node.dataset.motion;
+          gsap.set(parts(node), {
+            opacity: 0,
+            y: kind === "heading" ? 0 : kind === "image" ? 24 : 16,
           });
+        });
+
+        const reveal = context.add(
+          "reveal",
+          (node: HTMLElement, delay = 0) => {
+            if (!pending.delete(node)) return;
+            const kind = node.dataset.motion;
+            if (kind === "heading") {
+              gsap.set(node, { clearProps: "opacity,transform" });
+              const split = SplitText.create(node, { type: "lines" });
+              gsap.from(split.lines, {
+                y: 18,
+                opacity: 0,
+                duration: motion.heading,
+                delay,
+                stagger: 0.06,
+                ease: motion.enter,
+                onComplete: () => split.revert(),
+              });
+              return;
+            }
+            gsap.to(parts(node), {
+              y: 0,
+              opacity: 1,
+              duration: kind === "image" ? motion.image : motion.heading,
+              delay,
+              stagger: 0.05,
+              ease: motion.enter,
+              clearProps: "transform,opacity",
+            });
+          },
+        ) as (node: HTMLElement, delay?: number) => void;
+
+        ScrollTrigger.batch([...pending], {
+          start: "top 90%",
+          once: true,
+          onEnter: (batch) =>
+            batch.forEach((node, i) => reveal(node as HTMLElement, i * 0.08)),
+        });
+
+        // Keyboard focus must never land on content that is still hidden.
+        const focus = (event: FocusEvent) => {
+          pending.forEach((node) => {
+            if (node.contains(event.target as Node)) reveal(node);
+          });
+        };
         const refresh = () => ScrollTrigger.refresh();
+        document.addEventListener("focusin", focus);
         document.addEventListener("disclosure-settled", refresh);
-        return () =>
+        return () => {
+          document.removeEventListener("focusin", focus);
           document.removeEventListener("disclosure-settled", refresh);
+        };
       });
       return () => media.revert();
     },
