@@ -4,11 +4,21 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Geist Serif (Vercel, SIL OFL 1.1; licence beside the file). One weight.
+   avoid-ai-design-ignore: T2 (the owner chose the Geist superfamily) */
+@font-face {
+  font-family: "Geist Serif";
+  src: url("/fonts/geist-serif/GeistSerifVF.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==================================================================
    Watermelon Web. Coastal photography, pure white and forest green.
-   One type family, Geist: tight and confident at display sizes, quiet
-   at reading sizes. The watermelon accent is kept small. Tokens follow
-   DESIGN.md. Light only.
+   Geist Serif for headings, prices and the wordmark; Geist Sans for
+   everything read or clicked. The watermelon accent is kept small.
+   Tokens follow DESIGN.md. Light only.
    ================================================================== */
 :root {
   color-scheme: light;
@@ -16,9 +26,9 @@
   --font-ui:
     "Geist Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
     Arial, sans-serif;
-  --font-display: var(--font-ui);
-  /* Display voice: the same family, firmer weight, tighter tracking. */
-  --display-weight: 580;
+  --font-display: "Geist Serif", Georgia, "Times New Roman", serif;
+  /* Geist Serif has a single regular weight; never synthesise bold. */
+  --display-weight: 400;
   --display-stretch: 100%;
   --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -173,8 +183,9 @@ h4 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   line-height: 1.04;
+  font-synthesis: none;
   text-wrap: balance;
 }
 

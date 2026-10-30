@@ -2,13 +2,13 @@
 
 ## Approved identity
 
-Approved by the owner on 29 October 2026, following the full website rebuild. Revised on 30 October 2026 at the owner's request: pure white and forest green, the coastal photograph kept as the signature opening, and Geist as the single typeface. This is the brand to preserve across future website work, proposals, social content and marketing materials. Use [DESIGN.md](DESIGN.md) for the website's implementation rules and [brand/tokens.json](brand/tokens.json) for reusable values.
+Approved by the owner on 29 October 2026, following the full website rebuild. Revised on 30 October 2026 at the owner's request: pure white and forest green, the coastal photograph kept as the signature opening, and the Geist superfamily (Geist Serif for headings, Geist Sans for reading). This is the brand to preserve across future website work, proposals, social content and marketing materials. Use [DESIGN.md](DESIGN.md) for the website's implementation rules and [brand/tokens.json](brand/tokens.json) for reusable values.
 
 The character is **premium, considered, independent and quietly confident**. A South African studio with a broad horizon: one striking coastal photograph, crisp white pages, forest green, precise typography and a useful, direct interface.
 
 ## The visual signature
 
-A large, tightly set proposition in white over real coastal photography. Pure white pages, forest-green actions and a forest-green close, pale green chapters, and fine rules. The work and the words carry the page. Interfaces are precise and welcoming, with motion that feels composed.
+A large serif proposition in white over real coastal photography. Pure white pages, forest-green actions and a forest-green close, pale green chapters, and fine rules. The work and the words carry the page. Interfaces are precise and welcoming, with motion that feels composed.
 
 The reference blend is intentional: SpaceX's scale and sense of place; Anthropic's editorial typography; OpenAI's direct interface; Poke's warmth. The resulting identity belongs to Watermelon Web. Do not reproduce those brands' logos, copy or distinctive assets.
 
@@ -31,17 +31,16 @@ White is the dominant field. Forest defines the primary actions, the mobile menu
 
 ## Typography
 
-**Geist** is the only typeface, self-hosted as a variable font (`@fontsource-variable/geist`). Use it mindfully: one family, a few deliberate roles, no monospace.
+The **Geist superfamily** by Vercel, used mindfully in two roles. No monospace.
 
-- **Display:** weight 580, tracking -0.035em to -0.05em, leading 0.98–1.04. Hero up to about 116px; section headings about 32–52px; the close up to about 136px. Keep headlines to two or three lines.
-- **Body:** weight 400, 17–19px, 1.55–1.7 leading, set in ink.
-- **Labels and controls:** 15px at weight 500–600. Captions and notes at least 14px, including on mobile.
+- **Geist Serif** is the display voice: headings, large prices, statements and the wordmark. It has one regular weight; never simulate bold. Tracking -0.02em to -0.05em, leading 0.98–1.04. Hero up to about 116px; section headings about 32–52px; the close up to about 136px. Keep headlines to two or three lines. Self-hosted from `public/fonts/geist-serif` (SIL OFL 1.1, licence beside the file) and preloaded.
+- **Geist Sans** is the reading and interface voice: body 17–19px at 400 with 1.55–1.7 leading, set in ink; labels and controls 15px at 500–600; captions and notes at least 14px, including on mobile. Loaded from `@fontsource-variable/geist`.
 
-Fallback: the system sans-serif stack.
+Fallbacks: Georgia for the serif, the system sans-serif stack for Geist Sans.
 
 ## Wordmark and marks
 
-The original **W-in-watermelon-rind logo** is the primary mark. Use the existing `public/watermelon-logo-dark.png` and `public/watermelon-logo-light.png` assets, with their 752:419 proportions intact. It appears in the header, menu and footer. On small screens the header uses the mark alone; elsewhere it can sit beside the Geist wordmark. Use the dark mark on light surfaces and the light mark over dark surfaces and photography.
+The original **W-in-watermelon-rind logo** is the primary mark. Use the existing `public/watermelon-logo-dark.png` and `public/watermelon-logo-light.png` assets, with their 752:419 proportions intact. It appears in the header, menu and footer. On small screens the header uses the mark alone; elsewhere it can sit beside the Geist Serif wordmark. Use the dark mark on light surfaces and the light mark over dark surfaces and photography.
 
 Leave breathing room around the mark and keep its proportions intact. Never stretch, outline or add a shadow to it. Existing favicon and app icons remain the small-format brand assets.
 

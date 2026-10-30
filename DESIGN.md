@@ -2,7 +2,7 @@
 
 This is Watermelon Web's website implementation. The durable identity is documented in [BRAND.md](BRAND.md). Preserve business facts, prices, working enquiry/payment routes and real portfolio content.
 
-Revised 30 October 2026 at the owner's request: the coastal photograph header and the white-and-green palette stay; the type is now Geist; the homepage was tightened after an audit against Impeccable, Anthropic's frontend-design skill, Taste Skill and avoid-ai-design.
+Revised 30 October 2026 at the owner's request: the coastal photograph header and the white-and-green palette stay; the type is now Geist Serif with Geist Sans; the homepage was tightened after an audit against Impeccable, Anthropic's frontend-design skill, Taste Skill and avoid-ai-design.
 
 ## Direction
 
@@ -11,7 +11,7 @@ A South African independent studio presented as a photographic, premium experien
 ## System
 
 - Canvas #ffffff, raised #ffffff, quiet section #f1f5f0, ink #16261d, muted #56625a, forest #183c31, pale forest #eaf1e8, lines #e1e8df / #c9d3c6, control border #7d8a79. Watermelon #b84352 is a small accent for focus rings and text selection only.
-- One family: Geist (self-hosted variable, `@fontsource-variable/geist`). Display at weight 580 with tight tracking (-0.035em to -0.05em) and 0.98–1.04 leading. Body 17–19px, weight 400, 1.55–1.7 leading. Labels and controls 15px at 500–600. Captions and notes at least 14px. No monospace.
+- Geist superfamily, used in two roles. **Geist Serif** (self-hosted from Vercel's `geist` package, `public/fonts/geist-serif`, SIL OFL) for headings, prices, statements and the wordmark: a single regular weight, never synthesised bold, tracking -0.02em to -0.05em, leading 0.98–1.04. **Geist Sans** (`@fontsource-variable/geist`) for everything read or clicked: body 17–19px at 400 with 1.55–1.7 leading, labels and controls 15px at 500–600, captions and notes at least 14px. No monospace.
 - Running text is set in ink. Muted colour is for captions, notes, terms and hints only.
 - Wide 1360px content grid. Gutters 24px mobile, up to 64px desktop. 88–150px between sections.
 - Corners: 4px for buttons and controls, 12px for the brief field and form cards. No rounding on full-bleed imagery.

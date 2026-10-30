@@ -83,6 +83,15 @@ export default function RootLayout({
       lang="en-ZA"
       data-scroll-behavior="smooth"
     >
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/geist-serif/GeistSerifVF.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
