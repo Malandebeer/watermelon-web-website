@@ -14,6 +14,25 @@ export function SiteHeader() {
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Arriving from another page with a section hash: align once the layout settles.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    let frame = 0;
+    const align = () => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      window.scrollTo({
+        top: window.scrollY + target.getBoundingClientRect().top - margin,
+        behavior: "instant",
+      });
+    };
+    document.fonts.ready.then(() => {
+      frame = requestAnimationFrame(align);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40);
     update();

@@ -28,8 +28,8 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Footer navigation">
             <Link href="/#work">Work</Link>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/about">About</Link>
+            <Link href="/#pricing">Pricing</Link>
+            <Link href="/#about">About</Link>
             <Link href="/start-project">Start a project</Link>
             <a href={siteContent.contact.emailHref}>
               Email me <ArrowUpRight aria-hidden="true" />

@@ -33,8 +33,8 @@ export const siteContent = {
   },
   navigation: [
     { label: "Work", href: "/#work" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "About", href: "/about" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "About", href: "/#about" },
   ],
   services: [
     {
