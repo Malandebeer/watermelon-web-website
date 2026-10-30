@@ -35,16 +35,16 @@ export function Button({
     .filter(Boolean)
     .join(" ");
 
-  const label = <span>{children}</span>;
-  const content = (
-    <>
-      {label}
-      {icon ? <ArrowUpRight aria-hidden="true" /> : null}
-    </>
-  );
-
   const isPlainAnchor =
     external || href.startsWith("mailto:") || href.startsWith("http");
+  // Up-right means leaving the site; internal routes point straight ahead.
+  const Arrow = isPlainAnchor ? ArrowUpRight : ArrowRight;
+  const content = (
+    <>
+      <span>{children}</span>
+      {icon ? <Arrow aria-hidden="true" /> : null}
+    </>
+  );
   const element = isPlainAnchor ? (
     <a
       className={classes}

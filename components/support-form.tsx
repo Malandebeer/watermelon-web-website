@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { useFormMotion } from "@/lib/use-form-motion";
-import Heart from "lucide-react/dist/esm/icons/heart.mjs";
-import ShieldCheck from "lucide-react/dist/esm/icons/shield-check.mjs";
 import {
   formatMoney,
   localToZar,
@@ -145,15 +143,8 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
   return (
     <div className={styles.card}>
       <div className={styles.cardHeader}>
-        <div>
-          <h2>Choose an amount</h2>
-          <p>
-            Any amount helps. You’ll complete payment securely on PayFast, then land back here.
-          </p>
-        </div>
-        <span className={styles.regionBadge} title="Detected from your connection">
-          {currency.countryCode} {currency.currency}
-        </span>
+        <h2>Choose an amount</h2>
+        <p>Pick a suggested amount or enter your own.</p>
       </div>
 
       <form
@@ -280,7 +271,6 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
           disabled={!configured || submitting}
           aria-busy={submitting}
         >
-          <Heart aria-hidden="true" />
           {submitting
             ? "Opening secure checkout…"
             : selectedLabel
@@ -289,11 +279,8 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
         </button>
 
         <p className={styles.secure}>
-          <ShieldCheck aria-hidden="true" />
-          <span>
-            Encrypted PayFast checkout. Card details never touch this site. After payment you’re
-            redirected here automatically.
-          </span>
+          You’ll pay on PayFast’s secure checkout and return here afterwards. Card details never
+          touch this site.
         </p>
       </form>
     </div>

@@ -12,6 +12,7 @@ import Link from "next/link";
 import { gsap, motion, useGSAP } from "@/lib/motion";
 import { Logo } from "@/components/logo";
 import { useRouter } from "next/navigation";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { navigateToSection } from "@/lib/navigation-scroll";
 import { siteContent } from "@/data/site";
@@ -236,7 +237,7 @@ export function SiteHeaderMenu({
                 onClick={(event) => navigate(event, item.href)}
               >
                 <span data-menu-item>{item.label}</span>
-                <ArrowUpRight aria-hidden="true" />
+                <ArrowRight aria-hidden="true" />
               </Link>
             ))}
           </nav>
@@ -247,7 +248,7 @@ export function SiteHeaderMenu({
             data-menu-item
           >
             {ctaLabel}
-            <ArrowUpRight aria-hidden="true" />
+            <ArrowRight aria-hidden="true" />
           </Link>
           <div className={styles.sheetFoot}>
             <span>

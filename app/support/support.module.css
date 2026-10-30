@@ -37,23 +37,7 @@
   line-height: 1.45;
 }
 
-.trustRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 26px 0 0;
-  padding: 0;
-  list-style: none;
-}
 
-.trustRow li {
-  border-radius: 4px;
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.5);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 550;
-}
 
 /* ---------- Main ---------- */
 .main {
@@ -104,7 +88,7 @@
 
 .storyBlock h2 {
   font-size: clamp(2rem, 3.6vw, 3rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 1.02;
 }
 
@@ -116,38 +100,10 @@
   line-height: 1.55;
 }
 
-.points {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
-.points li {
-  border-top: 1px solid var(--hairline);
-  padding: 18px 0;
-}
 
-.points strong {
-  display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
 
-.points span {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
 
-.note {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
 
 .cardWrap {
   grid-area: form;
@@ -164,11 +120,6 @@
 }
 
 .cardHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
   margin-bottom: 28px;
 }
 
@@ -185,15 +136,6 @@
   line-height: 1.5;
 }
 
-.regionBadge {
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  padding: 6px 12px;
-  color: var(--ink-2);
-  font-size: var(--text-caption);
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-}
 
 .form {
   display: grid;
@@ -373,22 +315,12 @@
 }
 
 .secure {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   margin: 0;
   color: var(--ink-2);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.secure svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: var(--rind);
-}
 
 /* ---------- Bottom ---------- */
 .bottom {
@@ -401,14 +333,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-radius: var(--radius-lg);
-  padding: clamp(32px, 5vw, 56px);
-  background: var(--surface);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--hairline);
 }
 
 .bottomInner h2 {
   font-size: clamp(1.75rem, 3.4vw, 2.75rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .bottomActions {
@@ -418,91 +349,24 @@
 }
 
 /* ---------- Thanks ---------- */
-.thanksHero {
-  display: grid;
-  justify-items: center;
-  gap: 18px;
-  padding: calc(var(--header-h) + clamp(72px, 12vw, 160px)) 0
-    clamp(80px, 10vw, 140px);
-  text-align: center;
-  grid-template-columns: minmax(0, 1fr);
-}
 
-.thanksIcon {
-  display: grid;
-  width: 72px;
-  height: 72px;
-  place-items: center;
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--rind) 14%, transparent);
-  color: var(--rind);
-}
 
-.thanksIcon svg {
-  width: 34px;
-  height: 34px;
-}
 
-.thanksHero h1 {
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  letter-spacing: -0.025em;
-  line-height: 0.96;
-}
 
-.thanksHero > p {
-  max-width: 44ch;
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 1.1875rem;
-  line-height: 1.55;
-}
 
 .thanksRef {
   max-width: 100%;
+  margin: 16px 0 0;
   overflow-wrap: anywhere;
-  border-radius: 4px;
-  padding: 6px 14px;
-  background: var(--surface);
-  font-size: 0.875rem !important;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
 
-.thanksActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
-}
 
-.thanksPrimary,
-.thanksGhost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  border-radius: 4px;
-  padding: 0 26px;
-  font-weight: 550;
-  text-decoration: none;
-  max-width: 100%;
-  padding-block: 12px;
-  line-height: 1.4;
-}
 
-.thanksPrimary {
-  background: var(--rind);
-  color: var(--on-ink);
-}
 
-.thanksGhost {
-  border: 1px solid var(--hairline-strong);
-  color: var(--ink);
-}
 
-.thanksGhost:hover {
-  border-color: var(--ink);
-}
 
 @media (max-width: 900px) {
   .grid {

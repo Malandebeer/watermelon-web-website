@@ -110,7 +110,7 @@
   color: white;
 }
 .cta:hover svg {
-  transform: translate(2px, -2px);
+  transform: translateX(3px);
 }
 .terms {
   grid-column: 1 / -1;

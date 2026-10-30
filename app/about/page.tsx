@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
 import {
-  FinalCta,
   MarketingPage,
   PageHero,
   PageSection,
@@ -45,7 +45,7 @@ export default function AboutPage() {
       </PageSection>
 
       <PageSection alt>
-        <SectionHeading title="Rules I stick to" description="These shape every project, big or small." />
+        <SectionHeading title="Rules I stick to" />
         <ul className={styles.statementList}>
           {about.manifesto.map((line) => (
             <li key={line}>{line}</li>
@@ -53,7 +53,7 @@ export default function AboutPage() {
         </ul>
       </PageSection>
 
-      <FinalCta title="Want to work together?" />
+      <ClosingInvitation />
 
       <JsonLd
         id="watermelon-about-page-structured-data"

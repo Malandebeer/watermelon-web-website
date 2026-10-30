@@ -240,6 +240,7 @@ export function localToZar(amountLocal: number, rateFromZar: number): number {
 }
 
 export function formatMoney(amount: number, currency: string, locale: string): string {
+  if (currency === "ZAR" && amount % 1 === 0) return formatRand(amount);
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",

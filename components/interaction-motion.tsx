@@ -6,7 +6,7 @@ import { gsap, motion, useGSAP } from "@/lib/motion";
 const controlSelector =
   "a[href], button:not(:disabled), summary, label:has(input[type=radio])";
 const arrowSelector =
-  ".lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left";
+  ".lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-down";
 
 /** One delegated feedback layer also covers server-rendered and streamed content. */
 export function InteractionMotion() {
@@ -38,16 +38,21 @@ export function InteractionMotion() {
                 initialized.add(arrow);
               }
               const distance = arrow.getBoundingClientRect().width > 40 ? 5 : 3;
+              const down = arrow.classList.contains("lucide-arrow-down");
               gsap.to(arrow, {
-                x: engaged
-                  ? arrow.classList.contains("lucide-arrow-left")
-                    ? -distance
-                    : distance
-                  : 0,
-                y:
-                  engaged && arrow.classList.contains("lucide-arrow-up-right")
-                    ? -distance
+                x:
+                  engaged && !down
+                    ? arrow.classList.contains("lucide-arrow-left")
+                      ? -distance
+                      : distance
                     : 0,
+                y: engaged
+                  ? arrow.classList.contains("lucide-arrow-up-right")
+                    ? -distance
+                    : down
+                      ? distance
+                      : 0
+                  : 0,
                 duration: motion.feedback,
                 ease: motion.enter,
                 overwrite: true,

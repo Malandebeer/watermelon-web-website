@@ -34,8 +34,8 @@ export const siteContent = {
   navigation: [
     { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
-    { label: "About", href: "/#about" },
-    { label: "Pricing", href: "/#pricing" },
+    { label: "About", href: "/about" },
+    { label: "Pricing", href: "/pricing" },
   ],
   hero: {
     eyebrow: "Minimal website studio",
@@ -168,14 +168,14 @@ export const siteContent = {
     description:
       "Watermelon Web is one designer-developer in South Africa. I plan, design, build and launch every site myself, then stay on to look after it.",
     points: [
-      "Design that fits your business, not a reskinned template.",
+      "Design made around your business and its customers.",
       "Fast, modern code that is easy to keep up to date.",
       "Straight answers from the person doing the work.",
     ],
     manifesto: [
       "Your site should look better than your competitors’ sites.",
       "A visitor should know what you do before they scroll.",
-      "Fast loading, readable text and search setup are part of the job, not extras.",
+      "Fast loading, readable text and search setup come with every site.",
       "Build it so it’s easy to change later.",
     ],
   },
@@ -205,7 +205,7 @@ export const siteContent = {
       {
         slug: "upgrade-existing-site",
         label: "Upgrade existing site",
-        value: "R2000",
+        value: "R2\u00a0000",
         valueSuffix: "flat / one-off",
         priceAmount: 2000,
         priceCurrency: "ZAR",
@@ -347,7 +347,7 @@ export const siteContent = {
             "Watermelon Web owns the website. You can use it for your business and request all the changes you need for as long as your subscription is paid. Your own content remains yours. The subscription does not transfer ownership of the website.",
         },
         {
-          question: "When is the R2000 upgrade the right fit?",
+          question: "When is the R2\u00a0000 upgrade the right fit?",
           answer:
             "When the site already exists but needs sharper visuals, cleaner structure, better mobile behaviour, or a stronger first impression.",
         },

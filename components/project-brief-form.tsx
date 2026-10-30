@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { useFormMotion } from "@/lib/use-form-motion";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import {
   PROJECT_TYPES,
   emptyProjectEnquiryInput,
@@ -393,7 +393,7 @@ export function ProjectBriefForm({
           aria-busy={pending}
         >
           {pending ? "Sending…" : "Send project brief"}
-          {pending ? null : <ArrowUpRight aria-hidden="true" />}
+          {pending ? null : <ArrowRight aria-hidden="true" />}
         </button>
 
         <p className={styles.footnote}>

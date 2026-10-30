@@ -21,7 +21,6 @@ export default function ProjectSubmittedPage() {
       <PageHero
         title="Thanks. Your brief is in."
         description="It’s in my inbox now, and a confirmation is on its way to yours. I’ll read it properly and reply in the coming days."
-        pills={["Brief received", "Confirmation email sent"]}
         actions={
           <>
             <Button href="/#work" size="large" icon={false}>

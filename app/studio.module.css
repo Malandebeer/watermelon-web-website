@@ -51,23 +51,7 @@
   animation: heroIn 1s var(--ease) 120ms both;
 }
 
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
 
-.pills li {
-  border-radius: var(--radius-pill);
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.5);
-  color: #1d1d1f;
-  font-size: 0.875rem;
-  font-weight: 550;
-}
 
 .heroActions {
   display: flex;
@@ -538,34 +522,9 @@
 }
 
 /* ================= Closing slab ================= */
-.ctaBand {
-  position: relative;
-  padding: clamp(130px, 16vw, 230px) 0 clamp(150px, 18vw, 250px);
-}
 
-.ctaInner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 32px;
-  color: #1d1d1f;
-  text-align: center;
-}
 
-.ctaInner h2 {
-  max-width: 14ch;
-  font-size: clamp(2.75rem, 7vw, 6.25rem);
-  letter-spacing: -0.055em;
-  line-height: 0.96;
-}
 
-.ctaActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .heroTitle,
@@ -613,13 +572,6 @@
 }
 .statementList li span {
   font-family: var(--font-ui);
-}
-.ctaBand {
-  background: var(--rind-pale);
-}
-.ctaInner h2 {
-  font-weight: 400;
-  letter-spacing: -0.02em;
 }
 @media (max-width: 767px) {
   .hero {

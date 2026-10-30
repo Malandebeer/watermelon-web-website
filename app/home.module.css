@@ -140,8 +140,7 @@
 .work,
 .services,
 .pricing,
-.questions,
-.contact {
+.questions {
   width: var(--container);
   margin: clamp(88px, 9vw, 130px) auto;
 }
@@ -301,55 +300,24 @@
   line-height: 1.65;
 }
 .pricingIntro {
-  display: flex;
-  justify-content: space-between;
-  gap: 32px;
-  align-items: end;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
-.questions {
-  max-width: 800px;
-}
-.questions h2 {
-  margin-bottom: 40px;
-}
-.questions > a {
+.pricing > a,
+.questions .inlineLink {
   margin-top: 24px;
 }
-.contact {
-  border-top: 1px solid var(--hairline);
-  padding-top: 50px;
-  margin-bottom: 100px;
-}
-.contactLink {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-  text-decoration: none;
-  margin: 22px 0;
-}
-.contactLink h2 {
-  font-size: clamp(3.5rem, 8.4vw, 8rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-.contactLink > svg {
-  flex: none;
-  width: clamp(40px, 6vw, 80px);
-  height: clamp(40px, 6vw, 80px);
-  stroke-width: 1;
-  transition: transform 200ms ease;
-}
-.contactLink:hover > svg {
-  transform: translate(5px, -5px);
+.questions {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 10%;
+  align-items: start;
 }
 @media (max-width: 1000px) {
   .hero h1 {
     font-size: 9vw;
   }
-  .services {
+  .services,
+  .questions {
     gap: 6%;
   }
   .studioInner {
@@ -407,8 +375,7 @@
   .work,
   .services,
   .pricing,
-  .questions,
-  .contact {
+  .questions {
     margin-block: 90px;
   }
   .workIntro {
@@ -453,30 +420,10 @@
     padding: 0;
   }
   .pricingIntro {
-    display: block;
     margin-bottom: 32px;
   }
-  .contact {
-    padding-top: 32px;
-  }
-  .contactLink {
-    gap: 12px;
-  }
-  .contactLink h2 {
-    font-size: clamp(3rem, 11vw, 5rem);
+  .questions {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .contactLink > svg {
-    transition: none;
-  }
-  .contactLink:hover > svg {
-    transform: none;
-  }
-}
-
-.pricing { max-width: 1120px; }
-.pricingIntro { margin-bottom: 28px; }
-.pricing h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
-.pricingLink { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 20px; font-size: var(--text-label); text-underline-offset: 5px; }
-.pricingLink svg { width: 17px; height: 17px; }

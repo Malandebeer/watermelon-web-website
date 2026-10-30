@@ -78,6 +78,13 @@
   text-decoration: underline;
   text-underline-offset: 7px;
 }
+/* The current page keeps a static underline instead of the hover sweep. */
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  background-image: none;
+}
 .cta {
   display: inline-flex;
   align-items: center;
@@ -251,7 +258,7 @@
 }
 .sheetLinks a:hover svg {
   opacity: 1;
-  transform: translate(3px, -3px);
+  transform: translateX(3px);
 }
 .sheetCta {
   display: flex;

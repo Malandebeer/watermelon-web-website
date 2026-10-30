@@ -256,7 +256,7 @@ canvas {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 /* GSAP owns these arrows while active; native CSS is the no-JS fallback. */
-[data-gsap-feedback] svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left) {
+[data-gsap-feedback] svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-down) {
   transition: none;
 }
 [data-motion-underline], [data-project-title] {

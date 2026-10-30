@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import { PricingPlans } from "@/components/pricing-plans";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection } from "@/components/page-shell";
@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         actions={
           <>
             <PricingCtaLink plan={plan} className={`${styles.btn} ${styles.btnPrimary}`}>
-              {plan.cta} <ArrowUpRight aria-hidden="true" />
+              {plan.cta} <ArrowRight aria-hidden="true" />
             </PricingCtaLink>
             <Link className={`${styles.btn} ${styles.btnGhost}`} href="/pricing">
               All pricing

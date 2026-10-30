@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { Logo } from "@/components/logo";
 import { siteContent } from "@/data/site";
@@ -43,6 +43,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               onClick={(event) => navigateToSection(event, item.href)}
             >
               {item.label}
@@ -50,7 +51,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <Link href="/start-project" className={styles.cta}>
-          Start a project <ArrowUpRight aria-hidden="true" />
+          Start a project <ArrowRight aria-hidden="true" />
         </Link>
         <SiteHeaderMenu
           navigation={siteContent.navigation}
