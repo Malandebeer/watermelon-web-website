@@ -20,10 +20,10 @@
   letter-spacing: -0.012em;
   line-height: 1;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
   cursor: pointer;
   transition:
-    transform 220ms var(--ease),
     background-color 220ms ease,
     border-color 220ms ease,
     color 220ms ease;
@@ -41,7 +41,7 @@
 }
 
 .button:active {
-  transform: scale(0.98);
+  opacity: 0.85;
 }
 
 .primary {
@@ -50,11 +50,18 @@
 }
 
 .secondary {
-  border-color: var(--hairline-strong);
+  border-color: var(--control-border);
   background: color-mix(in oklab, var(--canvas) 40%, transparent);
   color: var(--ink);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover svg,
+  .textLink:hover svg {
+    transform: none;
+  }
 }
 
 .secondary:hover {
@@ -190,7 +197,6 @@
   border: 1px solid var(--hairline-strong);
   border-radius: 50%;
   transition:
-    transform 420ms var(--ease),
     background-color 220ms ease,
     border-color 220ms ease;
 }
@@ -205,21 +211,15 @@
 }
 
 .faqButton[aria-expanded="true"] .faqIcon {
-  transform: rotate(45deg);
   border-color: var(--ink);
   background: var(--rind);
   color: var(--on-ink);
 }
 
 .faqPanel {
-  display: grid;
-  grid-template-rows: 0fr;
+  height: 0;
+  overflow: clip;
   visibility: hidden;
-  transition: grid-template-rows 280ms cubic-bezier(.22,.61,.36,1), visibility 280ms;
-}
-.faqPanel[data-open="true"] {
-  grid-template-rows: 1fr;
-  visibility: visible;
 }
 
 .faqPanelClip {

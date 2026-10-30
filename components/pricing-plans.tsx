@@ -14,12 +14,14 @@ import styles from "./pricing-plans.module.css";
 export async function PricingPlans({
   headingLevel = "h3",
   compact = false,
+  planSlug,
 }: {
   headingLevel?: "h2" | "h3";
   compact?: boolean;
+  planSlug?: string;
 }) {
   const Heading = headingLevel;
-  const plans = siteContent.cta.pricing;
+  const plans = siteContent.cta.pricing.filter((plan) => !planSlug || plan.slug === planSlug);
   const currency = await getRequestCurrency();
   const randSummary = plans
     .flatMap((plan) =>

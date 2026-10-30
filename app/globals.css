@@ -31,6 +31,7 @@
   --ink-3: #6e6e73; /* ≥4.5:1 on canvas — safe for caption/meta text */
   --hairline: #d6dbd2;
   --hairline-strong: #bec8ba;
+  --control-border: #7f8b7b;
   --melon: #b84352;
   --melon-ink: #8d3340;
   --rind: #183c31;
@@ -81,7 +82,7 @@
   --accent-foreground: var(--ink);
   --destructive: #c4142f;
   --border: var(--hairline);
-  --input: var(--hairline-strong);
+  --input: var(--control-border);
   --ring: var(--rind);
   --radius: 0.5rem;
 }
@@ -179,6 +180,10 @@ summary,
   -webkit-tap-highlight-color: transparent;
 }
 
+:where(a, button, input, textarea, select, summary, [tabindex]) {
+  scroll-margin-block: calc(var(--header-h) + 24px) 24px;
+}
+
 ::selection {
   background: var(--melon);
   color: #fff;
@@ -239,9 +244,8 @@ canvas {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -251,3 +255,18 @@ canvas {
 #pricing {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
+/* GSAP owns these arrows while active; native CSS is the no-JS fallback. */
+[data-gsap-feedback] svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left) {
+  transition: none;
+}
+[data-motion-underline], [data-project-title] {
+  --link-progress: 0;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: calc(var(--link-progress) * 100%) 1px;
+  background-position: left calc(100% - 6px);
+  background-repeat: no-repeat;
+}
+[data-motion-underline]:hover { text-decoration: none; }
+[data-project-title] { width: fit-content; background-position: left bottom; padding-bottom: 4px; }
+[data-choice-mark] { width: 16px; height: 16px; flex: none; opacity: 0; }
+input:checked + span [data-choice-mark], [aria-pressed="true"] [data-choice-mark] { opacity: 1; }

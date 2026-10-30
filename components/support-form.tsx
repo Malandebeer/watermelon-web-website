@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Check from "lucide-react/dist/esm/icons/check.mjs";
+import { useFormMotion } from "@/lib/use-form-motion";
 import Heart from "lucide-react/dist/esm/icons/heart.mjs";
 import ShieldCheck from "lucide-react/dist/esm/icons/shield-check.mjs";
 import {
@@ -30,9 +32,14 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [errorField, setErrorField] = useState<"amount" | "email" | null>(null);
+  const [submitAttempt, setSubmitAttempt] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFormMotion(formRef, `${error}:${submitAttempt}`, amountInput);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const amountRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
 
   const amountLocal = useMemo(() => {
     const parsed = Number(amountInput);
@@ -55,20 +62,40 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
 
   useEffect(() => {
     if (!error) return;
-    errorRef.current?.focus();
-  }, [error]);
+    if (errorField === "amount") amountRef.current?.focus();
+    else if (errorField === "email") emailRef.current?.focus();
+    else errorRef.current?.focus();
+  }, [error, errorField, submitAttempt]);
+
+  useEffect(() => {
+    const restore = () => setSubmitting(false);
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
+
+  const minimumLabel = formatMoney(
+    zarToLocal(SUPPORT_MIN_ZAR, currency.rateFromZar), currency.currency, currency.locale,
+  );
+
+  function fieldError(field: "amount" | "email") {
+    return error && errorField === field ? (
+      <p id={`support-${field}-error`} className={styles.error} role="alert">{error}</p>
+    ) : null;
+  }
 
   function validate() {
     if (!configured) {
+      setErrorField(null);
       setError("Payments aren’t available right now. Please try again later.");
       return false;
     }
     if (!Number.isFinite(amountLocal) || amountLocal <= 0) {
+      setErrorField("amount");
       setError("Enter an amount you’d like to contribute.");
-      amountRef.current?.focus();
       return false;
     }
     if (!Number.isFinite(amountZar) || amountZar < SUPPORT_MIN_ZAR) {
+      setErrorField("amount");
       setError(
         `Minimum is about ${formatMoney(
           zarToLocal(SUPPORT_MIN_ZAR, currency.rateFromZar),
@@ -76,19 +103,29 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
           currency.locale,
         )}.`,
       );
-      amountRef.current?.focus();
       return false;
     }
     if (amountZar > SUPPORT_MAX_ZAR) {
+      setErrorField("amount");
       setError("That’s a bit high for this form. Email me for larger contributions.");
-      amountRef.current?.focus();
+      return false;
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorField("email");
+      setError("Enter a valid email address or leave this optional field empty.");
       return false;
     }
     setError(null);
+    setErrorField(null);
     return true;
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+    setSubmitAttempt((attempt) => attempt + 1);
     if (!validate()) {
       event.preventDefault();
       return;
@@ -120,6 +157,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
       </div>
 
       <form
+        ref={formRef}
         className={styles.form}
         action="/api/support/checkout"
         method="post"
@@ -140,16 +178,17 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
                 aria-pressed={selected}
                 onClick={() => {
                   setAmountInput(String(preset.local));
-                  setError(null);
+                  if (errorField === "amount") { setError(null); setErrorField(null); }
                 }}
               >
                 {formatMoney(preset.local, currency.currency, currency.locale)}
+                <Check data-choice-mark aria-hidden="true" />
               </button>
             );
           })}
         </div>
 
-        <div className={styles.field}>
+        <div className={styles.field} data-motion-field>
           <label htmlFor="support-amount">
             Custom amount ({currency.currency})
           </label>
@@ -167,13 +206,14 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
             value={amountInput}
             onChange={(event) => {
               setAmountInput(event.target.value);
-              if (error) setError(null);
+              if (errorField === "amount") { setError(null); setErrorField(null); }
             }}
-            aria-invalid={Boolean(error)}
-            aria-describedby="support-amount-hint"
+            aria-invalid={errorField === "amount"}
+            aria-describedby={`support-amount-hint${errorField === "amount" ? " support-amount-error" : ""}`}
           />
+          {fieldError("amount")}
           <span id="support-amount-hint" className={styles.hint}>
-            Any amount is fine.
+            {currency.currency === "ZAR" ? "Minimum" : "Minimum approximately"} {minimumLabel}.
           </span>
         </div>
 
@@ -185,7 +225,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
         ) : null}
 
         <div className={styles.fieldRow}>
-          <div className={styles.field}>
+          <div className={styles.field} data-motion-field>
             <label htmlFor="support-name">
               Name <span className={styles.optional}>(optional)</span>
             </label>
@@ -199,31 +239,39 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
               onChange={(event) => setName(event.target.value)}
             />
           </div>
-          <div className={styles.field}>
+          <div className={styles.field} data-motion-field>
             <label htmlFor="support-email">
               Email <span className={styles.optional}>(optional)</span>
             </label>
             <input
               id="support-email"
+              ref={emailRef}
               name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
               spellCheck={false}
               placeholder="you@studio.com…"
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (errorField === "email") { setError(null); setErrorField(null); }
+              }}
+              aria-invalid={errorField === "email"}
+              aria-describedby={errorField === "email" ? "support-email-error" : undefined}
             />
+            {fieldError("email")}
           </div>
         </div>
 
-        {error ? (
+        {error && !errorField ? (
           <p ref={errorRef} className={styles.error} role="alert" tabIndex={-1}>
             {error}
           </p>
         ) : null}
 
         {!configured ? (
-          <p className={styles.warn}>Checkout isn’t configured on this environment yet.</p>
+          <p className={styles.warn}>Payments aren’t available right now. Please try again later.</p>
         ) : null}
 
         <button

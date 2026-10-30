@@ -384,15 +384,15 @@
   gap: 10px;
   min-height: 52px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-input);
   padding: 0 26px;
   font-size: 1rem;
   font-weight: 550;
   letter-spacing: -0.012em;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
   transition:
-    transform 220ms var(--ease),
     opacity 200ms ease,
     border-color 200ms ease;
 }
@@ -403,7 +403,7 @@
 }
 
 .btn:active {
-  transform: scale(0.98);
+  opacity: 0.85;
 }
 
 .btnPrimary,

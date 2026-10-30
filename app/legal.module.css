@@ -121,6 +121,36 @@
 
 .content {
   max-width: 46rem;
+  min-width: 0;
+}
+
+.contents {
+  margin-bottom: 24px;
+  border-block: 1px solid var(--hairline-strong);
+}
+.contents summary {
+  min-height: 52px;
+  padding-block: 14px;
+  font-size: var(--text-secondary);
+  cursor: pointer;
+}
+.contents ol {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 8px;
+  color: var(--rind);
+  font-size: var(--text-secondary);
+  line-height: 1.5;
+  text-underline-offset: 4px;
+}
+.contents a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .note {

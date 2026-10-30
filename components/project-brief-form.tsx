@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import Check from "lucide-react/dist/esm/icons/check.mjs";
+import { useFormMotion } from "@/lib/use-form-motion";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import {
   PROJECT_TYPES,
@@ -12,6 +13,22 @@ import { siteContent } from "@/data/site";
 import styles from "./project-brief-form.module.css";
 
 type FieldName = keyof ProjectEnquiryInput;
+const DRAFT_KEY = "watermelon-project-brief:v1";
+const DRAFT_LIFETIME = 12 * 60 * 60 * 1000;
+
+function subscribeToDraft(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+function readDraft() {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    return typeof saved.updatedAt === "number" && Date.now() - saved.updatedAt <= DRAFT_LIFETIME ? raw : null;
+  } catch { return null; }
+}
+const emptyDraft = () => null;
 
 export function ProjectBriefForm({
   initialIdea = "",
@@ -20,17 +37,28 @@ export function ProjectBriefForm({
   initialIdea?: string;
   initialType?: ProjectEnquiryInput["projectType"];
 }) {
-  const router = useRouter();
   const formId = useId();
-  const [values, setValues] = useState<ProjectEnquiryInput>(() => ({
-    ...emptyProjectEnquiryInput(),
-    message: initialIdea,
-    projectType: initialType,
-  }));
+  const draft = useSyncExternalStore(subscribeToDraft, readDraft, emptyDraft);
+  const [editedValues, setValues] = useState<ProjectEnquiryInput | null>(null);
+  const restoredValues = useMemo(() => {
+    const initial = { ...emptyProjectEnquiryInput(), message: initialIdea, projectType: initialType };
+    try {
+      const saved = JSON.parse(draft ?? "null");
+      if (!saved || saved.sourceIdea !== initialIdea || saved.sourceType !== initialType) return initial;
+      for (const field of ["name", "email", "business", "website", "timeline", "message"] as const) {
+        if (typeof saved.values?.[field] === "string") initial[field] = saved.values[field];
+      }
+      initial.projectType = PROJECT_TYPES.find((type) => type.value === saved.values?.projectType)?.value ?? "";
+    } catch { /* Ignore malformed or unavailable drafts. */ }
+    return initial;
+  }, [draft, initialIdea, initialType]);
+  const values = editedValues ?? restoredValues;
   const [error, setError] = useState<string | null>(null);
   const [errorField, setErrorField] = useState<FieldName | null>(null);
   const [submitAttempt, setSubmitAttempt] = useState(0);
   const [pending, startTransition] = useTransition();
+  const formRef = useRef<HTMLFormElement>(null);
+  useFormMotion(formRef, `${error}:${submitAttempt}`, values.projectType);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const fieldRefs = useRef<Partial<Record<FieldName, HTMLElement | null>>>({});
 
@@ -60,7 +88,22 @@ export function ProjectBriefForm({
     field: K,
     value: ProjectEnquiryInput[K],
   ) {
-    setValues((current) => ({ ...current, [field]: value }));
+    const next = { ...values, [field]: value };
+    setValues(next);
+    if (errorField === field) {
+      setError(null);
+      setErrorField(null);
+    }
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        values: { ...next, company: "" },
+        sourceIdea: initialIdea,
+        sourceType: initialType,
+        updatedAt: Date.now(),
+      }));
+    } catch {
+      // Storage is an enhancement, never a requirement for sending a brief.
+    }
   }
 
   function validateClient(): boolean {
@@ -120,7 +163,9 @@ export function ProjectBriefForm({
           return;
         }
 
-        router.push("/project-submitted");
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* Storage may be disabled. */ }
+        // A new document reliably announces the confirmation and starts at its top.
+        window.location.assign("/project-submitted");
       } catch {
         setError("Network error. Please try again or email me directly.");
         setErrorField(null);
@@ -139,7 +184,10 @@ export function ProjectBriefForm({
       </div>
 
       <form
+        ref={formRef}
         className={styles.form}
+        action="/api/contact"
+        method="post"
         onSubmit={handleSubmit}
         noValidate
         aria-labelledby={`${formId}-title`}
@@ -158,7 +206,7 @@ export function ProjectBriefForm({
         </div>
 
         <div className={styles.fieldRow}>
-          <div className={styles.field}>
+          <div className={styles.field} data-motion-field>
             <label htmlFor={`${formId}-name`}>Name</label>
             <input
               id={`${formId}-name`}
@@ -178,7 +226,7 @@ export function ProjectBriefForm({
             {fieldError("name")}
           </div>
 
-          <div className={styles.field}>
+          <div className={styles.field} data-motion-field>
             <label htmlFor={`${formId}-email`}>Email</label>
             <input
               id={`${formId}-email`}
@@ -201,7 +249,7 @@ export function ProjectBriefForm({
           </div>
         </div>
 
-        <div className={styles.field}>
+        <div className={styles.field} data-motion-field>
           <label htmlFor={`${formId}-business`}>
             Business <span className={styles.optional}>(optional)</span>
           </label>
@@ -248,7 +296,7 @@ export function ProjectBriefForm({
                   }
                   onChange={() => update("projectType", type.value)}
                 />
-                <span>{type.label}</span>
+                <span>{type.label}<Check data-choice-mark aria-hidden="true" /></span>
               </label>
             ))}
           </div>
@@ -256,7 +304,7 @@ export function ProjectBriefForm({
         </fieldset>
 
         <div className={styles.fieldRow}>
-          <div className={styles.field}>
+          <div className={styles.field} data-motion-field>
             <label htmlFor={`${formId}-timeline`}>
               Timeline <span className={styles.optional}>(optional)</span>
             </label>
@@ -265,6 +313,7 @@ export function ProjectBriefForm({
               name="timeline"
               type="text"
               maxLength={80}
+              autoComplete="off"
               placeholder="ASAP, next month…"
               value={values.timeline}
               aria-invalid={errorField === "timeline"}
@@ -277,7 +326,7 @@ export function ProjectBriefForm({
             {fieldError("timeline")}
           </div>
 
-          <div className={styles.field}>
+          <div className={styles.field} data-motion-field>
             <label htmlFor={`${formId}-website`}>
               Current website{" "}
               <span className={styles.optional}>(optional)</span>
@@ -287,6 +336,8 @@ export function ProjectBriefForm({
               name="website"
               type="url"
               inputMode="url"
+              autoComplete="url"
+              spellCheck={false}
               maxLength={200}
               placeholder="yoursite.co.za"
               value={values.website}
@@ -301,7 +352,7 @@ export function ProjectBriefForm({
           </div>
         </div>
 
-        <div className={styles.field}>
+        <div className={styles.field} data-motion-field>
           <label htmlFor={`${formId}-message`}>What do you need?</label>
           <textarea
             id={`${formId}-message`}

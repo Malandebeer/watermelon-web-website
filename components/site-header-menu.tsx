@@ -9,6 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import Link from "next/link";
+import { gsap, motion, useGSAP } from "@/lib/motion";
 import { Logo } from "@/components/logo";
 import { useRouter } from "next/navigation";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
@@ -37,13 +38,12 @@ export function SiteHeaderMenu({
   const panel = useRef<HTMLDivElement>(null);
   const scrim = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const animations = useRef<Animation[]>([]);
+  const animation = useRef<gsap.core.Timeline | null>(null);
   const savedOverflow = useRef<string | null>(null);
   const nextAction = useRef<(() => void) | null>(null);
 
   const release = useCallback((restoreFocus: boolean) => {
-    animations.current.forEach((animation) => animation.cancel());
-    animations.current = [];
+    animation.current?.kill();
     if (dialog.current?.open) dialog.current.close();
     if (savedOverflow.current !== null) {
       document.body.style.overflow = savedOverflow.current;
@@ -53,77 +53,74 @@ export function SiteHeaderMenu({
       trigger.current.focus({ preventScroll: true });
   }, []);
 
+  useGSAP(
+    () => {
+      const sheet = dialog.current;
+      const card = panel.current;
+      const veil = scrim.current;
+      if (!sheet || !card || !veil) return;
+      const preference = matchMedia(motion.query);
+      const items = card.querySelectorAll("[data-menu-item]");
+      animation.current?.kill();
+
+      if (open) {
+        const alreadyOpen = sheet.open;
+        if (!alreadyOpen) {
+          savedOverflow.current = document.body.style.overflow;
+          sheet.showModal();
+          document.body.style.overflow = "hidden";
+        }
+        sheet.dataset.state = preference.matches ? "opening" : "open";
+        if (!preference.matches) {
+          gsap.set([card, veil, ...items], { clearProps: "transform,opacity" });
+          return;
+        }
+        if (!alreadyOpen) {
+          gsap.set(card, { opacity: 0, y: -8 });
+          gsap.set(veil, { opacity: 0 });
+          gsap.set(items, { opacity: 0.6, y: 6 });
+        }
+        animation.current = gsap
+          .timeline({
+            defaults: { ease: motion.enter },
+            onComplete: () => {
+              sheet.dataset.state = "open";
+            },
+          })
+          .to(veil, { opacity: 1, duration: 0.18 }, 0)
+          .to(card, { opacity: 1, y: 0, duration: 0.28 }, 0)
+          .to(
+            items,
+            { opacity: 1, y: 0, duration: 0.2, stagger: { amount: 0.06 } },
+            0.02,
+          );
+      } else if (sheet.open) {
+        const finish = () => {
+          const action = nextAction.current;
+          nextAction.current = null;
+          release(!action);
+          if (action) requestAnimationFrame(action);
+        };
+        sheet.dataset.state = "closing";
+        if (!preference.matches) {
+          finish();
+          return;
+        }
+        animation.current = gsap
+          .timeline({ onComplete: finish })
+          .to(card, { opacity: 0, y: -6, duration: 0.18, ease: motion.exit }, 0)
+          .to(veil, { opacity: 0, duration: 0.18, ease: "none" }, 0);
+      }
+    },
+    { dependencies: [open, release], scope: dialog },
+  );
+
   useEffect(() => {
-    const sheet = dialog.current;
-    const card = panel.current;
-    const veil = scrim.current;
-    if (!sheet || !card || !veil) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Read the current frame first so a quick reversal never snaps to an endpoint.
-    const current = {
-      opacity: getComputedStyle(card).opacity,
-      transform: getComputedStyle(card).transform,
+    const preference = matchMedia(motion.query);
+    const settle = () => {
+      if (!preference.matches) animation.current?.progress(1);
     };
-    const veilOpacity = getComputedStyle(veil).opacity;
-    animations.current.forEach((animation) => animation.cancel());
-    animations.current = [];
-
-    if (open) {
-      const alreadyOpen = sheet.open;
-      if (!alreadyOpen) {
-        savedOverflow.current = document.body.style.overflow;
-        sheet.showModal();
-        document.body.style.overflow = "hidden";
-      }
-      sheet.dataset.state = reduce ? "open" : "opening";
-      if (reduce) return;
-      const arrival = card.animate(
-        [
-          alreadyOpen
-            ? current
-            : { opacity: 0, transform: "translateY(-8px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 280, easing: "cubic-bezier(.16,1,.3,1)" },
-      );
-      arrival.onfinish = () => {
-        sheet.dataset.state = "open";
-      };
-      animations.current.push(
-        arrival,
-        veil.animate(
-          [{ opacity: alreadyOpen ? veilOpacity : 0 }, { opacity: 1 }],
-          { duration: 180, easing: "ease-out" },
-        ),
-      );
-    } else if (sheet.open) {
-      const finish = () => {
-        const action = nextAction.current;
-        nextAction.current = null;
-        release(!action);
-        if (action) requestAnimationFrame(action);
-      };
-      sheet.dataset.state = "closing";
-      if (reduce) {
-        finish();
-        return;
-      }
-      const departure = card.animate(
-        [current, { opacity: 0, transform: "translateY(-6px)" }],
-        { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" },
-      );
-      departure.onfinish = finish;
-      animations.current.push(
-        departure,
-        veil.animate([{ opacity: veilOpacity }, { opacity: 0 }], {
-          duration: 180,
-          fill: "forwards",
-        }),
-      );
-    }
-  }, [open, release]);
-
-  useEffect(() => {
+    preference.addEventListener("change", settle);
     const query = matchMedia("(min-width: 1051px)");
     const close = () => {
       if (!query.matches) return;
@@ -133,6 +130,7 @@ export function SiteHeaderMenu({
     };
     query.addEventListener("change", close);
     return () => {
+      preference.removeEventListener("change", settle);
       query.removeEventListener("change", close);
       release(false);
     };

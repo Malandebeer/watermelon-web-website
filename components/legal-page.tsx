@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
+import { MotionDetails } from "@/components/motion-details";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/primitives";
@@ -19,6 +20,11 @@ type LegalPageProps = {
 
 /** Policy page with a sticky policy switcher and readable article. */
 export function LegalPage({ title, description, path, heading, children }: LegalPageProps) {
+  const sections = Children.toArray(children).flatMap((child) =>
+    isValidElement<{ id: string; title: string }>(child) && child.type === LegalSection
+      ? [{ id: child.props.id, title: child.props.title }]
+      : [],
+  );
   return (
     <div className={styles.page}>
       <main id="main">
@@ -54,6 +60,16 @@ export function LegalPage({ title, description, path, heading, children }: Legal
             </nav>
 
             <div className={styles.content}>
+              <MotionDetails className={styles.contents}>
+                <summary>On this page</summary>
+                <nav aria-label="Sections on this page">
+                  <ol>
+                    {sections.map((section) => (
+                      <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>
+                    ))}
+                  </ol>
+                </nav>
+              </MotionDetails>
               <aside className={styles.note} aria-label="Plain-language note">
                 <h2>Plain-language note</h2>
                 <p>

@@ -2,19 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import Check from "lucide-react/dist/esm/icons/check.mjs";
+import { PricingPlans } from "@/components/pricing-plans";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingPage, PageHero, PageSection } from "@/components/page-shell";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
 import {
   getPricingPlanBySlug,
   getProductPageStructuredData,
-  getProductUrl,
 } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import { formatZarPrice, isRandPriced } from "@/lib/currency";
-import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/studio.module.css";
 
 type ProductPageProps = {
@@ -53,7 +50,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const currency = await getRequestCurrency();
 
   return (
     <MarketingPage>
@@ -74,56 +70,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       />
 
       <PageSection>
-        <article
-          className={`${styles.priceCard}${plan.featured ? ` ${styles.priceFeatured}` : ""}`}
-          itemScope
-          itemType="https://schema.org/Service"
-          style={{ maxWidth: 520, margin: "0 auto", minHeight: 0 }}
-        >
-          <meta itemProp="provider" content={siteContent.brand.name} />
-          <meta itemProp="serviceType" content="Website design and development" />
-          <meta itemProp="description" content={plan.detail} />
-
-          <div className={styles.priceTop}>
-            <span itemProp="name">{plan.label}</span>
-            {plan.featured ? <span className={styles.priceBadge}>Most common</span> : null}
-          </div>
-
-          <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
-            <meta itemProp="url" content={getProductUrl(plan)} />
-            <meta itemProp="priceCurrency" content={plan.priceCurrency} />
-            {plan.priceAmount !== null ? (
-              <meta itemProp="price" content={plan.priceAmount.toString()} />
-            ) : null}
-            <link itemProp="availability" href="https://schema.org/InStock" />
-            <div className={styles.priceValue}>
-              <strong>
-                {plan.priceAmount === null || isRandPriced(currency)
-                  ? plan.value
-                  : formatZarPrice(plan.priceAmount, currency)}
-              </strong>
-              <span>
-                {plan.valueSuffix}
-                {plan.priceAmount === null || isRandPriced(currency)
-                  ? null
-                  : ` · ${plan.value} in rand`}
-              </span>
-            </div>
-          </div>
-
-          <p>{plan.detail}</p>
-          <ul>
-            {plan.features.map((feature) => (
-              <li key={feature}>
-                <Check aria-hidden="true" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-          <PricingCtaLink plan={plan}>
-            {plan.cta} <ArrowUpRight aria-hidden="true" width={16} height={16} />
-          </PricingCtaLink>
-        </article>
+        <PricingPlans headingLevel="h2" planSlug={plan.slug} />
       </PageSection>
 
       <JsonLd id="watermelon-product-structured-data" data={getProductPageStructuredData(plan)} />

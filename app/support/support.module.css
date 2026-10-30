@@ -89,11 +89,13 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas: "story form";
   align-items: start;
   gap: clamp(32px, 6vw, 96px);
 }
 
 .story {
+  grid-area: story;
   position: sticky;
   top: calc(var(--header-h) + 32px);
   display: grid;
@@ -148,6 +150,7 @@
 }
 
 .cardWrap {
+  grid-area: form;
   min-width: 0;
 }
 
@@ -187,7 +190,7 @@
   border-radius: 4px;
   padding: 6px 12px;
   color: var(--ink-2);
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
@@ -204,11 +207,12 @@
 }
 
 .preset {
+  gap: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--control-border);
   border-radius: 4px;
   padding: 0 18px;
   background: var(--raised);
@@ -253,7 +257,7 @@
 .field input {
   width: 100%;
   min-height: 52px;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-input);
   padding: 0 16px;
   background: var(--raised);
@@ -281,7 +285,7 @@
 
 .hint {
   color: var(--ink-3);
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   line-height: 1.4;
 }
 
@@ -307,7 +311,7 @@
   letter-spacing: -0.012em;
   cursor: pointer;
   transition:
-    transform 220ms var(--ease),
+    background-color 180ms ease,
     opacity 180ms ease;
 }
 
@@ -318,11 +322,11 @@
 }
 
 .submit:hover:not(:disabled) {
-  transform: scale(1.01);
+  background: #285c49;
 }
 
 .submit:active:not(:disabled) {
-  transform: scale(0.98);
+  background: var(--ink);
 }
 
 .submit:disabled {
@@ -421,6 +425,7 @@
   padding: calc(var(--header-h) + clamp(72px, 12vw, 160px)) 0
     clamp(80px, 10vw, 140px);
   text-align: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .thanksIcon {
@@ -453,6 +458,8 @@
 }
 
 .thanksRef {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border-radius: 4px;
   padding: 6px 14px;
   background: var(--surface);
@@ -478,6 +485,9 @@
   padding: 0 26px;
   font-weight: 550;
   text-decoration: none;
+  max-width: 100%;
+  padding-block: 12px;
+  line-height: 1.4;
 }
 
 .thanksPrimary {
@@ -497,6 +507,7 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
+    grid-template-areas: "form" "story";
   }
 
   .story {

@@ -23,8 +23,8 @@ export const metadata: Metadata = createSeoMetadata({
 
 const points = [
   {
-    title: "Any amount",
-    copy: "Coffee money or a proper tip. You decide.",
+    title: "Your choice",
+    copy: "Choose a suggested amount or enter your own.",
   },
   {
     title: "Your currency",
@@ -78,6 +78,13 @@ export default async function SupportPage({
             ) : null}
 
             <div className={styles.grid}>
+              <div className={styles.cardWrap}>
+                <SupportForm
+                  currency={currency}
+                  presetsZar={SUPPORT_PRESETS_ZAR}
+                  configured={configured}
+                />
+              </div>
               <section className={styles.story} aria-labelledby="support-story-title">
                 <div className={styles.storyBlock}>
                   <h2 id="support-story-title">Where the money goes</h2>
@@ -104,13 +111,7 @@ export default async function SupportPage({
                 </p>
               </section>
 
-              <div className={styles.cardWrap}>
-                <SupportForm
-                  currency={currency}
-                  presetsZar={SUPPORT_PRESETS_ZAR}
-                  configured={configured}
-                />
-              </div>
+
             </div>
           </div>
         </section>

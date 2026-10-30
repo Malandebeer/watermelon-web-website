@@ -299,9 +299,6 @@
 .sheet :focus-visible {
   outline-color: #f7f7f2;
 }
-.sheet[data-state="closing"] .sheetPanel {
-  pointer-events: none;
-}
 @supports (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {

@@ -69,7 +69,7 @@ export async function Homepage() {
               <br />
               Made by one person, with your business in mind.
             </p>
-            <form action="/start-project" className={styles.briefEntry}>
+            <form action="/start-project" className={styles.briefEntry} data-motion-field>
               <label htmlFor="project-idea">
                 What would you like to build?
               </label>
