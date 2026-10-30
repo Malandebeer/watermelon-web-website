@@ -241,7 +241,7 @@ export function ProjectGallery() {
               rel="noopener noreferrer"
               draggable={false}
             >
-              <div className={styles.image} data-motion="image">
+              <div className={styles.image}>
                 <Image
                   src={project.image}
                   alt={`${project.title} website`}

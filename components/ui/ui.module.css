@@ -13,10 +13,10 @@
   gap: 10px;
   min-height: 52px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--radius-button);
   padding: 0 26px;
   font-size: 1rem;
-  font-weight: 550;
+  font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1;
   text-decoration: none;
@@ -45,7 +45,7 @@
 }
 
 .primary {
-  background: var(--rind);
+  background: var(--action);
   color: var(--on-ink);
 }
 
@@ -224,11 +224,12 @@
 }
 
 .primary:hover {
-  background: #285c49;
+  background: var(--action-hover);
 }
 .faqButton {
   font-family: var(--font-ui);
-  font-weight: 400;
+  font-weight: 560;
+  font-stretch: 100%;
   font-size: 1.125rem;
   letter-spacing: -0.008em;
 }

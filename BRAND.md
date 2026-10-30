@@ -2,13 +2,13 @@
 
 ## Approved identity
 
-Approved by the owner on 29 October 2026, following the full website rebuild. This is the brand to preserve across future website work, proposals, social content and marketing materials. Use [DESIGN.md](DESIGN.md) for the website's implementation rules and [brand/tokens.json](brand/tokens.json) for reusable values.
+Approved by the owner on 29 October 2026, following the full website rebuild. Revised on 30 October 2026 at the owner's request: pure white and forest green, the coastal photograph kept as the signature opening, and Geist as the single typeface. This is the brand to preserve across future website work, proposals, social content and marketing materials. Use [DESIGN.md](DESIGN.md) for the website's implementation rules and [brand/tokens.json](brand/tokens.json) for reusable values.
 
-The character is **warm, considered, independent and quietly confident**. A South African studio with a broad horizon: expressive editorial typography, coastal photography, generous space and a useful, direct interface.
+The character is **premium, considered, independent and quietly confident**. A South African studio with a broad horizon: one striking coastal photograph, crisp white pages, forest green, precise typography and a useful, direct interface.
 
 ## The visual signature
 
-A large serif proposition over real coastal photography. Warm off-white pages, forest-green accents, soft sage chapters, and fine rules. The work and the words carry the page. Interfaces are precise and welcoming, with motion that feels composed.
+A large, tightly set proposition in white over real coastal photography. Pure white pages, forest-green actions and a forest-green close, pale green chapters, and fine rules. The work and the words carry the page. Interfaces are precise and welcoming, with motion that feels composed.
 
 The reference blend is intentional: SpaceX's scale and sense of place; Anthropic's editorial typography; OpenAI's direct interface; Poke's warmth. The resulting identity belongs to Watermelon Web. Do not reproduce those brands' logos, copy or distinctive assets.
 
@@ -16,32 +16,32 @@ The reference blend is intentional: SpaceX's scale and sense of place; Anthropic
 
 | Role              | Colour           | Value     |
 | ----------------- | ---------------- | --------- |
-| Main canvas       | Warm off-white   | `#F7F7F2` |
+| Main canvas       | White            | `#FFFFFF` |
 | Primary brand     | Forest           | `#183C31` |
-| Text              | Deep green ink   | `#202B25` |
-| Secondary text    | Muted green      | `#606860` |
-| Quiet section     | Soft sage        | `#E8EEE5` |
-| Secondary surface | Pale green       | `#EDF0E9` |
-| Raised surface    | White            | `#FFFFFF` |
-| Divider           | Soft green-grey  | `#D6DBD2` |
-| Strong divider    | Green-grey       | `#BEC8BA` |
+| Footer            | Deep forest      | `#12302A` |
+| Text              | Deep green ink   | `#16261D` |
+| Secondary text    | Muted green      | `#56625A` |
+| Quiet section     | Pale green       | `#F1F5F0` |
+| Title band        | Pale forest      | `#EAF1E8` |
+| Divider           | Soft green-grey  | `#E1E8DF` |
+| Strong divider    | Green-grey       | `#C9D3C6` |
 | Small accent      | Muted watermelon | `#B84352` |
 
-Off-white is the dominant field. Forest defines the primary actions, mobile menu and footer. Sage creates a change of pace. The watermelon accent is used sparingly for focus, selection and occasional emphasis. Avoid expanding it into large pink backgrounds. Normal text should meet 4.5:1 contrast; display text should meet 3:1.
+White is the dominant field. Forest defines the primary actions, the mobile menu, the closing field and the footer. Pale green creates a change of pace. The watermelon accent is used only for focus and selection. Avoid expanding it into large pink backgrounds. Normal text should meet 4.5:1 contrast; display text should meet 3:1.
 
 ## Typography
 
-**Instrument Serif, regular 400** is the display voice. Use it for supporting wordmarks, prominent headings and large prices. Never simulate a bold weight. Broad measures, compact but readable leading, and restrained negative tracking are characteristic.
+**Geist** is the only typeface, self-hosted as a variable font (`@fontsource-variable/geist`). Use it mindfully: one family, a few deliberate roles, no monospace.
 
-**DM Sans, regular 400 and medium 500** is the supporting voice. Use it for body copy, controls, navigation, labels and captions. Body text generally sits at 17–18px with 1.55–1.7 line height; project captions and feature lists use 16px. Controls and navigation use 15px. Supporting notes have a 14px minimum, including on mobile. Keep these roles consistent instead of adding more small sizes.
+- **Display:** weight 580, tracking -0.035em to -0.05em, leading 0.98–1.04. Hero up to about 116px; section headings about 32–52px; the close up to about 136px. Keep headlines to two or three lines.
+- **Body:** weight 400, 17–19px, 1.55–1.7 leading, set in ink.
+- **Labels and controls:** 15px at weight 500–600. Captions and notes at least 14px, including on mobile.
 
-Website display sizes are responsive: hero up to 132px, section headings roughly 44–80px, project headings 32–64px. Keep headlines to a few deliberate lines. Do not turn the serif into small interface text.
-
-Fonts are loaded locally through the application's font pipeline in `app/layout.tsx`. Serif fallback: Georgia; sans fallback: system sans-serif.
+Fallback: the system sans-serif stack.
 
 ## Wordmark and marks
 
-The original **W-in-watermelon-rind logo** is the primary mark. Use the existing `public/watermelon-logo-dark.png` and `public/watermelon-logo-light.png` assets, with their 752:419 proportions intact. It appears in the header, menu and footer. On small screens the header uses the mark alone; elsewhere it can sit beside the Instrument Serif wordmark. Use the dark mark on light surfaces and the light mark over dark surfaces and photography.
+The original **W-in-watermelon-rind logo** is the primary mark. Use the existing `public/watermelon-logo-dark.png` and `public/watermelon-logo-light.png` assets, with their 752:419 proportions intact. It appears in the header, menu and footer. On small screens the header uses the mark alone; elsewhere it can sit beside the Geist wordmark. Use the dark mark on light surfaces and the light mark over dark surfaces and photography.
 
 Leave breathing room around the mark and keep its proportions intact. Never stretch, outline or add a shadow to it. Existing favicon and app icons remain the small-format brand assets.
 
@@ -55,19 +55,19 @@ Portfolio imagery must show real work. Use flat screenshots, consistent crops an
 
 ## Layout and interface
 
-A generous content width, 24px minimum mobile gutters, clear horizontal alignment and ample space between chapters. Prefer lines and spacing to enclosing every item in a card. Pricing reads as a comparison: description, inclusions, price and one next step.
+A generous content width, 24px minimum mobile gutters, clear horizontal alignment and ample space between chapters. Prefer lines and spacing to enclosing every item in a card. Pricing reads as a price board: the price leads, then the offer, its description and one next step. Arrows appear only on the primary action or on links that leave the site.
 
-Controls have modest 4px corners. The brief prompt and inset menu panel use 12px corners. Buttons are legible, labelled and comfortably tappable. The header is transparent over the opening photograph and softly frosted while scrolling. The mobile navigation is a forest-green panel that reveals the site's destinations without taking over the whole screen on a typical phone.
+Controls have modest 4px corners. The brief prompt, form cards and inset menu panel use 12px corners. Buttons are legible, labelled and comfortably tappable. The header is transparent over the opening photograph and softly frosted while scrolling. The mobile navigation is a forest-green panel that reveals the site's destinations without taking over the whole screen on a typical phone.
 
 ## Motion
 
 Motion is calm and decisive. Use natural deceleration (`cubic-bezier(0.16, 1, 0.3, 1)`) and a faster exit than entrance. Avoid springy bouncing, physics, cursor tricks and animation for every piece of text.
 
-- Controls: 160–240ms for feedback and small icon movement.
+- Arrival: one sequence on the opening only. The proposition rises line by line, then the description and brief field (760ms).
+- Close: the closing heading rises once as it enters. No other section entrances.
+- Controls: 160–240ms for feedback; arrows nudge the way they point.
+- Gallery: glides on the brand curve and yields to any user input.
 - Menu: 280ms arrival, 180ms departure; one unified panel movement; keep lettering at its final scale.
-- Portfolio: one 500ms reveal as a preview enters the viewport.
-- Selected headings: one 360ms settling motion.
-- Studio steps: 360ms movement with 50ms offsets between the three steps.
 - Reduced motion: direct state changes, complete visible content and native scrolling.
 
 Scroll stays native. An effect runs once per arrival, and the page remains useful without JavaScript. Meaningful content must never rely on animation to become accessible.

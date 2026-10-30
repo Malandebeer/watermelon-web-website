@@ -1,35 +1,49 @@
 # Watermelon Web — open horizons
 
-This is Watermelon Web's approved brand direction, confirmed by the client on 29 October 2026. The durable identity is documented in [BRAND.md](BRAND.md); this file governs its website implementation. Preserve business facts, prices, working enquiry/payment routes and real portfolio content. The old layout is not a visual constraint.
+This is Watermelon Web's website implementation. The durable identity is documented in [BRAND.md](BRAND.md). Preserve business facts, prices, working enquiry/payment routes and real portfolio content.
+
+Revised 30 October 2026 at the owner's request: the coastal photograph header and the white-and-green palette stay; the type is now Geist; the homepage was tightened after an audit against Impeccable, Anthropic's frontend-design skill, Taste Skill and avoid-ai-design.
 
 ## Direction
 
-A South African independent studio presented as a photographic, editorial experience. SpaceX supplies the full-viewport sense of place and decisive chapter changes; Poke supplies approachable language and an inviting first action; Anthropic supplies expressive serif typography and reading rhythm; OpenAI supplies the direct project-brief entry and understated interface.
+A South African independent studio presented as a photographic, premium experience: one striking coastal opening, then quiet white pages, forest green and real work. The interface is direct and calm; the copy is personal and specific.
 
 ## System
 
-- Canvas #f7f7f2, raised #ffffff, ink #202b25, muted #606860, forest #183c31, soft sage #e8eee5, line #d6dbd2. Melon #b84352 is a small accent, never a background stripe.
-- Instrument Serif, regular 400, for display and editorial headings. DM Sans for body, navigation and controls. No simulated bold on the serif. Display 56–132px, leading 0.96–1.08, tracking -0.025em. Body 17–20px with 1.55–1.7 leading; captions and feature lists 16px, controls 15px, supporting notes at least 14px even on mobile.
-- Wide 1360px content grid. Gutters 24px mobile / 48px desktop. Full-bleed photography and colour chapters. Content uses 100–150px vertical separation.
-- First viewport: coastal photograph, centred two-line serif proposition, concise description, functional project-brief entry. No portfolio mockups, gradients, badges or metrics in the opening.
-- Real project screenshots sit flat, without browser chrome or 3D tilts. A compact horizontal gallery with native scroll snapping, a glimpse of the next card, mouse dragging, keyboard navigation and 44px previous/next controls. No automatic advancement. Let the real work supply its own colour; no decorative coloured mats.
-- Services are a native accordion. Pricing is a set of comparison rows, not cards. The homepage uses a compact overview with modest prices and links to full inclusions on the pricing page; subscription terms remain visible. Closing contact is a large typographic invitation. Footer is quiet and compact.
-- Corners: 4px for controls, 12px for the brief field, no rounding on full-bleed imagery. Pills are not the default.
-- Restore and retain the original W-in-watermelon-rind logo in the header, menu and footer. Use the existing dark/light PNG assets, preserving their proportions. The mobile header may use the mark alone.
-- Keep lower-page headings direct and specific. Omit redundant descriptions and repeated category labels; larger body text needs room to breathe.
-- Navigation floats directly over the hero in white, switching to a translucent warm surface with a soft 20px backdrop blur on scroll. Interior pages use that same frosted treatment. The mobile menu is an inset forest-green panel with a soft scrim, a 280ms opening and a faster 180ms close.
-- Native scroll. Routine feedback takes 160–240ms. The menu is the focal motion sequence; selected project images settle once on entry (500ms), selected headings use restrained 360ms movement, and studio steps sequence over 460ms. Content already in view on arrival stays still. Animate translation and subtle opacity, without cropping previews or scaling menu text. Disclosures expand independently in 280ms so opening one never removes content above the control. Use GSAP with @gsap/react contexts and ScrollTrigger, as requested by the client on 30 October 2026. Keep content visible by default. Use a bounded menu-link sequence, directional arrow feedback, press responses, animated navigation underlines, and measured disclosure expansion. Interruption starts from the current frame; route changes and motion-preference changes clean up effects. No scroll hijacking, perpetual effects, page-scale blur, automatic slideshows or physics. Reduced motion is static and fully usable. The approved typography, layout and motion restraint override generic skill recipes for pinning, scaling, parallax and physics.
-- Photography may establish the South African setting. Use licensed real photographs with source recorded. Do not generate images. Never fabricate client work or testimonials.
+- Canvas #ffffff, raised #ffffff, quiet section #f1f5f0, ink #16261d, muted #56625a, forest #183c31, pale forest #eaf1e8, lines #e1e8df / #c9d3c6, control border #7d8a79. Watermelon #b84352 is a small accent for focus rings and text selection only.
+- One family: Geist (self-hosted variable, `@fontsource-variable/geist`). Display at weight 580 with tight tracking (-0.035em to -0.05em) and 0.98–1.04 leading. Body 17–19px, weight 400, 1.55–1.7 leading. Labels and controls 15px at 500–600. Captions and notes at least 14px. No monospace.
+- Running text is set in ink. Muted colour is for captions, notes, terms and hints only.
+- Wide 1360px content grid. Gutters 24px mobile, up to 64px desktop. 88–150px between sections.
+- Corners: 4px for buttons and controls, 12px for the brief field and form cards. No rounding on full-bleed imagery.
+- Actions are forest green with white text; over the photograph the header action is outlined white.
 
-## References
+## Homepage
 
-https://www.spacex.com/
-https://openai.com/
-https://www.anthropic.com/
-https://poke.com/
+1. **Opening:** full-viewport coastal photograph with a restrained dark gradient, a centred two-line proposition in white, the short description, and the working project-brief field. A bottom strip carries "Independent studio, South Africa" and "Explore the work". The header sits transparent in white over the photograph and frosts once scrolled.
+2. **Selected work:** a horizontal gallery of real, flat screenshots with a glimpse of the next card. On phones each card crops to the site's headline area so the work is legible.
+3. **Website pricing:** one price board. Each row leads with the price, then the offer and its description, then the next step. Fine rules divide rows. This replaces a separate services list.
+4. **Work directly with me:** the person and the three ordered steps on the quiet section colour.
+5. **Common questions:** heading left, independent disclosures right.
+6. **Close:** a forest-green field with a large invitation, one white action and an email link. The footer sits one tone deeper beneath it.
+
+Inner pages share the header, a pale-forest title band, section headings, the same disclosures and the same close.
+
+## Details
+
+- Arrows appear only on the primary action or on links that leave the site. Text links are plain underlines.
+- One disclosure style everywhere: a bare plus that turns to a cross.
+- No eyebrows above headings, no pill badges, no decorative numbering, no middle-dot meta strings.
+- Theme browser surfaces: selection, caret, scrollbar and form accents come from the palette.
+
+## Motion
+
+- One authored moment on arrival: the opening proposition rises line by line, then the description and brief field (CSS, 760ms, `cubic-bezier(0.16, 1, 0.3, 1)`), so it runs before JavaScript and cannot flash.
+- The closing heading rises once as it enters. No other section entrances.
+- Interaction motion uses GSAP with @gsap/react contexts: gallery glides on the brand curve (ScrollToPlugin) and yields to any user input, quick mouse flicks advance one card, the progress bar follows the rail, the project-type fill moves with Flip, disclosures expand in 280ms, the mobile menu opens in 280ms and closes in 180ms, arrows nudge the way they point (quickTo).
+- No scroll hijacking, pinning, parallax, perpetual effects or autoplay. Reduced motion is static and fully usable. Printing shows all content.
 
 ## Photograph
 
 Cape of Good Hope Peninsula, Bernd Dittrich, Unsplash.
 https://unsplash.com/photos/a-view-of-the-ocean-from-the-top-of-a-mountain-YPUSlssQHEA
-Used under https://unsplash.com/license. Local asset: public/photography/cape-coast.jpg.
+Used under https://unsplash.com/license. Local asset: public/photography/cape-coast.jpg. Credited in the footer.

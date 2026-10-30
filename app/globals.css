@@ -5,16 +5,21 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ==================================================================
-   Watermelon Web. Open horizons — editorial type, coastal photography,
-   warm neutrals and forest green. Tokens follow DESIGN.md. Light only.
+   Watermelon Web. Coastal photography, pure white and forest green.
+   One type family, Geist: tight and confident at display sizes, quiet
+   at reading sizes. The watermelon accent is kept small. Tokens follow
+   DESIGN.md. Light only.
    ================================================================== */
 :root {
   color-scheme: light;
 
   --font-ui:
-    var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    "Geist Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
     Arial, sans-serif;
-  --font-display: var(--font-instrument), Georgia, serif;
+  --font-display: var(--font-ui);
+  /* Display voice: the same family, firmer weight, tighter tracking. */
+  --display-weight: 580;
+  --display-stretch: 100%;
   --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-body: 1.0625rem;
@@ -22,22 +27,26 @@
   --text-label: 0.9375rem;
   --text-caption: 0.875rem;
 
-  --canvas: #f7f7f2;
-  --surface: #edf0e9;
+  --canvas: #ffffff;
+  --surface: #f1f5f0; /* pale green for quiet sections */
   --raised: #ffffff;
-  --ink: #202b25;
+  --ink: #16261d;
   --cinema: #000000;
-  --ink-2: #606860;
-  --ink-3: #6e6e73; /* ≥4.5:1 on canvas — safe for caption/meta text */
-  --hairline: #d6dbd2;
-  --hairline-strong: #bec8ba;
-  --control-border: #7f8b7b;
-  --melon: #b84352;
+  --ink-2: #56625a; /* 6.4:1 on white */
+  --ink-3: #5f6b63; /* 5.6:1 on white */
+  --hairline: #e1e8df;
+  --hairline-strong: #c9d3c6;
+  --control-border: #7d8a79; /* 3.6:1 on white */
+  --melon: #b84352; /* small accent: focus and selection only */
   --melon-ink: #8d3340;
-  --rind: #183c31;
-  --rind-pale: #e8eee5;
-  --on-ink: #fbfbfd;
-  --glass: rgba(251, 251, 253, 0.72);
+  --rind: #183c31; /* forest */
+  --rind-pale: #eaf1e8;
+  --on-ink: #ffffff;
+  --glass: rgba(255, 255, 255, 0.8);
+  /* Actions are forest green. */
+  --action: var(--rind);
+  --action-hover: #24533f;
+  --radius-button: 4px;
   --shot-shadow:
     0 1px 0 rgba(255, 255, 255, 0.6) inset,
     0 40px 80px -32px rgba(40, 20, 40, 0.3),
@@ -153,8 +162,7 @@ body {
   font-family: var(--font-ui);
   font-size: 1.0625rem;
   line-height: 1.6;
-  letter-spacing: -0.008em;
-  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.003em;
 }
 
 h1,
@@ -163,7 +171,10 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
@@ -252,7 +263,6 @@ canvas {
   }
 }
 
-#services,
 #work,
 #about,
 #pricing {

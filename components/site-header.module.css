@@ -9,22 +9,40 @@
   color: var(--ink);
   transition: color 180ms ease;
 }
+/* At the top the bar sits on the page; once scrolled it frosts over content. */
 .header::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--canvas);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
   border-bottom: 1px solid var(--hairline);
   opacity: 1;
   transition: opacity 220ms ease;
   pointer-events: none;
 }
-.overPhoto {
-  color: white;
-}
+.atTop::before,
 .overPhoto::before {
   opacity: 0;
+}
+/* Over the homepage photograph: white type, outlined action. */
+.overPhoto {
+  color: #fff;
+}
+.overPhoto .brandMark {
+  filter: brightness(0) invert(1);
+}
+.overPhoto .cta {
+  border: 1px solid #fff;
+  background: transparent;
+}
+.overPhoto .cta:hover {
+  background: #ffffff1f;
+}
+.overPhoto :focus-visible {
+  outline-color: #fff;
 }
 .inner {
   width: var(--container);
@@ -41,18 +59,16 @@
   align-items: center;
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 400;
-  letter-spacing: -0.04em;
+  font-size: 1.3125rem;
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
   min-height: 44px;
 }
 .brandMark {
   flex: none;
-}
-.overPhoto .brandMark {
-  filter: brightness(0) invert(1);
 }
 .brandWeb {
   display: inline-block;
@@ -90,23 +106,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 12px;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  padding: 0 20px;
+  border-radius: var(--radius-button);
+  background: var(--action);
+  color: var(--on-ink);
   font-size: var(--text-label);
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 180ms ease;
 }
 .cta:hover {
-  background: #83927c22;
+  background: var(--action-hover);
 }
 .cta svg {
   width: 16px;
   height: 16px;
-}
-.overPhoto :focus-visible {
-  outline-color: #fff;
 }
 .mobileRoot {
   display: none;
@@ -206,7 +222,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
   letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
@@ -242,9 +260,12 @@
   gap: 24px;
   padding: 13px 0;
   border-bottom: 1px solid #b4ccbe33;
-  color: #f7f7f2;
+  color: var(--canvas);
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.03em;
   line-height: 1.08;
   text-decoration: none;
 }
@@ -315,7 +336,7 @@
     margin-left: auto;
   }
   .brand {
-    font-size: 2rem;
+    font-size: 1.3125rem;
   }
   .inner {
     gap: 16px;

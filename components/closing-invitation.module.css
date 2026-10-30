@@ -1,59 +1,56 @@
 .closing {
+  padding: clamp(96px, 12vw, 180px) 0 clamp(88px, 11vw, 160px);
+  background: var(--rind);
+  color: var(--on-ink);
+}
+.inner {
   width: var(--container);
-  margin: clamp(88px, 9vw, 130px) auto 100px;
-  padding-top: 50px;
-  border-top: 1px solid var(--hairline);
+  margin: auto;
 }
-.link {
+.closing h2 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 8.8vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.actions {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 32px;
-  margin: 22px 0;
+  gap: 16px 32px;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: var(--radius-button);
+  background: var(--on-ink);
+  color: var(--rind);
+  font-size: 1.0625rem;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 180ms ease;
 }
-.link h2 {
-  width: fit-content;
-  padding-bottom: 0.08em;
-  font-size: clamp(3.5rem, 8.4vw, 8rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  /* GSAP draws this rule on hover and focus; CSS is the no-JS fallback. */
-  background-size: calc(var(--link-progress) * 100%) 2px;
-  background-position: left bottom;
+.start:hover {
+  background: var(--rind-pale);
 }
-.link:hover h2,
-.link:focus-visible h2 {
-  --link-progress: 1;
+.start svg {
+  width: 18px;
+  height: 18px;
 }
-.link > svg {
-  flex: none;
-  width: clamp(40px, 6vw, 80px);
-  height: clamp(40px, 6vw, 80px);
-  stroke-width: 1;
-  transition: transform 200ms ease;
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-ink);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
 }
-.link:hover > svg {
-  transform: translateX(6px);
-}
-@media (max-width: 767px) {
-  .closing {
-    margin-block: 90px;
-    padding-top: 32px;
-  }
-  .link {
-    gap: 12px;
-  }
-  .link h2 {
-    font-size: clamp(3rem, 11vw, 5rem);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .link > svg {
-    transition: none;
-  }
-  .link:hover > svg {
-    transform: none;
-  }
+/* White rings read on forest green; the default accent would not. */
+.closing :focus-visible {
+  outline-color: var(--on-ink);
 }

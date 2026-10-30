@@ -2,10 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ArrowDown from "lucide-react/dist/esm/icons/arrow-down.mjs";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
-import Plus from "lucide-react/dist/esm/icons/plus.mjs";
 import { ClosingInvitation } from "@/components/closing-invitation";
 import { ProjectGallery } from "@/components/home/project-gallery";
-import { MotionDetails } from "@/components/motion-details";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
@@ -14,6 +12,7 @@ import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/home.module.css";
 
+/** The coastal opening, the work, one price board, the person, then the close. */
 export async function Homepage() {
   const currency = await getRequestCurrency();
   const faq = siteContent.home.pricingPreview.faq.slice(0, 3).map((item) => ({
@@ -34,16 +33,21 @@ export async function Homepage() {
           />
           <div className={styles.heroShade} />
           <div className={styles.heroContent}>
+            {/* avoid-ai-design-ignore: SD5 (the spans are line breaks for the arrival, not emphasis) */}
             <h1 id="hero-title">
-              A fresh perspective.
-              <br />A better website.
+              <span>A fresh perspective.</span>{" "}
+              <span>A better website.</span>
             </h1>
             <p>
               Thoughtful websites and useful web apps.
               <br />
               Made by one person, with your business in mind.
             </p>
-            <form action="/start-project" className={styles.briefEntry} data-motion-field>
+            <form
+              action="/start-project"
+              className={styles.briefEntry}
+              data-motion-field
+            >
               <label htmlFor="project-idea">
                 What would you like to build?
               </label>
@@ -74,42 +78,20 @@ export async function Homepage() {
         </section>
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
-          <div className={styles.workIntro}>
-            <h2 id="work-title" data-motion="heading">
-              Selected work
-            </h2>
-          </div>
+          <h2 id="work-title">Selected work</h2>
           <ProjectGallery />
         </section>
 
         <section
-          id="services"
-          className={styles.services}
-          aria-labelledby="services-title"
+          id="pricing"
+          className={styles.pricing}
+          aria-labelledby="pricing-title"
         >
-          <div className={styles.servicesIntro}>
-            <h2 id="services-title">
-              What I build
-            </h2>
-          </div>
-          <div className={styles.serviceList}>
-            {siteContent.services.map((service) => (
-              <MotionDetails key={service.title}>
-                <summary>
-                  <span className={styles.serviceTitle}>{service.title}</span>
-                  <span className={styles.serviceNote}>{service.note}</span>
-                  <Plus aria-hidden="true" />
-                </summary>
-                <div className={styles.serviceBody}>
-                  <p>{service.text}</p>
-                  <p className={styles.serviceDetail}>{service.detail}</p>
-                  <Link href={service.href}>
-                    {service.cta}
-                  </Link>
-                </div>
-              </MotionDetails>
-            ))}
-          </div>
+          <h2 id="pricing-title">Website pricing</h2>
+          <PricingPlans compact />
+          <Link href="/pricing" className={styles.inlineLink}>
+            Compare plans and everything included
+          </Link>
         </section>
 
         <section
@@ -119,9 +101,7 @@ export async function Homepage() {
         >
           <div className={styles.studioInner}>
             <div className={styles.studioStory}>
-              <h2 id="studio-title">
-                Work directly with me
-              </h2>
+              <h2 id="studio-title">Work directly with me</h2>
               <p>
                 I handle the design, development and ongoing updates myself.
                 You’ll work with the same person from your first email through
@@ -133,7 +113,7 @@ export async function Homepage() {
             </div>
             <div className={styles.process}>
               <h3>How a project works</h3>
-              <ol data-motion="sequence">
+              <ol>
                 <li>
                   <strong>Plan</strong>
                   <span>
@@ -158,25 +138,8 @@ export async function Homepage() {
           </div>
         </section>
 
-        <section
-          id="pricing"
-          className={styles.pricing}
-          aria-labelledby="pricing-title"
-        >
-          <div className={styles.pricingIntro}>
-            <h2 id="pricing-title">
-              Website pricing
-            </h2>
-          </div>
-          <PricingPlans compact />
-          <Link href="/pricing" className={styles.inlineLink}>
-            Compare plans and inclusions
-          </Link>
-        </section>
         <section className={styles.questions} aria-labelledby="questions-title">
-          <h2 id="questions-title">
-            Common questions
-          </h2>
+          <h2 id="questions-title">Common questions</h2>
           <div>
             <StudioFaq items={faq} />
             <Link className={styles.inlineLink} href="/pricing">

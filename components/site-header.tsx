@@ -22,7 +22,9 @@ export function SiteHeader() {
   }, []);
   return (
     <header
-      className={`${styles.header} ${pathname === "/" && !scrolled ? styles.overPhoto : ""}`}
+      className={`${styles.header} ${
+        scrolled ? "" : pathname === "/" ? styles.overPhoto : styles.atTop
+      }`}
     >
       <div className={styles.inner}>
         <Link

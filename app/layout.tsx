@@ -1,30 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import "@fontsource-variable/geist/wght.css";
 import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
 
-const sans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  fallback: ["Georgia", "serif"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#f7f7f2",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -95,7 +82,6 @@ export default function RootLayout({
     <html
       lang="en-ZA"
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${serif.variable}`}
     >
       <body>
         <a href="#main" className="skip-link">
