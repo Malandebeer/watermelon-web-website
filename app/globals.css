@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Geist Serif (Vercel, SIL OFL 1.1; licence beside the file). One weight.
-   avoid-ai-design-ignore: T2 (the owner chose the Geist superfamily) */
+   avoid-ai-design-ignore-file: T2 (the owner chose the Geist superfamily) */
 @font-face {
   font-family: "Geist Serif";
   src: url("/fonts/geist-serif/GeistSerifVF.woff2") format("woff2");
