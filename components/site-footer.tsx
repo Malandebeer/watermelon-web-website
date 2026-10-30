@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import Instagram from "lucide-react/dist/esm/icons/instagram.mjs";
 import { legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
 import styles from "./site-footer.module.css";
@@ -34,6 +35,14 @@ export function SiteFooter() {
             <Link href="/start-project">Start a project</Link>
             <a href={siteContent.contact.emailHref}>
               Email me <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.instagram.com/watermelon.web/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram: @watermelon.web (opens in a new tab)"
+            >
+              <Instagram aria-hidden="true" /> @watermelon.web
             </a>
           </nav>
         </div>
