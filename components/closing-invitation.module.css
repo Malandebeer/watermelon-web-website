@@ -13,10 +13,19 @@
   text-decoration: none;
 }
 .link h2 {
+  width: fit-content;
+  padding-bottom: 0.08em;
   font-size: clamp(3.5rem, 8.4vw, 8rem);
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.05;
+  /* GSAP draws this rule on hover and focus; CSS is the no-JS fallback. */
+  background-size: calc(var(--link-progress) * 100%) 2px;
+  background-position: left bottom;
+}
+.link:hover h2,
+.link:focus-visible h2 {
+  --link-progress: 1;
 }
 .link > svg {
   flex: none;

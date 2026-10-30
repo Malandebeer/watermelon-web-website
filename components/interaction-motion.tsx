@@ -71,7 +71,7 @@ export function InteractionMotion() {
             }
             // A fine underline makes the entire project link feel connected to its title.
             const title = node.querySelector<HTMLElement>(
-              "[data-project-title]",
+              "[data-project-title], [data-link-title]",
             );
             if (title)
               gsap.to(title, {

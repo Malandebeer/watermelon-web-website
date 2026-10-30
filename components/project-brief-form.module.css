@@ -165,6 +165,8 @@
   min-height: 48px;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-input);
+  position: relative;
+  z-index: 1;
   padding: 10px 16px;
   background: var(--raised);
   color: var(--ink);
@@ -183,9 +185,18 @@
 }
 
 .choice input:checked + span {
-  border-color: var(--ink);
-  background: var(--rind);
+  border-color: var(--rind);
+  background: transparent;
   color: var(--on-ink);
+}
+
+/* The selected fill sits behind its label and glides between choices. */
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-input);
+  background: var(--rind);
+  pointer-events: none;
 }
 
 .choice input:focus-visible + span {

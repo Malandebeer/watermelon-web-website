@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
+import { Flip, motion, useGSAP } from "@/lib/motion";
 import { useFormMotion } from "@/lib/use-form-motion";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import {
@@ -59,6 +60,21 @@ export function ProjectBriefForm({
   const [pending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
   useFormMotion(formRef, `${error}:${submitAttempt}`, values.projectType);
+  // The selected fill glides from the previous choice to the new one.
+  const choiceFlip = useRef<Flip.FlipState | null>(null);
+  useGSAP(
+    () => {
+      const state = choiceFlip.current;
+      choiceFlip.current = null;
+      if (!state || !matchMedia(motion.query).matches) return;
+      Flip.from(state, {
+        targets: "[data-choice-indicator]",
+        duration: 0.32,
+        ease: motion.enter,
+      });
+    },
+    { dependencies: [values.projectType], scope: formRef },
+  );
   const errorRef = useRef<HTMLParagraphElement>(null);
   const fieldRefs = useRef<Partial<Record<FieldName, HTMLElement | null>>>({});
 
@@ -294,9 +310,25 @@ export function ProjectBriefForm({
                         }
                       : undefined
                   }
-                  onChange={() => update("projectType", type.value)}
+                  onChange={() => {
+                    const indicator = formRef.current?.querySelector(
+                      "[data-choice-indicator]",
+                    );
+                    choiceFlip.current = indicator
+                      ? Flip.getState(indicator)
+                      : null;
+                    update("projectType", type.value);
+                  }}
                 />
                 <span>{type.label}<Check data-choice-mark aria-hidden="true" /></span>
+                {values.projectType === type.value ? (
+                  <i
+                    className={styles.indicator}
+                    data-choice-indicator
+                    data-flip-id="choice-indicator"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </label>
             ))}
           </div>

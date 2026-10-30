@@ -44,7 +44,7 @@ export function ScrollMotion() {
 
         const reveal = context.add(
           "reveal",
-          (node: HTMLElement, delay = 0) => {
+          (node: HTMLElement, delay = 0, pace = 1) => {
             if (!pending.delete(node)) return;
             const kind = node.dataset.motion;
             if (kind === "heading") {
@@ -53,9 +53,9 @@ export function ScrollMotion() {
               gsap.from(split.lines, {
                 y: 18,
                 opacity: 0,
-                duration: motion.heading,
+                duration: motion.heading * pace,
                 delay,
-                stagger: 0.06,
+                stagger: 0.06 * pace,
                 ease: motion.enter,
                 onComplete: () => split.revert(),
               });
@@ -64,20 +64,26 @@ export function ScrollMotion() {
             gsap.to(parts(node), {
               y: 0,
               opacity: 1,
-              duration: kind === "image" ? motion.image : motion.heading,
+              duration: (kind === "image" ? motion.image : motion.heading) * pace,
               delay,
-              stagger: 0.05,
+              stagger: 0.05 * pace,
               ease: motion.enter,
               clearProps: "transform,opacity",
             });
           },
-        ) as (node: HTMLElement, delay?: number) => void;
+        ) as (node: HTMLElement, delay?: number, pace?: number) => void;
 
         ScrollTrigger.batch([...pending], {
           start: "top 90%",
           once: true,
-          onEnter: (batch) =>
-            batch.forEach((node, i) => reveal(node as HTMLElement, i * 0.08)),
+          onEnter: (batch, triggers) => {
+            // A fast scroll shouldn't leave content fading in behind the
+            // reader: quicker arrivals, no queueing.
+            const fast = Math.abs(triggers[0]?.getVelocity() ?? 0) > 2400;
+            batch.forEach((node, i) =>
+              reveal(node as HTMLElement, fast ? 0 : i * 0.08, fast ? 0.4 : 1),
+            );
+          },
         });
 
         // Keyboard focus must never land on content that is still hidden.

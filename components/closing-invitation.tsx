@@ -8,7 +8,7 @@ export function ClosingInvitation() {
   return (
     <section className={styles.closing} aria-labelledby="closing-title">
       <Link href={siteContent.contact.projectStartHref} className={styles.link}>
-        <h2 id="closing-title" data-motion="heading">
+        <h2 id="closing-title" data-motion="heading" data-link-title>
           Start your project
         </h2>
         <ArrowRight aria-hidden="true" />

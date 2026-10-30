@@ -32,7 +32,10 @@ export async function PricingPlans({
     .join(", ");
 
   return (
-    <div className={`${styles.grid} ${compact ? styles.compact : ""}`}>
+    <div
+      className={`${styles.grid} ${compact ? styles.compact : ""}`}
+      data-motion="sequence"
+    >
       {plans.map((plan) => (
         <article
           key={plan.slug}
