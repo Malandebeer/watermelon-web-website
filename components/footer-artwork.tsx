@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { gsap, motion, useGSAP } from "@/lib/motion";
 import styles from "./site-footer.module.css";
 
@@ -12,7 +11,35 @@ const DURATION = 0.65;
 /** A quiet, pointer-led view into the artwork; the image is never a control. */
 export function FooterArtwork() {
   const frame = useRef<HTMLDivElement>(null);
-  const artwork = useRef<HTMLImageElement>(null);
+  const artwork = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = artwork.current;
+    if (!video) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const syncPlayback = () => {
+      if (visible && !preference.matches && !document.hidden) {
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+        if (preference.matches) video.currentTime = 0;
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(video);
+    preference.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      video.pause();
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -121,14 +148,18 @@ export function FooterArtwork() {
 
   return (
     <div ref={frame} className={styles.landscape} aria-hidden="true">
-      <Image
+      <video
         ref={artwork}
-        src="/art/folded-horizon.webp"
-        alt=""
-        width={1536}
-        height={1024}
-        sizes="100vw"
-        draggable={false}
+        src="/art/footer-video.mp4"
+        poster="/art/footer-video-poster.jpg"
+        width={1168}
+        height={768}
+        muted
+        loop
+        playsInline
+        preload="none"
+        disablePictureInPicture
+        tabIndex={-1}
       />
     </div>
   );
