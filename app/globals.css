@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ==================================================================
-   Watermelon Web. Open horizons — editorial type, coastal photography,
-   warm neutrals and forest green. Tokens follow DESIGN.md. Light only.
+   Watermelon Web — monumental type, white space and forest green.
+   Tokens follow DESIGN.md. Light only.
    ================================================================== */
 :root {
   color-scheme: light;
@@ -14,7 +14,7 @@
   --font-ui:
     var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue",
     Arial, sans-serif;
-  --font-display: var(--font-instrument), Georgia, serif;
+  --font-display: var(--font-geist-serif-triangle), Georgia, serif;
   --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-body: 1.0625rem;
@@ -95,6 +95,12 @@
   }
 }
 
+@media (max-width: 899px) {
+  :root {
+    --header-h: 80px;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -157,10 +163,13 @@ body {
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
+  font-synthesis: none;
   text-wrap: balance;
 }
 
@@ -256,17 +265,33 @@ canvas {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 /* GSAP owns these arrows while active; native CSS is the no-JS fallback. */
-[data-gsap-feedback] svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left) {
+[data-gsap-feedback]
+  svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left) {
   transition: none;
 }
-[data-motion-underline], [data-project-title] {
+[data-motion-underline],
+[data-project-title] {
   --link-progress: 0;
   background-image: linear-gradient(currentColor, currentColor);
   background-size: calc(var(--link-progress) * 100%) 1px;
   background-position: left calc(100% - 6px);
   background-repeat: no-repeat;
 }
-[data-motion-underline]:hover { text-decoration: none; }
-[data-project-title] { width: fit-content; background-position: left bottom; padding-bottom: 4px; }
-[data-choice-mark] { width: 16px; height: 16px; flex: none; opacity: 0; }
-input:checked + span [data-choice-mark], [aria-pressed="true"] [data-choice-mark] { opacity: 1; }
+[data-motion-underline]:hover {
+  text-decoration: none;
+}
+[data-project-title] {
+  width: fit-content;
+  background-position: left bottom;
+  padding-bottom: 4px;
+}
+[data-choice-mark] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0;
+}
+input:checked + span [data-choice-mark],
+[aria-pressed="true"] [data-choice-mark] {
+  opacity: 1;
+}

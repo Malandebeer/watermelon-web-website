@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteChrome } from "@/components/site-chrome";
 import { SpeedInsights } from "@/components/speed-insights";
 import { siteContent } from "@/data/site";
@@ -13,12 +14,14 @@ const sans = DM_Sans({
   variable: "--font-dm-sans",
   display: "swap",
 });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
+const serif = localFont({
+  src: "../public/fonts/GeistSerif-Triangle.woff2",
   weight: "400",
+  style: "normal",
   fallback: ["Georgia", "serif"],
-  variable: "--font-instrument",
+  variable: "--font-geist-serif-triangle",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const description = siteContent.seo.description;

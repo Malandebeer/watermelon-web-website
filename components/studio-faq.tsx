@@ -52,7 +52,7 @@ function Answer({ item }: { item: FaqItem }) {
 
   return (
     <div className={styles.faqItem} ref={root}>
-      <h3 style={{ margin: 0, font: "inherit" }}>
+      <h3 style={{ margin: 0 }}>
         <button
           id={`${id}-q`}
           type="button"

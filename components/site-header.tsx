@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { Logo } from "@/components/logo";
@@ -10,7 +10,6 @@ import { navigateToSection } from "@/lib/navigation-scroll";
 import styles from "./site-header.module.css";
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,9 +20,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   return (
-    <header
-      className={`${styles.header} ${pathname === "/" && !scrolled ? styles.overPhoto : ""}`}
-    >
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.inner}>
         <Link
           href="/"
@@ -33,9 +30,9 @@ export function SiteHeader() {
             navigateToSection(event, "/", 0, () => router.push("/"))
           }
         >
-          <Logo size={80} title="" className={styles.brandMark} />
+          <Logo size={60} title="" className={styles.brandMark} />
           <span translate="no" className={styles.brandText}>
-            watermelon<span className={styles.brandWeb}>web</span>
+            watermelon web
           </span>
         </Link>
         <nav className={styles.nav} aria-label="Primary navigation">
@@ -43,13 +40,14 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              className={styles.navLink}
               onClick={(event) => navigateToSection(event, item.href)}
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <Link href="/start-project" className={styles.cta}>
+        <Link href="/start-project" className={styles.projectLink}>
           Start a project <ArrowUpRight aria-hidden="true" />
         </Link>
         <SiteHeaderMenu

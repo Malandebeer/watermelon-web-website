@@ -1,0 +1,18 @@
+{
+  "asset": "studio-collaboration.png",
+  "generatedAt": "2026-11-01",
+  "tool": "built-in image_gen",
+  "mode": "generate",
+  "width": 1254,
+  "height": 1254,
+  "sha256": "a8e8ce6ca1ef513a8a5a33691862a64b16e7eb1487568552039486a989fcf7b0",
+  "sourcePath": "/Users/malan/.codex/generated_images/01a197b2-9adf-7410-b7b8-99e9fc5e2ea2/exec-cc668114-9fbb-4a76-81aa-136ac0d901d8.png",
+  "prompt": "Use case: stylized-concept. Asset type: original editorial illustration for the collaboration section of an independent South African web-design studio website. Create a square composition, 1024 by 1024 if possible. Background is completely blank, uniform warm white #f7f7f2, without a frame, gradient, horizon, shadow wash or paper grain in the empty areas. Subject: a close crop of exactly two anatomically correct adult human hands entering naturally from opposite left and right edges, collaboratively arranging ONE single blank folded sheet of paper into a simple architectural folded form. One hand places the paper edge while the other gently supports the fold. Hands must have natural five-finger anatomy, plausible joints and realistic relaxed gestures. Only the two hands and this one meaningful paper object; no other objects. Style: original fine wood engraving / drypoint etching combined with coarse halftone screen-print dots; strong confident flat ink silhouettes, beautiful cross-hatching, open white negative space and a disciplined editorial printmaking composition. Restrict inks to deep forest green #183c31 and muted sage #668875, plus the warm white background. The hands and single folded paper should occupy the central 70 percent of the square, with generous empty space above and below. Artistic but readable and intentional, no decorative flourishes. Absolutely no text, letters, numbers, interface, logo, watermark, labels, fruit, watermelon, seeds, produce, eyes, faces, birds, statues, moons, plants or extra symbols. No 3D rendering, no photography, no generic vector clipart, no cartoon style. This image must look like bespoke tactile editorial print art, with every mark serving the hands-and-paper collaboration subject.",
+  "constraints": [
+    "No fruit or watermelons",
+    "No text, logos, interface or watermark",
+    "Original green printmaking illustration",
+    "Exactly two human hands and one folded sheet of paper"
+  ],
+  "inspection": "Selected output shows two hands cooperating on one folded sheet, in forest-green engraving and halftone on warm white. No fruit, text, logos or extraneous symbols. Hand anatomy and interaction appear plausible. Original PNG copied without alteration."
+}

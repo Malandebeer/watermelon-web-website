@@ -240,10 +240,10 @@
   background: #285c49;
 }
 .faqButton {
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.125rem;
-  letter-spacing: -0.008em;
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  letter-spacing: -0.02em;
 }
 .faqAnswer {
   font-size: var(--text-body);

@@ -17,7 +17,7 @@ const services = [
   {
     title: "New websites",
     text: "A website designed around your business, with clear content and an easy way for customers to get in touch.",
-    detail: "Includes design, development, domain, hosting and ongoing changes.",
+    detail: "Design, development, domain, hosting and ongoing changes.",
     href: "/start-project?type=new-website",
   },
   {
@@ -50,60 +50,44 @@ export async function Homepage() {
     <div className={styles.page}>
       <main id="main">
         <section className={styles.hero} aria-labelledby="hero-title">
-          <Image
-            src="/photography/cape-coast.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className={styles.heroPhoto}
-          />
-          <div className={styles.heroShade} />
           <div className={styles.heroContent}>
             <h1 id="hero-title">
-              A fresh perspective.
-              <br />A better website.
-            </h1>
-            <p>
-              Thoughtful websites and useful web apps.
+              Fresh thinking.
               <br />
-              Made by one person, with your business in mind.
+              Better websites.
+            </h1>
+            <p className={styles.heroDescription}>
+              Thoughtful websites and useful web apps. Designed and built by one
+              person in South Africa, with your business in mind.
             </p>
-            <form action="/start-project" className={styles.briefEntry} data-motion-field>
-              <label htmlFor="project-idea">
-                What would you like to build?
-              </label>
-              <div className={styles.briefInput}>
-                <input
-                  id="project-idea"
-                  name="idea"
-                  type="text"
-                  maxLength={1000}
-                  placeholder="A website for my business…"
-                  autoComplete="off"
-                />
-                <button type="submit" aria-label="Start your project brief">
-                  <ArrowRight aria-hidden="true" />
-                </button>
-              </div>
-            </form>
-            <span className={styles.briefHint}>
-              A starting point. We’ll work out the details together.
-            </span>
+            <div className={styles.heroActions}>
+              <Link href="/start-project" className={styles.primaryLink}>
+                Start a project <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <a href="#work" className={styles.inlineLink}>
+                See the work <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <div className={styles.heroFoot}>
-            <span>Independent studio, South Africa</span>
-            <a href="#work">
-              Explore the work <ArrowUpRight aria-hidden="true" />
-            </a>
+          <div className={styles.heroArt}>
+            <Image
+              src="/art/fresh-perspective.webp"
+              alt="High-contrast green and white collage of monumental folded-paper planes opening onto a deep architectural passage"
+              width={1254}
+              height={1254}
+              sizes="(max-width: 767px) 100vw, 48vw"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
         </section>
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
-          <div className={styles.workIntro}>
-            <h2 id="work-title" data-motion="heading">
-              Selected work
-            </h2>
+          <div className={styles.sectionIntro}>
+            <h2 id="work-title">Selected work</h2>
+            <p>
+              For local shops, growing businesses and ideas finding their feet.
+            </p>
           </div>
           <ProjectGallery />
         </section>
@@ -113,24 +97,27 @@ export async function Homepage() {
           className={styles.services}
           aria-labelledby="services-title"
         >
-          <div className={styles.servicesIntro}>
-            <h2 id="services-title">
-              What I build
-            </h2>
+          <div className={styles.sectionIntro}>
+            <h2 id="services-title">What I can help with</h2>
+            <p>
+              A new site, a fresh start or a tool that makes the day easier.
+            </p>
           </div>
           <div className={styles.serviceList}>
             {services.map((service, i) => (
               <MotionDetails key={service.title} initiallyOpen={i === 0}>
                 <summary>
-                  {service.title}
+                  <span>{service.title}</span>
                   <Plus aria-hidden="true" />
                 </summary>
                 <div className={styles.serviceBody}>
                   <p>{service.text}</p>
-                  <p className={styles.serviceDetail}>{service.detail}</p>
-                  <Link href={service.href}>
-                    Discuss your project <ArrowUpRight aria-hidden="true" />
-                  </Link>
+                  <div>
+                    <p className={styles.serviceDetail}>{service.detail}</p>
+                    <Link href={service.href}>
+                      Discuss your project <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </MotionDetails>
             ))}
@@ -143,9 +130,20 @@ export async function Homepage() {
           aria-labelledby="studio-title"
         >
           <div className={styles.studioInner}>
+            <div className={styles.studioArt}>
+              <Image
+                src="/art/studio-collaboration.webp"
+                alt="Green engraved illustration of two hands shaping a piece of paper together"
+                width={1254}
+                height={1254}
+                sizes="(max-width: 767px) 90vw, 42vw"
+              />
+            </div>
             <div className={styles.studioStory}>
-              <h2 id="studio-title" data-motion="heading">
-                Work directly with me
+              <h2 id="studio-title">
+                Work directly
+                <br />
+                with me.
               </h2>
               <p>
                 I handle the design, development and ongoing updates myself.
@@ -156,30 +154,42 @@ export async function Homepage() {
                 About the studio <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>
-            <div className={styles.process}>
-              <h3>How a project works</h3>
-              <ol data-motion="sequence">
-                <li>
-                  <strong>Plan</strong>
-                  <span>
-                    We discuss your business and agree on the scope.
-                  </span>
-                </li>
-                <li>
-                  <strong>Design</strong>
-                  <span>
-                    I design the pages, with your feedback along the way.
-                  </span>
-                </li>
-                <li>
-                  <strong>Build & launch</strong>
-                  <span>
-                    I build and test the site. Most websites launch four to six
-                    weeks after kickoff.
-                  </span>
-                </li>
-              </ol>
-            </div>
+            <ol
+              className={styles.process}
+              data-motion="sequence"
+              aria-label="How a project works"
+            >
+              <li>
+                <span className={styles.stepNumber} aria-hidden="true">
+                  01
+                </span>
+                <h3>We talk.</h3>
+                <p>
+                  Tell me about your business, your ideas and what you need. We
+                  agree on the scope together.
+                </p>
+              </li>
+              <li>
+                <span className={styles.stepNumber} aria-hidden="true">
+                  02
+                </span>
+                <h3>I make.</h3>
+                <p>
+                  I design and build your site, with your feedback along the
+                  way.
+                </p>
+              </li>
+              <li>
+                <span className={styles.stepNumber} aria-hidden="true">
+                  03
+                </span>
+                <h3>You launch.</h3>
+                <p>
+                  Tested and ready for your customers. Most websites launch four
+                  to six weeks after kickoff.
+                </p>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -188,28 +198,68 @@ export async function Homepage() {
           className={styles.pricing}
           aria-labelledby="pricing-title"
         >
-          <div className={styles.pricingIntro}>
-            <h2 id="pricing-title" data-motion="heading">
-              Website pricing
-            </h2>
+          <div className={styles.sectionIntro}>
+            <h2 id="pricing-title">Website pricing</h2>
+            <Link href="/pricing" className={styles.inlineLink}>
+              Compare plans <ArrowUpRight aria-hidden="true" />
+            </Link>
           </div>
           <PricingPlans compact />
-          <Link href="/pricing" className={styles.pricingLink}>Compare plans and inclusions <ArrowUpRight aria-hidden="true" /></Link>
         </section>
+
         <section className={styles.questions} aria-labelledby="questions-title">
-          <h2 id="questions-title">Common questions</h2>
+          <div className={styles.sectionIntro}>
+            <h2 id="questions-title">Common questions</h2>
+            <Link className={styles.inlineLink} href="/pricing">
+              More about pricing <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
           <StudioFaq items={faq} />
-          <Link className={styles.inlineLink} href="/pricing">
-            All pricing questions <ArrowUpRight aria-hidden="true" />
-          </Link>
         </section>
+
         <section className={styles.contact} aria-labelledby="contact-title">
-          <Link href="/start-project" className={styles.contactLink}>
-            <h2 id="contact-title" data-motion="heading">
-              Start your project
-            </h2>
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
+          <div className={styles.contactInner}>
+            <div>
+              <h2 id="contact-title">
+                What’s <br />
+                your idea?
+              </h2>
+              <p>Big plans or a rough sketch. Let’s start there.</p>
+            </div>
+            <div className={styles.contactForm}>
+              <form
+                action="/start-project"
+                className={styles.briefEntry}
+                data-motion-field
+              >
+                <label htmlFor="project-idea">
+                  What would you like to build?
+                </label>
+                <div className={styles.briefInput}>
+                  <input
+                    id="project-idea"
+                    name="idea"
+                    type="text"
+                    maxLength={1000}
+                    placeholder="A website for my business…"
+                    autoComplete="off"
+                  />
+                  <button type="submit" aria-label="Start your project brief">
+                    <ArrowRight aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+              <span className={styles.briefHint}>
+                A starting point. We’ll work out the details together.
+              </span>
+              <a
+                href={siteContent.contact.emailHref}
+                className={styles.emailLink}
+              >
+                Prefer email? Get in touch <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </section>
       </main>
       <SiteFooter />

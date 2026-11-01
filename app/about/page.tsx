@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { JsonLd } from "@/components/json-ld";
 import {
   FinalCta,
@@ -28,24 +29,47 @@ export default function AboutPage() {
 
   return (
     <MarketingPage>
-      <PageHero title="One person, start to finish." description={about.description} />
+      <PageHero
+        title="One person, start to finish."
+        description={about.description}
+      />
 
-      <PageSection>
-        <div className={styles.split}>
-          <SectionHeading
-            title="Why work with a one-person studio"
-            description="You deal directly with the person designing and building your site, so nothing gets lost between a salesperson, a designer and a developer."
-          />
-          <ul className={styles.statementList} style={{ gridTemplateColumns: "1fr" }}>
-            {about.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
+      <section className={styles.aboutStudio} aria-label="Working with the studio">
+        <div className={`${styles.shell} ${styles.aboutStudioGrid}`}>
+          <figure className={styles.aboutFigure}>
+            <div className={styles.aboutPhoto}>
+              <Image
+                src="/photography/cape-coast.jpg"
+                alt="Rocky cliffs overlooking the Atlantic Ocean in South Africa"
+                fill
+                sizes="(max-width: 600px) 75vw, (max-width: 900px) 40vw, 490px"
+              />
+            </div>
+            <figcaption>
+              Cape of Good Hope, South Africa.
+              <br />
+              The studio is based in Riversdale and works worldwide.
+            </figcaption>
+          </figure>
+          <div className={styles.aboutStory}>
+            <SectionHeading
+              title="Work directly with me"
+              description="You deal directly with the person designing and building your site, so nothing gets lost between a salesperson, a designer and a developer."
+            />
+            <ul className={styles.aboutPoints}>
+              {about.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </PageSection>
+      </section>
 
       <PageSection alt>
-        <SectionHeading title="Rules I stick to" description="These shape every project, big or small." />
+        <SectionHeading
+          title="Rules I stick to"
+          description="These shape every project, big or small."
+        />
         <ul className={styles.statementList}>
           {about.manifesto.map((line) => (
             <li key={line}>{line}</li>

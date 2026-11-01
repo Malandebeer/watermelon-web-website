@@ -111,7 +111,7 @@ function contactErrorPage(message: string) {
   return `<!doctype html>
 <html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Check your project brief | Watermelon Web</title>
-<style>body{margin:0;background:#f7f7f2;color:#202b25;font:1.0625rem/1.65 system-ui,sans-serif}main{max-width:38rem;margin:10vh auto;padding:24px}h1{font:400 clamp(2.5rem,7vw,4rem)/1.08 Georgia,serif}a{display:inline-flex;align-items:center;min-height:44px;color:#183c31;text-underline-offset:4px}a:focus-visible{outline:2px solid #b84352;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:24px}</style></head>
+<style>@font-face{font-family:GeistSerifTriangle;src:url(/fonts/GeistSerif-Triangle.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}body{margin:0;background:#f7f7f2;color:#202b25;font:1.0625rem/1.65 system-ui,sans-serif}main{max-width:38rem;margin:10vh auto;padding:24px}h1{font:400 clamp(2.5rem,7vw,4rem)/1.08 GeistSerifTriangle,Georgia,serif;font-synthesis:none}a{display:inline-flex;align-items:center;min-height:44px;color:#183c31;text-underline-offset:4px}a:focus-visible{outline:2px solid #b84352;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:24px}</style></head>
 <body><main><h1>Check your project brief.</h1><p>${escape(message)}</p>
 <p>Use your browser’s Back button to return to your brief and correct it, or email me directly.</p>
 <nav aria-label="Next steps"><a href="/start-project">Start a new brief</a><a href="${escape(siteContent.contact.emailHref)}">Email me</a></nav></main></body></html>`;

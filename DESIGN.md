@@ -1,35 +1,46 @@
-# Watermelon Web — open horizons
+# Watermelon Web — independent by design
 
-This is Watermelon Web's approved brand direction, confirmed by the client on 29 October 2026. The durable identity is documented in [BRAND.md](BRAND.md); this file governs its website implementation. Preserve business facts, prices, working enquiry/payment routes and real portfolio content. The old layout is not a visual constraint.
+Current direction requested by the owner on 1 November 2026: keep the bold white/green identity and Geist Serif Triangle, but develop a distinct Watermelon composition using a broad set of design references. The owner rejected the preceding design for following Nous's layout too literally. They explicitly authorize original Image Gen artwork, with **no watermelons or fruit in any new images**. Preserve prices, real work, business facts and working forms/payment routes.
 
-## Direction
+## Composition
 
-A South African independent studio presented as a photographic, editorial experience. SpaceX supplies the full-viewport sense of place and decisive chapter changes; Poke supplies approachable language and an inviting first action; Anthropic supplies expressive serif typography and reading rhythm; OpenAI supplies the direct project-brief entry and understated interface.
+- An independent studio's editorial layout: left-aligned logo and navigation, a broad asymmetric opening, a single distinctive print illustration, and real project work immediately afterward.
+- No viewport perimeter, centred crest with evenly spaced nav, ceremonial centred masthead, full-width photographic interlude after the hero, or giant footer wordmark. Do not reconstruct another website's section sequence.
+- Give the opening the largest typography; smaller headings and varied layouts give subsequent sections their own rhythm. The work gallery shows two substantial previews on desktop and a next-item glimpse on mobile. Services use broad native disclosure rows. The studio section pairs an original collaboration illustration with personal copy, then three horizontal process steps. Pricing retains clear comparison rows. One forest-green contact chapter closes the page, followed by a large surreal photographic art panel and compact sage footer navigation.
+- Interior heroes use a left-aligned heading with supporting copy/actions to the right, stacking naturally on mobile. About uses a smaller coastal image beside studio context. Brief, support and legal pages keep readable forms and document measures.
 
-## System
+## Palette and type
 
-- Canvas #f7f7f2, raised #ffffff, ink #202b25, muted #606860, forest #183c31, soft sage #e8eee5, line #d6dbd2. Melon #b84352 is a small accent, never a background stripe.
-- Instrument Serif, regular 400, for display and editorial headings. DM Sans for body, navigation and controls. No simulated bold on the serif. Display 56–132px, leading 0.96–1.08, tracking -0.025em. Body 17–20px with 1.55–1.7 leading; captions and feature lists 16px, controls 15px, supporting notes at least 14px even on mobile.
-- Wide 1360px content grid. Gutters 24px mobile / 48px desktop. Full-bleed photography and colour chapters. Content uses 100–150px vertical separation.
-- First viewport: coastal photograph, centred two-line serif proposition, concise description, functional project-brief entry. No portfolio mockups, gradients, badges or metrics in the opening.
-- Real project screenshots sit flat, without browser chrome or 3D tilts. A compact horizontal gallery with native scroll snapping, a glimpse of the next card, mouse dragging, keyboard navigation and 44px previous/next controls. No automatic advancement. Let the real work supply its own colour; no decorative coloured mats.
-- Services are a native accordion. Pricing is a set of comparison rows, not cards. The homepage uses a compact overview with modest prices and links to full inclusions on the pricing page; subscription terms remain visible. Closing contact is a large typographic invitation. Footer is quiet and compact.
-- Corners: 4px for controls, 12px for the brief field, no rounding on full-bleed imagery. Pills are not the default.
-- Restore and retain the original W-in-watermelon-rind logo in the header, menu and footer. Use the existing dark/light PNG assets, preserving their proportions. The mobile header may use the mark alone.
-- Keep lower-page headings direct and specific. Omit redundant descriptions and repeated category labels; larger body text needs room to breathe.
-- Navigation floats directly over the hero in white, switching to a translucent warm surface with a soft 20px backdrop blur on scroll. Interior pages use that same frosted treatment. The mobile menu is an inset forest-green panel with a soft scrim, a 280ms opening and a faster 180ms close.
-- Native scroll. Routine feedback takes 160–240ms. The menu is the focal motion sequence; selected project images settle once on entry (500ms), selected headings use restrained 360ms movement, and studio steps sequence over 460ms. Content already in view on arrival stays still. Animate translation and subtle opacity, without cropping previews or scaling menu text. Disclosures expand independently in 280ms so opening one never removes content above the control. Use GSAP with @gsap/react contexts and ScrollTrigger, as requested by the client on 30 October 2026. Keep content visible by default. Use a bounded menu-link sequence, directional arrow feedback, press responses, animated navigation underlines, and measured disclosure expansion. Interruption starts from the current frame; route changes and motion-preference changes clean up effects. No scroll hijacking, perpetual effects, page-scale blur, automatic slideshows or physics. Reduced motion is static and fully usable. The approved typography, layout and motion restraint override generic skill recipes for pinning, scaling, parallax and physics.
-- Photography may establish the South African setting. Use licensed real photographs with source recorded. Do not generate images. Never fabricate client work or testimonials.
+Canvas #f7f7f2; white #ffffff; forest #183c31; ink #202b25; muted #606860; sage #e8eee5; line #d6dbd2. White/off-white dominates. Forest carries primary typography and actions. Melon #b84352 is only a small focus/selection accent.
 
-## References
+Geist Serif Triangle regular400 for all h1–h6 and display/wordmark roles, self-hosted from the official font file with OFL in public/fonts. No synthetic bold. DM Sans for body, navigation and controls. Desktop opening type approximately96–112px, section headings44–64px. Body17–18px, secondary16px, controls15px, notes14px minimum. Avoid unnecessary labels and slogan filler.
 
-https://www.spacex.com/
-https://openai.com/
-https://www.anthropic.com/
-https://poke.com/
+1360px content grid, 24px mobile gutters, up to64px desktop gutters. Chapter separation generally72–120px. Controls have3–4px corners. Avoid decorative cards, gradients, pills and invented metrics.
 
-## Photograph
+Header88px desktop,80px below900px. The CSS navigation switch and modal resize cleanup share900px. Original W-in-rind logo and wordmark sit at left; concise navigation and a clear project action sit at right. Mobile menu retains its native dialog, keyboard focus handling, Escape dismissal and scroll restoration.
 
-Cape of Good Hope Peninsula, Bernd Dittrich, Unsplash.
-https://unsplash.com/photos/a-view-of-the-ocean-from-the-top-of-a-mountain-YPUSlssQHEA
-Used under https://unsplash.com/license. Local asset: public/photography/cape-coast.jpg.
+## Imagery
+
+The homepage opening uses `fresh-perspective.webp`: a tightly cropped, high-contrast photographic collage of monumental folded-paper planes and a deep architectural passage, printed with coarse forest-green/off-white bitmap grain. The owner rejected the earlier coastal window as too subtle and calm. Keep the opening artwork dense, dark and assertive; it occupies a solid panel at right on desktop and the full viewport width below the opening copy on mobile. The studio section retains its finer engraved illustration of two hands shaping paper.
+
+The owner specifies the actual Nous image treatment for the hero, footer and confirmation: surreal photographic collage, impossible scale, extreme forest-green/off-white contrast and coarse stochastic bitmap dithering. A traditional scenic engraving was explicitly rejected. Here “landscape” means the image's wide format, not a conventional landscape scene. The footer uses a monumental folded-paper form over a surreal geometric horizon, displayed full width at 340–780px tall before the readable navigation. The brief confirmation page uses a distinct oversized paper handoff, with the receipt message and next steps kept clear. Do not copy Nous's palm/orb composition or wordmark overlay. Avoid smooth glossy CGI, scenic postcards and line etching for these panels.
+
+All four generated images are original and contain no watermelons or fruit, logos, UI fragments or text. Use the optimized WebP delivery files and retain source PNGs/prompt records in public/art. Do not substitute them for real portfolio work or present them as documentary photographs.
+
+The existing coastal photograph remains on About only: Cape of Good Hope, Bernd Dittrich, https://unsplash.com/photos/a-view-of-the-ocean-from-the-top-of-a-mountain-YPUSlssQHEA under https://unsplash.com/license . Original logo assets remain unchanged at752:419 proportions.
+
+## Behaviour
+
+Native scroll, content visible by default, no perpetual motion or scroll hijacking. Retain the existing GSAP/@gsap/react system for menu, directional arrows, control feedback and measured disclosure expansion. Selected content arrivals are restrained. Reduced motion is fully usable. Brand motion restraint overrides generic skill recipes for pinning, physics and automatic slideshows.
+
+The footer artwork has an explicitly requested hover interaction: a smooth 1.055× zoom and pointer-directed pan up to18px, bounded by the available crop. It restores its exact resting position on pointer leave. Keep the client boundary confined to the artwork; the footer links remain server-rendered. Touch, reduced motion and no-JavaScript views remain static, and the image never presents itself as a clickable control.
+
+Gallery keeps mouse drag, touch scrolling, keyboard arrows/Home/End and previous/next controls. FAQs start closed and expand independently. The contact idea field passes its value to the brief form. Preserve validation, draft retention, success/error flows, country-based currency display, pricing and ownership/cancellation terms.
+
+Semantic links and buttons; visible focus; labels on all fields; skip link and correct heading hierarchy; body contrast≥4.5:1 and large text≥3:1. Controls generally≥44px. Keep the site useful without animation.
+
+## References and provenance
+
+The reference study spans Minimal Gallery, Siteinspire, Httpster, Landbook, One Page Love and the other supplied galleries. Concrete observations and links are recorded in output/original-direction/REFERENCES.md. These inform principles, not copied layouts.
+
+Image prompts: public/art/*.source.json. Font source/licence: public/fonts/README.md and public/fonts/Geist-OFL.txt.

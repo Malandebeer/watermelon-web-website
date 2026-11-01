@@ -1,0 +1,226 @@
+.confirmation {
+  width: var(--container);
+  margin-inline: auto;
+  padding-top: calc(var(--header-h) + clamp(48px, 6.5vw, 96px));
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 7vw, 104px);
+}
+
+.intro h1 {
+  max-width: 14ch;
+  color: var(--rind);
+  font-size: clamp(3.75rem, 7.2vw, 6.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.receipt {
+  min-width: 0;
+  padding-top: 9px;
+}
+
+.description {
+  max-width: 43ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--rind);
+  font-size: var(--text-caption);
+}
+
+.status li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.artwork {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  background: var(--rind);
+}
+
+.artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.next {
+  width: var(--container);
+  margin-inline: auto;
+  padding-block: clamp(64px, 7vw, 104px) clamp(80px, 9vw, 128px);
+}
+
+.next h2 {
+  color: var(--rind);
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  min-width: 0;
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: 22px;
+}
+
+.steps li[data-done] {
+  border-top-color: var(--rind);
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin-bottom: 18px;
+  color: var(--rind);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepNumber svg {
+  width: 21px;
+  height: 21px;
+}
+
+.steps h3 {
+  color: var(--rind);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.steps p {
+  max-width: 34ch;
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.note {
+  max-width: 64ch;
+  margin: 40px 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.note a {
+  color: var(--rind);
+  text-underline-offset: 4px;
+}
+
+.note a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .intro h1 {
+    max-width: none;
+    font-size: clamp(3.75rem, 9vw, 6.5rem);
+  }
+
+  .receipt {
+    padding-top: 0;
+  }
+
+  .description {
+    max-width: 52ch;
+  }
+
+  .steps {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro h1 {
+    font-size: clamp(2.75rem, 12vw, 4.5rem);
+    line-height: 1.04;
+  }
+
+  .description {
+    font-size: var(--text-body);
+  }
+
+  .status {
+    gap: 8px 18px;
+    margin-top: 20px;
+  }
+
+  .actions {
+    margin-top: 24px;
+  }
+
+  .artwork {
+    aspect-ratio: 1.5;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .stepNumber {
+    margin-bottom: 12px;
+  }
+
+  .steps p {
+    max-width: 44ch;
+    margin-top: 10px;
+  }
+
+  .note {
+    margin-top: 32px;
+  }
+}

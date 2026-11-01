@@ -1,0 +1,18 @@
+{
+  "asset": "brief-signal.webp",
+  "sourceAsset": "brief-signal.png",
+  "generatedAt": "2026-11-01",
+  "width": 1536,
+  "height": 1024,
+  "tool": "built-in image_gen",
+  "mode": "generate",
+  "sourcePath": "/Users/malan/.codex/generated_images/01a197b2-9adf-7410-b7b8-99e9fc5e2ea2/exec-1d673c5c-73a8-495f-b428-96ce1d94aeeb.png",
+  "prompt": "Create an original 3:2 landscape surreal PHOTOGRAPHIC DIGITAL COLLAGE for a bold independent design studio's 'brief received' confirmation screen. Visual treatment: raw 1990s experimental digital art, scanned photographic cutouts converted to severe two-colour stochastic / error-diffusion dithering. Coarse randomly distributed pixel-like green and white grain must construct every midtone. Photographic forms, not drawing. Subject: an impossibly huge crisp blank folded-paper message is suspended diagonally in deep dark spatial depth between exactly two realistic human hands reaching from opposite cropped edges. The left hand offers one corner, the right hand receives the far edge: a confident visual handoff. The oversized paper is the commanding central object, roughly half the image width, with an angular concertina fold and harsh almost-white photographic highlights. It is a folded letter sheet, NOT a paperplane, envelope icon, bird, window or building. Both hands have anatomically plausible natural fingers and photographic skin converted into coarse dither. Behind them is a dark forest-green void with a few subtle rectilinear architectural fragments receding into impossible perspective, quiet and secondary. Striking hard-edged collage, uncanny scale, deep black-green negative space, strong asymmetry, aggressive white highlights, bold surreal visual presence. Palette STRICTLY forest green #183c31 and warm white #f7f7f2; all tones emerge from random dispersed two-tone grain, no blue and no broad smooth grey shading. Crop hands naturally at image sides, retain the whole folded sheet. NO palm holding an orb, no ring, no spheres, no conventional landscape, no coast, no mountains, no engraving, no woodcut, no etching, no crosshatching, no line art, no stippled ink illustration, no vector, no glossy 3D render, no soft painting, no vintage scenic illustration. Absolutely no text, lettering, logos, stamps, UI, watermarks, fruit, watermelons, seeds, plants, faces, eyes, birds, statues, suns or moons. This must read as a surreal photographic photocopy from an experimental digital art zine, rendered in green-white error-diffusion noise, not as a traditional illustration.",
+  "styleReference": "Viewed /tmp/nous-footer-source-reference.png for photographic dither texture and surreal spatial treatment only. This original composition uses two cropped hands handing over an oversized folded letter, not Nous's palm/orb/ring scene.",
+  "inspection": "Selected result is a high-contrast forest-green/warm-white surreal photographic collage. Pronounced stochastic grain, two plausible cropped hands, one oversized folded sheet, sparse rectilinear depth. No fruit, text, logos, stamps, UI, or traditional engraved scenery.",
+  "delivery": "WebP encoded with sharp quality88 effort6. No resize/crop/compositional edits. Original PNG retained.",
+  "sha256": {
+    "brief-signal.png": "a4cfd450e4c3d5acf7e66046c028bf72672bf2f8f1b4111e1bbb81a0e0d2f6c6",
+    "brief-signal.webp": "41f93a474e686889fd88284a0d1fc9ac1534291f3b9bd1fa04a4c60d42912915"
+  }
+}

@@ -11,7 +11,7 @@ type PageHeroProps = {
   pills?: string[];
 };
 
-/** Inner-page hero: a sage field, editorial title and short introduction. */
+/** The shared opening: generous white space and a broad forest-green title. */
 export function PageHero({
   title,
   description,

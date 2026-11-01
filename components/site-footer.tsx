@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { FooterArtwork } from "@/components/footer-artwork";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
@@ -7,17 +8,18 @@ import styles from "./site-footer.module.css";
 
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer id="site-footer" className={styles.footer}>
+      <FooterArtwork />
       <div className={styles.inner}>
         <div className={styles.top}>
-          <div>
+          <div className={styles.studio}>
             <Link
               href="/"
               className={styles.brand}
               aria-label="Watermelon Web home"
               translate="no"
             >
-              <Logo size={96} title="" tone="light" />
+              <Logo size={72} title="" />
               <span>watermelon web</span>
             </Link>
             <p>
@@ -55,14 +57,6 @@ export function SiteFooter() {
             rel="noopener noreferrer"
           >
             Our sister brand: Watermelon Live Audio
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-          <a
-            href="https://unsplash.com/photos/YPUSlssQHEA"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Coastal photograph by Bernd Dittrich
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>

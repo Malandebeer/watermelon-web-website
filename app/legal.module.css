@@ -1,4 +1,4 @@
-/* Policy pages. Editorial reading layout, DESIGN.md tokens. */
+/* Policy pages: the same forest typography with a calm reading measure. */
 
 .page {
   overflow-x: clip;
@@ -12,21 +12,26 @@
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding: calc(var(--header-h) + 64px) 0 72px;
-  background: var(--rind-pale);
+  padding: calc(var(--header-h) + clamp(56px, 7vw, 112px)) 0
+    clamp(64px, 7vw, 104px);
+  background: var(--raised);
 }
 
 .heroInner {
   position: relative;
   z-index: 1;
-  max-width: 48rem;
-  color: var(--ink);
+  max-width: 68rem;
+  color: var(--rind);
 }
 
 .heroInner h1 {
-  font-size: clamp(2.75rem, 6vw, 5.25rem);
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7.7vw, 7.75rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-wrap: balance;
 }
 
 .heroInner h1 em {
@@ -34,22 +39,18 @@
 }
 
 .lede {
-  max-width: 44ch;
-  margin: 22px 0 0;
+  max-width: 54ch;
+  margin: 28px 0 0;
   color: var(--ink-2);
-  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
-  line-height: 1.5;
+  font-size: 1.125rem;
+  line-height: 1.65;
 }
 
 .updated {
-  display: inline-block;
-  margin: 20px 0 0;
-  border-radius: 4px;
-  padding: 7px 14px;
-  background: rgba(255, 255, 255, 0.5);
-  color: var(--ink);
+  margin: 32px 0 0;
+  color: var(--rind);
   font-size: 0.875rem;
-  font-weight: 550;
+  font-weight: 400;
 }
 
 /* ---------- Layout ---------- */
@@ -57,7 +58,7 @@
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
-  padding: clamp(40px, 6vw, 72px) 0 0;
+  padding: clamp(56px, 7vw, 104px) 0 0;
 }
 
 .nav {
@@ -68,9 +69,9 @@
 
 .navTitle {
   margin: 0 0 10px;
-  color: var(--ink-2);
+  color: var(--rind);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .navList {
@@ -83,9 +84,9 @@
 
 .navList a {
   display: block;
-  border-radius: 10px;
-  padding: 9px 12px;
-  margin-left: -12px;
+  min-height: 44px;
+  border-left: 1px solid var(--hairline-strong);
+  padding: 11px 16px;
   color: var(--ink-2);
   font-size: 0.9375rem;
   text-decoration: none;
@@ -100,15 +101,18 @@
 }
 
 .navList a[aria-current="page"] {
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 600;
+  border-left-color: var(--rind);
+  background: var(--rind-pale);
+  color: var(--rind);
+  font-weight: 500;
 }
 
 .navMail {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 20px;
-  color: var(--melon-ink);
+  color: var(--rind);
   font-size: 0.9375rem;
   font-weight: 550;
   text-decoration: none;
@@ -154,24 +158,24 @@
 }
 
 .note {
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
-  padding: 24px 26px;
-  background: var(--surface);
+  border-left: 1px solid var(--rind);
+  padding: 4px 0 4px 24px;
 }
 
 .note h2 {
   margin-bottom: 8px;
-  font-family: var(--font-ui);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  color: var(--rind);
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
 }
 
 .note p {
   margin: 0;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -180,18 +184,21 @@
 }
 
 .article {
-  margin-top: 24px;
+  margin-top: 48px;
 }
 
 .block {
   border-top: 1px solid var(--hairline);
-  padding: 36px 0;
+  padding: 40px 0;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .block h2 {
-  margin-bottom: 14px;
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  margin-bottom: 18px;
+  color: var(--rind);
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 2.5vw, 2.5rem);
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
@@ -227,7 +234,7 @@
 }
 
 .sectionBody li::marker {
-  color: var(--melon);
+  color: var(--rind);
 }
 
 .sectionBody strong {
@@ -237,7 +244,7 @@
 
 .sectionBody a,
 .details a {
-  color: var(--melon-ink);
+  color: var(--rind);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -247,8 +254,7 @@
 .details {
   display: grid;
   margin: 18px 0 0;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
+  border-block: 1px solid var(--hairline-strong);
   overflow: hidden;
 }
 
@@ -256,7 +262,7 @@
   display: grid;
   grid-template-columns: minmax(140px, 0.8fr) minmax(0, 1.4fr);
   gap: 16px;
-  padding: 14px 20px;
+  padding: 18px 0;
 }
 
 .details > div + div {
@@ -276,33 +282,32 @@
 }
 
 .summary {
-  border-radius: var(--radius-md);
-  padding: 20px 24px;
-  background: var(--surface);
-  color: var(--ink) !important;
-  font-size: 1.25rem !important;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.5 !important;
+  padding: 22px 24px;
+  background: var(--rind-pale);
+  color: var(--rind);
+  font-weight: 400;
 }
 
 /* ---------- Closing ---------- */
 .final {
   margin-top: clamp(56px, 8vw, 96px);
-  padding: 0 0 clamp(80px, 10vw, 140px);
+  padding: clamp(72px, 8vw, 120px) 0;
+  border-top: 1px solid var(--hairline-strong);
+  background: var(--raised);
 }
 
 .finalInner {
   display: grid;
   justify-items: start;
   gap: 16px;
-  border-radius: var(--radius-lg);
-  padding: clamp(32px, 5vw, 64px);
-  background: var(--surface);
+  color: var(--rind);
 }
 
 .finalInner h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.02;
 }
@@ -337,14 +342,32 @@
   }
 
   .navList a {
-    margin-left: 0;
     border: 1px solid var(--hairline);
-    border-radius: 4px;
+    border-radius: 2px;
     padding: 8px 14px;
   }
 
   .details > div {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroInner h1 {
+    font-size: clamp(3.25rem, 13vw, 4.75rem);
+    letter-spacing: -0.04em;
+  }
+
+  .lede {
+    font-size: var(--text-body);
+  }
+
+  .layout {
+    gap: 40px;
+  }
+
+  .note {
+    padding-left: 20px;
   }
 }

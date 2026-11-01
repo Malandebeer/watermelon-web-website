@@ -121,7 +121,7 @@ export function SiteHeaderMenu({
       if (!preference.matches) animation.current?.progress(1);
     };
     preference.addEventListener("change", settle);
-    const query = matchMedia("(min-width: 1051px)");
+    const query = matchMedia("(min-width: 900px)");
     const close = () => {
       if (!query.matches) return;
       nextAction.current = null;
