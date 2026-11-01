@@ -82,7 +82,7 @@
   transition: background-color 180ms ease;
 }
 .projectLink:hover {
-  background: #285c49;
+  background: var(--action-hover);
 }
 .projectLink svg {
   width: 17px;
@@ -149,7 +149,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--canvas);
+  color: var(--on-forest);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -172,7 +172,7 @@
   height: 100dvh;
   margin: 0;
   padding: max(18px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
-  background: var(--rind);
+  background: var(--forest);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -253,8 +253,8 @@
   margin-top: 0;
   padding: 14px 18px;
   border-radius: 4px;
-  background: var(--canvas);
-  color: var(--rind);
+  background: var(--forest-action);
+  color: var(--on-forest-action);
   text-decoration: none;
   font-size: 0.9375rem;
   transition: background-color 180ms ease;
@@ -264,7 +264,7 @@
   height: 18px;
 }
 .sheetCta:hover {
-  background: #dce7d8;
+  background: var(--forest-action-hover);
 }
 .sheetFoot {
   display: flex;

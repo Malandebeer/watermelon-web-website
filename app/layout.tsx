@@ -27,8 +27,11 @@ const serif = localFont({
 const description = siteContent.seo.description;
 
 export const viewport: Viewport = {
-  themeColor: "#f7f7f2",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#101b16" },
+  ],
+  colorScheme: "light dark",
 };
 
 export const metadata: Metadata = {

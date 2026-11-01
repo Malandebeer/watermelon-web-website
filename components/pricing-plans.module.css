@@ -94,7 +94,7 @@
 }
 .featured .cta {
   background: var(--action);
-  color: white;
+  color: var(--on-ink);
   border-color: var(--action);
 }
 .cta:hover {
@@ -103,7 +103,7 @@
 }
 .featured .cta:hover {
   background: var(--action-hover);
-  color: white;
+  color: var(--on-ink);
 }
 .terms {
   grid-column: 1 / -1;

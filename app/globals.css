@@ -2,11 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /* ==================================================================
    Watermelon Web — monumental type, white space and forest green.
-   Tokens follow DESIGN.md. Light only.
+   Tokens follow DESIGN.md. The system preference selects the palette.
    ================================================================== */
 :root {
   color-scheme: light;
@@ -38,6 +38,19 @@
   --melon-ink: #8d3340;
   --rind: #183c31; /* forest */
   --rind-pale: #e8eee5;
+  /* Fixed forest panels keep their own light text in either system theme. */
+  --forest: #183c31;
+  --on-forest: #fbfbfd;
+  --forest-muted: #d3dfd5;
+  --on-forest-action: #183c31;
+  --forest-action: #fbfbfd;
+  --forest-action-hover: #dce7d8;
+  --brand-hover: #46705a;
+  --print-blend: darken;
+  --studio-print-filter: none;
+  --print-filter: none;
+  --selection-ink: #ffffff;
+  --select-indicator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355555c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   /* Reusable edge fade: transparency picks up each section's own surface. */
   --image-blend-mask:
     linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
@@ -94,6 +107,37 @@
   --input: var(--control-border);
   --ring: var(--rind);
   --radius: 0.5rem;
+}
+
+/* Native media queries apply before first paint, without hydration or storage,
+   and keep every open page in sync when the OS appearance changes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: #101b16;
+    --surface: #1b2a22;
+    --raised: #16231c;
+    --ink: #eef2e9;
+    --ink-2: #b2bfb1;
+    --ink-3: #a3b19f;
+    --hairline: #34473a;
+    --hairline-strong: #4b6150;
+    --control-border: #7a917b;
+    --melon: #ed96a0;
+    --melon-ink: #f0a7af;
+    --rind: #bed9bd;
+    --rind-pale: #203328;
+    --on-ink: #10231a;
+    --glass: rgba(16, 27, 22, 0.8);
+    --action-hover: #d5e7cb;
+    --brand-hover: #d5e7cb;
+    --destructive: #ffabb3;
+    --print-blend: screen;
+    --studio-print-filter: invert(1) grayscale(1) sepia(1) saturate(0.5) hue-rotate(60deg) brightness(0.85);
+    --print-filter: brightness(0.72);
+    --selection-ink: #10231a;
+    --select-indicator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b2bfb1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
 }
 
 /* Phones: more air at the edges and between sections. */
@@ -206,7 +250,7 @@ summary,
 
 ::selection {
   background: var(--melon);
-  color: #fff;
+  color: var(--selection-ink);
 }
 
 :focus-visible {

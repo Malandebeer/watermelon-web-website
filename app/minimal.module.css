@@ -1,11 +1,11 @@
 .page {
-  /* Mapped onto the DESIGN.md tokens so these utility pages follow the light theme. */
+  /* Utility pages share the system-selected studio palette. */
   --page-bg: var(--canvas);
   --page-ink: var(--ink);
   --page-muted: var(--ink-2);
   --page-faint: var(--ink-3);
   --page-line: var(--hairline);
-  --page-dark: #1d1d1f;
+  --page-dark: var(--ink);
   --page-green: var(--rind);
   --page-coral: var(--melon-ink);
   --page-cream: var(--surface);
@@ -116,7 +116,7 @@
   padding: 22px 24px;
   border: 1px solid var(--page-line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--raised);
   align-items: start;
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 1.8vw, 1.4rem);
@@ -167,7 +167,7 @@
 .textLink {
   display: inline-flex;
   margin-top: 18px;
-  color: var(--page-coral-dark, #d9473f);
+  color: var(--melon-ink);
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 650;
@@ -177,6 +177,21 @@
 
 .textLink:hover {
   color: var(--page-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pageHero {
+    background: var(--raised);
+  }
+
+  .pageHero,
+  .pageHero h1 {
+    color: var(--rind);
+  }
+
+  .pageHero p {
+    color: var(--ink-2);
+  }
 }
 
 @media (max-width: 720px) {

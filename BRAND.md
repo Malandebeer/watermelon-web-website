@@ -29,6 +29,8 @@ Use multiple references for principles: Little Website Co.'s selective type hier
 
 Off-white is the dominant field. Forest defines the primary actions, mobile menu and contact section. Sage creates a change of pace in the studio section and footer. The watermelon accent is used sparingly for focus, selection and occasional emphasis. Avoid expanding it into large pink backgrounds. Normal text should meet 4.5:1 contrast; display text should meet 3:1.
 
+The website follows the visitor's system appearance automatically. In dark mode, deep green `#101B16` replaces the canvas, `#16231C` and `#203328` define raised and quiet surfaces, and pale sage `#BED9BD` carries the display typography and actions. Body text is `#EEF2E9`, with `#B2BFB1` for supporting copy. Fixed forest panels retain light text and the light logo. Keep artwork and portfolio photography distinct: adapt the decorative print treatment while preserving project screenshots and the original footer video.
+
 ## Typography
 
 **Geist Serif Triangle, regular 400** is the display voice. Use it for supporting wordmarks, prominent headings and large prices. Never simulate a bold weight. Broad measures, compact but readable leading, and restrained negative tracking are characteristic.

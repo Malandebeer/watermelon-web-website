@@ -53,7 +53,7 @@
   transition: background-color 180ms ease;
 }
 .primaryLink:hover {
-  background: #285c49;
+  background: var(--action-hover);
 }
 .primaryLink svg {
   width: 18px;
@@ -91,6 +91,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 60% 50%;
+  filter: var(--print-filter);
 }
 .work,
 .services,
@@ -160,7 +161,7 @@
   transform: rotate(45deg);
 }
 .serviceList summary:hover {
-  color: #46705a;
+  color: var(--brand-hover);
 }
 .serviceBody {
   display: grid;
@@ -205,13 +206,14 @@
   gap: 32px 9%;
 }
 .studioArt {
-  mix-blend-mode: darken;
+  mix-blend-mode: var(--print-blend);
   mask-image: var(--image-blend-mask);
   mask-composite: intersect;
 }
 .studioArt img {
   width: 100%;
   height: auto;
+  filter: var(--studio-print-filter);
 }
 .studioStory {
   padding: 24px 0;
@@ -240,7 +242,7 @@
 }
 .process li {
   padding-top: 28px;
-  border-top: 1px solid #a8b7a5;
+  border-top: 1px solid var(--hairline-strong);
 }
 .stepNumber {
   display: block;
@@ -272,8 +274,8 @@
 }
 .contact {
   padding: clamp(80px, 8vw, 120px) 0;
-  background: var(--rind);
-  color: var(--canvas);
+  background: var(--forest);
+  color: var(--on-forest);
 }
 .contactInner {
   width: var(--container);
@@ -293,7 +295,7 @@
   max-width: 31ch;
   margin: 26px 0 0;
   font-size: var(--text-body);
-  color: #d3dfd5;
+  color: var(--forest-muted);
 }
 .contactForm {
   padding-top: 24px;
@@ -331,7 +333,7 @@
   outline: 0;
 }
 .briefEntry:focus-within {
-  outline: 2px solid var(--canvas);
+  outline: 2px solid var(--on-forest);
   outline-offset: 5px;
 }
 .briefInput button {
@@ -347,7 +349,7 @@
   cursor: pointer;
 }
 .briefInput button:hover {
-  background: #285c49;
+  background: var(--action-hover);
 }
 .briefInput svg {
   width: 20px;
@@ -360,7 +362,7 @@
   display: block;
   margin-top: 20px;
   font-size: var(--text-caption);
-  color: #d3dfd5;
+  color: var(--forest-muted);
 }
 .emailLink {
   display: inline-flex;

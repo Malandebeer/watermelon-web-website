@@ -70,8 +70,8 @@
   background: var(--rind-pale);
 }
 .sectionDark {
-  background: var(--rind);
-  color: var(--on-ink);
+  background: var(--forest);
+  color: var(--on-forest);
 }
 .sectionHead {
   display: grid;
@@ -99,7 +99,7 @@
   color: inherit;
 }
 .sectionDark .sectionHead p {
-  color: var(--rind-pale);
+  color: var(--forest-muted);
 }
 .statementList {
   display: grid;
@@ -194,7 +194,7 @@
   color: var(--on-ink);
 }
 .btnPrimary:hover {
-  background: #285c49;
+  background: var(--action-hover);
 }
 .btnGhost {
   background: transparent;
@@ -222,7 +222,7 @@
   position: relative;
   aspect-ratio: 1.05;
   overflow: hidden;
-  background: var(--rind);
+  background: var(--forest);
   mask-image: var(--image-blend-mask);
   mask-composite: intersect;
 }

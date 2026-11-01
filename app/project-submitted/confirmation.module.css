@@ -78,6 +78,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: var(--print-filter);
 }
 
 .next {
