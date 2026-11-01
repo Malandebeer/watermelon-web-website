@@ -18,7 +18,14 @@ export function FooterArtwork() {
     if (!video) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
+    let nearby = false;
+    let bufferingStarted = false;
     const syncPlayback = () => {
+      if (nearby && !bufferingStarted && !preference.matches && !document.hidden) {
+        bufferingStarted = true;
+        video.preload = "auto";
+        video.load();
+      }
       if (visible && !preference.matches && !document.hidden) {
         void video.play().catch(() => {});
       } else {
@@ -30,11 +37,18 @@ export function FooterArtwork() {
       visible = entry.isIntersecting;
       syncPlayback();
     });
+    // Give the browser a head start without competing with above-fold content.
+    const bufferObserver = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      syncPlayback();
+    }, { rootMargin: "1600px 0px" });
     observer.observe(video);
+    bufferObserver.observe(video);
     preference.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
     return () => {
       observer.disconnect();
+      bufferObserver.disconnect();
       preference.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
@@ -150,7 +164,7 @@ export function FooterArtwork() {
     <div ref={frame} className={styles.landscape} aria-hidden="true">
       <video
         ref={artwork}
-        src="/art/footer-video.mp4"
+        src="/art/footer-video.5a6f80759c7b.mp4"
         poster="/art/footer-video-poster.jpg"
         width={1168}
         height={768}
