@@ -1,4 +1,6 @@
 import { siteContent } from "@/data/site";
+import { getServicePage } from "@/data/services";
+import type { caseStudies } from "@/data/case-studies";
 
 type PricingPlan = (typeof siteContent.cta.pricing)[number];
 
@@ -31,7 +33,7 @@ export function getPricingUrl(plan?: Pick<PricingPlan, "slug">) {
 
 export function getBreadcrumbStructuredData(
   items: Array<{ name: string; url: string }>,
-  id?: string
+  id?: string,
 ) {
   return {
     "@type": "BreadcrumbList",
@@ -118,25 +120,24 @@ function getOffer(plan: PricingPlan) {
 }
 
 export function getProductStructuredData(plan: PricingPlan) {
+  const service = getServicePage(plan.slug);
   return {
     "@type": "Service",
     "@id": `${getProductUrl(plan)}#service`,
-    name: plan.label,
-    description: plan.detail,
+    name: service?.name ?? plan.label,
+    description: service?.description ?? plan.detail,
     url: getProductUrl(plan),
-    image: [absoluteUrl(siteContent.seo.ogImage), absoluteUrl("/watermelon-logo.png")],
+    image: [
+      absoluteUrl(siteContent.seo.ogImage),
+      absoluteUrl("/watermelon-logo.png"),
+    ],
     provider: { "@id": serviceId },
-    serviceType: "Website design and development",
+    serviceType: service?.name ?? "Website design and development",
     category: "Web design and development services",
     areaServed: [
       { "@type": "Country", name: "South Africa" },
       { "@type": "Place", name: "Worldwide" },
     ],
-    additionalProperty: plan.features.map((feature) => ({
-      "@type": "PropertyValue",
-      name: "Included",
-      value: feature,
-    })),
     offers: getOffer(plan),
   };
 }
@@ -154,6 +155,11 @@ const organizationStructuredData = {
   },
   image: absoluteUrl(siteContent.seo.ogImage),
   email: siteContent.contact.email,
+  sameAs: ["https://www.instagram.com/watermelon.web/"],
+  location: {
+    "@type": "Place",
+    name: "Riversdale, Western Cape, South Africa",
+  },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
@@ -203,11 +209,19 @@ const professionalServiceStructuredData = {
     { "@type": "Country", name: "South Africa" },
     { "@type": "Place", name: "Worldwide" },
   ],
-  serviceType: siteContent.services.map((service) => service.title),
-  provider: { "@id": organizationId },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Riversdale",
+    addressRegion: "Western Cape",
+    addressCountry: "ZA",
+  },
+  sameAs: ["https://www.instagram.com/watermelon.web/"],
+  knowsAbout: siteContent.services.map((service) => service.title),
   priceRange: "From R499 per month",
   hasOfferCatalog: { "@id": offerCatalogId },
-  makesOffer: siteContent.cta.pricing.map((plan) => ({ "@id": `${getProductUrl(plan)}#offer` })),
+  makesOffer: siteContent.cta.pricing.map((plan) => ({
+    "@id": `${getProductUrl(plan)}#offer`,
+  })),
 };
 
 const offerCatalogStructuredData = {
@@ -222,7 +236,9 @@ const offerCatalogStructuredData = {
     itemOffered: { "@id": `${getProductUrl(plan)}#service` },
     url: getProductUrl(plan),
     priceCurrency: plan.priceCurrency,
-    ...(plan.priceAmount === null ? {} : { price: plan.priceAmount.toString() }),
+    ...(plan.priceAmount === null
+      ? {}
+      : { price: plan.priceAmount.toString() }),
   })),
 };
 
@@ -262,7 +278,7 @@ export function getPricingPageStructuredData() {
         "@type": "WebPage",
         "@id": `${pricingUrl}#webpage`,
         url: pricingUrl,
-        name: "Website Pricing",
+        name: "Website Design Prices in South Africa",
         description: siteContent.cta.description,
         isPartOf: { "@id": websiteId },
         about: { "@id": serviceId },
@@ -276,26 +292,106 @@ export function getPricingPageStructuredData() {
           { name: "Home", url: siteUrl },
           { name: "Pricing", url: pricingUrl },
         ],
-        breadcrumbId
+        breadcrumbId,
       ),
     ],
   };
 }
 
 export function getProductPageStructuredData(plan: PricingPlan) {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      organizationStructuredData,
-      websiteStructuredData,
-      professionalServiceStructuredData,
-      getProductStructuredData(plan),
-      getBreadcrumbStructuredData([
-        { name: "Home", url: siteUrl },
-        { name: "Pricing", url: getPricingUrl() },
-        { name: plan.label, url: getProductUrl(plan) },
-      ]),
+  const service = getServicePage(plan.slug);
+  const page = getWebPageStructuredData({
+    path: `/products/${plan.slug}`,
+    name: service?.title ?? plan.label,
+    description: service?.description ?? plan.detail,
+    breadcrumbs: [
+      { name: "Home", url: siteUrl },
+      { name: "Services", url: absoluteUrl("/services") },
+      { name: service?.name ?? plan.label, url: getProductUrl(plan) },
     ],
+  });
+  return {
+    ...page,
+    "@graph": [...page["@graph"], getProductStructuredData(plan)],
   };
 }
 
+export function getCollectionPageStructuredData({
+  path,
+  name,
+  description,
+  items,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  items: Array<{ name: string; path: string }>;
+}) {
+  const page = getWebPageStructuredData({
+    path,
+    name,
+    description,
+    breadcrumbs: [
+      { name: "Home", url: siteUrl },
+      { name: path === "/work" ? "Work" : "Services", url: absoluteUrl(path) },
+    ],
+  });
+  return {
+    ...page,
+    "@graph": page["@graph"].map((node) =>
+      node["@type"] === "WebPage"
+        ? {
+            ...node,
+            "@type": "CollectionPage",
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: items.map((item, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: item.name,
+                url: absoluteUrl(item.path),
+              })),
+            },
+          }
+        : node,
+    ),
+  };
+}
+
+export function getCaseStudyStructuredData(
+  study: (typeof caseStudies)[number],
+) {
+  const path = `/work/${study.slug}`;
+  const page = getWebPageStructuredData({
+    path,
+    name: study.title,
+    description: study.description,
+    breadcrumbs: [
+      { name: "Home", url: siteUrl },
+      { name: "Work", url: absoluteUrl("/work") },
+      { name: study.project.title, url: absoluteUrl(path) },
+    ],
+  });
+  return {
+    ...page,
+    "@graph": [
+      ...page["@graph"],
+      {
+        "@type": "CreativeWork",
+        "@id": `${absoluteUrl(path)}#project`,
+        name: study.title,
+        description: study.description,
+        url: absoluteUrl(path),
+        image: absoluteUrl(study.project.image),
+        creator: { "@id": organizationId },
+        mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
+        workExample: {
+          "@type": "WebSite",
+          name: study.project.title,
+          url: study.project.href,
+        },
+        inLanguage: "en-ZA",
+      },
+    ],
+  };
+}

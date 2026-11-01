@@ -18,25 +18,29 @@ const services = [
     title: "New websites",
     text: "A website designed around your business, with clear content and an easy way for customers to get in touch.",
     detail: "Design, development, domain, hosting and ongoing changes.",
-    href: "/start-project?type=new-website",
+    href: "/products/new-website-build",
+    linkLabel: "Explore website design",
   },
   {
     title: "Website redesigns",
     text: "An update to your existing site, from its layout and content to the mobile experience and enquiry flow.",
     detail: "A review, a redesigned layout and a faster, clearer website.",
-    href: "/start-project?type=upgrade",
+    href: "/products/upgrade-existing-site",
+    linkLabel: "Explore website redesigns",
   },
   {
     title: "Custom web apps",
     text: "Booking systems, client portals and tools that simplify everyday work. Built around what your business needs.",
     detail: "A scoping call, a written quote, design and development.",
-    href: "/start-project?type=web-app",
+    href: "/products/custom-web-apps",
+    linkLabel: "Explore custom web apps",
   },
   {
     title: "Ongoing website care",
     text: "New photos, updated opening hours or a new service. I keep your website current after launch.",
     detail: "All future website changes are included in the monthly plan.",
     href: "/pricing",
+    linkLabel: "See the monthly plan",
   },
 ];
 
@@ -57,8 +61,8 @@ export async function Homepage() {
               Better websites.
             </h1>
             <p className={styles.heroDescription}>
-              Thoughtful websites and useful web apps. Designed and built by one
-              person in South Africa, with your business in mind.
+              Web design and development for small businesses. Based in
+              Riversdale, working across South Africa and beyond.
             </p>
             <div className={styles.heroActions}>
               <Link href="/start-project" className={styles.primaryLink}>
@@ -90,6 +94,9 @@ export async function Homepage() {
             </p>
           </div>
           <ProjectGallery />
+          <Link href="/work" className={`${styles.inlineLink} ${styles.sectionLink}`}>
+            View the projects and case studies <ArrowRight aria-hidden="true" />
+          </Link>
         </section>
 
         <section
@@ -115,13 +122,16 @@ export async function Homepage() {
                   <div>
                     <p className={styles.serviceDetail}>{service.detail}</p>
                     <Link href={service.href}>
-                      Discuss your project <ArrowUpRight aria-hidden="true" />
+                      {service.linkLabel} <ArrowRight aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               </MotionDetails>
             ))}
           </div>
+          <Link href="/services" className={`${styles.inlineLink} ${styles.sectionLink}`}>
+            Explore all web design and development services <ArrowRight aria-hidden="true" />
+          </Link>
         </section>
 
         <section
@@ -146,7 +156,7 @@ export async function Homepage() {
                 with me.
               </h2>
               <p>
-                I handle the design, development and ongoing updates myself.
+                From my studio in Riversdale, I handle the design, development and ongoing updates myself.
                 You’ll work with the same person from your first email through
                 to launch and beyond.
               </p>

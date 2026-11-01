@@ -22,14 +22,14 @@ export const siteContent = {
   },
   seo: {
     siteUrl,
-    title: "Websites for Small Businesses | Watermelon Web",
+    title: "Small Business Web Design South Africa | Watermelon Web",
     description:
-      "Websites and web apps for small businesses, designed and built by a one-person studio in South Africa. From R499 a month.",
+      "Custom web design and development for small businesses in South Africa. Based in Riversdale. Websites from R499/month, redesigns and useful web apps.",
     ogImage: "/og-v2.png",
     ogImageWidth: 1731,
     ogImageHeight: 909,
     ogImageAlt: "Watermelon Web: websites for small businesses",
-    lastModified: "2026-07-12T00:00:00+02:00",
+    lastModified: "2026-11-01T00:00:00+02:00",
   },
   navigation: [
     { label: "Work", href: "/#work" },
@@ -74,7 +74,7 @@ export const siteContent = {
     eyebrow: "About",
     title: "One studio. One person. High-touch work.",
     description:
-      "Watermelon Web is one designer-developer in South Africa. I plan, design, build and launch every site myself, then stay on to look after it.",
+      "Watermelon Web is an independent web design and development studio in Riversdale, Western Cape. I plan, design, build and launch every site myself, working with businesses across South Africa and beyond.",
     points: [
       "Design made around your business and its customers.",
       "Fast, modern code that is easy to keep up to date.",

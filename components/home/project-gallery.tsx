@@ -2,6 +2,7 @@
 
 import { gsap, motion, useGSAP } from "@/lib/motion";
 import Image from "next/image";
+import Link from "next/link";
 import {
   useEffect,
   useId,
@@ -235,10 +236,10 @@ export function ProjectGallery() {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${work.length}: ${project.title}`}
           >
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={project.caseStudyPath ?? project.href}
+              target={project.caseStudyPath ? undefined : "_blank"}
+              rel={project.caseStudyPath ? undefined : "noopener noreferrer"}
               draggable={false}
             >
               <div className={styles.image}>
@@ -247,19 +248,19 @@ export function ProjectGallery() {
                   alt={`${project.title} website`}
                   width={1348}
                   height={926}
-                  sizes="(max-width: 600px) 140vw, (max-width: 1000px) 75vw, 900px"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1000px) 75vw, 46vw"
                   draggable={false}
                 />
               </div>
               <div className={styles.caption}>
                 <h3 data-project-title>{project.title}</h3>
-                <ArrowUpRight aria-hidden="true" />
+                {project.caseStudyPath ? <ArrowRight aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
                 <p>{project.summary}</p>
               </div>
               <span className="visually-hidden">
-                Visit website (opens in a new tab)
+                {project.caseStudyPath ? "Read the case study" : "Visit website (opens in a new tab)"}
               </span>
-            </a>
+            </Link>
           </div>
         ))}
       </div>

@@ -5,6 +5,7 @@ export type Project = {
   image: string;
   href: string;
   kind: string;
+  caseStudyPath?: string;
   /** Watermelon's own brands, shown with the client work but labelled as ours. */
   sister?: boolean;
 };
@@ -13,6 +14,7 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     title: "Nieu-Script",
+    caseStudyPath: "/work/nieu-script",
     summary: "Website for a stationery, book and gift store in Riversdale.",
     domain: "nieu-script.com",
     image: "/work/nieu-script.webp",
@@ -21,6 +23,7 @@ export const projects: readonly Project[] = [
   },
   {
     title: "Eloff Prokureurs",
+    caseStudyPath: "/work/eloff-prokureurs",
     summary: "Website for a law firm in Riversdale.",
     domain: "eloffprokureurs.com",
     image: "/work/eloff.webp",

@@ -1,4 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
+import { Breadcrumbs, type BreadcrumbItem } from "@/components/breadcrumbs";
 import styles from "@/app/studio.module.css";
 
 type PageHeroProps = {
@@ -7,6 +8,7 @@ type PageHeroProps = {
   description: string;
   actions?: React.ReactNode;
   children?: React.ReactNode;
+  breadcrumbs?: readonly BreadcrumbItem[];
 };
 
 /** The shared opening: generous white space and a broad forest-green title. */
@@ -15,9 +17,11 @@ export function PageHero({
   description,
   actions,
   children,
+  breadcrumbs,
 }: PageHeroProps) {
   return (
     <section className={styles.hero}>
+      {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
       <div className={`${styles.shell} ${styles.heroInner}`}>
         <h1 className={styles.heroTitle}>{title}</h1>
         <p className={styles.lede}>{description}</p>

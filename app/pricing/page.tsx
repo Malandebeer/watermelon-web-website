@@ -17,7 +17,7 @@ import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/studio.module.css";
 
-const pageTitle = "Website Pricing";
+const pageTitle = "Website Design Prices in South Africa";
 const pageDescription =
   "Simple Watermelon Web pricing for new websites from R499 per month, existing site upgrades from R2\u00a0000, and quoted custom web apps.";
 const pagePath = "/pricing";
@@ -50,6 +50,7 @@ export default async function PricingPage() {
       <PageHero
         title="What a website costs."
         description="The monthly website plan includes your new site, domain, hosting and all future website changes. No minimum term, with 30 days’ written notice to cancel."
+        breadcrumbs={[{ name: "Home", href: "/" }, { name: "Pricing" }]}
       />
 
       <PageSection>
