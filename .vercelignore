@@ -1,1 +1,4 @@
-public/assets/generated/source/
+output/
+.playwright-cli/
+qa-artifacts/
+.impeccable/

@@ -95,38 +95,7 @@
   font-size: var(--text-secondary);
   line-height: 1.65;
 }
-.doneSteps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-}
-.doneSteps li[data-done] {
-  border-top-color: var(--rind);
-}
 
-/* A drawn check in the icon set's 2px stroke, not a text glyph. */
-.doneSteps li[data-done]::before {
-  content: "" / "";
-  display: inline-block;
-  width: 0.84em;
-  height: 0.84em;
-  margin-right: 10px;
-  border-radius: 999px;
-  background: var(--rind)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
-    center / 70% no-repeat;
-  vertical-align: -0.08em;
-}
-.doneNote {
-  max-width: 60ch;
-  margin: 24px 0 0;
-  color: var(--ink-2);
-  font-size: var(--text-secondary);
-  line-height: 1.65;
-}
-.doneNote a {
-  color: var(--rind);
-  text-underline-offset: 4px;
-}
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
@@ -146,10 +115,6 @@
   }
   .story {
     position: static;
-  }
-  .doneSteps {
-    grid-template-columns: 1fr;
-    gap: 0;
   }
 }
 @media (max-width: 600px) {

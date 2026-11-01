@@ -45,8 +45,6 @@
   line-height: 1.45;
 }
 
-
-
 /* ---------- Main ---------- */
 .main {
   padding: clamp(64px, 8vw, 120px) 0 0;
@@ -111,11 +109,6 @@
   line-height: 1.55;
 }
 
-
-
-
-
-
 .cardWrap {
   grid-area: form;
   min-width: 0;
@@ -147,7 +140,6 @@
   font-size: var(--text-secondary);
   line-height: 1.65;
 }
-
 
 .form {
   display: grid;
@@ -333,7 +325,6 @@
   line-height: 1.5;
 }
 
-
 /* ---------- Bottom ---------- */
 .bottom {
   margin-top: clamp(80px, 10vw, 144px);
@@ -369,10 +360,6 @@
 
 /* ---------- Thanks ---------- */
 
-
-
-
-
 .thanksRef {
   max-width: 100%;
   margin: 16px 0 0;
@@ -381,11 +368,6 @@
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
-
-
-
-
-
 
 @media (max-width: 900px) {
   .grid {
@@ -406,11 +388,6 @@
 
   .lede {
     font-size: var(--text-body);
-  }
-
-  .trustRow {
-    flex-direction: column;
-    gap: 6px;
   }
 
   .cardHeader h2 {

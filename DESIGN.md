@@ -43,6 +43,6 @@ Semantic links and buttons; visible focus; labels on all fields; skip link and c
 
 ## References and provenance
 
-The reference study spans Minimal Gallery, Siteinspire, Httpster, Landbook, One Page Love and the other supplied galleries. Concrete observations and links are recorded in output/original-direction/REFERENCES.md. These inform principles, not copied layouts.
+The reference study spans Minimal Gallery, Siteinspire, Httpster, Landbook, One Page Love and the other supplied galleries. Concrete observations and links are recorded in docs/design-references.md. These inform principles, not copied layouts.
 
 Image prompts: public/art/*.source.json. Font source/licence: public/fonts/README.md and public/fonts/Geist-OFL.txt.
