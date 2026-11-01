@@ -75,7 +75,7 @@ export async function Homepage() {
               alt="High-contrast green and white collage of monumental folded-paper planes opening onto a deep architectural passage"
               width={1254}
               height={1254}
-              sizes="(max-width: 767px) 100vw, 48vw"
+              sizes="(max-width: 767px) 100vw, 65vw"
               loading="eager"
               fetchPriority="high"
             />
@@ -262,7 +262,7 @@ export async function Homepage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter afterContact />
     </div>
   );
 }

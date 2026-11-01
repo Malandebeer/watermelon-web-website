@@ -48,6 +48,13 @@
   --melon-ink: #8d3340;
   --rind: #183c31; /* forest */
   --rind-pale: #e8eee5;
+  /* Reusable edge fade: transparency picks up each section's own surface. */
+  --image-blend-mask:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  --preview-blend-mask:
+    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
   --on-ink: #fbfbfd;
   --glass: rgba(251, 251, 253, 0.72);
   /* Actions are forest green. */

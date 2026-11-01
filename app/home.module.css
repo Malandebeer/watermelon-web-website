@@ -2,9 +2,11 @@
   overflow-x: clip;
 }
 .hero {
-  width: var(--container);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
   margin: auto;
-  padding: calc(var(--header-h) + 80px) 0 0;
+  padding: calc(var(--header-h) + 80px) max(var(--gutter), calc((100% - 1360px) / 2)) 80px;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
@@ -73,15 +75,22 @@
   flex: none;
 }
 .heroArt {
-  align-self: center;
-  margin: -24px -24px 12px 24px;
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
   overflow: hidden;
-  background: var(--rind);
+  pointer-events: none;
+  /* Fade the composition itself, leaving no panel edge beside the copy. */
+  mask-image: linear-gradient(to right, transparent, #000 42%),
+    linear-gradient(to bottom, transparent var(--header-h), #000 34%, #000 68%, transparent);
+  mask-composite: intersect;
 }
 .heroArt img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
 }
 .work,
 .services,
@@ -197,6 +206,8 @@
 }
 .studioArt {
   mix-blend-mode: darken;
+  mask-image: var(--image-blend-mask);
+  mask-composite: intersect;
 }
 .studioArt img {
   width: 100%;
@@ -375,7 +386,7 @@
     font-size: 6.8vw;
   }
   .heroArt {
-    margin-right: -12px;
+    left: 38%;
   }
   .heroDescription {
     font-size: var(--text-body);
@@ -397,6 +408,7 @@
   .hero {
     grid-template-columns: 1fr;
     padding-top: calc(var(--header-h) + 50px);
+    padding-bottom: 0;
   }
   .heroContent {
     padding: 0;
@@ -421,9 +433,17 @@
     gap: 18px;
   }
   .heroArt {
+    position: relative;
+    inset: auto;
     width: calc(100% + 48px);
     justify-self: start;
-    margin: 36px -24px 0;
+    height: clamp(340px, 105vw, 620px);
+    margin: -12px -24px 0;
+    mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 66%, transparent);
+    mask-composite: add;
+  }
+  .heroArt img {
+    object-position: 56% 50%;
   }
   .work,
   .services,

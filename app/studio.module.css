@@ -267,6 +267,8 @@
   aspect-ratio: 1.05;
   overflow: hidden;
   background: var(--rind);
+  mask-image: var(--image-blend-mask);
+  mask-composite: intersect;
 }
 .aboutPhoto img {
   object-fit: cover;

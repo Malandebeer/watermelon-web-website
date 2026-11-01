@@ -101,9 +101,9 @@
 .frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-md);
   background: var(--raised);
-  box-shadow: var(--shot-shadow);
+  mask-image: var(--preview-blend-mask);
+  mask-composite: intersect;
 }
 
 .frameBar {

@@ -6,9 +6,12 @@ import { legalPages } from "@/data/legal";
 import { siteContent } from "@/data/site";
 import styles from "./site-footer.module.css";
 
-export function SiteFooter() {
+export function SiteFooter({ afterContact = false }: { afterContact?: boolean }) {
   return (
-    <footer id="site-footer" className={styles.footer}>
+    <footer
+      id="site-footer"
+      className={`${styles.footer}${afterContact ? ` ${styles.afterContact}` : ""}`}
+    >
       <FooterArtwork />
       <div className={styles.inner}>
         <div className={styles.top}>

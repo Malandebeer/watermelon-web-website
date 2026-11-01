@@ -1,13 +1,30 @@
-/* One step deeper than the forest closing field, so the two read as layers. */
 .footer {
+  --artwork-entry: var(--canvas);
   background: var(--rind-pale);
   color: var(--rind);
+}
+.afterContact {
+  --artwork-entry: var(--rind);
 }
 .landscape {
   position: relative;
   height: clamp(340px, 51vw, 780px);
   overflow: hidden;
-  background: var(--rind);
+  background: linear-gradient(to bottom, var(--artwork-entry), var(--rind-pale));
+}
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* A fixed veil keeps the section seams soft while the video pans beneath. */
+  background: linear-gradient(
+    to bottom,
+    var(--artwork-entry) 0%,
+    transparent 30%,
+    transparent 64%,
+    var(--rind-pale) 100%
+  );
+  pointer-events: none;
 }
 .landscape video {
   display: block;

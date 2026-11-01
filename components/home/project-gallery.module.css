@@ -34,9 +34,9 @@
 }
 .image {
   aspect-ratio: 1.5;
-  background: var(--surface);
   overflow: hidden;
-  border: 1px solid var(--hairline);
+  mask-image: var(--preview-blend-mask);
+  mask-composite: intersect;
 }
 .image img {
   width: 100%;
