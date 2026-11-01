@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
-import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2.mjs";
-import { SiteFooter } from "@/components/site-footer";
+import { MarketingPage, PageHero } from "@/components/page-shell";
+import { Button } from "@/components/ui/primitives";
 import { createSeoMetadata } from "@/data/seo";
 import { siteContent } from "@/data/site";
 import styles from "../support.module.css";
@@ -28,30 +26,31 @@ export default async function SupportThanksPage({
   const isSuccess = params.status === "success" || Boolean(ref);
 
   return (
-    <>
-      <main id="main" className={styles.page}>
-        <section className={`${styles.shell} ${styles.thanksHero}`}>
-          <div className={styles.thanksIcon} aria-hidden="true">
-            <CheckCircle2 />
-          </div>
-          <h1>{isSuccess ? "Thank you, really." : "Thank you."}</h1>
-          <p>
-            {isSuccess
-              ? "PayFast sent you back here after checkout. Your contribution keeps a small studio independent and the work careful."
-              : "If you just paid via PayFast, you’re in the right place. Your contribution means a lot."}
-          </p>
-          {ref ? <p className={styles.thanksRef}>Reference {ref}</p> : null}
-          <div className={styles.thanksActions}>
-            <Link className={styles.thanksPrimary} href="/">
-              Back home
-            </Link>
-            <Link className={styles.thanksGhost} href={siteContent.contact.projectStartHref}>
-              Start a project <ArrowUpRight aria-hidden="true" width={16} height={16} />
-            </Link>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
+    <MarketingPage>
+      <PageHero
+        title="Thank you."
+        description={
+          isSuccess
+            ? "Your support came through PayFast. It helps keep a one-person studio independent and the work careful."
+            : "If you’ve just completed a PayFast payment, thank you. Your support means a lot."
+        }
+        actions={
+          <>
+            <Button href="/" size="large" icon={false}>
+              Back to homepage
+            </Button>
+            <Button
+              href={siteContent.contact.projectStartHref}
+              variant="secondary"
+              size="large"
+            >
+              Start a project
+            </Button>
+          </>
+        }
+      >
+        {ref ? <p className={styles.thanksRef}>Reference {ref}</p> : null}
+      </PageHero>
+    </MarketingPage>
   );
 }

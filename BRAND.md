@@ -57,7 +57,7 @@ Portfolio imagery must show real work. Use flat screenshots, consistent crops an
 
 A generous content width, 24px minimum mobile gutters, clear horizontal alignment and ample space between chapters. Prefer lines and spacing to enclosing every item in a card. Pricing reads as a comparison: description, inclusions, price and one next step.
 
-Controls have modest 4px corners. The brief prompt uses 4px corners; the inset menu panel uses 12px corners. Buttons are legible, labelled and comfortably tappable. The light header places the original logo and wordmark at left, with navigation and a project action at right. Mobile navigation switches at 900px, sharing the menu cleanup breakpoint. The mobile navigation is a forest-green panel that reveals the site's destinations without taking over the whole screen on a typical phone.
+Controls have modest 4px corners. The brief prompt uses 4px corners; the mobile menu fills the viewport. Buttons are legible, labelled and comfortably tappable. The light header places the original logo and wordmark at left, with navigation and a project action at right. Mobile navigation switches at 900px, sharing the menu cleanup breakpoint. The mobile navigation is a full-screen forest-green panel with large serif links and a prominent project action.
 
 ## Motion
 

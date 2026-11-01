@@ -6,7 +6,7 @@ import { gsap, motion, useGSAP } from "@/lib/motion";
 const controlSelector =
   "a[href], button:not(:disabled), summary, label:has(input[type=radio])";
 const arrowSelector =
-  ".lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left";
+  ".lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-down";
 
 /** One delegated feedback layer also covers server-rendered and streamed content. */
 export function InteractionMotion() {
@@ -16,7 +16,20 @@ export function InteractionMotion() {
       const media = gsap.matchMedia();
       media.add(motion.query, (context) => {
         const touched = new Set<HTMLElement>();
-        const initialized = new WeakSet<Element>();
+        type Mover = { x: gsap.QuickToFunc; y: gsap.QuickToFunc };
+        const movers = new WeakMap<Element, Mover>();
+        const mover = (arrow: Element): Mover => {
+          let quick = movers.get(arrow);
+          if (!quick) {
+            const vars = { duration: motion.feedback, ease: motion.enter };
+            quick = {
+              x: gsap.quickTo(arrow, "x", vars),
+              y: gsap.quickTo(arrow, "y", vars),
+            };
+            movers.set(arrow, quick);
+          }
+          return quick;
+        };
         let pressed: HTMLElement | null = null;
         const find = (target: EventTarget | null) =>
           target instanceof Element
@@ -33,25 +46,15 @@ export function InteractionMotion() {
             node.dataset.gsapFeedback = "";
             const arrow = node.querySelector<SVGElement>(arrowSelector);
             if (arrow) {
-              if (!initialized.has(arrow)) {
-                gsap.set(arrow, { x: 0, y: 0 });
-                initialized.add(arrow);
-              }
-              const distance = arrow.getBoundingClientRect().width > 40 ? 5 : 3;
-              gsap.to(arrow, {
-                x: engaged
-                  ? arrow.classList.contains("lucide-arrow-left")
-                    ? -distance
-                    : distance
-                  : 0,
-                y:
-                  engaged && arrow.classList.contains("lucide-arrow-up-right")
-                    ? -distance
-                    : 0,
-                duration: motion.feedback,
-                ease: motion.enter,
-                overwrite: true,
-              });
+              // Each arrow nudges the way it points.
+              const distance = engaged
+                ? arrow.getBoundingClientRect().width > 40 ? 6 : 3
+                : 0;
+              const is = (name: string) =>
+                arrow.classList.contains(`lucide-arrow-${name}`);
+              const move = mover(arrow);
+              move.x(is("down") ? 0 : is("left") ? -distance : distance);
+              move.y(is("up-right") ? -distance : is("down") ? distance : 0);
             }
             if (
               node.matches(
@@ -68,7 +71,7 @@ export function InteractionMotion() {
             }
             // A fine underline makes the entire project link feel connected to its title.
             const title = node.querySelector<HTMLElement>(
-              "[data-project-title]",
+              "[data-project-title], [data-link-title]",
             );
             if (title)
               gsap.to(title, {

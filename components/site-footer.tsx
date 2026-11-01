@@ -30,12 +30,30 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Footer navigation">
             <Link href="/#work">Work</Link>
-            <Link href="/#services">Services</Link>
-            <Link href="/about">Studio</Link>
-            <Link href="/pricing">Pricing</Link>
+            <Link href="/#pricing">Pricing</Link>
+            <Link href="/#about">About</Link>
             <Link href="/start-project">Start a project</Link>
             <a href={siteContent.contact.emailHref}>
               Email me <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.instagram.com/watermelon.web/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram: @watermelon.web (opens in a new tab)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              @watermelon.web
             </a>
           </nav>
         </div>

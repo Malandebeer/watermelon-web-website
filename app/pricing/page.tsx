@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
+import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
 import {
-  FinalCta,
   MarketingPage,
   PageHero,
   PageSection,
@@ -19,7 +19,7 @@ import styles from "@/app/studio.module.css";
 
 const pageTitle = "Website Pricing";
 const pageDescription =
-  "Simple Watermelon Web pricing for new websites from R499 per month, existing site upgrades from R2000, and quoted custom web apps.";
+  "Simple Watermelon Web pricing for new websites from R499 per month, existing site upgrades from R2\u00a0000, and quoted custom web apps.";
 const pagePath = "/pricing";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -78,11 +78,7 @@ export default async function PricingPage() {
         </div>
       </PageSection>
 
-      <FinalCta
-        title="Let’s talk it through."
-        secondaryHref="/#services"
-        secondaryLabel="See services"
-      />
+      <ClosingInvitation />
 
       <JsonLd
         id="watermelon-pricing-page-structured-data"

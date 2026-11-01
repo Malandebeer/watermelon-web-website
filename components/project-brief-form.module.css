@@ -165,6 +165,8 @@
   min-height: 48px;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-input);
+  position: relative;
+  z-index: 1;
   padding: 10px 16px;
   background: var(--raised);
   color: var(--ink);
@@ -183,9 +185,18 @@
 }
 
 .choice input:checked + span {
-  border-color: var(--ink);
-  background: var(--rind);
+  border-color: var(--rind);
+  background: transparent;
   color: var(--on-ink);
+}
+
+/* The selected fill sits behind its label and glides between choices. */
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-input);
+  background: var(--rind);
+  pointer-events: none;
 }
 
 .choice input:focus-visible + span {
@@ -233,11 +244,11 @@
   width: 100%;
   min-height: 56px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-button);
   padding: 0 26px;
-  background: var(--rind);
+  background: var(--action);
   color: var(--on-ink);
-  font: 550 1.0625rem/1 var(--font-ui);
+  font: 600 1.0625rem/1 var(--font-ui);
   letter-spacing: -0.012em;
   cursor: pointer;
   transition:
@@ -252,7 +263,7 @@
 }
 
 .submit:hover:not(:disabled) {
-  background: #285c49;
+  background: var(--action-hover);
 }
 
 .submit:active:not(:disabled) {
@@ -300,7 +311,6 @@
   border-radius: 8px;
 }
 .cardHeader h2 {
-  font-weight: 400;
   font-size: 2rem;
   letter-spacing: -0.015em;
 }

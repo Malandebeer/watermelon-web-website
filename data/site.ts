@@ -32,150 +32,58 @@ export const siteContent = {
     lastModified: "2026-07-12T00:00:00+02:00",
   },
   navigation: [
-    { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
-    { label: "About", href: "/#about" },
     { label: "Pricing", href: "/#pricing" },
+    { label: "About", href: "/#about" },
   ],
-  hero: {
-    eyebrow: "Minimal website studio",
-    titleParts: ["Clean websites", "that get to the point."],
-    titleA11y: "Clean websites that get to the point.",
-    description:
-      "I design and build websites and small web apps for businesses that need to look good online without the agency runaround.",
-    primaryAction: { label: "Start a project", href: projectStartHref },
-    secondaryAction: { label: "See the work", href: "#work" },
-    posterTags: ["Strategy", "Design", "Build", "Launch"],
-    proof: [
-      { value: "4-6 wks", label: "typical launch" },
-      { value: "R499/mo", label: "flat website plan" },
-      { value: "1:1", label: "direct build partner" },
-    ],
-    studioPanel: {
-      label: "Live build path",
-      title: "Brief to polished launch",
-      items: ["Brand direction", "Homepage", "Service pages", "SEO + speed", "Launch care"],
+  services: [
+    {
+      title: "New websites",
+      note: "Designed and built from scratch",
+      text: "A website designed around your business, with clear content and an easy way for customers to get in touch.",
+      detail: "Includes design, development, domain, hosting and ongoing changes.",
+      href: "/start-project?type=new-website",
+      cta: "Discuss your project",
     },
-    meta: [
-      { label: "What you get", value: "Custom design, responsive build, SEO setup, and launch support." },
-      { label: "How it works", value: "You talk directly to the person designing and coding it. No account managers." },
-      { label: "Timeline", value: "Most websites go live in four to six weeks from kickoff." },
-      { label: "From", value: "R499 / month flat, or R2 000 once-off for an existing-site upgrade." },
-    ],
-  },
-  ticker: [
-    "Design-first websites",
-    "Premium first impressions",
-    "Fast modern builds",
-    "AI-informed planning",
-    "Conversion structure",
-    "SEO foundations",
-    "Launch support",
-    "Available now",
+    {
+      title: "Website upgrades",
+      note: "For the site you already have",
+      text: "An update to your existing site, from its layout and content to the mobile experience and enquiry flow.",
+      detail: "A review, a redesigned layout and a faster, clearer website.",
+      href: "/start-project?type=upgrade",
+      cta: "Discuss your project",
+    },
+    {
+      title: "Custom web apps",
+      note: "Bookings, portals and tools",
+      text: "Booking systems, client portals and tools that simplify everyday work. Built around what your business needs.",
+      detail: "A scoping call, a written quote, design and development.",
+      href: "/start-project?type=web-app",
+      cta: "Discuss your project",
+    },
+    {
+      title: "Ongoing website care",
+      note: "Changes after launch",
+      text: "New photos, updated opening hours or a new service. I keep your website current after launch.",
+      detail: "All future website changes are included in the monthly plan.",
+      href: "/pricing",
+      cta: "See the monthly plan",
+    },
   ],
-  services: {
-    eyebrow: "Services",
-    title: "A modern website system, not just pages.",
-    description:
-      "The best current sites combine striking visuals, clear offers, fast performance, and practical business tools. This is the menu for getting there without agency drag.",
-    items: [
-      {
-        kicker: "01",
-        title: "Signature Website",
-        copy: "A custom marketing site with the kind of first impression people screenshot, remember, and trust.",
-        points: ["Art direction", "Story flow", "Responsive UX"],
-      },
-      {
-        kicker: "02",
-        title: "High-performance Build",
-        copy: "Production code with clean components, fast pages, and a structure that search engines can understand.",
-        points: ["Next.js", "Speed", "Deployment"],
-      },
-      {
-        kicker: "03",
-        title: "Booking + Web Apps",
-        copy: "Dashboards, portals, booking flows, and business tools designed around how your team actually works.",
-        points: ["Dashboards", "Portals", "Workflows"],
-      },
-      {
-        kicker: "04",
-        title: "Commerce Polish",
-        copy: "Product-led storefronts with sharper storytelling, cleaner browsing, and less friction before checkout.",
-        points: ["Product UX", "Mobile", "Checkout"],
-      },
-      {
-        kicker: "05",
-        title: "Visibility Foundations",
-        copy: "Metadata, sitemap, semantic structure, speed, and local-search basics built into the site from day one.",
-        points: ["Metadata", "Schema", "Structure"],
-      },
-      {
-        kicker: "06",
-        title: "Launch + Care",
-        copy: "Ongoing updates, content tweaks, performance checks, and small improvements after the site goes live.",
-        points: ["Updates", "Care", "Support"],
-      },
-    ],
-  },
-  work: {
-    eyebrow: "Projects",
-    title: "Selected work.",
-    description: "Live sites I've designed and built.",
-    items: [
-      {
-        title: "Eloff Prokureurs",
-        domain: "eloffprokureurs.com",
-        href: "https://eloffprokureurs.com",
-      },
-      {
-        title: "Nieu-Script",
-        domain: "nieu-script.com",
-        href: "https://nieu-script.com",
-      },
-      {
-        title: "Guestlink Connect",
-        domain: "guestlink-connect.space",
-        href: "https://guestlink-connect.space",
-      },
-      {
-        title: "WayCoTa Phakamisa",
-        domain: "1phakamisa.co.za",
-        href: "https://www.1phakamisa.co.za",
-      },
-      {
-        title: "Watermelon Live Audio",
-        domain: "watermelonaudio.store",
-        href: "https://www.watermelonaudio.store",
-      },
-    ],
-  },
-  process: {
-    eyebrow: "Process",
-    title: "From rough idea to polished launch.",
-    description:
-      "Small enough to stay direct, with enough structure to keep the work moving and the details looked after.",
-    steps: [
-      { number: "01", title: "Position", copy: "Audience, offer, proof, pages, and the feeling the site needs to create." },
-      { number: "02", title: "Shape", copy: "Sitemap, page flow, visual direction, mobile behavior, and content hierarchy." },
-      { number: "03", title: "Build", copy: "Responsive, accessible, maintainable production code with performance baked in." },
-      { number: "04", title: "Launch", copy: "Optimize, deploy, connect forms, metadata, analytics, domains, and the practical bits." },
-      { number: "05", title: "Improve", copy: "Refine, extend, and keep the site sharp as the business changes." },
-    ],
-  },
   about: {
     eyebrow: "About",
     title: "One studio. One person. High-touch work.",
     description:
       "Watermelon Web is one designer-developer in South Africa. I plan, design, build and launch every site myself, then stay on to look after it.",
     points: [
-      "Design that fits your business, not a reskinned template.",
+      "Design made around your business and its customers.",
       "Fast, modern code that is easy to keep up to date.",
       "Straight answers from the person doing the work.",
     ],
     manifesto: [
       "Your site should look better than your competitors’ sites.",
       "A visitor should know what you do before they scroll.",
-      "Fast loading, readable text and search setup are part of the job, not extras.",
+      "Fast loading, readable text and search setup come with every site.",
       "Build it so it’s easy to change later.",
     ],
   },
@@ -205,7 +113,7 @@ export const siteContent = {
       {
         slug: "upgrade-existing-site",
         label: "Upgrade existing site",
-        value: "R2000",
+        value: "R2\u00a0000",
         valueSuffix: "flat / one-off",
         priceAmount: 2000,
         priceCurrency: "ZAR",
@@ -259,27 +167,6 @@ export const siteContent = {
       name: "Watermelon Live Audio",
       href: "https://www.watermelonaudio.store",
     },
-  },
-  socialProof: {
-    eyebrow: "Why this feels current",
-    title: "Built like the sites people admire.",
-    items: [
-      {
-        metric: "Clear",
-        title: "Instant first impression",
-        copy: "The top of the page is built to communicate quality, offer, and trust before visitors start scrolling.",
-      },
-      {
-        metric: "Easy to use",
-        title: "Help customers get things done",
-        copy: "Make it easy for visitors to find what they need, book a service, or get in touch.",
-      },
-      {
-        metric: "Launch",
-        title: "Ready beyond the visuals",
-        copy: "Technical SEO, performance, responsive behavior, and launch setup are handled from day one.",
-      },
-    ],
   },
   home: {
     kicker: "Watermelon Web",
@@ -347,7 +234,7 @@ export const siteContent = {
             "Watermelon Web owns the website. You can use it for your business and request all the changes you need for as long as your subscription is paid. Your own content remains yours. The subscription does not transfer ownership of the website.",
         },
         {
-          question: "When is the R2000 upgrade the right fit?",
+          question: "When is the R2\u00a0000 upgrade the right fit?",
           answer:
             "When the site already exists but needs sharper visuals, cleaner structure, better mobile behaviour, or a stronger first impression.",
         },

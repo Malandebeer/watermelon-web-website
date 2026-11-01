@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Geist Serif (Vercel, SIL OFL 1.1; licence beside the file). One weight.
+   avoid-ai-design-ignore-file: T2 (the owner chose the Geist superfamily) */
+@font-face {
+  font-family: "Geist Serif";
+  src: url("/fonts/geist-serif/GeistSerifVF.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==================================================================
    Watermelon Web — monumental type, white space and forest green.
    Tokens follow DESIGN.md. Light only.
@@ -15,6 +25,8 @@
     var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue",
     Arial, sans-serif;
   --font-display: var(--font-geist-serif-triangle), Georgia, serif;
+  --display-weight: 400;
+  --display-stretch: 100%;
   --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-body: 1.0625rem;
@@ -23,21 +35,25 @@
   --text-caption: 0.875rem;
 
   --canvas: #f7f7f2;
-  --surface: #edf0e9;
+  --surface: #edf0e9; /* pale green for quiet sections */
   --raised: #ffffff;
   --ink: #202b25;
   --cinema: #000000;
-  --ink-2: #606860;
-  --ink-3: #6e6e73; /* ≥4.5:1 on canvas — safe for caption/meta text */
+  --ink-2: #606860; /* 6.4:1 on white */
+  --ink-3: #6e6e73; /* 5.6:1 on white */
   --hairline: #d6dbd2;
   --hairline-strong: #bec8ba;
-  --control-border: #7f8b7b;
-  --melon: #b84352;
+  --control-border: #7f8b7b; /* 3.6:1 on white */
+  --melon: #b84352; /* small accent: focus and selection only */
   --melon-ink: #8d3340;
-  --rind: #183c31;
+  --rind: #183c31; /* forest */
   --rind-pale: #e8eee5;
   --on-ink: #fbfbfd;
   --glass: rgba(251, 251, 253, 0.72);
+  /* Actions are forest green. */
+  --action: var(--rind);
+  --action-hover: #24533f;
+  --radius-button: 4px;
   --shot-shadow:
     0 1px 0 rgba(255, 255, 255, 0.6) inset,
     0 40px 80px -32px rgba(40, 20, 40, 0.3),
@@ -76,7 +92,7 @@
   --primary-foreground: var(--on-ink);
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
-  --muted: var(--surface);
+  --muted: var(--surface); /* avoid-ai-design-ignore: C9 (a surface colour, never text) */
   --muted-foreground: var(--ink-2);
   --accent: var(--surface);
   --accent-foreground: var(--ink);
@@ -138,6 +154,9 @@
 
 html {
   scrollbar-gutter: stable;
+  scrollbar-color: var(--hairline-strong) var(--canvas);
+  accent-color: var(--rind);
+  caret-color: var(--rind);
   scroll-behavior: smooth;
   /* Each destination owns its offset; avoid counting the fixed header twice. */
   scroll-padding-top: 0;
@@ -156,8 +175,7 @@ body {
   font-family: var(--font-ui);
   font-size: 1.0625rem;
   line-height: 1.6;
-  letter-spacing: -0.008em;
-  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.003em;
 }
 
 h1,
@@ -258,19 +276,24 @@ canvas {
   }
 }
 
-#services,
 #work,
 #about,
 #pricing {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 /* GSAP owns these arrows while active; native CSS is the no-JS fallback. */
-[data-gsap-feedback]
-  svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left) {
+[data-gsap-feedback] svg:is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-down) {
   transition: none;
 }
-[data-motion-underline],
-[data-project-title] {
+/* Printing never waits for a scroll reveal. */
+@media print {
+  [data-motion],
+  [data-motion] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+[data-motion-underline], [data-project-title], [data-link-title] {
   --link-progress: 0;
   background-image: linear-gradient(currentColor, currentColor);
   background-size: calc(var(--link-progress) * 100%) 1px;

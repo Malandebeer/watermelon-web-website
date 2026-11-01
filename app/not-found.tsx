@@ -18,7 +18,7 @@ export default function NotFound() {
         actions={
           <>
             <Button href="/" size="large" icon={false}>
-              Back home
+              Back to homepage
             </Button>
             <Button href={siteContent.contact.buyNowHref} variant="secondary" size="large">
               {siteContent.contact.buyNowLabel}

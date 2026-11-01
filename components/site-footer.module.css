@@ -1,3 +1,4 @@
+/* One step deeper than the forest closing field, so the two read as layers. */
 .footer {
   background: var(--rind-pale);
   color: var(--rind);
@@ -68,6 +69,7 @@
   text-decoration: none;
 }
 .top svg {
+  flex: none;
   width: 15px;
   height: 15px;
 }

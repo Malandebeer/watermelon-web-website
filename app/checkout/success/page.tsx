@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { MarketingPage, PageHero } from "@/components/page-shell";
+import { Button } from "@/components/ui/primitives";
 import { siteContent } from "@/data/site";
 import { createSeoMetadata } from "@/data/seo";
-import styles from "@/app/studio.module.css";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Payment received",
@@ -33,23 +31,18 @@ export default async function CheckoutSuccessPage({
   return (
     <MarketingPage>
       <PageHero
-        overline="Payment received"
-        title="You're in. Let's build."
-        description={`Thanks for purchasing ${productName}. Your payment went through PayFast. I'll follow up within one business day with onboarding steps. Keep your receipt email for reference.`}
+        title="Payment received. Let’s build."
+        description={`Thanks for purchasing ${productName}. Your payment went through PayFast; keep the receipt email for reference. I’ll be in touch within one business day with the first steps.`}
         actions={
           <>
-            <Link
-              className={`${styles.btn} ${styles.btnPrimary}`}
-              href={siteContent.contact.emailHref}
-            >
-              Email me <ArrowUpRight aria-hidden="true" />
-            </Link>
-            <Link className={`${styles.btn} ${styles.btnGhost}`} href="/">
-              Back to site
-            </Link>
+            <Button href={siteContent.contact.emailHref} size="large">
+              Email me
+            </Button>
+            <Button href="/" variant="secondary" size="large" icon={false}>
+              Back to homepage
+            </Button>
           </>
         }
-        pills={["Receipt by email", "Onboarding next", "Usually replies in 1 day"]}
       />
     </MarketingPage>
   );

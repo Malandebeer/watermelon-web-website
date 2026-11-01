@@ -21,21 +21,6 @@ export const metadata: Metadata = createSeoMetadata({
   path: pagePath,
 });
 
-const points = [
-  {
-    title: "Your choice",
-    copy: "Choose a suggested amount or enter your own.",
-  },
-  {
-    title: "Your currency",
-    copy: "Amounts show in your local currency, based on your region. PayFast settles in ZAR.",
-  },
-  {
-    title: "Secure checkout",
-    copy: "Payment runs on PayFast. Card details never hit this website.",
-  },
-] as const;
-
 export default async function SupportPage({
   searchParams,
 }: {
@@ -54,14 +39,9 @@ export default async function SupportPage({
           <div className={`${styles.shell} ${styles.heroInner}`}>
             <h1 id="support-title">If the work helped, you can support it.</h1>
             <p className={styles.lede}>
-              Optional. No strings. A small contribution keeps a one-person studio going: tools,
-              experiments, and the freedom to ship careful work.
+              Support is entirely optional. A contribution helps a one-person studio pay for
+              tools, experiments and the time to do careful work.
             </p>
-            <ul className={styles.trustRow}>
-              <li>Optional</li>
-              <li>Shown in your currency</li>
-              <li>Secure PayFast checkout</li>
-            </ul>
           </div>
         </section>
 
@@ -89,28 +69,15 @@ export default async function SupportPage({
                 <div className={styles.storyBlock}>
                   <h2 id="support-story-title">Where the money goes</h2>
                   <p>
-                    Watermelon Web is a solo design-and-build studio. Tips fund the unglamorous
-                    bits: hosting experiments, better tools, and time to keep free work useful.
+                    Contributions pay for hosting experiments, better tools and the time to keep
+                    free work useful.
+                  </p>
+                  <p>
+                    Amounts are shown in your local currency. PayFast settles every payment in
+                    rand.
                   </p>
                 </div>
-
-                <ul className={styles.points}>
-                  {points.map((point) => (
-                    <li key={point.title}>
-                      <div>
-                        <strong>{point.title}</strong>
-                        <span>{point.copy}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className={styles.note}>
-                  Prefer to hire instead? A project brief is always welcome. Support is just an
-                  extra door, not the main one.
-                </p>
               </section>
-
 
             </div>
           </div>

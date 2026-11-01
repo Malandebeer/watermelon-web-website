@@ -104,8 +104,8 @@ export async function Homepage() {
             </p>
           </div>
           <div className={styles.serviceList}>
-            {services.map((service, i) => (
-              <MotionDetails key={service.title} initiallyOpen={i === 0}>
+            {services.map((service) => (
+              <MotionDetails key={service.title}>
                 <summary>
                   <span>{service.title}</span>
                   <Plus aria-hidden="true" />

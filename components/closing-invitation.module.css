@@ -1,0 +1,56 @@
+.closing {
+  padding: clamp(96px, 12vw, 180px) 0 clamp(88px, 11vw, 160px);
+  background: var(--rind);
+  color: var(--on-ink);
+}
+.inner {
+  width: var(--container);
+  margin: auto;
+}
+.closing h2 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 8.8vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: var(--radius-button);
+  background: var(--on-ink);
+  color: var(--rind);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+.start:hover {
+  background: var(--rind-pale);
+}
+.start svg {
+  width: 18px;
+  height: 18px;
+}
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-ink);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+/* White rings read on forest green; the default accent would not. */
+.closing :focus-visible {
+  outline-color: var(--on-ink);
+}

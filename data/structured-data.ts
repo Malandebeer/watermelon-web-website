@@ -203,7 +203,7 @@ const professionalServiceStructuredData = {
     { "@type": "Country", name: "South Africa" },
     { "@type": "Place", name: "Worldwide" },
   ],
-  serviceType: siteContent.services.items.map((service) => service.title),
+  serviceType: siteContent.services.map((service) => service.title),
   provider: { "@id": organizationId },
   priceRange: "From R499 per month",
   hasOfferCatalog: { "@id": offerCatalogId },

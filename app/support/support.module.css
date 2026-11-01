@@ -38,28 +38,14 @@
 }
 
 .lede {
-  max-width: 54ch;
-  margin: 28px 0 0;
-  color: var(--ink-2);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  max-width: 42ch;
+  margin: 22px 0 0;
+  color: var(--ink);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
 }
 
-.trustRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 24px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-}
 
-.trustRow li {
-  color: var(--rind);
-  font-size: 0.875rem;
-  font-weight: 400;
-}
 
 /* ---------- Main ---------- */
 .main {
@@ -120,43 +106,15 @@
 .storyBlock p {
   max-width: 40ch;
   margin: 16px 0 0;
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: 1.125rem;
   line-height: 1.55;
 }
 
-.points {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
-.points li {
-  border-top: 1px solid var(--hairline);
-  padding: 18px 0;
-}
 
-.points strong {
-  display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
 
-.points span {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
 
-.note {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
 
 .cardWrap {
   grid-area: form;
@@ -170,11 +128,6 @@
 }
 
 .cardHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
   margin-bottom: 28px;
 }
 
@@ -195,13 +148,6 @@
   line-height: 1.65;
 }
 
-.regionBadge {
-  padding-top: 10px;
-  color: var(--ink-2);
-  font-size: var(--text-caption);
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-}
 
 .form {
   display: grid;
@@ -311,11 +257,11 @@
   width: 100%;
   min-height: 56px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-button);
   padding: 0 26px;
-  background: var(--rind);
+  background: var(--action);
   color: var(--on-ink);
-  font: 550 1.0625rem/1 var(--font-ui);
+  font: 600 1.0625rem/1 var(--font-ui);
   letter-spacing: -0.012em;
   cursor: pointer;
   transition:
@@ -330,7 +276,7 @@
 }
 
 .submit:hover:not(:disabled) {
-  background: #285c49;
+  background: var(--action-hover);
 }
 
 .submit:active:not(:disabled) {
@@ -381,22 +327,12 @@
 }
 
 .secure {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   margin: 0;
   color: var(--ink-2);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.secure svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: var(--rind);
-}
 
 /* ---------- Bottom ---------- */
 .bottom {
@@ -432,90 +368,24 @@
 }
 
 /* ---------- Thanks ---------- */
-.thanksHero {
-  display: grid;
-  justify-items: center;
-  gap: 18px;
-  padding: calc(var(--header-h) + clamp(72px, 12vw, 160px)) 0
-    clamp(80px, 10vw, 140px);
-  text-align: center;
-  grid-template-columns: minmax(0, 1fr);
-}
 
-.thanksIcon {
-  display: grid;
-  width: 72px;
-  height: 72px;
-  place-items: center;
-  color: var(--rind);
-}
 
-.thanksIcon svg {
-  width: 34px;
-  height: 34px;
-}
 
-.thanksHero h1 {
-  color: var(--rind);
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8.7vw, 8.75rem);
-  font-weight: 400;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  text-wrap: balance;
-}
 
-.thanksHero > p {
-  max-width: 44ch;
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 1.1875rem;
-  line-height: 1.55;
-}
 
 .thanksRef {
   max-width: 100%;
+  margin: 16px 0 0;
   overflow-wrap: anywhere;
-  padding-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
 
-.thanksActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
-}
 
-.thanksPrimary,
-.thanksGhost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  border-radius: 4px;
-  padding: 0 26px;
-  font-weight: 550;
-  text-decoration: none;
-  max-width: 100%;
-  padding-block: 12px;
-  line-height: 1.4;
-}
 
-.thanksPrimary {
-  background: var(--rind);
-  color: var(--on-ink);
-}
 
-.thanksGhost {
-  border: 1px solid var(--hairline-strong);
-  color: var(--ink);
-}
 
-.thanksGhost:hover {
-  border-color: var(--ink);
-}
 
 @media (max-width: 900px) {
   .grid {

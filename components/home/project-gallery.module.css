@@ -172,3 +172,5 @@
     display: none;
   }
 }
+
+.rail[data-gliding] { scroll-snap-type: none; }

@@ -1,4 +1,3 @@
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { siteContent } from "@/data/site";
@@ -55,9 +54,7 @@ export async function PricingPlans({
               <strong>
                 {plan.priceAmount === null
                   ? "Quoted"
-                  : isRandPriced(currency)
-                    ? plan.value
-                    : formatZarPrice(plan.priceAmount, currency)}
+                  : formatZarPrice(plan.priceAmount, currency)}
               </strong>
               <span>
                 {plan.priceAmount === null
@@ -69,7 +66,6 @@ export async function PricingPlans({
             </p>
             <PricingCtaLink plan={plan} className={styles.cta}>
               {plan.cta}
-              <ArrowUpRight aria-hidden="true" />
             </PricingCtaLink>
           </div>
           {plan.unitText === "month" ? (
