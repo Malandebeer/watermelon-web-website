@@ -26,7 +26,7 @@ export const projects: readonly Project[] = [
     caseStudyPath: "/work/eloff-prokureurs",
     summary: "Website for a law firm in Riversdale.",
     domain: "eloffprokureurs.com",
-    image: "/work/eloff.webp",
+    image: "/work/eloff-2026-11.webp",
     href: "https://eloffprokureurs.com",
     kind: "Law firm website",
   },
