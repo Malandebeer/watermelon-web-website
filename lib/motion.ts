@@ -8,19 +8,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(
-  useGSAP,
-  CustomEase,
-  Flip,
-  ScrollToPlugin,
-  ScrollTrigger,
-  SplitText,
-);
-// Mobile address bars resizing the viewport shouldn't re-run every trigger.
-ScrollTrigger.config({ ignoreMobileResize: true });
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(
+    useGSAP,
+    CustomEase,
+    Flip,
+    ScrollToPlugin,
+    ScrollTrigger,
+    SplitText,
+  );
+  // Mobile address bars resizing the viewport shouldn't re-run every trigger.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-// The brand's natural deceleration, shared with CSS `--ease` (BRAND.md).
-CustomEase.create("brand", "0.16, 1, 0.3, 1");
+  // The brand's natural deceleration, shared with CSS `--ease` (BRAND.md).
+  CustomEase.create("brand", "0.16, 1, 0.3, 1");
+}
 
 export { Flip, gsap, ScrollTrigger, SplitText, useGSAP };
 export const motion = {

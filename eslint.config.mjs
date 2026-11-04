@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".cloudflare/**",
+    "lib/email/generated-renderer.js",
     ".vercel/**",
     "out/**",
     "build/**",

@@ -54,3 +54,11 @@ node_modules
 /.playwright-cli/
 /output/
 /.impeccable/critique/
+
+# Cloudflare generated artifacts
+.cloudflare/
+.dev.vars*
+
+/lib/email/generated-renderer.js
+
+/.cloudflare/

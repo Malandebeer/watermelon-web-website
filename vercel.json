@@ -1,4 +1,7 @@
 {
- "$schema":"https://openapi.vercel.sh/vercel.json",
- "buildCommand":"tsc --project tsconfig.site.json --noEmit && next build --webpack"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "tsc --project tsconfig.site.json --noEmit && next build --webpack",
+  "git": {
+    "deploymentEnabled": false
+  }
 }

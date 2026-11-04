@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
-import { Analytics } from "@vercel/analytics/next";
 import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteChrome } from "@/components/site-chrome";
-import { SpeedInsights } from "@/components/speed-insights";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
@@ -109,11 +106,6 @@ export default function RootLayout({
         </a>
         <SiteChrome />
         {children}
-        <Analytics />
-        {/* Suspense required: SpeedInsights uses useSearchParams */}
-        <Suspense fallback={null}>
-          <SpeedInsights />
-        </Suspense>
       </body>
     </html>
   );

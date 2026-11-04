@@ -11,7 +11,8 @@ function formEncode(params: Record<string, string>) {
   return Object.entries(params).filter(([, value]) => value !== "").sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${encode(key)}=${encode(value)}`).join("&");
 }
 export async function POST(request: Request) {
-  const { plan } = await request.json().catch(() => ({}));
+  const payload: unknown = await request.json().catch(() => ({}));
+  const plan = payload && typeof payload === "object" && "plan" in payload && typeof payload.plan === "string" ? payload.plan : "";
   const selected = plans[plan as keyof typeof plans];
   const merchantId = process.env.PAYFAST_MERCHANT_ID;
   const merchantKey = process.env.PAYFAST_MERCHANT_KEY;
