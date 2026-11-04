@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import { PricingPlans } from "@/components/pricing-plans";
@@ -20,7 +19,6 @@ import {
 } from "@/data/structured-data";
 import { servicePages, getServicePage, servicePath } from "@/data/services";
 import { createSeoMetadata } from "@/data/seo";
-import { projects } from "@/components/home/projects";
 import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/studio.module.css";
@@ -51,7 +49,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const service = getServicePage(slug);
   if (!plan || !service) notFound();
   const currency = await getRequestCurrency();
-  const appExample = projects[2];
 
   return (
     <MarketingPage>
@@ -118,53 +115,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
           Compare all pricing <ArrowRight aria-hidden="true" />
         </Link>
       </PageSection>
-      <PageSection>
-        {service.slug === "custom-web-apps" ? (
-          <>
-            <SectionHeading
-              title="A website and web app in practice"
-              description="Guestlink Connect combines a website and a booking web app for independent guesthouses."
-            />
-            <article className={editorial.project}>
-              <div className={editorial.projectGrid}>
-                <div className={editorial.projectImage}>
-                  <Image
-                    src={appExample.image}
-                    alt="Guestlink Connect website and booking web app"
-                    width={1348}
-                    height={926}
-                    sizes="(max-width: 767px) 90vw, 45vw"
-                  />
-                </div>
-                <div>
-                  <h3>{appExample.title}</h3>
-                  <p>{appExample.summary}</p>
-                  <a
-                    className={editorial.textLink}
-                    href={appExample.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit Guestlink Connect{" "}
-                    <span className="visually-hidden">
-                      (opens in a new tab)
-                    </span>
-                    <ArrowRight aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          </>
-        ) : (
-          <>
+      {service.slug !== "custom-web-apps" && (
+        <PageSection>
             <SectionHeading
               title="Examples of finished websites"
               description="A closer look at two local businesses and the information their websites help customers find."
             />
             <ProjectStudies />
-          </>
-        )}
-      </PageSection>
+        </PageSection>
+      )}
       <PageSection alt>
         <SectionHeading title="Questions before you start" />
         <div className={editorial.faq}>

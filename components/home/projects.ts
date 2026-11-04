@@ -31,14 +31,6 @@ export const projects: readonly Project[] = [
     kind: "Law firm website",
   },
   {
-    title: "Guestlink Connect",
-    summary: "Website and booking web app for independent guesthouses.",
-    domain: "guestlink-connect.space",
-    image: "/work/guestlink.webp",
-    href: "https://guestlink-connect.space",
-    kind: "Website and web app",
-  },
-  {
     title: "WayCoTa Phakamisa",
     summary: "Website for a transport and relocations business in the Vaal Triangle.",
     domain: "1phakamisa.co.za",
