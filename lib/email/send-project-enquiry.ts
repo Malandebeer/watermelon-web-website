@@ -1,3 +1,4 @@
+import { env } from "cloudflare:workers";
 import { Resend } from "resend";
 import { getEmailConfig } from "@/lib/email/config";
 import {
@@ -15,7 +16,7 @@ export async function sendProjectEnquiryEmails(
 ): Promise<SendProjectEnquiryResult> {
   const config = getEmailConfig();
 
-  if (!config.apiKey) {
+  if (!env.EMAIL && !config.apiKey) {
     console.info("Watermelon project enquiry received (email not configured)", {
       id: enquiry.id,
       name: enquiry.name,
@@ -34,7 +35,7 @@ export async function sendProjectEnquiryEmails(
     };
   }
 
-  const resend = new Resend(config.apiKey);
+  const resend = new Resend(config.apiKey || "unused");
   const [owner, client] = await Promise.all([
     buildOwnerNotificationEmail(enquiry),
     buildClientConfirmationEmail(enquiry),
@@ -47,6 +48,26 @@ export async function sendProjectEnquiryEmails(
     "X-Auto-Response-Suppress": "OOF, AutoReply",
     "X-Entity-Ref-ID": enquiry.id,
   };
+
+  if (env.EMAIL) {
+    try {
+      const ownerResult = await env.EMAIL.send({
+        from: config.from, to: config.ownerEmail, replyTo: enquiry.email,
+        subject: owner.subject, html: owner.html, text: owner.text,
+        headers: transactionalHeaders,
+      });
+      const clientResult = await env.EMAIL.send({
+        from: config.from, to: enquiry.email, replyTo: config.ownerEmail,
+        subject: client.subject, html: client.html, text: client.text,
+        headers: transactionalHeaders,
+      });
+      return { ok: true, ownerEmailId: ownerResult.messageId, clientEmailId: clientResult.messageId };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Cloudflare email sending failed";
+      console.error("Cloudflare project enquiry delivery failed", { enquiryId: enquiry.id, message });
+      return { ok: false, reason: "send_failed", message };
+    }
+  }
 
   const { data, error } = await resend.batch.send(
     [

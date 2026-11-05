@@ -22,6 +22,6 @@ export default defineConfig({
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
-    env: { ASSETS: bindings.assets(), IMAGES: bindings.images() },
+    env: { ASSETS: bindings.assets(), EMAIL: bindings.sendEmail(), IMAGES: bindings.images() },
   }),
 });

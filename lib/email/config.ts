@@ -1,3 +1,4 @@
+import { env } from "cloudflare:workers";
 const DEFAULT_OWNER_EMAIL = "watermelon.web.build@gmail.com";
 const DEFAULT_FROM = "Watermelon Web <hello@send.watermelon-web.com>";
 
@@ -18,6 +19,6 @@ export function getEmailConfig(): EmailConfig {
     apiKey,
     ownerEmail,
     from,
-    isConfigured: Boolean(apiKey),
+    isConfigured: Boolean(env.EMAIL || apiKey),
   };
 }
