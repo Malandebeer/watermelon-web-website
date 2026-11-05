@@ -8,4 +8,4 @@ Use Node 24 and `npm ci`, then `npm run build:cloudflare` and `npm run deploy:cl
 
 Vercel automatic Git deployments are disabled. Previous deployments remain available for rollback. A code rollback does not roll back database or storage data.
 
-Transactional project enquiry emails use the native `EMAIL` Cloudflare binding. Both original HTML/text templates, From address, Reply-To and transactional headers are retained. Resend credentials remain available for rollback but are not used while the binding is present.
+Transactional email uses only the native Cloudflare `EMAIL` binding. Existing templates and sender settings are preserved; no external email API key is required.

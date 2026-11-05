@@ -1,5 +1,7 @@
 # Watermelon
 
+Production email uses the native Cloudflare `EMAIL` binding; no external email API key is required. See `CLOUDFLARE.md` for current production setup.
+
 Production-ready rebuild of the Watermelon business website using Next.js App Router, TypeScript and Tailwind CSS v4.
 
 ## Stack
@@ -7,7 +9,6 @@ Production-ready rebuild of the Watermelon business website using Next.js App Ro
 - Next.js 16 with App Router
 - TypeScript
 - Tailwind CSS v4
-- Resend for project-brief email delivery (owner notification + client confirmation)
 - Vercel-friendly output and metadata setup
 
 ## Run locally
@@ -21,31 +22,21 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-Create a `.env.local` file for project-brief email delivery:
+Optional sender settings (the Cloudflare `EMAIL` binding sends the messages):
 
 ```bash
-RESEND_API_KEY=re_xxxxx
 CONTACT_EMAIL=watermelon.web.build@gmail.com
 CONTACT_FROM_EMAIL="Watermelon Web <hello@send.watermelon-web.com>"
 ```
 
 | Variable | Purpose |
 | --- | --- |
-| `RESEND_API_KEY` | Required in production. Sends the owner brief + client confirmation via Resend batch. |
 | `CONTACT_EMAIL` | Inbox that receives filled-out project briefs. Defaults to `watermelon.web.build@gmail.com`. |
-| `CONTACT_FROM_EMAIL` | Verified Resend `from` address. Sandbox `onboarding@resend.dev` only delivers to your Resend account email — verify your domain for real client mail. |
 
-Without `RESEND_API_KEY` in development, the form still validates and returns success so you can test the UI. The enquiry is logged server-side instead of emailed. In production, missing config returns a clear failure.
 
 ## Deploy
 
-This project is ready for Vercel:
-
-1. Push the repo to GitHub.
-2. Import it into Vercel.
-3. Add the environment variables above.
-4. Deploy.
-5. Verify a domain in Resend and set `CONTACT_FROM_EMAIL` to an address on that domain.
+Push to `main` to deploy through GitHub Actions. For manual deployment, run `npm run build:cloudflare` followed by `npm run deploy:cloudflare`.
 
 ## Easiest places to edit content
 

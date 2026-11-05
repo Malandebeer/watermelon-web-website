@@ -77,7 +77,7 @@ export async function POST(request: Request) {
       return respond({ message: THANKS_MESSAGE, id: enquiry.id }, { status: 202 });
     }
 
-    console.error("Watermelon project enquiry blocked: Resend is not configured in production");
+    console.error("Watermelon project enquiry blocked: Cloudflare EMAIL binding is not configured in production");
     return respond(
       {
         message:

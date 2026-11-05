@@ -1,5 +1,4 @@
 import { env } from "cloudflare:workers";
-import { Resend } from "resend";
 import { getEmailConfig } from "@/lib/email/config";
 import {
   buildClientConfirmationEmail,
@@ -16,7 +15,7 @@ export async function sendProjectEnquiryEmails(
 ): Promise<SendProjectEnquiryResult> {
   const config = getEmailConfig();
 
-  if (!env.EMAIL && !config.apiKey) {
+  if (!env.EMAIL) {
     console.info("Watermelon project enquiry received (email not configured)", {
       id: enquiry.id,
       name: enquiry.name,
@@ -35,7 +34,6 @@ export async function sendProjectEnquiryEmails(
     };
   }
 
-  const resend = new Resend(config.apiKey || "unused");
   const [owner, client] = await Promise.all([
     buildOwnerNotificationEmail(enquiry),
     buildClientConfirmationEmail(enquiry),
@@ -69,62 +67,5 @@ export async function sendProjectEnquiryEmails(
     }
   }
 
-  const { data, error } = await resend.batch.send(
-    [
-      {
-        from: config.from,
-        to: [config.ownerEmail],
-        replyTo: enquiry.email,
-        subject: owner.subject,
-        html: owner.html,
-        text: owner.text,
-        headers: transactionalHeaders,
-        tags: [
-          { name: "category", value: "project-enquiry" },
-          { name: "role", value: "owner" },
-        ],
-      },
-      {
-        from: config.from,
-        to: [enquiry.email],
-        replyTo: config.ownerEmail,
-        subject: client.subject,
-        html: client.html,
-        text: client.text,
-        headers: transactionalHeaders,
-        tags: [
-          { name: "category", value: "project-enquiry" },
-          { name: "role", value: "client" },
-        ],
-      },
-    ],
-    {
-      idempotencyKey: `batch-project-enquiry/${enquiry.id}`,
-    },
-  );
-
-  if (error) {
-    console.error("Watermelon project enquiry email rejected", {
-      enquiryId: enquiry.id,
-      message: error.message,
-      name: error.name,
-    });
-
-    return {
-      ok: false,
-      reason: "send_failed",
-      message: error.message || "Resend rejected the email batch.",
-    };
-  }
-
-  const ownerEmailId = data?.data?.[0]?.id;
-  const clientEmailId = data?.data?.[1]?.id;
-
-  console.info("Watermelon project enquiry emails sent", {
-    enquiryId: enquiry.id,
-    ownerEmailId,
-    clientEmailId,
-  });
-
-  return { ok: true, ownerEmailId, clientEmailId };
+  return { ok: false, reason: "not_configured", message: "Cloudflare EMAIL binding is not configured." };
 }
