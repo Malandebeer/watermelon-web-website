@@ -6,28 +6,18 @@ export const STUDIO_ADDRESS =
   "Aalwyn Fleur, Riversdale, South Africa";
 
 export const ASSETS = {
-  sliceBand: `${SITE_URL}/email/slice-band.png`,
+  receipt: `${SITE_URL}/email/studio-paper.gif`,
   logo: `${SITE_URL}/email/logo.png`,
   sliceIcon: `${SITE_URL}/email/slice-icon.png`,
 } as const;
 
 export const C = {
-  /** Soft page chrome behind the raised card (ObsidianUI surface ladder). */
-  page: "#f3f3f6",
-  canvas: "#fbfbfd",
-  surface: "#f3f3f6",
-  raised: "#ffffff",
-  ink: "#1d1d1f",
-  ink2: "#55555c",
-  ink3: "#6e6e73",
-  hairline: "#e4e4e9",
-  hairlineStrong: "#d2d2d8",
-  melon: "#ff3358",
-  melonInk: "#d1123a",
-  rind: "#0f8a4e",
-  rindPale: "#d9f2c6",
-  statusBg: "#eaf7ef",
+  page: "#f7f7f2", canvas: "#f7f7f2", surface: "#e8eee5", raised: "#ffffff",
+  ink: "#202b25", ink2: "#606860", ink3: "#606860",
+  hairline: "#d6dbd2", hairlineStrong: "#bec8ba",
+  melon: "#b84352", melonInk: "#8d3340", rind: "#183c31",
+  rindPale: "#e8eee5", statusBg: "#e8eee5",
 } as const;
 
-export const FONT =
-  "Geist, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
+export const FONT = "'DM Sans', 'Helvetica Neue', Arial, sans-serif";
+export const DISPLAY_FONT = "'Geist Serif Triangle', Georgia, 'Times New Roman', serif";
