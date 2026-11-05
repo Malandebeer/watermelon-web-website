@@ -1,0 +1,7 @@
+{
+  "generator": "built-in image_gen edit",
+  "reference": "studio-paper.source.json",
+  "prompt": "Recompose as airy floating vignette; forest-green photographic bitmap paper plane and architecture dissolve organically into flat #f7f7f2 on every edge. No rectangular image boundary, frame, box or shadow.",
+  "animation": "20 frames, 120ms, two plays, gentle 1.8% drift. Stationary edge fade composited onto exact email canvas.",
+  "source": "/Users/malan/.codex/generated_images/01a1ab98-a1a8-7942-95c5-78657e3d8417/exec-21845d56-2c22-4cd7-b933-d7c3f565b315.png"
+}

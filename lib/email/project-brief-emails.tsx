@@ -74,9 +74,9 @@ function Shell({ preview, reference, children }: { preview: string; reference: s
             <Column><Link href={SITE_URL} style={{ fontFamily: DISPLAY_FONT, fontSize: 24, fontWeight: 400, color: C.rind, textDecoration: "none" }}>watermelon web</Link></Column>
           </Row>
           {children}
-          <Section style={{ marginTop: 40 }}>
-            <Img className="paper-motion" src={ASSETS.receipt} width={240} height={160} alt="" style={{ display: "block", width: "100%", maxWidth: 240, height: "auto", border: 0 }} />
-            <Img className="paper-still" src={`${SITE_URL}/email/studio-paper-still.png`} width={240} height={160} alt="" style={{ display: "none", width: "100%", maxWidth: 240, height: "auto", border: 0 }} />
+          <Section style={{ marginTop: 24 }}>
+            <Img className="paper-motion" src={ASSETS.receipt} width={320} height={213} alt="" style={{ display: "block", width: "100%", maxWidth: 320, height: "auto", border: 0 }} />
+            <Img className="paper-still" src={`${SITE_URL}/email/studio-paper-seamless-still.png`} width={320} height={213} alt="" style={{ display: "none", width: "100%", maxWidth: 320, height: "auto", border: 0 }} />
           </Section>
           <Hr style={{ ...rule, margin: "28px 0 20px" }} />
           <Text style={type.meta}><Link href={SITE_URL} style={{ color: C.rind, textDecoration: "underline" }}>watermelon-web.com</Link><br />Independent web design and development.<br />{STUDIO_ADDRESS}</Text>

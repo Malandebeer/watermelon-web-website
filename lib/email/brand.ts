@@ -6,7 +6,7 @@ export const STUDIO_ADDRESS =
   "Aalwyn Fleur, Riversdale, South Africa";
 
 export const ASSETS = {
-  receipt: `${SITE_URL}/email/studio-paper.gif`,
+  receipt: `${SITE_URL}/email/studio-paper-seamless.gif`,
   logo: `${SITE_URL}/email/logo.png`,
   sliceIcon: `${SITE_URL}/email/slice-icon.png`,
 } as const;
