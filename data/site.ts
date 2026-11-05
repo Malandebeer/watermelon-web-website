@@ -25,10 +25,10 @@ export const siteContent = {
     title: "Small Business Web Design South Africa | Watermelon Web",
     description:
       "Custom web design and development for small businesses in South Africa. Based in Riversdale. Websites from R499/month, redesigns and useful web apps.",
-    ogImage: "/og-v2.png",
-    ogImageWidth: 1731,
-    ogImageHeight: 909,
-    ogImageAlt: "Watermelon Web: websites for small businesses",
+    ogImage: "/og-nous-redesign.jpg",
+    ogImageWidth: 1200,
+    ogImageHeight: 628,
+    ogImageAlt: "Watermelon Web: Fresh thinking. Better websites.",
     lastModified: "2026-11-01T00:00:00+02:00",
   },
   navigation: [
