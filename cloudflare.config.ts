@@ -22,6 +22,6 @@ export default defineConfig({
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
-    env: { ASSETS: bindings.assets(), EMAIL: bindings.sendEmail(), IMAGES: bindings.images() },
+    env: { ASSETS: bindings.assets(), EMAIL: bindings.sendEmail(), CONFIRMATION_LIMITER: bindings.rateLimit({ namespace: "741625001", simple: { limit: 3, period: 60 } }), IMAGES: bindings.images() },
   }),
 });

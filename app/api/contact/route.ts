@@ -1,5 +1,6 @@
 import { siteContent } from "@/data/site";
-import { randomUUID } from "node:crypto";
+import { env } from "cloudflare:workers";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sendProjectEnquiryEmails } from "@/lib/email/send-project-enquiry";
 import { parseProjectEnquiryPayload } from "@/lib/project-enquiry";
@@ -61,6 +62,16 @@ export async function POST(request: Request) {
 
   if (parsed.honeypot) {
     return respond({ message: THANKS_MESSAGE }, { status: 202 });
+  }
+
+  // Prevent bursts targeting a recipient across Worker isolates in the same
+  // Cloudflare location. Hash the address to avoid putting the raw email in the limiter key.
+  if (env.CONFIRMATION_LIMITER) {
+    const key = createHash("sha256").update(parsed.data.email).digest("hex");
+    const { success } = await env.CONFIRMATION_LIMITER.limit({ key });
+    if (!success) {
+      return respond({ message: "Several confirmations were requested for this email address. Please wait a minute, or email me directly." }, { status: 429 });
+    }
   }
 
   const enquiry = {

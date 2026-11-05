@@ -112,14 +112,14 @@ export function OwnerNotificationEmail({ enquiry }: { enquiry: ProjectEnquiry })
 export function ClientConfirmationEmail({ enquiry }: { enquiry: ProjectEnquiry }) {
   return <Shell preview="Thanks, I’ve got your brief. I’ll be in touch in the coming days." reference={shortReference(enquiry.id)}>
     <Heading as="h1" className="email-heading" style={type.heading}>Thanks.<br />I’ve got your brief.</Heading>
-    <Text style={type.body}>Hi {firstName(enquiry.name)},</Text>
+    <Text style={type.body}>Hi there,</Text>
     <Text style={type.body}>Thanks for sending this through. I’ll read your brief properly, then get back to you in the coming days with my honest take and what I’d suggest next.</Text>
     <Text style={{ ...type.body, color: C.ink2 }}>If you think of anything else in the meantime, just reply to this email. It comes straight to me.</Text>
     <Text style={{ ...type.body, margin: "28px 0 0" }}><span style={{ fontWeight: 600 }}>{SIGNATURE_NAME}</span><br /><span style={{ fontSize: 14, color: C.ink3 }}>Watermelon Web</span></Text>
     <Hr style={{ ...rule, margin: "36px 0 24px" }} />
-    <Heading as="h2" style={type.section}>Your brief, for reference</Heading>
-    <Text style={{ ...type.body, fontSize: 14, marginBottom: 16 }}>{enquiry.projectTypeLabel}{enquiry.timeline.trim() ? <><br /><span style={{ color: C.ink3 }}>{enquiry.timeline}</span></> : null}</Text>
-    <Brief>{enquiry.message}</Brief>
+    <Heading as="h2" style={type.section}>Your project</Heading>
+    <Text style={{ ...type.body, fontSize: 14, marginBottom: 16 }}>{enquiry.projectTypeLabel}</Text>
+    <Text style={type.meta}>This confirms a brief submitted at watermelon-web.com using your email address. If that wasn’t you, no action is needed.</Text>
   </Shell>;
 }
 
@@ -142,7 +142,7 @@ export function clientPlainText(enquiry: ProjectEnquiry) {
   return [
     "Thanks. I’ve got your brief.",
     "",
-    `Hi ${firstName(enquiry.name)},`,
+    "Hi there,",
     "",
     "Thanks for sending this through. I’ll read your brief properly, then get back to you in the coming days with my honest take and what I’d suggest next.",
     "",
@@ -152,9 +152,9 @@ export function clientPlainText(enquiry: ProjectEnquiry) {
     "Watermelon Web",
     "",
     "---",
-    `What you sent · ${enquiry.projectTypeLabel}${enquiry.timeline.trim() ? ` · ${enquiry.timeline.trim()}` : ""}`,
+    `Your project: ${enquiry.projectTypeLabel}`,
     "",
-    enquiry.message.trim(),
+    "This confirms a brief submitted at watermelon-web.com using your email address. If that wasn’t you, no action is needed.",
     "",
     `Ref ${shortReference(enquiry.id)}`,
     "",

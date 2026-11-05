@@ -59,6 +59,11 @@ export async function sendProjectEnquiryEmails(
         subject: client.subject, html: client.html, text: client.text,
         headers: transactionalHeaders,
       });
+      console.info("Project enquiry emails accepted by Cloudflare", {
+        enquiryId: enquiry.id,
+        ownerMessageId: ownerResult.messageId,
+        clientMessageId: clientResult.messageId,
+      });
       return { ok: true, ownerEmailId: ownerResult.messageId, clientEmailId: clientResult.messageId };
     } catch (error) {
       const message = error instanceof Error ? error.message : "Cloudflare email sending failed";

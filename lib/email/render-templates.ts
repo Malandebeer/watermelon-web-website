@@ -15,7 +15,7 @@ export async function buildOwnerNotificationEmail(enquiry: ProjectEnquiry) {
 }
 
 export async function buildClientConfirmationEmail(enquiry: ProjectEnquiry) {
-  const subject = "Got your project brief";
+  const subject = "Your Watermelon Web project brief";
   const html = await render(ClientConfirmationEmail({ enquiry }));
   const text = clientPlainText(enquiry);
   return { subject, html, text };
