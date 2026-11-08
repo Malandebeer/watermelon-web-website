@@ -44,10 +44,10 @@ export function SiteFooter({ afterContact = false }: { afterContact?: boolean })
               Email me <ArrowUpRight aria-hidden="true" />
             </a>
             <a
-              href="https://www.instagram.com/watermelon.web/"
+              href="https://www.instagram.com/malan_debeer?obrf=OHlvNW52OWRvNGV5&amp;utm_source=qr"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram: @watermelon.web (opens in a new tab)"
+              aria-label="Instagram: @malan_debeer (opens in a new tab)"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -60,7 +60,7 @@ export function SiteFooter({ afterContact = false }: { afterContact?: boolean })
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
-              @watermelon.web
+              @malan_debeer
             </a>
           </nav>
         </div>
