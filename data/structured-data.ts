@@ -155,7 +155,7 @@ const organizationStructuredData = {
   },
   image: absoluteUrl(siteContent.seo.ogImage),
   email: siteContent.contact.email,
-  sameAs: ["https://www.instagram.com/watermelon.web/"],
+  sameAs: ["https://www.instagram.com/malan_debeer?obrf=OHlvNW52OWRvNGV5&utm_source=qr"],
   location: {
     "@type": "Place",
     name: "Riversdale, Western Cape, South Africa",
@@ -215,7 +215,7 @@ const professionalServiceStructuredData = {
     addressRegion: "Western Cape",
     addressCountry: "ZA",
   },
-  sameAs: ["https://www.instagram.com/watermelon.web/"],
+  sameAs: ["https://www.instagram.com/malan_debeer?obrf=OHlvNW52OWRvNGV5&utm_source=qr"],
   knowsAbout: siteContent.services.map((service) => service.title),
   priceRange: "From R499 per month",
   hasOfferCatalog: { "@id": offerCatalogId },
