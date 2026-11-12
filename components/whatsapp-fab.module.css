@@ -1,0 +1,82 @@
+.fab {
+  position: fixed;
+  z-index: 90;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--hairline-strong) 55%, transparent);
+  /* More open than --glass so page colour shows through the frost. */
+  background: color-mix(in srgb, var(--raised) 48%, transparent);
+  color: var(--rind);
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--raised) 45%, transparent) inset,
+    0 8px 24px color-mix(in srgb, var(--ink) 7%, transparent);
+  transition:
+    transform 220ms var(--ease),
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    color 220ms var(--ease);
+  animation: fab-in 480ms var(--ease) both;
+}
+
+.fab svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.fab:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: color-mix(in srgb, var(--raised) 62%, transparent);
+  border-color: color-mix(in srgb, var(--rind) 28%, var(--hairline-strong));
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--raised) 65%, transparent) inset,
+    0 14px 34px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.fab:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--melon);
+  outline-offset: 3px;
+}
+
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    animation: none;
+    transition: none;
+  }
+
+  .fab:hover,
+  .fab:active {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .fab {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
