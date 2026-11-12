@@ -149,6 +149,10 @@ export const siteContent = {
     emailHref: contactEmailHref,
     /** Visible marketing label — never surface the raw Gmail string. */
     emailLabel: "Email me",
+    /** South African mobile — wa.me uses the international form without +. */
+    whatsappNumber: "0827490685",
+    whatsappHref: "https://wa.me/27827490685",
+    whatsappLabel: "Chat on WhatsApp",
     projectStartHref,
     projectStartIsExternal: false,
     projectSubmittedHref,
