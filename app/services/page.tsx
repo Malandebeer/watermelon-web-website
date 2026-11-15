@@ -15,7 +15,7 @@ import styles from "@/components/editorial.module.css";
 
 const title = "Web Design & Development Services in South Africa";
 const description =
-  "Website design, website redesigns and custom web app development from Riversdale, South Africa. Explore the services, process and pricing at Watermelon Web.";
+  "Explore website design, redesigns and custom web apps from Watermelon Web in Riversdale, South Africa. See what’s included, how it works and what it costs.";
 
 export const metadata = createSeoMetadata({
   title,

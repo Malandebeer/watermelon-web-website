@@ -9,7 +9,7 @@ import {
   getProductUrl,
 } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
-import { createSeoMetadata } from "@/data/seo";
+import { createSeoMetadata, notFoundMetadata } from "@/data/seo";
 import styles from "../../minimal.module.css";
 
 type CanvaProductPageProps = {
@@ -75,7 +75,7 @@ function getCanvaProductStructuredData(plan: NonNullable<ReturnType<typeof getPr
 export async function generateMetadata({ params }: CanvaProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const plan = getPricingPlanBySlug(slug);
-  if (!plan) return {};
+  if (!plan) return notFoundMetadata;
   const title = `${plan.label} product link`;
   const description = `${plan.detail} ${plan.value} ${plan.valueSuffix}.`;
   return {

@@ -5,10 +5,9 @@ import type { caseStudies } from "@/data/case-studies";
 type PricingPlan = (typeof siteContent.cta.pricing)[number];
 
 const siteUrl = siteContent.seo.siteUrl;
-const organizationId = `${siteUrl}/#organization`;
+const businessId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
 const homePageId = `${siteUrl}/#webpage`;
-const serviceId = `${siteUrl}/#professional-service`;
 const offerCatalogId = `${siteUrl}/pricing#offer-catalog`;
 
 export function absoluteUrl(path: string) {
@@ -65,9 +64,8 @@ export function getWebPageStructuredData({
   return {
     "@context": "https://schema.org",
     "@graph": [
-      organizationStructuredData,
+      businessStructuredData,
       websiteStructuredData,
-      professionalServiceStructuredData,
       {
         "@type": "WebPage",
         "@id": webPageId,
@@ -75,7 +73,7 @@ export function getWebPageStructuredData({
         name,
         description,
         isPartOf: { "@id": websiteId },
-        about: { "@id": serviceId },
+        about: { "@id": businessId },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en-ZA",
       },
@@ -92,7 +90,7 @@ function getOffer(plan: PricingPlan) {
     priceCurrency: plan.priceCurrency,
     availability: "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
-    seller: { "@id": organizationId },
+    seller: { "@id": businessId },
   };
 
   if (plan.priceAmount === null) {
@@ -131,7 +129,7 @@ export function getProductStructuredData(plan: PricingPlan) {
       absoluteUrl(siteContent.seo.ogImage),
       absoluteUrl("/watermelon-logo.png"),
     ],
-    provider: { "@id": serviceId },
+    provider: { "@id": businessId },
     serviceType: service?.name ?? "Website design and development",
     category: "Web design and development services",
     areaServed: [
@@ -142,11 +140,14 @@ export function getProductStructuredData(plan: PricingPlan) {
   };
 }
 
-const organizationStructuredData = {
-  "@type": "Organization",
-  "@id": organizationId,
+// The studio's town is public; it does not have a public street address.
+// LocalBusiness is a subtype of Organization, so one node can represent both.
+const businessStructuredData = {
+  "@type": "LocalBusiness",
+  "@id": businessId,
   name: siteContent.brand.name,
   url: siteUrl,
+  description: siteContent.seo.description,
   logo: {
     "@type": "ImageObject",
     url: absoluteUrl("/watermelon-logo.png"),
@@ -160,6 +161,10 @@ const organizationStructuredData = {
     "@type": "Place",
     name: "Riversdale, Western Cape, South Africa",
   },
+  areaServed: [
+    { "@type": "Country", name: "South Africa" },
+    { "@type": "Place", name: "Worldwide" },
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
@@ -168,6 +173,12 @@ const organizationStructuredData = {
     areaServed: ["ZA", "Worldwide"],
     availableLanguage: ["en"],
   },
+  knowsAbout: siteContent.services.map((service) => service.title),
+  priceRange: "From R499 per month",
+  hasOfferCatalog: { "@id": offerCatalogId },
+  makesOffer: siteContent.cta.pricing.map((plan) => ({
+    "@id": `${getProductUrl(plan)}#offer`,
+  })),
 };
 
 const websiteStructuredData = {
@@ -176,7 +187,7 @@ const websiteStructuredData = {
   name: siteContent.brand.name,
   url: siteUrl,
   description: siteContent.seo.description,
-  publisher: { "@id": organizationId },
+  publisher: { "@id": businessId },
   inLanguage: "en-ZA",
 };
 
@@ -187,7 +198,7 @@ const homePageStructuredData = {
   name: siteContent.seo.title,
   description: siteContent.seo.description,
   isPartOf: { "@id": websiteId },
-  about: { "@id": serviceId },
+  about: { "@id": businessId },
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: absoluteUrl(siteContent.seo.ogImage),
@@ -195,33 +206,6 @@ const homePageStructuredData = {
     height: siteContent.seo.ogImageHeight,
   },
   inLanguage: "en-ZA",
-};
-
-const professionalServiceStructuredData = {
-  "@type": "ProfessionalService",
-  "@id": serviceId,
-  name: siteContent.brand.name,
-  alternateName: siteContent.brand.descriptor,
-  url: siteUrl,
-  image: absoluteUrl(siteContent.seo.ogImage),
-  description: siteContent.seo.description,
-  areaServed: [
-    { "@type": "Country", name: "South Africa" },
-    { "@type": "Place", name: "Worldwide" },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Riversdale",
-    addressRegion: "Western Cape",
-    addressCountry: "ZA",
-  },
-  sameAs: ["https://www.instagram.com/malan_debeer?obrf=OHlvNW52OWRvNGV5&utm_source=qr"],
-  knowsAbout: siteContent.services.map((service) => service.title),
-  priceRange: "From R499 per month",
-  hasOfferCatalog: { "@id": offerCatalogId },
-  makesOffer: siteContent.cta.pricing.map((plan) => ({
-    "@id": `${getProductUrl(plan)}#offer`,
-  })),
 };
 
 const offerCatalogStructuredData = {
@@ -245,22 +229,19 @@ const offerCatalogStructuredData = {
 export const siteStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    organizationStructuredData,
+    businessStructuredData,
     websiteStructuredData,
-    professionalServiceStructuredData,
   ],
 };
 
 export const homeStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    organizationStructuredData,
+    businessStructuredData,
     websiteStructuredData,
     homePageStructuredData,
-    professionalServiceStructuredData,
     offerCatalogStructuredData,
     ...siteContent.cta.pricing.map(getProductStructuredData),
-    getBreadcrumbStructuredData([{ name: "Home", url: siteUrl }]),
   ],
 };
 
@@ -271,9 +252,8 @@ export function getPricingPageStructuredData() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      organizationStructuredData,
+      businessStructuredData,
       websiteStructuredData,
-      professionalServiceStructuredData,
       {
         "@type": "WebPage",
         "@id": `${pricingUrl}#webpage`,
@@ -281,7 +261,7 @@ export function getPricingPageStructuredData() {
         name: "Website Design Prices in South Africa",
         description: siteContent.cta.description,
         isPartOf: { "@id": websiteId },
-        about: { "@id": serviceId },
+        about: { "@id": businessId },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en-ZA",
       },
@@ -383,7 +363,7 @@ export function getCaseStudyStructuredData(
         description: study.description,
         url: absoluteUrl(path),
         image: absoluteUrl(study.project.image),
-        creator: { "@id": organizationId },
+        creator: { "@id": businessId },
         mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
         workExample: {
           "@type": "WebSite",

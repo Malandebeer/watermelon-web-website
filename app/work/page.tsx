@@ -18,7 +18,7 @@ import styles from "@/components/editorial.module.css";
 
 const title = "Website Design Portfolio & Case Studies";
 const description =
-  "Explore Watermelon Web’s work for South African shops, professional practices and growing businesses, including Nieu-Script and Eloff Prokureurs in Riversdale.";
+  "Explore Watermelon Web’s website design work for South African businesses, including case studies for Nieu-Script and Eloff Prokureurs in Riversdale.";
 export const metadata = createSeoMetadata({
   title,
   description,

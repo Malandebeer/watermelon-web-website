@@ -4,6 +4,8 @@ import type { ServiceSlug } from "@/data/services";
 type CaseStudy = {
   slug: string;
   project: (typeof projects)[number];
+  imageWidth: number;
+  imageHeight: number;
   title: string;
   description: string;
   heading: string;
@@ -21,9 +23,11 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: "nieu-script",
     project: projects[0],
+    imageWidth: 2696,
+    imageHeight: 1852,
     title: "Nieu-Script: Retail Website Design in Riversdale",
     description:
-      "A closer look at Watermelon Web’s Nieu-Script website: shop departments, printing information, WhatsApp enquiries and clear visit details for a Riversdale retailer.",
+      "See how Watermelon Web built a site for Nieu-Script in Riversdale, with shop departments, printing information, WhatsApp enquiries and visit details.",
     heading: "Nieu-Script: a shop website built around the visit.",
     introduction:
       "A website for a stationery, book and gift shop in Riversdale, bringing its departments, printing services and practical visit information together.",
@@ -52,6 +56,8 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     slug: "eloff-prokureurs",
     project: projects[1],
+    imageWidth: 1348,
+    imageHeight: 926,
     title: "Eloff Prokureurs: Law Firm Website in Riversdale",
     description:
       "Explore Watermelon Web’s website for Melt Kloppers & Eloff: clear legal service pages, team information and contact details for the Riversdale practice.",

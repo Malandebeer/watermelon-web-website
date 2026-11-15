@@ -12,7 +12,7 @@ import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
 import { getServicePage, servicePath } from "@/data/services";
-import { createSeoMetadata } from "@/data/seo";
+import { createSeoMetadata, notFoundMetadata } from "@/data/seo";
 import { getCaseStudyStructuredData } from "@/data/structured-data";
 import styles from "@/components/editorial.module.css";
 import studio from "@/app/studio.module.css";
@@ -24,7 +24,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const study = getCaseStudy((await params).slug);
-  if (!study) return {};
+  if (!study) return notFoundMetadata;
   const metadata = createSeoMetadata({
     title: study.title,
     description: study.description,
@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: Props) {
   });
   const image = {
     url: study.project.image,
-    width: 2696,
-    height: 1852,
+    width: study.imageWidth,
+    height: study.imageHeight,
     alt: `${study.project.title} website by Watermelon Web`,
   };
   return {
     ...metadata,
     openGraph: { ...metadata.openGraph, images: [image] },
-    twitter: { ...metadata.twitter, images: [image.url] },
+    twitter: { ...metadata.twitter, images: [{ url: image.url, alt: image.alt }] },
   };
 }
 

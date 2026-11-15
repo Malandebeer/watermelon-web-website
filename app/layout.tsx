@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteContent.seo.title,
     description,
-    images: [siteContent.seo.ogImage],
+    images: [{ url: siteContent.seo.ogImage, alt: siteContent.seo.ogImageAlt }],
   },
   robots: {
     index: true,

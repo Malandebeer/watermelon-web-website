@@ -16,7 +16,7 @@ import styles from "@/app/studio.module.css";
 
 const pageTitle = "Web Design Studio in Riversdale, South Africa";
 const pageDescription =
-  "Meet Watermelon Web, an independent web design and development studio in Riversdale, Western Cape, working with small businesses across South Africa and beyond.";
+  "Meet Watermelon Web, an independent web design studio in Riversdale, Western Cape. Work directly with your designer and developer wherever you’re based.";
 const pagePath = "/about";
 
 export const metadata: Metadata = createSeoMetadata({

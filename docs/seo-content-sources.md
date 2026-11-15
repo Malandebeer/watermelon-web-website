@@ -48,22 +48,40 @@ copies under `/services/…`; a future URL move needs permanent redirects and
 updated internal links. The `/services` page is an index, not duplicate detail.
 
 Schema describes the studio, services, offers, collections, project work and
-visible breadcrumbs. Locality is public; do not invent a street address, office
-opening hours, ratings, telephone number or Google Business Profile. The service
-schema uses the base ZAR offers; currency-converted interfaces also disclose
-their rand equivalent. Business FAQ answers are useful content, without a claim
-to Google FAQ rich-result eligibility.
+visible breadcrumbs. One `LocalBusiness` entity (an `Organization` subtype)
+represents Watermelon Web and links it to the `WebSite` and its services. The
+studio has confirmed Riversdale as its public locality, with no exact public
+address. Keep the address out of the website and markup. Add a telephone or Maps
+link only if it matches the public Business Profile. A locality without a
+physical address does not meet Google's address requirement for LocalBusiness
+rich results. The service schema uses the base ZAR offers; currency-converted
+interfaces also disclose their rand equivalent.
 
 The robots file advertises the sitemap. Confirmation, checkout-success and
 Canva helper pages retain their noindex directives and stay out of the sitemap.
 Do not block noindex pages in robots.txt: crawlers need to read their directives.
 
-## External steps
+## Google Search Console
 
-Google Search Console indexing reports, sitemap submission and URL inspection
-require access to the verified domain property. A public HTTP 200 response and
-indexable HTML establish crawl readiness, not Google index inclusion or ranking.
-The release does not fabricate verification tokens or use the retired anonymous
-sitemap ping endpoint. Do not claim that a deployment submits pages to Google.
-Google Business Profile eligibility/verification and outreach for links or
-reviews also require genuine business evidence and the relevant account access.
+1. Open [Search Console](https://search.google.com/search-console) and select the
+   `watermelon-web.com` Domain property. If it doesn't exist, add it and publish
+   the Google-provided TXT record at the domain root in Cloudflare DNS, then
+   click **Verify**. Keep the record in place. If using the
+   `https://www.watermelon-web.com/` URL-prefix property, an HTML file at the
+   site root or a verification meta tag are also supported. See
+   [Google's verification instructions](https://support.google.com/webmasters/answer/9008080).
+2. Open [Sitemaps](https://support.google.com/webmasters/answer/7451001), submit
+   `https://www.watermelon-web.com/sitemap.xml` and check for **Success**. Enter
+   `sitemap.xml` if Search Console supplies the URL prefix for you.
+3. In [URL Inspection](https://support.google.com/webmasters/answer/12482179), test
+   the live homepage, `/services` and any priority service URLs. Confirm the
+   fetch succeeds and indexing is allowed. Request indexing for new or changed
+   priority pages, then monitor the **Page indexing** report and Google-selected
+   canonical. A successful crawl test or sitemap submission does not guarantee
+   indexing or ranking.
+
+In Google Business Profile, confirm its website points to
+`https://www.watermelon-web.com/` and check the business name and public locality
+against the About page. Keep a private address hidden. If a public Maps share
+URL becomes available, add it to the About page and to the business `sameAs`
+array in `data/structured-data.ts`.

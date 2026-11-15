@@ -151,7 +151,7 @@ export const servicePages: readonly ServicePage[] = [
     name: "Custom web apps",
     title: "Custom Web App Development in South Africa",
     description:
-      "Custom web app development for South African businesses: booking tools, client portals and dashboards. Start with a scoping call and a written project quote.",
+      "Custom web app development for South African businesses: booking tools, client portals and dashboards. Start with a scoping call and a written quote.",
     heading: "Web apps built around the way you work.",
     introduction:
       "Some jobs need more than a website. I design and build booking tools, portals, dashboards and small business systems, starting with the task you need to make easier.",

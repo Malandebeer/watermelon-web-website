@@ -36,6 +36,15 @@ export function getOpenGraphImage(alt = siteContent.seo.ogImageAlt) {
   ];
 }
 
+export const notFoundMetadata: Metadata = {
+  title: { absolute: brandedTitle("Page not found") },
+  description: "This Watermelon Web page could not be found. Visit the homepage to browse web design services, recent projects and pricing.",
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+  robots: { index: false, follow: false },
+};
+
 export function createSeoMetadata({
   title,
   description,
@@ -46,7 +55,7 @@ export function createSeoMetadata({
   const fullTitle = brandedTitle(title);
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical },
     openGraph: {
@@ -62,7 +71,7 @@ export function createSeoMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [siteContent.seo.ogImage],
+      images: [{ url: siteContent.seo.ogImage, alt: siteContent.seo.ogImageAlt }],
     },
     robots: {
       index: !noIndex,

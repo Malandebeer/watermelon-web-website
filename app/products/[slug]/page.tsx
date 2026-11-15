@@ -18,7 +18,7 @@ import {
   getProductPageStructuredData,
 } from "@/data/structured-data";
 import { servicePages, getServicePage, servicePath } from "@/data/services";
-import { createSeoMetadata } from "@/data/seo";
+import { createSeoMetadata, notFoundMetadata } from "@/data/seo";
 import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "@/app/studio.module.css";
@@ -35,7 +35,7 @@ export async function generateMetadata({
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = getServicePage(slug);
-  if (!service) return {};
+  if (!service) return notFoundMetadata;
   return createSeoMetadata({
     title: service.title,
     description: service.description,

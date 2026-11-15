@@ -22,7 +22,7 @@ export const siteContent = {
   },
   seo: {
     siteUrl,
-    title: "Small Business Web Design South Africa | Watermelon Web",
+    title: "Web Design & Web Apps in South Africa | Watermelon Web",
     description:
       "Custom web design and development for small businesses in South Africa. Based in Riversdale. Websites from R499/month, redesigns and useful web apps.",
     ogImage: "/og-nous-redesign.jpg",

@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import { MarketingPage, PageHero } from "@/components/page-shell";
+import { notFoundMetadata } from "@/data/seo";
 import { siteContent } from "@/data/site";
 import { Button } from "@/components/ui/primitives";
 
-export const metadata: Metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: false },
-};
+export const metadata = notFoundMetadata;
 
 export default function NotFound() {
   return (
