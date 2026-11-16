@@ -1,5 +1,4 @@
 export const legalConfig = {
-  lastUpdated: "July 2026",
   contactEmail: "watermelon.web.build@gmail.com",
   contactEmailHref:
     "mailto:watermelon.web.build@gmail.com?subject=Question%20about%20Watermelon%20Web%20policies",
@@ -22,11 +21,27 @@ export const legalConfig = {
 } as const;
 
 export const legalPages = [
-  { href: "/terms", label: "Terms & Conditions", shortLabel: "Terms" },
-  { href: "/privacy", label: "Privacy Policy", shortLabel: "Privacy" },
+  {
+    href: "/terms",
+    label: "Terms & Conditions",
+    shortLabel: "Terms",
+    lastUpdated: "November 2026",
+  },
+  {
+    href: "/privacy",
+    label: "Privacy Policy",
+    shortLabel: "Privacy",
+    lastUpdated: "July 2026",
+  },
   {
     href: "/refunds-cancellations",
     label: "Refunds & Cancellation Policy",
     shortLabel: "Refunds & cancellations",
+    lastUpdated: "November 2026",
   },
 ] as const;
+
+export const lateInvoicePolicy =
+  "If your invoice is still unpaid 7 calendar days after we send it, we’ll send you a final warning giving you 3 more days to pay. " +
+  "If the invoice is still unpaid 10 calendar days after we sent it, we’ll temporarily pause your website. " +
+  "We’ll restore your website once you’ve paid the invoice in full.";

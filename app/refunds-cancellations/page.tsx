@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/legal-page";
-import { legalConfig } from "@/data/legal";
+import { lateInvoicePolicy, legalConfig } from "@/data/legal";
 import { createSeoMetadata } from "@/data/seo";
 import styles from "../legal.module.css";
 
@@ -63,8 +63,9 @@ export default function RefundsCancellationsPage() {
       <LegalSection id="notice" title="4. Notice periods">
         <p>
           The monthly website plan can be cancelled at any time with 30 days&apos; written notice.
-          There is no minimum term. The service continues through the notice period, and amounts
-          due up to the confirmed cancellation date remain payable.
+          There is no minimum term. The service continues through the notice period, subject to
+          the late-payment policy below. Amounts due up to the confirmed cancellation date remain
+          payable.
         </p>
         <p>
           Where the Consumer Protection Act applies to a fixed-term agreement, the client may cancel
@@ -99,11 +100,12 @@ export default function RefundsCancellationsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="failed-payments" title="7. Failed payments">
+      <LegalSection id="failed-payments" title="7. Late or failed payments">
+        <p>{lateInvoicePolicy}</p>
         <p>
-          If a subscription payment fails, we will try to contact the client and give them a
-          reasonable opportunity to update or correct payment. Continued non-payment may lead to
-          paused support, updates, or temporary website suspension after reasonable notice.
+          If a subscription payment fails outside the invoice process, we will try to contact you
+          and give you a reasonable opportunity to correct the payment. Continued non-payment may
+          lead to paused support, updates, or temporary website suspension after reasonable notice.
         </p>
       </LegalSection>
 

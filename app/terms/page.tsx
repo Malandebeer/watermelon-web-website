@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/legal-page";
-import { legalConfig } from "@/data/legal";
+import { lateInvoicePolicy, legalConfig } from "@/data/legal";
 import { createSeoMetadata } from "@/data/seo";
 import styles from "../legal.module.css";
 
@@ -107,11 +107,11 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection id="late-payment" title="6. Late or failed payments">
+        <p>{lateInvoicePolicy}</p>
         <p>
-          If a payment fails or becomes overdue, we will give the client a reasonable chance to fix
-          it. After reasonable notice, we may pause updates, support, hosting-related services, or
-          temporarily suspend the website until the account is brought up to date. We will aim to
-          avoid disruption and communicate before taking action wherever reasonably possible.
+          If a payment outside the invoice process fails or becomes overdue, we will give you a
+          reasonable chance to fix it. After reasonable notice, we may pause updates, support,
+          hosting-related services, or the website until your account is up to date.
         </p>
       </LegalSection>
 

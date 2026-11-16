@@ -13,13 +13,14 @@ type LegalPageProps = {
   title: string;
   eyebrow: string;
   description: string;
-  path: string;
+  path: (typeof legalPages)[number]["href"];
   heading?: ReactNode;
   children: ReactNode;
 };
 
 /** Policy page with a sticky policy switcher and readable article. */
 export function LegalPage({ title, description, path, heading, children }: LegalPageProps) {
+  const policy = legalPages.find((page) => page.href === path);
   const sections = Children.toArray(children).flatMap((child) =>
     isValidElement<{ id: string; title: string }>(child) && child.type === LegalSection
       ? [{ id: child.props.id, title: child.props.title }]
@@ -33,7 +34,7 @@ export function LegalPage({ title, description, path, heading, children }: Legal
             <div className={styles.heroInner}>
               <h1>{heading ?? title}</h1>
               <p className={styles.lede}>{description}</p>
-              <p className={styles.updated}>Last updated {legalConfig.lastUpdated}</p>
+              {policy && <p className={styles.updated}>Last updated {policy.lastUpdated}</p>}
             </div>
           </div>
         </header>
