@@ -8,6 +8,8 @@ import { MotionDetails } from "@/components/motion-details";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
+import { ShaderBackground } from "@/components/ui/poba-shade";
+import shaderStyles from "@/components/ui/poba-shade.module.css";
 import { siteContent } from "@/data/site";
 import { localizeRandText } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
@@ -44,7 +46,7 @@ const services = [
   },
 ];
 
-export async function Homepage() {
+export async function Homepage({ showShaders }: { showShaders: boolean }) {
   const currency = await getRequestCurrency();
   const faq = siteContent.home.pricingPreview.faq.slice(0, 3).map((item) => ({
     question: localizeRandText(item.question, currency),
@@ -136,9 +138,10 @@ export async function Homepage() {
 
         <section
           id="about"
-          className={styles.studio}
+          className={showShaders ? `${styles.studio} ${shaderStyles.surface}` : styles.studio}
           aria-labelledby="studio-title"
         >
+          {showShaders ? <ShaderBackground palette="sage" /> : null}
           <div className={styles.studioInner}>
             <div className={styles.studioArt}>
               <Image
@@ -227,7 +230,12 @@ export async function Homepage() {
           <StudioFaq items={faq} />
         </section>
 
-        <section className={styles.contact} aria-labelledby="contact-title">
+        <section
+          id="contact"
+          className={showShaders ? `${styles.contact} ${shaderStyles.surface}` : styles.contact}
+          aria-labelledby="contact-title"
+        >
+          {showShaders ? <ShaderBackground /> : null}
           <div className={styles.contactInner}>
             <div>
               <h2 id="contact-title">
@@ -272,7 +280,7 @@ export async function Homepage() {
           </div>
         </section>
       </main>
-      <SiteFooter afterContact />
+      <SiteFooter afterContact showShader={showShaders} />
     </div>
   );
 }

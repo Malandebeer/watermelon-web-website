@@ -198,6 +198,7 @@
 }
 .studio {
   background: var(--rind-pale);
+  scroll-margin-top: var(--header-h);
   padding: 64px 0 80px;
 }
 .studioInner {
@@ -276,6 +277,7 @@
   font-size: clamp(2.5rem, 3.6vw, 3.5rem);
 }
 .contact {
+  scroll-margin-top: var(--header-h);
   padding: clamp(80px, 8vw, 120px) 0;
   background: var(--forest);
   color: var(--on-forest);

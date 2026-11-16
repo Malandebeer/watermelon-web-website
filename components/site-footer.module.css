@@ -35,6 +35,9 @@
   transform-origin: center;
   pointer-events: none;
 }
+.navigation {
+  scroll-margin-top: var(--header-h);
+}
 .inner {
   width: var(--container);
   margin-inline: auto;
