@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/legal-page";
+import { VerifiedBadge } from "@/components/ui/verified-badge";
 import { lateInvoicePolicy, legalConfig } from "@/data/legal";
 import { createSeoMetadata } from "@/data/seo";
 import styles from "../legal.module.css";
@@ -87,13 +88,16 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="payments" title="5. Payments and subscriptions">
+      <LegalSection
+        id="payments"
+        title="5. Payments and subscriptions"
+        headingAccessory={<VerifiedBadge href="https://stitch.money/" provider="Stitch" />}
+      >
         <p>
           Prices, deposits, due dates, and billing frequency will be shown in the accepted quote,
           invoice, package, or payment request. We use <a href="https://stitch.money/">Stitch</a>,
           a South African payment gateway, to collect client payments. Your invoice or payment
-          request will tell you how to pay. Some payments may go through PayFast or another
-          provider agreed in writing.
+          request will tell you how to pay. We may agree to another payment method in writing.
         </p>
         <p>
           The monthly website plan has no minimum term. It includes the new website, domain,
@@ -176,7 +180,7 @@ export default function TermsPage() {
 
       <LegalSection id="third-parties" title="12. Third-party services">
         <p>
-          Websites often depend on services outside our control, including Stitch, PayFast, Vercel,
+          Websites often depend on services outside our control, including Stitch, Vercel,
           Supabase, domain registrars, hosting providers, Google, WhatsApp, email providers, and
           other platforms. We are not responsible for their outages, price or policy changes,
           security incidents, account restrictions, or service decisions, although we will

@@ -31,8 +31,8 @@ export default async function SupportThanksPage({
         title="Thank you."
         description={
           isSuccess
-            ? "Your support came through PayFast. It helps keep a one-person studio independent and the work careful."
-            : "If you’ve just completed a PayFast payment, thank you. Your support means a lot."
+            ? "Thanks for supporting my work. Your contribution helps keep this one-person studio independent."
+            : "If you’ve just completed a payment, thank you. Your support means a lot."
         }
         actions={
           <>

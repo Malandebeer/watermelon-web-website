@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         <p>
           We use Stitch for client payments. If you pay through Stitch,{" "}
           <a href="https://stitch.money/legal/privacy-policy">Stitch’s privacy policy</a> explains
-          how it handles your payment information. PayFast and other agreed providers handle
+          how it handles your payment information. Other agreed providers handle
           payment details under their own privacy terms.
         </p>
         <p>

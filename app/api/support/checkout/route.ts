@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         message:
-          "Support payments are not configured yet. Please set PayFast credentials on the server.",
+          "Support payments are unavailable right now. Please try again later.",
       },
       { status: 503 },
     );
@@ -188,7 +188,7 @@ export async function POST(request: Request) {
       });
     } catch (error) {
       console.error("PayFast checkout build failed", error);
-      const message = "Could not start PayFast checkout. Please try again later.";
+      const message = "Could not open checkout. Please try again later.";
       if (asHtml) {
         return new NextResponse(errorPage(message), {
           status: 500,
@@ -211,7 +211,7 @@ export async function POST(request: Request) {
     });
   }
 
-  return NextResponse.json({ message: "PayFast is not configured." }, { status: 503 });
+  return NextResponse.json({ message: "Support payments are unavailable right now." }, { status: 503 });
 }
 
 function errorPage(message: string) {

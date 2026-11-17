@@ -1,0 +1,51 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rind);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  line-height: 1.3;
+}
+
+.seal {
+  flex-shrink: 0;
+  color: #1572c5;
+}
+
+.badge a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: light-dark(#125ca3, #8dc6ff);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  touch-action: manipulation;
+}
+
+.badge a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.shimmer {
+  visibility: hidden;
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shimmer {
+    visibility: visible;
+    animation: shimmer 2s ease-in-out 2;
+  }
+
+  .badge:hover .shimmer,
+  .badge:focus-within .shimmer {
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  25%, 100% { transform: translateX(200%); }
+}

@@ -49,9 +49,9 @@ export default function RefundsCancellationsPage() {
 
       <LegalSection id="payfast" title="3. Recurring payments">
         <p>
-          If you pay through Stitch or PayFast, send us your cancellation in writing. We’ll confirm
-          when your service ends and stop any recurring billing from that date. If you have a
-          PayFast subscription, you may also be able to manage it through your PayFast buyer account.
+          Send us your cancellation in writing. We’ll confirm when your service ends and stop any
+          recurring billing from that date. If your payment provider offers an account portal, you
+          may also be able to manage your recurring payment there.
         </p>
         <p>
           If you stop a recurring payment through your payment provider, please also send us written

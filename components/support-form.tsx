@@ -210,7 +210,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
 
         {Number.isFinite(amountZar) && currency.currency !== "ZAR" ? (
           <div className={styles.conversion}>
-            <span>PayFast charges in ZAR</span>
+            <span>Checkout amount in ZAR</span>
             <strong>{formatMoney(amountZar, "ZAR", "en-ZA")}</strong>
           </div>
         ) : null}
@@ -279,8 +279,7 @@ export function SupportForm({ currency, presetsZar, configured }: SupportFormPro
         </button>
 
         <p className={styles.secure}>
-          You’ll pay on PayFast’s secure checkout and return here afterwards. Card details never
-          touch this site.
+          You’ll complete your payment on a secure checkout page and then return here.
         </p>
       </form>
     </div>

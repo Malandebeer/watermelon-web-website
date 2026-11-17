@@ -9,6 +9,7 @@ import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioFaq } from "@/components/studio-faq";
 import { ShaderBackground } from "@/components/ui/poba-shade";
+import { VerifiedBadge } from "@/components/ui/verified-badge";
 import shaderStyles from "@/components/ui/poba-shade.module.css";
 import { siteContent } from "@/data/site";
 import { localizeRandText } from "@/lib/currency";
@@ -212,7 +213,10 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
           aria-labelledby="pricing-title"
         >
           <div className={styles.sectionIntro}>
-            <h2 id="pricing-title">Website pricing</h2>
+            <div className={styles.pricingHeading}>
+              <h2 id="pricing-title">Website pricing</h2>
+              <VerifiedBadge href="https://stitch.money/" provider="Stitch" />
+            </div>
             <Link href="/pricing" className={styles.inlineLink}>
               Compare plans <ArrowUpRight aria-hidden="true" />
             </Link>

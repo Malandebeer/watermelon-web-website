@@ -32,7 +32,7 @@ export default async function CheckoutSuccessPage({
     <MarketingPage>
       <PageHero
         title="Payment received. Let’s build."
-        description={`Thanks for purchasing ${productName}. Your payment went through PayFast; keep the receipt email for reference. I’ll be in touch within one business day with the first steps.`}
+        description={`Thanks for purchasing ${productName}. Keep your receipt email for reference. I’ll be in touch within one business day with the first steps.`}
         actions={
           <>
             <Button href={siteContent.contact.emailHref} size="large">

@@ -12,7 +12,7 @@ import styles from "./support.module.css";
 
 const pageTitle = "Support Watermelon Web";
 const pageDescription =
-  "Optional support for Watermelon Web. Pick any amount in your currency and pay securely with PayFast.";
+  "Optional support for Watermelon Web. Choose an amount in your currency and pay through secure checkout.";
 const pagePath = "/support";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -73,8 +73,7 @@ export default async function SupportPage({
                     free work useful.
                   </p>
                   <p>
-                    Amounts are shown in your local currency. PayFast settles every payment in
-                    rand.
+                    We show amounts in your local currency and process payments in South African rand.
                   </p>
                 </div>
               </section>

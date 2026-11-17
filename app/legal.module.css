@@ -203,6 +203,18 @@
   line-height: 1.2;
 }
 
+.blockHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.blockHeading h2 {
+  margin-bottom: 0;
+}
+
 .sectionBody p {
   margin: 0 0 14px;
   color: var(--ink-2);

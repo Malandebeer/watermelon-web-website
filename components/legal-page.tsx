@@ -126,15 +126,24 @@ export function LegalPage({ title, description, path, heading, children }: Legal
 export function LegalSection({
   id,
   title,
+  headingAccessory,
   children,
 }: {
   id: string;
   title: string;
+  headingAccessory?: ReactNode;
   children: ReactNode;
 }) {
+  const heading = <h2>{title}</h2>;
+
   return (
     <section id={id} className={styles.block}>
-      <h2>{title}</h2>
+      {headingAccessory ? (
+        <div className={styles.blockHeading}>
+          {heading}
+          {headingAccessory}
+        </div>
+      ) : heading}
       <div className={styles.sectionBody}>{children}</div>
     </section>
   );

@@ -212,7 +212,7 @@ export function buildPayfastAutoSubmitHtml(action: string, fields: PayfastFieldM
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>Redirecting to PayFast…</title>
+  <title>Opening secure checkout…</title>
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center;
       font-family: "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
@@ -230,12 +230,12 @@ export function buildPayfastAutoSubmitHtml(action: string, fields: PayfastFieldM
   <div class="card">
     <div class="spin" aria-hidden="true"></div>
     <h1 style="font-size:1.25rem;font-weight:700;margin:0 0 0.5rem">Taking you to secure checkout</h1>
-    <p>You are being redirected to PayFast to complete your support payment. This only takes a moment.</p>
+    <p>Complete your support payment on the secure checkout page.</p>
     <form id="payfast" action="${escapeHtml(action)}" method="post" accept-charset="utf-8">
       ${inputs}
       <noscript>
-        <p>JavaScript is off — tap below to continue to PayFast.</p>
-        <button type="submit">Continue to PayFast</button>
+        <p>JavaScript is off. Select the button below to open checkout.</p>
+        <button type="submit">Continue to checkout</button>
       </noscript>
     </form>
   </div>
