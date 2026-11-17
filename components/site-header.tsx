@@ -68,9 +68,14 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link href="/start-project" className={styles.projectLink}>
-          Start a project <ArrowUpRight aria-hidden="true" />
-        </Link>
+        <div className={styles.actions}>
+          <a href={siteContent.paymentHref} className={styles.payLink}>
+            Pay
+          </a>
+          <Link href="/start-project" className={styles.projectLink}>
+            Start a project <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
         <SiteHeaderMenu
           navigation={siteContent.navigation}
           ctaHref="/start-project"

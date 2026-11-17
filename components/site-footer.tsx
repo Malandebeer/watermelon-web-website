@@ -53,6 +53,9 @@ export function SiteFooter({
               <Link href="/products/upgrade-existing-site">Website redesign</Link>
               <Link href="/products/custom-web-apps">Custom web apps</Link>
               <Link href="/start-project">Start a project</Link>
+              <a href={siteContent.paymentHref}>
+                Pay <ArrowUpRight aria-hidden="true" />
+              </a>
               <a href={siteContent.contact.emailHref}>
                 Email me <ArrowUpRight aria-hidden="true" />
               </a>

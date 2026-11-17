@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Plus from "lucide-react/dist/esm/icons/plus.mjs";
 import { gsap, motion, useGSAP } from "@/lib/motion";
 import styles from "@/components/ui/ui.module.css";
 
-type FaqItem = { readonly question: string; readonly answer: string };
+type FaqItem = { readonly question: string; readonly answer: ReactNode };
 
 function Answer({ item }: { item: FaqItem }) {
   const id = useId();

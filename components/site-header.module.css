@@ -63,6 +63,12 @@
   text-decoration: underline;
   text-underline-offset: 7px;
 }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.payLink,
 .projectLink {
   display: inline-flex;
   align-items: center;
@@ -83,6 +89,14 @@
 }
 .projectLink:hover {
   background: var(--action-hover);
+}
+.payLink {
+  background: transparent;
+  color: var(--rind);
+}
+.payLink:hover {
+  background: var(--rind);
+  color: var(--canvas);
 }
 .projectLink svg {
   width: 17px;
@@ -230,6 +244,11 @@
   line-height: 1.08;
   text-decoration: none;
 }
+.sheetLinks a[href^="https://"]:hover span {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
+}
 .sheetLinks svg {
   width: 22px;
   height: 22px;
@@ -292,12 +311,18 @@
 }
 @media (max-width: 899px) {
   .inner {
-    justify-content: space-between;
-    gap: 16px;
+    gap: 8px;
   }
   .nav,
   .projectLink {
     display: none;
+  }
+  .actions {
+    margin-inline-start: auto;
+  }
+  .payLink {
+    min-width: 44px;
+    padding-inline: 8px;
   }
   .brand {
     gap: 10px;
@@ -311,15 +336,31 @@
   }
   .mobileRoot {
     display: block;
-    margin-left: auto;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 425px) {
+  .menuButton {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .menuButton > span:first-child {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .brand {
+    gap: 6px;
+  }
   .brandText {
     font-size: 1.125rem;
   }
   .brandMark {
     width: 46px !important;
+  }
+}
+@media (max-width: 360px) {
+  .brandText {
+    font-size: 1rem;
   }
   .sheetBrand { font-size: 1.125rem; }
   .sheetBrand img { width: 48px !important; height: auto !important; }

@@ -239,6 +239,10 @@ export function SiteHeaderMenu({
                 <span data-menu-item>{item.label}</span>
               </Link>
             ))}
+            <a href={siteContent.paymentHref}>
+              <span data-menu-item>Pay</span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
           </nav>
           <Link
             href={ctaHref}

@@ -80,8 +80,13 @@ export default async function PricingPage() {
               ...faq,
               {
                 question: "How do I pay for my website?",
-                answer:
-                  "We use Stitch, a South African payment gateway, to collect client payments. Your invoice or payment request will tell you how to pay.",
+                answer: (
+                  <>
+                    We use Stitch, a South African payment gateway, to collect client payments.
+                    Use the details on your invoice or payment request when you{" "}
+                    <a href={siteContent.paymentHref}>pay through Stitch</a>.
+                  </>
+                ),
               },
             ]}
           />
