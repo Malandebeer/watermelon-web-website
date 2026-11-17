@@ -70,10 +70,15 @@ export default function PrivacyPage() {
 
       <LegalSection id="payments" title="4. Payment information">
         <p>
-          PayFast or another agreed payment provider processes card and payment details on its own
-          secure systems and under its own privacy terms. Watermelon Web does not store full card
-          details. We may receive limited information such as the payer&apos;s name, payment status,
-          amount, date, and transaction reference so we can manage the service and our records.
+          We use Stitch for client payments. If you pay through Stitch,{" "}
+          <a href="https://stitch.money/legal/privacy-policy">Stitch’s privacy policy</a> explains
+          how it handles your payment information. PayFast and other agreed providers handle
+          payment details under their own privacy terms.
+        </p>
+        <p>
+          Watermelon Web does not store full card details. We may receive limited information such
+          as the payer&apos;s name, payment status, amount, date, and transaction reference so we can
+          manage the service and our records.
         </p>
       </LegalSection>
 

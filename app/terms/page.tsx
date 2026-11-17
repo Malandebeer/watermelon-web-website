@@ -90,8 +90,10 @@ export default function TermsPage() {
       <LegalSection id="payments" title="5. Payments and subscriptions">
         <p>
           Prices, deposits, due dates, and billing frequency will be shown in the accepted quote,
-          invoice, package, or payment request. Monthly website packages may be billed using a
-          PayFast subscription or payment request, or another method agreed in writing.
+          invoice, package, or payment request. We use <a href="https://stitch.money/">Stitch</a>,
+          a South African payment gateway, to collect client payments. Your invoice or payment
+          request will tell you how to pay. Some payments may go through PayFast or another
+          provider agreed in writing.
         </p>
         <p>
           The monthly website plan has no minimum term. It includes the new website, domain,
@@ -101,8 +103,8 @@ export default function TermsPage() {
         <p>
           Approving a subscription authorises recurring billing at the agreed amount and frequency
           until it is cancelled in line with the applicable agreement and our Refunds &amp;
-          Cancellation Policy. PayFast or another payment provider processes payment details;
-          Watermelon Web does not store full card details.
+          Cancellation Policy. Your payment provider handles your payment details. Watermelon Web
+          does not store full card details.
         </p>
       </LegalSection>
 
@@ -174,7 +176,7 @@ export default function TermsPage() {
 
       <LegalSection id="third-parties" title="12. Third-party services">
         <p>
-          Websites often depend on services outside our control, including PayFast, Vercel,
+          Websites often depend on services outside our control, including Stitch, PayFast, Vercel,
           Supabase, domain registrars, hosting providers, Google, WhatsApp, email providers, and
           other platforms. We are not responsible for their outages, price or policy changes,
           security incidents, account restrictions, or service decisions, although we will

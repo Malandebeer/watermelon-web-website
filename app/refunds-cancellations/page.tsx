@@ -6,7 +6,7 @@ import styles from "../legal.module.css";
 
 const pageTitle = "Refunds & Cancellation Policy";
 const pageDescription =
-  "How to cancel Watermelon Web services, manage PayFast subscriptions, understand notice periods, and request a fair refund for undelivered work.";
+  "How to cancel Watermelon Web services, manage recurring payments, understand notice periods, and request a fair refund for undelivered work.";
 const pagePath = "/refunds-cancellations";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -47,16 +47,15 @@ export default function RefundsCancellationsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="payfast" title="3. PayFast subscriptions">
+      <LegalSection id="payfast" title="3. Recurring payments">
         <p>
-          If you pay through a PayFast subscription, Watermelon Web can cancel the subscription from
-          the PayFast dashboard after receiving your written request. You may also be able to manage
-          or cancel it through your PayFast buyer account where PayFast makes that option available.
+          If you pay through Stitch or PayFast, send us your cancellation in writing. We’ll confirm
+          when your service ends and stop any recurring billing from that date. If you have a
+          PayFast subscription, you may also be able to manage it through your PayFast buyer account.
         </p>
         <p>
-          Cancelling the PayFast payment alone does not automatically close every service obligation
-          or practical arrangement. Please also send written notice to Watermelon Web so billing,
-          website, domain, hosting, support, and handover arrangements can be closed properly.
+          If you stop a recurring payment through your payment provider, please also send us written
+          notice so we can close out your billing, hosting, support, and any handover arrangements.
         </p>
       </LegalSection>
 

@@ -75,7 +75,16 @@ export default async function PricingPage() {
       <PageSection alt>
         <div className={styles.split}>
           <SectionHeading title="Pricing questions" />
-          <StudioFaq items={faq} />
+          <StudioFaq
+            items={[
+              ...faq,
+              {
+                question: "How do I pay for my website?",
+                answer:
+                  "We use Stitch, a South African payment gateway, to collect client payments. Your invoice or payment request will tell you how to pay.",
+              },
+            ]}
+          />
         </div>
       </PageSection>
 

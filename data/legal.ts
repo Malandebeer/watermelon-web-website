@@ -31,7 +31,7 @@ export const legalPages = [
     href: "/privacy",
     label: "Privacy Policy",
     shortLabel: "Privacy",
-    lastUpdated: "July 2026",
+    lastUpdated: "November 2026",
   },
   {
     href: "/refunds-cancellations",
