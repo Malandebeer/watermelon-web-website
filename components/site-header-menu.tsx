@@ -70,7 +70,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
       const preference = matchMedia(motion.query);
       const items = card.querySelectorAll("[data-menu-item]");
       // Only the header row shows before the sheet unfolds, so it never moves.
-      const folded = "inset(0 0 calc(100% - var(--header-h)) 0)";
+      const folded = "inset(0 0 calc(100% - var(--header-h) + 8px) 0 round 20px)";
       animation.current?.kill();
 
       if (open) {
@@ -95,7 +95,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         animation.current = gsap
           .timeline({ defaults: { ease: motion.enter } })
           .to(veil, { opacity: 1, duration: 0.36, ease: "power1.out" }, 0)
-          .to(card, { clipPath: "inset(0 0 0% 0)", duration: 0.48, ease: "expo.out" }, 0)
+          .to(card, { clipPath: "inset(0 0 0% 0 round 20px)", duration: 0.48, ease: "expo.out" }, 0)
           .to(
             items,
             { opacity: 1, y: 0, duration: 0.4, stagger: 0.045, ease: "power3.out", clearProps: "transform,opacity" },
