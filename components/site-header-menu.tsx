@@ -69,9 +69,23 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
       if (!sheet || !card || !veil) return;
       const preference = matchMedia(motion.query);
       const items = card.querySelectorAll("[data-menu-item]");
-      // Transform and opacity only: both run on the compositor, so the frosted
-      // card stays at 60fps+ even with its backdrop blur.
-      const hidden = { opacity: 0, scale: 0.86, y: -18, rotationX: -14 };
+      const glass = card.querySelector<HTMLElement>("[data-menu-glass]");
+      const close = card.querySelector<HTMLElement>("[data-menu-close]");
+      if (!glass || !close) return;
+      // The glass grows out of the Menu button: a FLIP from the button's pill to
+      // the full card, using transforms only so it stays on the compositor.
+      const pill = () => {
+        const c = card.getBoundingClientRect();
+        const b = close.getBoundingClientRect();
+        return {
+          x: b.left - 10 - c.left,
+          y: b.top - 6 - c.top,
+          scaleX: (b.width + 20) / c.width,
+          scaleY: (b.height + 12) / c.height,
+          transformOrigin: "0 0",
+          opacity: 0.6,
+        };
+      };
       animation.current?.kill();
 
       if (open) {
@@ -85,30 +99,30 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
           if (sheet.open) sheet.dataset.state = "open";
         });
         if (!preference.matches) {
-          gsap.set([card, veil, ...items], { clearProps: "transform,opacity" });
+          gsap.set([glass, veil, ...items], { clearProps: "transform,opacity" });
           return;
         }
         if (!alreadyOpen) {
-          gsap.set(card, { ...hidden, transformOrigin: "88% 0%", transformPerspective: 900, force3D: true });
+          gsap.set(glass, { ...pill(), force3D: true });
           gsap.set(veil, { opacity: 0 });
           gsap.set(items, { opacity: 0, y: 16, scale: 0.98 });
         }
         animation.current = gsap
           .timeline()
           .to(veil, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0)
-          .to(card, { opacity: 1, duration: 0.22, ease: "power1.out" }, 0)
-          .to(card, { scale: 1, y: 0, rotationX: 0, duration: 0.7, ease: "elastic.out(1, 0.85)" }, 0)
+          .to(glass, { opacity: 1, duration: 0.18, ease: "power1.out" }, 0)
+          .to(glass, { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.85)", clearProps: "transform" }, 0)
           .to(
             items,
             { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.04, ease: "expo.out", clearProps: "transform,opacity" },
-            0.1,
+            0.12,
           );
       } else if (sheet.open) {
         const finish = () => {
           const action = nextAction.current;
           nextAction.current = null;
           release(!action);
-          gsap.set([card, veil, ...items], { clearProps: "transform,opacity" });
+          gsap.set([glass, veil, ...items], { clearProps: "transform,opacity" });
           if (action) requestAnimationFrame(action);
         };
         sheet.dataset.state = "closing";
@@ -119,7 +133,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         animation.current = gsap
           .timeline({ onComplete: finish })
           .to(items, { opacity: 0, y: -6, duration: 0.14, stagger: { each: 0.02, from: "end" }, ease: "power2.in" }, 0)
-          .to(card, { ...hidden, scale: 0.92, duration: 0.3, ease: "power3.in" }, 0.06)
+          .to(glass, { ...pill(), opacity: 0, duration: 0.34, ease: "power3.in" }, 0.06)
           .to(veil, { opacity: 0, duration: 0.3, ease: "power2.in" }, 0.06);
       }
     },
@@ -220,6 +234,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
           onClick={dismiss}
         />
         <div ref={panel} className={styles.sheetPanel} tabIndex={-1} autoFocus>
+          <div className={styles.sheetGlass} data-menu-glass aria-hidden="true" />
           <div className={styles.sheetHeader}>
             <Link
               href="/"
@@ -236,6 +251,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
               type="button"
               className={styles.menuButton}
               onClick={dismiss}
+              data-menu-close
               aria-expanded="true"
               aria-controls={id}
             >

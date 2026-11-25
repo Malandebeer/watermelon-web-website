@@ -434,6 +434,18 @@
 .sheetPanel {
   margin: 8px;
   max-height: calc(100dvh - 16px);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  will-change: auto;
+}
+/* The glass is its own layer so it can morph without stretching the text. */
+.sheetGlass {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
   border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
   border-radius: 20px;
   background: color-mix(in srgb, var(--canvas) 72%, transparent);
@@ -443,8 +455,14 @@
     0 1px 0 color-mix(in srgb, #ffffff 60%, transparent) inset,
     0 24px 60px -12px color-mix(in srgb, #0b1f17 28%, transparent),
     0 2px 8px color-mix(in srgb, #0b1f17 6%, transparent);
+  will-change: transform, opacity;
+  pointer-events: none;
 }
-/* Keep the card's rows on the page grid: offset by the card's 8px inset + 1px border. */
+.sheetHeader,
+.sheetBody {
+  position: relative;
+  z-index: 1;
+}
 .sheetHeader,
 .sheetBody {
   width: calc(100% - 2 * (var(--gutter) - 9px));
@@ -484,11 +502,18 @@
   border-radius: 12px;
 }
 @media (prefers-color-scheme: dark) {
-  .sheetPanel {
+  .sheetGlass {
     border-color: color-mix(in srgb, #ffffff 12%, transparent);
     box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.6);
   }
 }
 .mobileRoot > .menuButton[aria-expanded="true"] {
   visibility: hidden;
+}
+.sheetBody {
+  transition: border-top-color 260ms ease 120ms;
+}
+.sheet:not([data-state="open"]) .sheetBody {
+  border-top-color: transparent;
+  transition-delay: 0ms;
 }
