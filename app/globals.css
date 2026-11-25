@@ -67,7 +67,7 @@
   /* Actions are forest green. */
   --action: var(--rind);
   --action-hover: #24533f;
-  --radius-button: 4px;
+  --radius-button: 12px;
 
   --radius-pill: 999px;
   --radius-lg: 12px;

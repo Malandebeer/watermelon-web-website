@@ -77,7 +77,7 @@
   min-height: 44px;
   padding: 11px 16px;
   border: 1px solid var(--rind);
-  border-radius: 3px;
+  border-radius: var(--radius-button);
   background: var(--rind);
   color: var(--canvas);
   font-size: var(--text-label);
@@ -122,7 +122,7 @@
   margin-right: -10px;
   padding: 0 10px;
   border: 0;
-  border-radius: var(--radius-button, 3px);
+  border-radius: var(--radius-button);
   background: none;
   color: inherit;
   font-family: var(--font-ui);
@@ -319,7 +319,7 @@
   min-height: 56px;
   margin-top: 16px;
   padding: 0 18px;
-  border-radius: var(--radius-button, 3px);
+  border-radius: var(--radius-button);
   background: var(--rind);
   color: var(--canvas);
   font-size: 1rem;
@@ -499,7 +499,7 @@
 .sheetCta {
   min-height: 50px;
   margin-top: 10px;
-  border-radius: 12px;
+  border-radius: var(--radius-button);
 }
 @media (prefers-color-scheme: dark) {
   .sheetGlass {

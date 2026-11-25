@@ -174,7 +174,7 @@
   gap: 16px;
   min-height: 54px;
   border: 1px solid var(--rind);
-  border-radius: 3px;
+  border-radius: var(--radius-button);
   padding: 14px 24px;
   font-size: var(--text-label);
   font-weight: 500;

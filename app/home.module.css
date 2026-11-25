@@ -47,7 +47,7 @@
   color: var(--canvas);
   background: var(--rind);
   border: 1px solid var(--rind);
-  border-radius: 4px;
+  border-radius: var(--radius-button);
   font-size: var(--text-label);
   text-decoration: none;
   transition: background-color 180ms ease;
@@ -338,7 +338,7 @@
   padding: 22px 20px 16px 24px;
   background: var(--canvas);
   color: var(--rind);
-  border-radius: 4px;
+  border-radius: 14px;
 }
 .briefEntry label {
   display: block;
@@ -377,7 +377,7 @@
   width: 46px;
   height: 46px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 10px;
   background: var(--rind);
   color: var(--canvas);
   cursor: pointer;
