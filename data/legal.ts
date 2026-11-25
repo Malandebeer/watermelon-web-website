@@ -7,15 +7,14 @@ export const legalConfig = {
     { label: "Trading name", value: "WATERMELON WEB" },
     { label: "Legal status", value: "Sole proprietorship" },
     {
-      label: "Physical / legal address",
-      value:
-        "Aalwyn Fleur area, Riversdale — exact street address not published (residential).",
+      label: "Physical address",
+      value: "Aalwyn Fleur area, Riversdale. The street address is not published because it is a home address.",
     },
     { label: "VAT number", value: "Not applicable" },
     { label: "Tax number", value: "9381684233" },
     {
       label: "Business registration number",
-      value: "Not yet registered; formal business registration is planned for a later stage.",
+      value: "None yet. We plan to register the business formally later.",
     },
   ],
 } as const;
@@ -42,6 +41,6 @@ export const legalPages = [
 ] as const;
 
 export const lateInvoicePolicy =
-  "If your invoice is still unpaid 7 calendar days after we send it, we’ll send you a final warning giving you 3 more days to pay. " +
-  "If the invoice is still unpaid 10 calendar days after we sent it, we’ll temporarily pause your website. " +
-  "We’ll restore your website once you’ve paid the invoice in full.";
+  "If an invoice is still unpaid 7 calendar days after we send it, we will send you a final warning giving you 3 more days to pay. " +
+  "If it is still unpaid 10 calendar days after we sent it, we will temporarily pause your website. " +
+  "We will restore your website once the invoice is paid in full.";

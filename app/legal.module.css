@@ -1,4 +1,4 @@
-/* Policy pages: the same forest typography with a calm reading measure. */
+/* Policy pages: forest typography, hairline structure and a calm reading measure. */
 
 .page {
   overflow-x: clip;
@@ -12,20 +12,21 @@
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding: calc(var(--header-h) + clamp(56px, 7vw, 112px)) 0
-    clamp(64px, 7vw, 104px);
+  padding: calc(var(--header-h) + clamp(56px, 7vw, 112px)) 0 0;
   background: var(--raised);
 }
 
 .heroInner {
   position: relative;
   z-index: 1;
-  max-width: 68rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.75fr);
+  align-items: end;
+  gap: 32px clamp(32px, 5vw, 96px);
   color: var(--rind);
 }
 
 .heroInner h1 {
-  max-width: 18ch;
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 7.7vw, 7.75rem);
   font-weight: 400;
@@ -38,80 +39,186 @@
   font-style: normal;
 }
 
+.heroAside {
+  padding-bottom: 0.5rem;
+}
+
 .lede {
-  max-width: 54ch;
-  margin: 28px 0 0;
+  max-width: 44ch;
+  margin: 0;
   color: var(--ink-2);
   font-size: 1.125rem;
   line-height: 1.65;
 }
 
 .updated {
-  margin: 32px 0 0;
-  color: var(--rind);
-  font-size: 0.875rem;
-  font-weight: 400;
+  margin: 20px 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Layout ---------- */
-.layout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  padding: clamp(56px, 7vw, 104px) 0 0;
+/* Policy switcher: quiet tabs on the hero's lower rule. */
+.policies {
+  margin-top: clamp(40px, 5vw, 72px);
+  border-bottom: 1px solid var(--hairline-strong);
 }
 
-.nav {
-  position: sticky;
-  top: calc(var(--header-h) + 32px);
-  align-self: start;
-}
-
-.navTitle {
-  margin: 0 0 10px;
-  color: var(--rind);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.navList {
-  display: grid;
-  gap: 2px;
+.policies ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 3vw, 36px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.navList a {
-  display: block;
-  min-height: 44px;
-  border-left: 1px solid var(--hairline-strong);
-  padding: 11px 16px;
+.policies a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.policies a:hover {
+  color: var(--ink);
+}
+
+.policies a[aria-current="page"] {
+  border-bottom-color: var(--rind);
+  color: var(--rind);
+  font-weight: 500;
+}
+
+/* ---------- Key points ---------- */
+.keyPoints {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.keyPoints dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--rind);
+}
+
+.keyPoints dl > div {
+  padding: 20px 24px 8px;
+}
+
+.keyPoints dl > div:first-child {
+  padding-left: 0;
+}
+
+.keyPoints dl > div + div {
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.keyPoints dt {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+.keyPoints dd {
+  margin: 0;
+  color: var(--rind);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.keyPoints p {
+  margin: 20px 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 48rem);
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(48px, 6vw, 88px) 0 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+  align-self: start;
+}
+
+.tocTitle {
+  margin: 0 0 12px;
+  color: var(--rind);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+.tocList {
+  position: relative;
+  display: grid;
+  max-height: max(240px, calc(100dvh - var(--header-h) - 208px));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--hairline-strong) transparent;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.tocList a {
+  display: grid;
+  grid-template-columns: 2.25ch minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  min-height: 40px;
+  border-left: 1px solid var(--hairline-strong);
+  padding: 9px 12px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  line-height: 1.35;
   text-decoration: none;
   transition:
     background-color 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
-.navList a:hover {
+.tocList a:hover {
   background: var(--surface);
   color: var(--ink);
 }
 
-.navList a[aria-current="page"] {
+/* An inset shadow doubles the rule without shifting the text. */
+.tocList a[aria-current="location"] {
   border-left-color: var(--rind);
   background: var(--rind-pale);
+  box-shadow: inset 1px 0 0 var(--rind);
   color: var(--rind);
-  font-weight: 500;
+}
+
+.tocNum {
+  font-variant-numeric: tabular-nums;
 }
 
 .navMail {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 20px;
+  margin-top: 16px;
   color: var(--rind);
   font-size: 0.9375rem;
   font-weight: 550;
@@ -124,11 +231,12 @@
 }
 
 .content {
-  max-width: 46rem;
   min-width: 0;
 }
 
+/* The collapsible list is for narrow screens; the sidebar replaces it. */
 .contents {
+  display: none;
   margin-bottom: 24px;
   border-block: 1px solid var(--hairline-strong);
 }
@@ -163,13 +271,13 @@
 }
 
 .note h2 {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: var(--rind);
   font-family: var(--font-display);
-  font-size: 1.875rem;
+  font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .note p {
@@ -187,20 +295,39 @@
   margin-top: 48px;
 }
 
+/* ---------- Clauses ---------- */
 .block {
+  --h2: clamp(1.75rem, 2.4vw, 2.25rem);
+  position: relative;
   border-top: 1px solid var(--hairline);
-  padding: 40px 0;
+  padding: 40px 0 40px 4rem;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .block h2 {
+  position: relative;
   margin-bottom: 18px;
   color: var(--rind);
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 2.5vw, 2.5rem);
+  font-size: var(--h2);
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* The clause number hangs in the gutter so the text keeps a clean left edge. */
+.num {
+  position: absolute;
+  top: 0;
+  left: -4rem;
+  width: 4rem;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: calc(var(--h2) * 1.2);
 }
 
 .blockHeading {
@@ -213,6 +340,19 @@
 
 .blockHeading h2 {
   margin-bottom: 0;
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  border: 1px solid var(--rind);
+  border-radius: 3px;
+  padding: 0 10px;
+  color: var(--rind);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1;
 }
 
 .sectionBody p {
@@ -235,6 +375,10 @@
   color: var(--ink-2);
   font-size: 1.0625rem;
   line-height: 1.65;
+}
+
+.sectionBody li {
+  text-wrap: pretty;
 }
 
 .sectionBody ul {
@@ -261,6 +405,17 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
+}
+
+.sectionBody a:hover,
+.details a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Clauses a reader should not skim past get a rule and a label. */
+.important .sectionBody {
+  border-left: 2px solid var(--rind);
+  padding-left: 20px;
 }
 
 .details {
@@ -338,25 +493,48 @@
   margin-top: 12px;
 }
 
+@media (max-width: 1000px) {
+  .keyPoints dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keyPoints dl > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .keyPoints dl > div:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+}
+
 @media (max-width: 860px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+
   .layout {
     grid-template-columns: 1fr;
   }
 
-  .nav {
+  .sidebar {
+    display: none;
+  }
+
+  .contents {
+    display: block;
+  }
+
+  .block {
+    padding-left: 0;
+  }
+
+  .num {
     position: static;
-  }
-
-  .navList {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .navList a {
-    border: 1px solid var(--hairline);
-    border-radius: 2px;
-    padding: 8px 14px;
+    display: block;
+    width: auto;
+    margin-bottom: 6px;
+    line-height: 1.4;
   }
 
   .details > div {
@@ -375,11 +553,30 @@
     font-size: var(--text-body);
   }
 
+  .keyPoints dl {
+    grid-template-columns: 1fr;
+  }
+
+  .keyPoints dl > div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .keyPoints dl > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+    padding-left: 0;
+  }
+
   .layout {
     gap: 40px;
   }
 
   .note {
     padding-left: 20px;
+  }
+
+  .important .sectionBody {
+    padding-left: 16px;
   }
 }

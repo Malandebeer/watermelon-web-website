@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
+import { LegalContents } from "@/components/legal-contents";
 import { MotionDetails } from "@/components/motion-details";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,23 +10,55 @@ import { siteContent } from "@/data/site";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import styles from "@/app/legal.module.css";
 
+type KeyPoint = { label: string; text: string };
+
 type LegalPageProps = {
   title: string;
   eyebrow: string;
   description: string;
   path: (typeof legalPages)[number]["href"];
   heading?: ReactNode;
+  /** Optional orientation strip shown before the clauses. */
+  keyPoints?: readonly KeyPoint[];
   children: ReactNode;
 };
 
-/** Policy page with a sticky policy switcher and readable article. */
-export function LegalPage({ title, description, path, heading, children }: LegalPageProps) {
+type SectionProps = {
+  id: string;
+  title: string;
+  important?: boolean;
+};
+
+/** "14. Limitation of liability" becomes a number and a title. */
+function splitTitle(title: string) {
+  const match = /^(\d+)\.\s+(.*)$/.exec(title);
+  return match ? { number: match[1], text: match[2] } : { number: undefined, text: title };
+}
+
+/** Policy page with a sticky contents list and a readable article. */
+export function LegalPage({
+  title,
+  description,
+  path,
+  heading,
+  keyPoints,
+  children,
+}: LegalPageProps) {
   const policy = legalPages.find((page) => page.href === path);
   const sections = Children.toArray(children).flatMap((child) =>
-    isValidElement<{ id: string; title: string }>(child) && child.type === LegalSection
-      ? [{ id: child.props.id, title: child.props.title }]
+    isValidElement<SectionProps>(child) && child.type === LegalSection
+      ? [
+          {
+            id: child.props.id,
+            important: Boolean(child.props.important),
+            ...splitTitle(child.props.title),
+          },
+        ]
       : [],
   );
+  const contents = sections.map(({ id, number, text }) => ({ id, number, title: text }));
+  const hasImportant = sections.some((section) => section.important);
+
   return (
     <div className={styles.page}>
       <main id="main">
@@ -33,17 +66,13 @@ export function LegalPage({ title, description, path, heading, children }: Legal
           <div className={styles.shell}>
             <div className={styles.heroInner}>
               <h1>{heading ?? title}</h1>
-              <p className={styles.lede}>{description}</p>
-              {policy && <p className={styles.updated}>Last updated {policy.lastUpdated}</p>}
+              <div className={styles.heroAside}>
+                <p className={styles.lede}>{description}</p>
+                {policy && <p className={styles.updated}>Last updated {policy.lastUpdated}</p>}
+              </div>
             </div>
-          </div>
-        </header>
-
-        <div className={styles.shell}>
-          <div className={styles.layout}>
-            <nav className={styles.nav} aria-label="Legal pages">
-              <p className={styles.navTitle}>Policies</p>
-              <ul className={styles.navList}>
+            <nav className={styles.policies} aria-label="Legal pages">
+              <ul>
                 {legalPages.map((page) => {
                   const active = page.href === path;
                   return (
@@ -55,32 +84,65 @@ export function LegalPage({ title, description, path, heading, children }: Legal
                   );
                 })}
               </ul>
-              <a className={styles.navMail} href={legalConfig.contactEmailHref}>
-                Questions? Email me
-              </a>
             </nav>
+          </div>
+        </header>
+
+        <div className={styles.shell}>
+          {keyPoints && keyPoints.length > 0 && (
+            <section className={styles.keyPoints} aria-label="Key points">
+              <dl>
+                {keyPoints.map((point) => (
+                  <div key={point.label}>
+                    <dt>{point.label}</dt>
+                    <dd>{point.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>A quick orientation only. The full terms below are what apply.</p>
+            </section>
+          )}
+
+          <div className={styles.layout}>
+            <aside className={styles.sidebar}>
+              <LegalContents items={contents} />
+              <a className={styles.navMail} href={legalConfig.contactEmailHref}>
+                Questions? Email us
+              </a>
+            </aside>
 
             <div className={styles.content}>
               <MotionDetails className={styles.contents}>
                 <summary>On this page</summary>
                 <nav aria-label="Sections on this page">
                   <ol>
-                    {sections.map((section) => (
-                      <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>
+                    {contents.map((section) => (
+                      <li key={section.id}>
+                        <a href={`#${section.id}`}>
+                          {section.number ? `${section.number}. ` : ""}
+                          {section.title}
+                        </a>
+                      </li>
                     ))}
                   </ol>
                 </nav>
               </MotionDetails>
               <aside className={styles.note} aria-label="Plain-language note">
-                <h2>Plain-language note</h2>
+                <h2>In plain language</h2>
                 <p>
-                  This page explains Watermelon Web’s standard business terms in plain
-                  language. It does not limit any rights you may have under South African law.
+                  These are the terms that apply when you work with Watermelon Web. We have
+                  written them in plain language, and they do not take away any rights you have
+                  under South African law.
                 </p>
+                {hasImportant && (
+                  <p>
+                    Clauses marked “Important” cover what happens if something goes wrong, or what
+                    you will and will not own, so please read them carefully.
+                  </p>
+                )}
                 <p>
-                  Watermelon Web currently operates as a sole proprietorship. Formal business
-                  registration is planned for a later stage, and these policies will be updated
-                  when that registration is complete.
+                  Watermelon Web currently operates as a sole proprietorship. If that changes, we
+                  will update these policies.
                 </p>
               </aside>
               <article className={styles.article}>{children}</article>
@@ -92,7 +154,7 @@ export function LegalPage({ title, description, path, heading, children }: Legal
           <div className={styles.shell}>
             <div className={styles.finalInner}>
               <h2 id="legal-cta-title">Questions about these terms?</h2>
-              <p>If anything here is unclear, write to me and I’ll walk you through it.</p>
+              <p>If anything here is unclear, write to us and we will walk you through it.</p>
               <div className={styles.actions}>
                 <Button href={legalConfig.contactEmailHref} size="large">
                   Email Watermelon Web
@@ -127,23 +189,32 @@ export function LegalSection({
   id,
   title,
   headingAccessory,
+  important = false,
   children,
-}: {
-  id: string;
-  title: string;
+}: SectionProps & {
   headingAccessory?: ReactNode;
   children: ReactNode;
 }) {
-  const heading = <h2>{title}</h2>;
+  const { number, text } = splitTitle(title);
+  const heading = (
+    <h2>
+      {number && <span className={styles.num}>{number}.</span>}
+      {text}
+    </h2>
+  );
+  const flag = important ? <span className={styles.flag}>Important</span> : null;
 
   return (
-    <section id={id} className={styles.block}>
-      {headingAccessory ? (
+    <section id={id} className={important ? `${styles.block} ${styles.important}` : styles.block}>
+      {headingAccessory || flag ? (
         <div className={styles.blockHeading}>
           {heading}
+          {flag}
           {headingAccessory}
         </div>
-      ) : heading}
+      ) : (
+        heading
+      )}
       <div className={styles.sectionBody}>{children}</div>
     </section>
   );

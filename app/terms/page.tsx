@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal-page";
 import { VerifiedBadge } from "@/components/ui/verified-badge";
 import { lateInvoicePolicy, legalConfig } from "@/data/legal";
@@ -16,6 +17,14 @@ export const metadata: Metadata = createSeoMetadata({
   path: pagePath,
 });
 
+/** A quick orientation only. Each line restates a clause below; the clauses are what apply. */
+const keyPoints = [
+  { label: "Monthly plan", text: "No minimum term. Cancel with 30 days’ written notice." },
+  { label: "Payments", text: "Collected through Stitch. Your invoice shows how to pay." },
+  { label: "Ownership", text: "You own your content. We own the website you use on the monthly plan." },
+  { label: "Governing law", text: "South African law applies." },
+] as const;
+
 export default function TermsPage() {
   return (
     <LegalPage
@@ -26,13 +35,18 @@ export default function TermsPage() {
           Terms <em>& Conditions.</em>
         </>
       }
-      description="How Watermelon Web works with clients: projects, payments, support, ownership, and what each side can expect. Written in plain language."
+      description="The terms that apply when you work with Watermelon Web: projects, payments, support, ownership, and what each of us can expect. Written in plain language."
       path={pagePath}
+      keyPoints={keyPoints}
     >
       <LegalSection id="who-we-are" title="1. Who we are">
         <p>
-          Watermelon Web is a South African web design and web app service. We work with local
-          businesses and can also work with clients elsewhere in South Africa and worldwide.
+          Watermelon Web is a South African web design and web app service. We work with
+          businesses in South Africa and abroad.
+        </p>
+        <p>
+          In these terms, “we”, “us” and “Watermelon Web” mean WATERMELON WEB, a sole
+          proprietorship. “You” and “the client” mean the person or business we do work for.
         </p>
         <dl className={styles.details}>
           <div>
@@ -55,36 +69,42 @@ export default function TermsPage() {
       <LegalSection id="services" title="2. Services">
         <p>
           We provide website strategy, design and development, hosting setup, maintenance,
-          support, updates, and custom web app features when they are specifically agreed. A
-          service may be supplied as a once-off project, a monthly package, or a custom agreement.
+          support and updates. We also build custom web app features where we have specifically
+          agreed to. Services may be supplied as a once-off project, a monthly package, or a
+          custom agreement.
         </p>
       </LegalSection>
 
       <LegalSection id="scope" title="3. Quotes, acceptance, and scope">
         <p>
-          Work begins only after the client accepts a written quote, package, invoice, payment or
-          subscription request, or confirms the work in a recorded WhatsApp or email conversation.
-          Those records, together with these terms, form the agreed scope.
+          We start work once you accept a written quote, package, invoice, payment request or
+          subscription request, or confirm the work in an email or WhatsApp conversation that we
+          can keep as a record. Accepting electronically is valid and binding; you do not need to
+          sign a paper copy. That record, together with these terms, forms the agreed scope.
         </p>
         <p>
-          Anything not listed in the agreed scope is extra work and may be quoted, scheduled, or
-          billed separately. We will try to flag scope changes before doing the additional work.
+          Anything outside the agreed scope is extra work. We may quote, schedule and bill it
+          separately, and we will try to flag it before we start.
         </p>
       </LegalSection>
 
-      <LegalSection id="client-responsibilities" title="4. Client responsibilities">
-        <p>The client agrees to provide, where needed:</p>
+      <LegalSection id="client-responsibilities" title="4. What we need from you">
+        <p>Where needed, you agree to give us:</p>
         <ul>
-          <li>accurate business information, text, logos, photos, and other project content;</li>
-          <li>access to domains, hosting, email, platforms, or third-party accounts;</li>
-          <li>clear approvals, decisions, and feedback within a reasonable time; and</li>
+          <li>accurate business information, text, logos, photos and other content;</li>
+          <li>access to domains, hosting, email, platforms and third-party accounts;</li>
+          <li>clear approvals, decisions and feedback within a reasonable time; and</li>
           <li>a contact person who is authorised to make project decisions.</li>
         </ul>
         <p>
-          Missing content, access, approvals, or slow feedback may move the timeline or launch date.
-          The client confirms that they have permission to use every logo, photo, text, trademark,
-          media item, and piece of business information they supply, and that our use of it for the
-          project will not infringe another person&apos;s rights.
+          Missing content, access or approvals, or slow feedback, may move the timeline or launch
+          date.
+        </p>
+        <p>
+          You confirm that you have permission to use everything you give us, including logos,
+          photos, text, trademarks, media and business information, and that our use of it for
+          your project will not infringe anyone else’s rights. You give us permission to use that
+          content to deliver the services.
         </p>
       </LegalSection>
 
@@ -94,30 +114,31 @@ export default function TermsPage() {
         headingAccessory={<VerifiedBadge href="https://stitch.money/" provider="Stitch" />}
       >
         <p>
-          Prices, deposits, due dates, and billing frequency will be shown in the accepted quote,
-          invoice, package, or payment request. We use <a href="https://stitch.money/">Stitch</a>,
-          a South African payment gateway, to collect client payments. Your invoice or payment
-          request will tell you how to pay. We may agree to another payment method in writing.
+          The accepted quote, invoice, package or payment request will show the price, any
+          deposit, the due dates and how often you will be billed. We use{" "}
+          <a href="https://stitch.money/">Stitch</a>, a South African payment provider, to collect
+          payments, and your invoice or payment request will tell you how to pay. We may agree to
+          another payment method in writing.
         </p>
         <p>
-          The monthly website plan has no minimum term. It includes the new website, domain,
-          hosting and all future website changes for the monthly fee. The client can cancel
-          with 30 days&apos; written notice.
+          The monthly website plan has no minimum term. For the monthly fee, it includes the new
+          website, the domain, hosting and all future website changes. You can cancel with 30 days’
+          written notice.
         </p>
         <p>
-          Approving a subscription authorises recurring billing at the agreed amount and frequency
-          until it is cancelled in line with the applicable agreement and our Refunds &amp;
-          Cancellation Policy. Your payment provider handles your payment details. Watermelon Web
-          does not store full card details.
+          By approving a subscription, you authorise recurring billing at the agreed amount and
+          frequency until it is cancelled under the applicable agreement and our{" "}
+          <Link href="/refunds-cancellations">Refunds &amp; Cancellation Policy</Link>. Your
+          payment provider handles your payment details. We do not store your full card details.
         </p>
       </LegalSection>
 
-      <LegalSection id="late-payment" title="6. Late or failed payments">
+      <LegalSection id="late-payment" title="6. Late or failed payments" important>
         <p>{lateInvoicePolicy}</p>
         <p>
           If a payment outside the invoice process fails or becomes overdue, we will give you a
-          reasonable chance to fix it. After reasonable notice, we may pause updates, support,
-          hosting-related services, or the website until your account is up to date.
+          reasonable chance to put it right. After reasonable notice, we may pause updates,
+          support, hosting-related services or the website until your account is up to date.
         </p>
       </LegalSection>
 
@@ -127,108 +148,136 @@ export default function TermsPage() {
           custom web apps, domain, hosting and other third-party costs follow the accepted quote.
         </p>
         <p>
-          If a client cancels, we can discuss a reasonable domain transfer or site export where the
-          service and technology allow it. Amounts already due must be settled first, and the client
-          may need to open or pay for their own replacement accounts.
+          If you cancel, we will discuss a reasonable domain transfer or site export with you,
+          where the service and technology allow it. Amounts already due must be settled first,
+          and you may need to open and pay for your own replacement accounts.
         </p>
       </LegalSection>
 
       <LegalSection id="revisions" title="8. Revisions and ongoing updates">
         <p>
-          All future changes to the website are included while the monthly website subscription
-          is paid. Once-off upgrades and custom web apps follow their agreed scope and revision
-          arrangements.
+          While your monthly website subscription is paid, all future changes to the website are
+          included. Once-off upgrades and custom web apps follow the revision arrangements in
+          their agreed scope.
         </p>
       </LegalSection>
 
       <LegalSection id="approval" title="9. Review, approval, and launch">
         <p>
-          The client will have a reasonable opportunity to review the project before launch. Once
-          the client approves the work or starts using it publicly, the project is treated as
-          accepted, except for genuine bugs or items recorded as incomplete. A preference change or
-          new request after approval is not automatically a bug.
+          You will have a reasonable opportunity to review the project before it launches. Once
+          you approve it or start using it publicly, we treat it as accepted, except for genuine
+          bugs and items recorded as incomplete. A change of mind or a new request after approval
+          is not a defect, but we can handle it as an update or as extra work under the agreed
+          scope. This does not affect your rights under consumer law.
         </p>
       </LegalSection>
 
-      <LegalSection id="ownership" title="10. Ownership and intellectual property">
+      <LegalSection id="ownership" title="10. Ownership and intellectual property" important>
+        <p>You keep ownership of the content you supply.</p>
         <p>
-          The client keeps ownership of content they supply. Watermelon Web owns the website
-          provided through the monthly plan. The client can use it for their business and request
-          changes for as long as the subscription is paid. The monthly subscription does not
-          transfer ownership of the website. Use under this plan ends on the confirmed
+          Watermelon Web owns the website we provide through the monthly plan. While the
+          subscription is paid, you may use it for your business and ask us for changes. This is
+          a right to use the website, not a transfer of ownership, and it ends on the confirmed
           cancellation date.
         </p>
         <p>
-          For once-off projects and custom web apps, use and ownership arrangements follow the
-          accepted written quote.
+          For once-off projects and custom web apps, ownership and use follow the accepted
+          written quote.
         </p>
         <p>
-          Watermelon Web may keep ownership of reusable code, frameworks, templates, components,
-          tools, methods, processes, and general know-how used across projects. Third-party assets
-          remain subject to their own licences. We may show the completed project in our portfolio
-          and marketing unless the client asks us in writing not to.
+          We keep ownership of reusable code, frameworks, templates, components, tools, methods,
+          processes and general know-how that we use across projects. Third-party assets stay
+          subject to their own licences. Unless you ask us in writing not to, we may show the
+          completed project in our portfolio and marketing.
         </p>
       </LegalSection>
 
       <LegalSection id="results" title="11. No guarantee of business results">
         <p>
-          We can design, build, and maintain the agreed website or app, but we cannot guarantee
-          sales, leads, revenue, search rankings, a specific Google position, traffic, or social
+          We will design, build and maintain the agreed website or app, but we cannot guarantee
+          sales, leads, revenue, search rankings, a particular Google position, traffic or social
           media results. Those outcomes depend on many factors outside the website itself.
         </p>
       </LegalSection>
 
       <LegalSection id="third-parties" title="12. Third-party services">
         <p>
-          Websites often depend on services outside our control, including Stitch, Vercel,
-          Supabase, domain registrars, hosting providers, Google, WhatsApp, email providers, and
-          other platforms. We are not responsible for their outages, price or policy changes,
-          security incidents, account restrictions, or service decisions, although we will
-          reasonably assist with issues where that support is included.
+          Websites rely on services outside our control, such as payment providers (including
+          Stitch), hosting and infrastructure providers, domain registrars, Google, WhatsApp and
+          email providers. We are not responsible for their outages, price or policy changes,
+          security incidents, account restrictions or other decisions. Where support for the issue
+          is included in your plan, we will reasonably help you deal with it.
         </p>
       </LegalSection>
 
       <LegalSection id="acceptable-use" title="13. Acceptable use">
         <p>
-          Clients may not use our work or services for illegal, fraudulent, harmful, abusive,
-          hateful, infringing, deceptive, or malicious activity. We may refuse, pause, or end work
-          connected to this kind of use, subject to applicable law and reasonable notice where
-          appropriate.
+          You may not use our work or services for anything illegal, fraudulent, harmful,
+          abusive, hateful, infringing, deceptive or malicious. We may refuse, pause or end work
+          connected with that kind of use, giving reasonable notice where appropriate and subject
+          to applicable law.
         </p>
       </LegalSection>
 
-      <LegalSection id="liability" title="14. Reasonable limitation of liability">
+      <LegalSection id="liability" title="14. Limitation of liability" important>
         <p>
-          We will perform the agreed services with reasonable care. To the extent legally allowed,
-          Watermelon Web&apos;s total liability for a claim connected to an affected service is limited
-          to the amount the client paid us for that affected service. We are not liable for indirect
-          or consequential loss that was not reasonably foreseeable.
+          We will perform the agreed services with reasonable care and skill. To the extent the
+          law allows, our total liability for a claim connected to a service is limited to the
+          amount you paid us for that service. We are not liable for indirect or consequential
+          loss that was not reasonably foreseeable when we agreed to the work.
         </p>
         <p>
-          Nothing in these terms excludes or limits liability for fraud, gross negligence, or any
-          liability or consumer right that South African law does not allow us to exclude or limit.
-        </p>
-      </LegalSection>
-
-      <LegalSection id="authority" title="15. Authority to accept">
-        <p>
-          The person accepting a quote, invoice, package, payment request, or subscription confirms
-          that they have legal capacity and are authorised to act for the client or business. Where
-          the law requires it, acceptance must be confirmed by a parent, guardian, or another duly
-          authorised representative.
+          Nothing in these terms excludes or limits our liability for fraud or gross negligence,
+          or any liability or consumer right that South African law does not allow us to exclude
+          or limit.
         </p>
       </LegalSection>
 
-      <LegalSection id="changes-law" title="16. Changes and governing law">
+      <LegalSection id="authority" title="15. Who can accept these terms">
         <p>
-          These are general website terms and may be updated as our services or legal obligations
-          change. The latest version published here applies from the “Last updated” date, while any
-          separately agreed written terms continue to apply to the extent stated in that agreement.
+          Whoever accepts a quote, invoice, package, payment request or subscription confirms that
+          they have legal capacity and are authorised to act for the client or business. Where the
+          law requires it, a parent, guardian or other authorised representative must confirm the
+          acceptance.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="changes" title="16. Changes to these terms">
+        <p>
+          We may update these terms as our services or legal obligations change. The latest
+          version published here applies to new agreements from the “Last updated” date. If a
+          change would materially affect an agreement you already have with us, we will give you
+          reasonable notice before it applies to you. Separately agreed written terms continue to
+          apply to the extent that agreement says so.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="governing-law" title="17. Governing law and disputes">
+        <p>
+          South African law governs these terms. If a concern comes up, we ask both sides to try
+          to resolve it in good faith first. Either of us may still use the consumer and legal
+          remedies available under South African law, including approaching the National Consumer
+          Commission or a competent court.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="general" title="18. General">
+        <p>
+          These terms, together with any accepted quote or written agreement, are the whole
+          agreement between us for the services. If a quote or written agreement conflicts with
+          these terms, the quote or agreement applies to that project. If any part of these terms
+          is found to be invalid or unenforceable, the rest stays in force. If we do not enforce a
+          right straight away, we have not given it up.
         </p>
         <p>
-          South African law applies to these terms. The parties should first try to resolve any
-          concern in good faith and may use any consumer or legal remedies available under South
-          African law.
+          We will send notices to the email address or WhatsApp number you gave us, so please keep
+          your contact details up to date. Please send notices to us at the email address listed
+          above.
+        </p>
+        <p>
+          We are not responsible for delay or failure caused by events outside our reasonable
+          control, such as power or internet outages, load shedding, provider failures, natural
+          disasters or changes in law.
         </p>
       </LegalSection>
     </LegalPage>
