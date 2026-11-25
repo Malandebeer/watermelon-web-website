@@ -409,6 +409,25 @@ html {
     filter: blur(14px);
   }
 }
+/* Large screens: a lighter blur keeps a full-window effect smooth. */
+@media (min-width: 900px) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    will-change: opacity, filter;
+  }
+  @keyframes page-out {
+    to {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {

@@ -36,13 +36,18 @@ export function navigateWithTransition(push: Push, href: string) {
           if (done) return;
           done = true;
           // Snapshot the new page from its top, never mid-way or at its footer.
-          if (!location.hash) {
-            const root = document.documentElement;
-            const previous = root.style.scrollBehavior;
-            root.style.scrollBehavior = "auto";
-            window.scrollTo(0, 0);
-            root.style.scrollBehavior = previous;
-          }
+          // For section links, land on the section before the reveal so the
+          // page never jumps after it has faded in.
+          const root = document.documentElement;
+          const previous = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          const id = decodeURIComponent(location.hash.slice(1));
+          const section = id ? document.getElementById(id) : null;
+          if (section) {
+            const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+            window.scrollTo(0, window.scrollY + section.getBoundingClientRect().top - margin);
+          } else if (!id) window.scrollTo(0, 0);
+          root.style.scrollBehavior = previous;
           observer.disconnect();
           clearTimeout(frame);
           clearTimeout(timer);
