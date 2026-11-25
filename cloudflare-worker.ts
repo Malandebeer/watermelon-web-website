@@ -1,6 +1,6 @@
 import handler from "vinext/server/app-router-entry";
 import { withByteRange } from "./lib/range-response";
-declare const __FOOTER_VIDEO_BYTES__: number;
+declare const __FOOTER_VIDEO_BYTES__: Record<string, number>;
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
@@ -9,8 +9,9 @@ const worker = {
       url.hostname = "www.watermelon-web.com";
       return Response.redirect(url, 308);
     }
-    if (url.pathname === "/art/footer-video.5a6f80759c7b.mp4" && ["GET", "HEAD"].includes(request.method)) {
-      return withByteRange(request, await env.ASSETS.fetch(request), __FOOTER_VIDEO_BYTES__);
+    const videoBytes = Object.hasOwn(__FOOTER_VIDEO_BYTES__, url.pathname) ? __FOOTER_VIDEO_BYTES__[url.pathname] : undefined;
+    if (videoBytes !== undefined && ["GET", "HEAD"].includes(request.method)) {
+      return withByteRange(request, await env.ASSETS.fetch(request), videoBytes);
     }
     const response = await handler.fetch(request, env, ctx);
     if (url.hostname === "www.watermelon-web.com" && response.headers.get("Content-Type")?.includes("text/html")) {

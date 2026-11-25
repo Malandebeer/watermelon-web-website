@@ -36,7 +36,7 @@ export function SiteFooter({
                 aria-label="Watermelon Web home"
                 translate="no"
               >
-                <Logo size={72} title="" />
+                <Logo size={72} title="" flush />
                 <span>watermelon web</span>
               </Link>
               <p>

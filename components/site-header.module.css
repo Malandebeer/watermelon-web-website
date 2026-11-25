@@ -68,7 +68,6 @@
   align-items: center;
   gap: 12px;
 }
-.payLink,
 .projectLink {
   display: inline-flex;
   align-items: center;
@@ -90,13 +89,21 @@
 .projectLink:hover {
   background: var(--action-hover);
 }
+/* Existing clients only: a quiet text link, never a second button. */
 .payLink {
-  background: transparent;
-  color: var(--rind);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: var(--ink-2);
+  font-size: var(--text-label);
+  text-decoration: none;
+  white-space: nowrap;
 }
 .payLink:hover {
-  background: var(--rind);
-  color: var(--canvas);
+  color: var(--rind);
+  text-decoration: underline;
+  text-underline-offset: 7px;
 }
 .projectLink svg {
   width: 17px;
@@ -106,52 +113,57 @@
 .mobileRoot {
   display: none;
 }
+/* Labelled toggle: the word does the work, the glyph confirms it. */
 .menuButton {
-  min-width: 74px;
-  height: 44px;
-  padding: 0;
   display: inline-flex;
-  justify-content: end;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: -10px;
+  padding: 0 10px;
   border: 0;
+  border-radius: var(--radius-button, 3px);
   background: none;
   color: inherit;
   font-family: var(--font-ui);
-  font-size: var(--text-caption);
+  font-size: var(--text-label);
   cursor: pointer;
+  transition: background-color 180ms ease;
 }
-.menuButton:hover > span:first-child {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.menuButton:hover {
+  background: color-mix(in srgb, var(--rind) 8%, transparent);
+}
+.menuButton:active {
+  background: color-mix(in srgb, var(--rind) 14%, transparent);
 }
 .menuGlyph {
   display: block;
   position: relative;
-  width: 22px;
-  height: 20px;
+  width: 18px;
+  height: 12px;
   flex: none;
 }
 .menuGlyph i {
   position: absolute;
   left: 0;
-  top: 6px;
-  width: 22px;
-  height: 1px;
+  top: 2px;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 1px;
   background: currentColor;
   transition: transform 240ms var(--ease);
 }
 .menuGlyph i + i {
-  top: 13px;
+  top: 8.5px;
 }
-.menuButton[aria-expanded="true"] .menuGlyph i,
 .closeGlyph i {
-  transform: translateY(3.5px) rotate(45deg);
+  transform: translateY(3.25px) rotate(45deg);
 }
-.menuButton[aria-expanded="true"] .menuGlyph i + i,
 .closeGlyph i + i {
-  transform: translateY(-3.5px) rotate(-45deg);
+  transform: translateY(-3.25px) rotate(-45deg);
 }
+
+/* The dialog covers the viewport; only the panel and scrim are painted. */
 .sheet {
   position: fixed;
   inset: 0;
@@ -163,7 +175,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--on-forest);
+  color: var(--ink);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -173,156 +185,164 @@
 .sheetScrim {
   position: absolute;
   inset: 0;
-  background: #0b251c45;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  pointer-events: none;
+  background: color-mix(in srgb, #0b1f17 38%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 .sheetPanel {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100dvh;
-  margin: 0;
-  padding: max(18px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
-  background: var(--forest);
+  max-height: 100dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 18px 40px color-mix(in srgb, #0b1f17 18%, transparent);
 }
+/* Mirrors the page header exactly so opening the menu moves nothing. */
 .sheetHeader {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-.sheetBrand {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  white-space: nowrap;
+  width: var(--container);
+  height: var(--header-h);
+  margin-inline: auto;
+  color: var(--rind);
 }
-.sheetBrand img {
-  flex: none;
-}
-.closeButton {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  margin-right: -8px;
-  border: 0;
-  border-radius: 50%;
-  color: inherit;
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-.closeButton:hover {
-  background: #ffffff14;
+.sheetBody {
+  width: var(--container);
+  margin-inline: auto;
+  padding: 4px 0 max(20px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
 }
 .sheetLinks {
-  display: grid;
-  margin-block: auto;
-  padding-block: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sheetLinks li + li {
+  border-top: 1px solid var(--hairline);
 }
 .sheetLinks a {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label arrow"
+    "note arrow";
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid #b4ccbe33;
-  color: #f7f7f2;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 12vw, 5.5rem);
-  line-height: 1.08;
+  column-gap: 16px;
+  padding: 14px 0;
+  color: var(--rind);
   text-decoration: none;
 }
-.sheetLinks a[href^="https://"]:hover span {
-  text-decoration: underline;
-  text-underline-offset: 8px;
-  text-decoration-thickness: 1px;
+.sheetLabel {
+  grid-area: label;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.sheetNote {
+  grid-area: note;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--text-secondary);
+  line-height: 1.4;
 }
 .sheetLinks svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1;
-  opacity: 0.65;
+  grid-area: arrow;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  opacity: 0.55;
   transition:
-    transform 220ms var(--ease),
-    opacity 180ms ease;
+    transform 200ms var(--ease),
+    opacity 160ms ease;
 }
-.sheetLinks a:hover svg {
+.sheetLinks a:hover svg,
+.sheetLinks a:active svg {
   opacity: 1;
-  transform: translate(3px, -3px);
+  transform: translateX(3px);
+}
+.sheetLinks a[aria-current="page"] .sheetLabel::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--melon);
+  vertical-align: 0.3em;
+}
+.sheetClient {
+  margin-top: 8px;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--hairline-strong);
+}
+.sheetClient p {
+  margin: 0 0 2px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+.sheetClient ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sheetClient a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--rind);
+  font-size: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.sheetClient svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 .sheetCta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  min-height: 60px;
-  flex-shrink: 0;
-  margin-top: 0;
-  padding: 14px 18px;
-  border-radius: 4px;
-  background: var(--forest-action);
-  color: var(--on-forest-action);
+  gap: 16px;
+  min-height: 56px;
+  margin-top: 16px;
+  padding: 0 18px;
+  border-radius: var(--radius-button, 3px);
+  background: var(--rind);
+  color: var(--canvas);
+  font-size: 1rem;
+  font-weight: 500;
   text-decoration: none;
-  font-size: 0.9375rem;
   transition: background-color 180ms ease;
+}
+.sheetCta:hover {
+  background: var(--action-hover);
 }
 .sheetCta svg {
   width: 18px;
   height: 18px;
 }
-.sheetCta:hover {
-  background: var(--forest-action-hover);
-}
-.sheetFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 24px;
-  color: #c5d6cb;
-  font-size: var(--text-caption);
-  line-height: 1.55;
-}
-.sheetFoot a {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  text-underline-offset: 5px;
-}
-.sheetFoot svg {
-  width: 15px;
-  height: 15px;
-}
-.sheet :focus-visible {
-  outline-color: #f7f7f2;
-}
 @media (max-width: 899px) {
   .inner {
     gap: 8px;
   }
+  /* Pay and the project action live in the menu on small screens. */
   .nav,
-  .projectLink {
+  .actions {
     display: none;
   }
-  .actions {
-    margin-inline-start: auto;
-  }
-  .payLink {
-    min-width: 44px;
-    padding-inline: 8px;
+  .mobileRoot {
+    margin-left: auto;
   }
   .brand {
     gap: 10px;
@@ -333,18 +353,11 @@
   .brandMark {
     width: 56px !important;
     height: auto !important;
+    /* Keep the ink flush with the grid at the smaller size (see Logo flush). */
+    margin-left: calc(56px * -84 / 752) !important;
   }
   .mobileRoot {
     display: block;
-  }
-}
-@media (max-width: 425px) {
-  .menuButton {
-    min-width: 44px;
-    justify-content: center;
-  }
-  .menuButton > span:first-child {
-    display: none;
   }
 }
 @media (max-width: 390px) {
@@ -356,23 +369,33 @@
   }
   .brandMark {
     width: 46px !important;
+    margin-left: calc(46px * -84 / 752) !important;
   }
 }
 @media (max-width: 360px) {
   .brandText {
     font-size: 1rem;
   }
-  .sheetBrand { font-size: 1.125rem; }
-  .sheetBrand img { width: 48px !important; height: auto !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sheetLinks a:hover svg {
-    transform: none;
+  .menuButton {
+    gap: 8px;
   }
 }
-
-@media (max-height: 700px) {
-  .sheetLinks { padding-block: 24px; }
-  .sheetLinks a { font-size: 2.75rem; padding-block: 10px; }
-  .sheetFoot { margin-top: 16px; }
+@media (max-height: 640px) {
+  .sheetLinks a {
+    padding-block: 10px;
+  }
+  .sheetLabel {
+    font-size: 1.625rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuButton,
+  .sheetCta,
+  .sheetLinks svg {
+    transition: none;
+  }
+  .sheetLinks a:hover svg,
+  .sheetLinks a:active svg {
+    transform: none;
+  }
 }

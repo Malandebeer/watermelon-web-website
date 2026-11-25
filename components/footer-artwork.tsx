@@ -1,38 +1,61 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Pause from "lucide-react/dist/esm/icons/pause.mjs";
+import Play from "lucide-react/dist/esm/icons/play.mjs";
 import { gsap, motion, useGSAP } from "@/lib/motion";
+import { FOOTER_VIDEO_NARROW_QUERY, footerVideo } from "@/lib/footer-video";
 import styles from "./site-footer.module.css";
 
 const HOVER_SCALE = 1.055;
 const PAN_LIMIT = 18;
 const DURATION = 0.65;
 
+type NetworkInformation = { saveData?: boolean; effectiveType?: string };
+
+/** Data saver or a slow connection keeps the still poster instead of video. */
+function prefersLightMedia() {
+  const connection = (navigator as Navigator & { connection?: NetworkInformation })
+    .connection;
+  return Boolean(
+    connection?.saveData || /(^|-)(2g|3g)$/.test(connection?.effectiveType ?? ""),
+  );
+}
+
 /** A quiet, pointer-led view into the artwork; the image is never a control. */
 export function FooterArtwork() {
   const frame = useRef<HTMLDivElement>(null);
   const artwork = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
+  const [playable, setPlayable] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const syncRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const video = artwork.current;
-    if (!video) return;
+    if (!video || prefersLightMedia()) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     let nearby = false;
     let bufferingStarted = false;
     const syncPlayback = () => {
+      setPlayable(!preference.matches);
       if (nearby && !bufferingStarted && !preference.matches && !document.hidden) {
         bufferingStarted = true;
+        video.src = window.matchMedia(FOOTER_VIDEO_NARROW_QUERY).matches
+          ? footerVideo.narrow
+          : footerVideo.wide;
         video.preload = "auto";
         video.load();
       }
-      if (visible && !preference.matches && !document.hidden) {
+      if (visible && bufferingStarted && !userPaused.current && !preference.matches && !document.hidden) {
         void video.play().catch(() => {});
       } else {
         video.pause();
-        if (preference.matches) video.currentTime = 0;
+        if (preference.matches && bufferingStarted) video.currentTime = 0;
       }
     };
+    syncRef.current = syncPlayback;
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       syncPlayback();
@@ -51,9 +74,16 @@ export function FooterArtwork() {
       bufferObserver.disconnect();
       preference.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
+      syncRef.current = () => {};
       video.pause();
     };
   }, []);
+
+  const togglePlayback = () => {
+    userPaused.current = !userPaused.current;
+    setPaused(userPaused.current);
+    syncRef.current();
+  };
 
   useGSAP(
     () => {
@@ -161,20 +191,31 @@ export function FooterArtwork() {
   );
 
   return (
-    <div ref={frame} className={styles.landscape} aria-hidden="true">
-      <video
-        ref={artwork}
-        src="/art/footer-video.5a6f80759c7b.mp4"
-        poster="/art/footer-video-poster.jpg"
-        width={1168}
-        height={768}
-        muted
-        loop
-        playsInline
-        preload="none"
-        disablePictureInPicture
-        tabIndex={-1}
-      />
+    <div className={styles.artwork}>
+      <div ref={frame} className={styles.landscape} aria-hidden="true">
+        <video
+          ref={artwork}
+          poster={footerVideo.poster}
+          width={1168}
+          height={768}
+          muted
+          loop
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          tabIndex={-1}
+        />
+      </div>
+      {playable ? (
+        <button
+          type="button"
+          className={styles.motionToggle}
+          onClick={togglePlayback}
+          aria-label={paused ? "Play background video" : "Pause background video"}
+        >
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
+      ) : null}
     </div>
   );
 }

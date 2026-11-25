@@ -27,7 +27,7 @@ Use multiple references for principles: Little Website Co.'s selective type hier
 | Strong divider    | Green-grey       | `#BEC8BA` |
 | Small accent      | Muted watermelon | `#B84352` |
 
-Off-white is the dominant field. Forest defines the primary actions, mobile menu and contact section. Sage creates a change of pace in the studio section and footer. The watermelon accent is used sparingly for focus, selection and occasional emphasis. Avoid expanding it into large pink backgrounds. Normal text should meet 4.5:1 contrast; display text should meet 3:1.
+Off-white is the dominant field. Forest defines the primary actions and contact section. Sage creates a change of pace in the studio section and footer. The watermelon accent is used sparingly for focus, selection and occasional emphasis. Avoid expanding it into large pink backgrounds. Normal text should meet 4.5:1 contrast; display text should meet 3:1.
 
 The website follows the visitor's system appearance automatically. In dark mode, deep green `#101B16` replaces the canvas, `#16231C` and `#203328` define raised and quiet surfaces, and pale sage `#BED9BD` carries the display typography and actions. Body text is `#EEF2E9`, with `#B2BFB1` for supporting copy. Fixed forest panels retain light text and the light logo. Keep artwork and portfolio photography distinct: adapt the decorative print treatment while preserving project screenshots and the original footer video.
 
@@ -59,14 +59,14 @@ Portfolio imagery must show real work. Use flat screenshots, consistent crops an
 
 A generous content width, 24px minimum mobile gutters, clear horizontal alignment and ample space between chapters. Prefer lines and spacing to enclosing every item in a card. Pricing reads as a comparison: description, inclusions, price and one next step.
 
-Controls have modest 4px corners. The brief prompt uses 4px corners; the mobile menu fills the viewport. Buttons are legible, labelled and comfortably tappable. The light header places the original logo and wordmark at left, with navigation and a project action at right. Mobile navigation switches at 900px, sharing the menu cleanup breakpoint. The mobile navigation is a full-screen forest-green panel with large serif links and a prominent project action.
+Controls have modest 4px corners. The brief prompt uses 4px corners; the mobile menu sheet has a 6px lower corner. Buttons are legible, labelled and comfortably tappable. The light header places the original logo and wordmark at left, with navigation and a project action at right. Mobile navigation switches at 900px, sharing the menu cleanup breakpoint. The mobile navigation is a sheet that unfolds beneath the header on the page's own canvas: serif page links with short descriptions, a small group for existing clients and one prominent project action.
 
 ## Motion
 
 Motion is calm and decisive. Use natural deceleration (`cubic-bezier(0.16, 1, 0.3, 1)`) and a faster exit than entrance. Avoid springy bouncing, physics, cursor tricks and animation for every piece of text.
 
 - Controls: 160–240ms for feedback and small icon movement.
-- Menu: 280ms arrival, 180ms departure; one unified panel movement; keep lettering at its final scale.
+- Menu: 280ms unfold beneath the fixed header row, 180ms fold away; links settle with a 30ms offset; keep lettering at its final scale.
 - Portfolio: one 500ms reveal as a preview enters the viewport.
 - Selected headings: one 360ms settling motion.
 - Studio steps: 360ms movement with 50ms offsets between the three steps.

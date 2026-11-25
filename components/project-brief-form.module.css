@@ -289,6 +289,8 @@
 }
 
 .footnote a {
+  /* Inline padding widens the tap area without changing the line. */
+  padding: 10px 4px;
   color: var(--melon-ink);
   text-decoration: underline;
   text-underline-offset: 2px;

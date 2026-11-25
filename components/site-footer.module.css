@@ -6,6 +6,43 @@
 .afterContact {
   --artwork-entry: var(--forest);
 }
+.artwork {
+  position: relative;
+}
+/* Quiet pause control for the looping artwork (WCAG 2.2.2). */
+.motionToggle {
+  position: absolute;
+  z-index: 1;
+  left: calc((100% - var(--container)) / 2);
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--rind) 22%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rind-pale) 72%, transparent);
+  color: var(--rind);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0.72;
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+.motionToggle:hover,
+.motionToggle:focus-visible {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--rind) 45%, transparent);
+}
+.motionToggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke-width: 1.5;
+}
 .landscape {
   position: relative;
   height: clamp(340px, 51vw, 780px);

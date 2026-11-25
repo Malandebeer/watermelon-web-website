@@ -62,6 +62,38 @@
   }
 }
 
+/*
+ * Where scroll timelines are supported, the button waits until the visitor
+ * scrolls past the opening, which already carries its own actions. Elsewhere
+ * it is simply always visible.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fab {
+      animation: fab-reveal linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 min(60vh, 480px);
+    }
+  }
+}
+
+@keyframes fab-reveal {
+  0%,
+  55% {
+    opacity: 0;
+    visibility: hidden;
+    /* Individual transforms leave `transform` free for hover and press. */
+    translate: 0 10px;
+    scale: 0.94;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fab {
     animation: none;

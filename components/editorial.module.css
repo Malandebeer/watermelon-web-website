@@ -132,6 +132,7 @@
 .project img {
   display: block;
   width: 100%;
+  filter: var(--preview-filter);
   height: auto;
   aspect-ratio: 1.5;
   object-fit: cover;
@@ -157,6 +158,7 @@
 }
 .featureImage img {
   width: 100%;
+  filter: var(--preview-filter);
   height: auto;
 }
 .serviceList {

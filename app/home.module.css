@@ -277,8 +277,30 @@
   align-items: center;
   gap: 4px 16px;
 }
+/* Sits on the page grid: the heading takes the price column and the answers
+   start on the same line as the plan details above. */
 .questions {
-  max-width: 1050px;
+  display: grid;
+  grid-template-columns: var(--board-columns);
+  align-items: start;
+  column-gap: var(--board-gap);
+}
+.questions .sectionIntro {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  margin: 0;
+}
+.questions > :last-child {
+  grid-column: 2 / -1;
+}
+@media (max-width: 850px) {
+  .questions {
+    display: block;
+  }
+  .questions .sectionIntro {
+    margin-bottom: 28px;
+  }
 }
 .questions .sectionIntro h2 {
   font-size: clamp(2.5rem, 3.6vw, 3.5rem);

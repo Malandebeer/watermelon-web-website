@@ -68,7 +68,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
             </p>
             <div className={styles.heroActions}>
               <Link href="/start-project" className={styles.primaryLink}>
-                Start a project <ArrowUpRight aria-hidden="true" />
+                Start a project <ArrowRight aria-hidden="true" />
               </Link>
               <a href="#work" className={styles.inlineLink}>
                 See the work <ArrowRight aria-hidden="true" />
@@ -164,7 +164,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
                 to launch and beyond.
               </p>
               <Link href="/about" className={styles.inlineLink}>
-                About the studio <ArrowUpRight aria-hidden="true" />
+                About the studio <ArrowRight aria-hidden="true" />
               </Link>
             </div>
             <ol
@@ -216,7 +216,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
               <h2 id="pricing-title">Website pricing</h2>
             </div>
             <Link href="/pricing" className={styles.inlineLink}>
-              Compare plans <ArrowUpRight aria-hidden="true" />
+              Compare plans <ArrowRight aria-hidden="true" />
             </Link>
           </div>
           <PricingPlans compact />
@@ -226,7 +226,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
           <div className={styles.sectionIntro}>
             <h2 id="questions-title">Common questions</h2>
             <Link className={styles.inlineLink} href="/pricing">
-              More about pricing <ArrowUpRight aria-hidden="true" />
+              More about pricing <ArrowRight aria-hidden="true" />
             </Link>
           </div>
           <StudioFaq items={faq} />

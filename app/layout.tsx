@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteChrome } from "@/components/site-chrome";
+import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
@@ -106,6 +107,7 @@ export default function RootLayout({
         </a>
         <SiteChrome />
         {children}
+        <WhatsAppFab />
       </body>
     </html>
   );

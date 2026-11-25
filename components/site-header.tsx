@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
 import { Logo } from "@/components/logo";
 import { siteContent } from "@/data/site";
@@ -50,7 +50,7 @@ export function SiteHeader() {
             navigateToSection(event, "/", 0, () => router.push("/"))
           }
         >
-          <Logo size={60} title="" className={styles.brandMark} />
+          <Logo size={60} title="" className={styles.brandMark} flush />
           <span translate="no" className={styles.brandText}>
             watermelon web
           </span>
@@ -73,11 +73,10 @@ export function SiteHeader() {
             Pay
           </a>
           <Link href="/start-project" className={styles.projectLink}>
-            Start a project <ArrowUpRight aria-hidden="true" />
+            Start a project <ArrowRight aria-hidden="true" />
           </Link>
         </div>
         <SiteHeaderMenu
-          navigation={siteContent.navigation}
           ctaHref="/start-project"
           ctaLabel="Start a project"
           open={menuOpen}

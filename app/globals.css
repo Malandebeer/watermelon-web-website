@@ -58,6 +58,10 @@
   --preview-blend-mask:
     linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
     linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  --preview-filter: none;
+  /* Homepage price board and the questions below it share one column grid. */
+  --board-columns: minmax(210px, 0.8fr) minmax(0, 1.5fr) 8rem;
+  --board-gap: clamp(32px, 5vw, 72px);
   --on-ink: #fbfbfd;
   --glass: rgba(251, 251, 253, 0.72);
   /* Actions are forest green. */
@@ -135,6 +139,12 @@
     --print-blend: screen;
     --studio-print-filter: invert(1) grayscale(1) sepia(1) saturate(0.5) hue-rotate(60deg) brightness(0.85);
     --print-filter: brightness(0.72);
+    /* Bright website screenshots: a near-crisp edge and a touch of dimming
+       stop the soft fade from glowing against the dark canvas. */
+    --preview-blend-mask:
+      linear-gradient(to right, transparent, #000 0.6%, #000 99.4%, transparent),
+      linear-gradient(to bottom, transparent, #000 1.2%, #000 98.8%, transparent);
+    --preview-filter: brightness(0.9);
     --selection-ink: #10231a;
     --select-indicator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b2bfb1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
@@ -256,6 +266,11 @@ summary,
 :focus-visible {
   outline: 2px solid var(--melon);
   outline-offset: 3px;
+}
+
+/* Keeps <picture style="display: contents"> from adding an empty flex item. */
+picture > source {
+  display: none;
 }
 
 img,

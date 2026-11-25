@@ -407,6 +407,11 @@
   overflow-wrap: anywhere;
 }
 
+/* Taller tap area for standalone detail links without moving the text. */
+.details a {
+  padding-block: 10px;
+}
+
 .sectionBody a:hover,
 .details a:hover {
   text-decoration-thickness: 2px;

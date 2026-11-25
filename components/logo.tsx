@@ -4,12 +4,16 @@ type LogoProps = {
   size?: number;
   title?: string;
   tone?: "dark" | "light" | "auto";
+  /** Pull the mark left by its transparent padding so its ink sits on the grid line. */
+  flush?: boolean;
 };
 
 /** Watermelon Web slice mark (W in rind). */
 const LOGO_ASPECT = 419 / 752;
+/** Transparent space left of the mark's ink in the 752px-wide source files. */
+const LOGO_INSET = 84 / 752;
 
-export function Logo({ className = "", size = 40, title = "Watermelon Web", tone = "auto" }: LogoProps) {
+export function Logo({ className = "", size = 40, title = "Watermelon Web", tone = "auto", flush = false }: LogoProps) {
   const height = Math.round(size * LOGO_ASPECT);
 
   return (
@@ -24,7 +28,7 @@ export function Logo({ className = "", size = 40, title = "Watermelon Web", tone
         height={height}
         alt={title}
         decoding="async"
-        style={{ display: "block", width: size, height }}
+        style={{ display: "block", width: size, height, marginLeft: flush ? `calc(${-LOGO_INSET} * ${size}px)` : undefined }}
       />
     </picture>
   );

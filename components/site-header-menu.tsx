@@ -9,32 +9,39 @@ import {
   type MouseEvent,
 } from "react";
 import Link from "next/link";
-import { gsap, motion, useGSAP } from "@/lib/motion";
-import { Logo } from "@/components/logo";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import { gsap, motion, useGSAP } from "@/lib/motion";
+import { Logo } from "@/components/logo";
 import { navigateToSection } from "@/lib/navigation-scroll";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
+/** Full pages, each with a line that says what the visitor will find there. */
+const pages = [
+  { label: "Work", href: "/work", note: "Recent websites and case studies" },
+  { label: "Services", href: "/services", note: "Websites, redesigns and web apps" },
+  { label: "Pricing", href: "/pricing", note: "Monthly plans and quotes" },
+  { label: "About", href: "/about", note: "Who you’ll work with" },
+] as const;
+
 type Props = {
-  navigation: readonly { label: string; href: string }[];
   ctaHref: string;
   ctaLabel: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
 
-export function SiteHeaderMenu({
-  navigation,
-  ctaHref,
-  ctaLabel,
-  open,
-  onOpenChange,
-}: Props) {
+/**
+ * Mobile menu: the header stays where it is and a sheet unfolds beneath it on
+ * the page's own surface. Native <dialog> keeps focus, Escape and the
+ * backdrop behaviour; the sheet repeats the header row so nothing jumps.
+ */
+export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props) {
   const id = useId();
   const router = useRouter();
+  const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const scrim = useRef<HTMLDivElement>(null);
@@ -62,6 +69,8 @@ export function SiteHeaderMenu({
       if (!sheet || !card || !veil) return;
       const preference = matchMedia(motion.query);
       const items = card.querySelectorAll("[data-menu-item]");
+      // Only the header row shows before the sheet unfolds, so it never moves.
+      const folded = "inset(0 0 calc(100% - var(--header-h)) 0)";
       animation.current?.kill();
 
       if (open) {
@@ -71,35 +80,31 @@ export function SiteHeaderMenu({
           sheet.showModal();
           document.body.style.overflow = "hidden";
         }
-        sheet.dataset.state = preference.matches ? "opening" : "open";
+        sheet.dataset.state = "open";
         if (!preference.matches) {
-          gsap.set([card, veil, ...items], { clearProps: "transform,opacity" });
+          gsap.set([card, veil, ...items], { clearProps: "clipPath,transform,opacity" });
           return;
         }
         if (!alreadyOpen) {
-          gsap.set(card, { opacity: 0, y: -8 });
+          gsap.set(card, { clipPath: folded });
           gsap.set(veil, { opacity: 0 });
-          gsap.set(items, { opacity: 0.6, y: 6 });
+          gsap.set(items, { opacity: 0, y: -6 });
         }
         animation.current = gsap
-          .timeline({
-            defaults: { ease: motion.enter },
-            onComplete: () => {
-              sheet.dataset.state = "open";
-            },
-          })
-          .to(veil, { opacity: 1, duration: 0.18 }, 0)
-          .to(card, { opacity: 1, y: 0, duration: 0.28 }, 0)
+          .timeline({ defaults: { ease: motion.enter } })
+          .to(veil, { opacity: 1, duration: 0.24 }, 0)
+          .to(card, { clipPath: "inset(0 0 0% 0)", duration: motion.disclosure }, 0)
           .to(
             items,
-            { opacity: 1, y: 0, duration: 0.2, stagger: { amount: 0.06 } },
-            0.02,
+            { opacity: 1, y: 0, duration: 0.24, stagger: 0.03, clearProps: "transform,opacity" },
+            0.06,
           );
       } else if (sheet.open) {
         const finish = () => {
           const action = nextAction.current;
           nextAction.current = null;
           release(!action);
+          gsap.set([card, veil, ...items], { clearProps: "clipPath,transform,opacity" });
           if (action) requestAnimationFrame(action);
         };
         sheet.dataset.state = "closing";
@@ -109,7 +114,7 @@ export function SiteHeaderMenu({
         }
         animation.current = gsap
           .timeline({ onComplete: finish })
-          .to(card, { opacity: 0, y: -6, duration: 0.18, ease: motion.exit }, 0)
+          .to(card, { clipPath: folded, duration: 0.18, ease: motion.exit }, 0)
           .to(veil, { opacity: 0, duration: 0.18, ease: "none" }, 0);
       }
     },
@@ -183,7 +188,6 @@ export function SiteHeaderMenu({
         ref={trigger}
         className={styles.menuButton}
         onClick={() => onOpenChange(true)}
-        aria-label="Open menu"
         aria-expanded={open}
         aria-controls={id}
       >
@@ -203,23 +207,34 @@ export function SiteHeaderMenu({
           event.preventDefault();
           dismiss();
         }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dismiss();
-        }}
       >
-        <div ref={scrim} className={styles.sheetScrim} aria-hidden="true" />
+        <div
+          ref={scrim}
+          className={styles.sheetScrim}
+          aria-hidden="true"
+          onClick={dismiss}
+        />
         <div ref={panel} className={styles.sheetPanel}>
           <div className={styles.sheetHeader}>
-            <span className={styles.sheetBrand} translate="no">
-              <Logo size={64} title="" tone="light" />
-              <span>watermelon web</span>
-            </span>
+            <Link
+              href="/"
+              className={styles.brand}
+              aria-label="Watermelon Web home"
+              onClick={(event) => navigate(event, "/")}
+            >
+              <Logo size={60} title="" className={styles.brandMark} flush />
+              <span translate="no" className={styles.brandText}>
+                watermelon web
+              </span>
+            </Link>
             <button
               type="button"
-              className={styles.closeButton}
+              className={styles.menuButton}
               onClick={dismiss}
-              aria-label="Close menu"
+              aria-expanded="true"
+              aria-controls={id}
             >
+              <span>Close</span>
               <span
                 className={`${styles.menuGlyph} ${styles.closeGlyph}`}
                 aria-hidden="true"
@@ -229,39 +244,59 @@ export function SiteHeaderMenu({
               </span>
             </button>
           </div>
-          <nav aria-label="Mobile navigation" className={styles.sheetLinks}>
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={(event) => navigate(event, item.href)}
-              >
-                <span data-menu-item>{item.label}</span>
-              </Link>
-            ))}
-            <a href={siteContent.paymentHref}>
-              <span data-menu-item>Pay</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          </nav>
-          <Link
-            href={ctaHref}
-            className={styles.sheetCta}
-            onClick={(event) => navigate(event, ctaHref)}
-            data-menu-item
-          >
-            {ctaLabel}
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <div className={styles.sheetFoot}>
-            <span>
-              South Africa.
-              <br />
-              Working anywhere.
-            </span>
-            <a href={siteContent.contact.emailHref}>
-              Email me <ArrowUpRight aria-hidden="true" />
-            </a>
+          <div className={styles.sheetBody}>
+            <nav aria-label="Mobile navigation">
+              <ul className={styles.sheetLinks} role="list">
+                {pages.map((page) => (
+                  <li key={page.href} data-menu-item>
+                    <Link
+                      href={page.href}
+                      aria-current={pathname === page.href ? "page" : undefined}
+                      onClick={(event) => navigate(event, page.href)}
+                    >
+                      <span className={styles.sheetLabel}>{page.label}</span>
+                      <span className={styles.sheetNote}>{page.note}</span>
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className={styles.sheetClient} data-menu-item>
+              <p id={`${id}-client`}>Already a client?</p>
+              <ul role="list" aria-labelledby={`${id}-client`}>
+                <li>
+                  <a href={siteContent.paymentHref}>
+                    Pay an invoice <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a href={siteContent.contact.emailHref}>
+                    {siteContent.contact.emailLabel} <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={siteContent.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {siteContent.contact.whatsappLabel}
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <Link
+              href={ctaHref}
+              className={styles.sheetCta}
+              onClick={(event) => navigate(event, ctaHref)}
+              data-menu-item
+            >
+              {ctaLabel}
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </dialog>
