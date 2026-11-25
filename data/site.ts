@@ -32,9 +32,10 @@ export const siteContent = {
     lastModified: "2026-11-01T00:00:00+02:00",
   },
   navigation: [
-    { label: "Work", href: "/#work" },
-    { label: "Pricing", href: "/#pricing" },
-    { label: "About", href: "/#about" },
+    { label: "Work", href: "/work" },
+    { label: "Services", href: "/services" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "About", href: "/about" },
   ],
   paymentHref: `https://express.stitch.money/d04636dc-f02d-4ea3-9f42-46d23c19c3c9?redirect_url=${encodeURIComponent(siteUrl)}`,
   services: [

@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 import { footerVideo, footerVideoFiles } from "./lib/footer-video";
 
 const nextConfig: NextConfig = {
+  images: {
+    // Every image is a static file whose name changes when it does.
+    minimumCacheTTL: 31536000,
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     root: path.join(import.meta.dirname),
   },
