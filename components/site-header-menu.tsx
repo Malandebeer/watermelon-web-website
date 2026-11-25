@@ -69,8 +69,9 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
       if (!sheet || !card || !veil) return;
       const preference = matchMedia(motion.query);
       const items = card.querySelectorAll("[data-menu-item]");
-      // Only the header row shows before the sheet unfolds, so it never moves.
-      const folded = "inset(0 0 calc(100% - var(--header-h) + 8px) 0 round 20px)";
+      // Transform and opacity only: both run on the compositor, so the frosted
+      // card stays at 60fps+ even with its backdrop blur.
+      const hidden = { opacity: 0, scale: 0.86, y: -18, rotationX: -14 };
       animation.current?.kill();
 
       if (open) {
@@ -84,29 +85,30 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
           if (sheet.open) sheet.dataset.state = "open";
         });
         if (!preference.matches) {
-          gsap.set([card, veil, ...items], { clearProps: "clipPath,transform,opacity" });
+          gsap.set([card, veil, ...items], { clearProps: "transform,opacity" });
           return;
         }
         if (!alreadyOpen) {
-          gsap.set(card, { clipPath: folded });
+          gsap.set(card, { ...hidden, transformOrigin: "88% 0%", transformPerspective: 900, force3D: true });
           gsap.set(veil, { opacity: 0 });
-          gsap.set(items, { opacity: 0, y: -10 });
+          gsap.set(items, { opacity: 0, y: 16, scale: 0.98 });
         }
         animation.current = gsap
-          .timeline({ defaults: { ease: motion.enter } })
-          .to(veil, { opacity: 1, duration: 0.36, ease: "power1.out" }, 0)
-          .to(card, { clipPath: "inset(0 0 0% 0 round 20px)", duration: 0.48, ease: "expo.out" }, 0)
+          .timeline()
+          .to(veil, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0)
+          .to(card, { opacity: 1, duration: 0.22, ease: "power1.out" }, 0)
+          .to(card, { scale: 1, y: 0, rotationX: 0, duration: 0.7, ease: "elastic.out(1, 0.85)" }, 0)
           .to(
             items,
-            { opacity: 1, y: 0, duration: 0.4, stagger: 0.045, ease: "power3.out", clearProps: "transform,opacity" },
-            0.08,
+            { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.04, ease: "expo.out", clearProps: "transform,opacity" },
+            0.1,
           );
       } else if (sheet.open) {
         const finish = () => {
           const action = nextAction.current;
           nextAction.current = null;
           release(!action);
-          gsap.set([card, veil, ...items], { clearProps: "clipPath,transform,opacity" });
+          gsap.set([card, veil, ...items], { clearProps: "transform,opacity" });
           if (action) requestAnimationFrame(action);
         };
         sheet.dataset.state = "closing";
@@ -116,9 +118,9 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         }
         animation.current = gsap
           .timeline({ onComplete: finish })
-          .to(items, { opacity: 0, duration: 0.14, ease: "power1.in" }, 0)
-          .to(card, { clipPath: folded, duration: 0.32, ease: "power3.inOut" }, 0.04)
-          .to(veil, { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 0.04);
+          .to(items, { opacity: 0, y: -6, duration: 0.14, stagger: { each: 0.02, from: "end" }, ease: "power2.in" }, 0)
+          .to(card, { ...hidden, scale: 0.92, duration: 0.3, ease: "power3.in" }, 0.06)
+          .to(veil, { opacity: 0, duration: 0.3, ease: "power2.in" }, 0.06);
       }
     },
     { dependencies: [open, release], scope: dialog },
