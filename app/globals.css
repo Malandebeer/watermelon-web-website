@@ -373,6 +373,17 @@ input:checked + span [data-choice-mark],
 
 /* Page transition: the old page softens into a blur as the new one focuses in.
    The header holds still so it reads as one continuous surface. */
+/* No movement: the page snapshots fill the screen edge to edge, so nothing
+   behind them (like the browser's bottom bar area) ever shows through. */
+html {
+  background: var(--canvas);
+}
+::view-transition {
+  background: var(--canvas);
+}
+::view-transition-group(root) {
+  animation: none;
+}
 ::view-transition-group(site-header) {
   animation: none;
 }
@@ -390,14 +401,12 @@ input:checked + span [data-choice-mark],
   to {
     opacity: 0;
     filter: blur(14px);
-    transform: translateY(-10px) scale(0.985);
   }
 }
 @keyframes page-in {
   from {
     opacity: 0;
     filter: blur(14px);
-    transform: translateY(16px) scale(1.015);
   }
 }
 @media (prefers-reduced-motion: reduce) {

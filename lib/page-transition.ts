@@ -35,6 +35,14 @@ export function navigateWithTransition(push: Push, href: string) {
         const finish = () => {
           if (done) return;
           done = true;
+          // Snapshot the new page from its top, never mid-way or at its footer.
+          if (!location.hash) {
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            window.scrollTo(0, 0);
+            root.style.scrollBehavior = previous;
+          }
           observer.disconnect();
           clearTimeout(frame);
           clearTimeout(timer);
