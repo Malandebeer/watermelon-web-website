@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { navigateWithTransition, pageTransitionReady } from "@/lib/page-transition";
 
@@ -8,9 +8,31 @@ import { navigateWithTransition, pageTransitionReady } from "@/lib/page-transiti
  * Plays the blur transition for in-site links that change page. Same-page
  * section links, new tabs, downloads and modified clicks are left alone.
  */
+// Back/forward keeps the browser's own scroll restoration.
+let fromHistory = false;
+if (typeof window !== "undefined")
+  window.addEventListener("popstate", () => {
+    fromHistory = true;
+  });
+
 export function PageTransitions() {
   const router = useRouter();
   const pathname = usePathname();
+
+  // A new page always opens at its top (unless the link targets a section),
+  // set before paint so the transition never shows the old scroll position.
+  useLayoutEffect(() => {
+    if (fromHistory) {
+      fromHistory = false;
+      return;
+    }
+    if (location.hash) return;
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  }, [pathname]);
 
   useEffect(() => {
     // Two frames: the new route has committed and painted its first layout.
