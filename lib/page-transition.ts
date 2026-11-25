@@ -16,32 +16,36 @@ export function navigateWithTransition(push: Push, href: string) {
   }
   settle?.();
   const target = new URL(href, location.href).pathname;
-  const main = () => document.getElementById("main");
-  const before = main();
-  const beforeFirst = before?.firstElementChild ?? null;
   document.startViewTransition(
     () =>
       new Promise<void>((resolve) => {
         let frame = 0;
+        let done = false;
+        let changed = false;
+        // vinext swaps the DOM first and updates the URL after, so wait for both.
+        const observer = new MutationObserver(() => {
+          changed = true;
+        });
+        const check = () => {
+          // Rendering is paused during the transition's update, so animation
+          // frames never fire here: poll with timers instead.
+          if (changed && location.pathname === target) frame = window.setTimeout(finish, 30);
+          else frame = window.setTimeout(check, 16);
+        };
         const finish = () => {
-          cancelAnimationFrame(frame);
+          if (done) return;
+          done = true;
+          observer.disconnect();
+          clearTimeout(frame);
           clearTimeout(timer);
           settle = null;
           resolve();
         };
-        // Only reveal once the page that was clicked has really rendered, so
-        // the old page never flashes un-blurred in between.
-        const check = () => {
-          const now = main();
-          const swapped = now !== before || now?.firstElementChild !== beforeFirst;
-          if (location.pathname === target && swapped)
-            frame = requestAnimationFrame(() => requestAnimationFrame(finish));
-          else frame = requestAnimationFrame(check);
-        };
-        const timer = setTimeout(finish, 3000);
+        const timer = setTimeout(finish, 1200);
         settle = finish;
+        observer.observe(document.body, { childList: true, subtree: true });
         push(href);
-        frame = requestAnimationFrame(check);
+        frame = window.setTimeout(check, 16);
       }),
   );
 }
