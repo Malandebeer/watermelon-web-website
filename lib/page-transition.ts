@@ -29,13 +29,14 @@ export function navigateWithTransition(push: Push, href: string) {
         const check = () => {
           // Rendering is paused during the transition's update, so animation
           // frames never fire here: poll with timers instead.
-          if (changed && location.pathname === target) frame = window.setTimeout(finish, 30);
-          else frame = window.setTimeout(check, 16);
+          if (changed && location.pathname === target) {
+            place();
+            waitForImages().then(() => finish());
+            return;
+          }
+          frame = window.setTimeout(check, 16);
         };
-        const finish = () => {
-          if (done) return;
-          done = true;
-          // Snapshot the new page from its top, never mid-way or at its footer.
+        const place = () => {
           // For section links, land on the section before the reveal so the
           // page never jumps after it has faded in.
           const root = document.documentElement;
@@ -48,10 +49,16 @@ export function navigateWithTransition(push: Push, href: string) {
             window.scrollTo(0, window.scrollY + section.getBoundingClientRect().top - margin);
           } else if (!id) window.scrollTo(0, 0);
           root.style.scrollBehavior = previous;
+        };
+        const finish = () => {
+          if (done) return;
+          done = true;
+          // Snapshot the new page from its top, never mid-way or at its footer.
           observer.disconnect();
           clearTimeout(frame);
           clearTimeout(timer);
           settle = null;
+          place();
           resolve();
         };
         const timer = setTimeout(finish, 1200);
@@ -61,4 +68,24 @@ export function navigateWithTransition(push: Push, href: string) {
         frame = window.setTimeout(check, 16);
       }),
   );
+}
+
+/**
+ * Wait (briefly) for the images in the first screen of the new page, so they
+ * don't pop in white after the reveal.
+ */
+function waitForImages(): Promise<void> {
+  const fold = window.innerHeight * 1.2;
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>("#main img")).filter((image) => {
+    const box = image.getBoundingClientRect();
+    return box.width > 0 && box.top < fold;
+  });
+  const decoding = images.map((image) => {
+    image.loading = "eager";
+    return image.decode().catch(() => undefined);
+  });
+  return Promise.race([
+    Promise.all(decoding).then(() => undefined),
+    new Promise<void>((resolve) => setTimeout(resolve, 450)),
+  ]);
 }

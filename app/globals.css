@@ -378,9 +378,6 @@ input:checked + span [data-choice-mark],
 html {
   background: var(--canvas);
 }
-::view-transition {
-  background: var(--canvas);
-}
 ::view-transition-group(root) {
   animation: none;
 }
