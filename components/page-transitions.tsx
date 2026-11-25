@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { navigateWithTransition, pageTransitionReady } from "@/lib/page-transition";
+import { navigateWithTransition } from "@/lib/page-transition";
 
 /**
  * Plays the blur transition for in-site links that change page. Same-page
@@ -32,18 +32,6 @@ export function PageTransitions() {
     root.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
     root.style.scrollBehavior = previous;
-  }, [pathname]);
-
-  useEffect(() => {
-    // Two frames: the new route has committed and painted its first layout.
-    let inner = 0;
-    const outer = requestAnimationFrame(() => {
-      inner = requestAnimationFrame(pageTransitionReady);
-    });
-    return () => {
-      cancelAnimationFrame(outer);
-      cancelAnimationFrame(inner);
-    };
   }, [pathname]);
 
   useEffect(() => {
