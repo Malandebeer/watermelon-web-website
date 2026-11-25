@@ -58,7 +58,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
       savedOverflow.current = null;
     }
     if (restoreFocus && trigger.current?.getClientRects().length)
-      trigger.current.focus({ preventScroll: true });
+      trigger.current.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
   }, []);
 
   useGSAP(
@@ -80,7 +80,9 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
           sheet.showModal();
           document.body.style.overflow = "hidden";
         }
-        sheet.dataset.state = "open";
+        requestAnimationFrame(() => {
+          if (sheet.open) sheet.dataset.state = "open";
+        });
         if (!preference.matches) {
           gsap.set([card, veil, ...items], { clearProps: "clipPath,transform,opacity" });
           return;
@@ -88,16 +90,16 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         if (!alreadyOpen) {
           gsap.set(card, { clipPath: folded });
           gsap.set(veil, { opacity: 0 });
-          gsap.set(items, { opacity: 0, y: -6 });
+          gsap.set(items, { opacity: 0, y: -10 });
         }
         animation.current = gsap
           .timeline({ defaults: { ease: motion.enter } })
-          .to(veil, { opacity: 1, duration: 0.24 }, 0)
-          .to(card, { clipPath: "inset(0 0 0% 0)", duration: motion.disclosure }, 0)
+          .to(veil, { opacity: 1, duration: 0.36, ease: "power1.out" }, 0)
+          .to(card, { clipPath: "inset(0 0 0% 0)", duration: 0.48, ease: "expo.out" }, 0)
           .to(
             items,
-            { opacity: 1, y: 0, duration: 0.24, stagger: 0.03, clearProps: "transform,opacity" },
-            0.06,
+            { opacity: 1, y: 0, duration: 0.4, stagger: 0.045, ease: "power3.out", clearProps: "transform,opacity" },
+            0.08,
           );
       } else if (sheet.open) {
         const finish = () => {
@@ -114,8 +116,9 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         }
         animation.current = gsap
           .timeline({ onComplete: finish })
-          .to(card, { clipPath: folded, duration: 0.18, ease: motion.exit }, 0)
-          .to(veil, { opacity: 0, duration: 0.18, ease: "none" }, 0);
+          .to(items, { opacity: 0, duration: 0.14, ease: "power1.in" }, 0)
+          .to(card, { clipPath: folded, duration: 0.32, ease: "power3.inOut" }, 0.04)
+          .to(veil, { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 0.04);
       }
     },
     { dependencies: [open, release], scope: dialog },
@@ -214,7 +217,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
           aria-hidden="true"
           onClick={dismiss}
         />
-        <div ref={panel} className={styles.sheetPanel}>
+        <div ref={panel} className={styles.sheetPanel} tabIndex={-1} autoFocus>
           <div className={styles.sheetHeader}>
             <Link
               href="/"
