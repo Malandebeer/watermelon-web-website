@@ -134,7 +134,6 @@ export function currencyForCountry(countryCode: string): string {
 
 export function detectCountryFromHeaders(headers: Headers): string {
   const candidates = [
-    headers.get("x-vercel-ip-country"),
     headers.get("cf-ipcountry"),
     headers.get("x-country-code"),
     headers.get("cloudfront-viewer-country"),

@@ -9,7 +9,7 @@ Production-ready rebuild of the Watermelon business website using Next.js App Ro
 - Next.js 16 with App Router
 - TypeScript
 - Tailwind CSS v4
-- Vercel-friendly output and metadata setup
+- Built with vinext and deployed to Cloudflare Workers
 
 ## Run locally
 

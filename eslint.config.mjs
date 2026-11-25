@@ -11,7 +11,6 @@ const eslintConfig = defineConfig([
     ".next/**",
     ".cloudflare/**",
     "lib/email/generated-renderer.js",
-    ".vercel/**",
     "out/**",
     "build/**",
     "qa-artifacts/**",
