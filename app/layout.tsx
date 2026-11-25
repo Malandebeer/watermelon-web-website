@@ -3,6 +3,7 @@ import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteChrome } from "@/components/site-chrome";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
+import { PageTransitions } from "@/components/page-transitions";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
@@ -108,6 +109,7 @@ export default function RootLayout({
         <SiteChrome />
         {children}
         <WhatsAppFab />
+        <PageTransitions />
       </body>
     </html>
   );

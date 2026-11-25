@@ -15,6 +15,7 @@ import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { gsap, motion, useGSAP } from "@/lib/motion";
 import { Logo } from "@/components/logo";
 import { navigateToSection } from "@/lib/navigation-scroll";
+import { navigateWithTransition } from "@/lib/page-transition";
 import { siteContent } from "@/data/site";
 import styles from "./site-header.module.css";
 
@@ -195,7 +196,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
     nextAction.current = () => {
       const url = new URL(href, location.href);
       if (url.pathname === location.pathname) navigateToSection(event, href);
-      else router.push(href);
+      else navigateWithTransition(router.push, href);
     };
     onOpenChange(false);
   }
