@@ -7,6 +7,19 @@ const blurred = { opacity: 0, filter: "blur(10px)" };
 const clear = { opacity: 1, filter: "blur(0px)" };
 
 let current = 0;
+const seen = new Set<string>();
+
+/** The source file behind an image, whichever resized variant was picked. */
+function imageKey(image: HTMLImageElement) {
+  const url = new URL(image.getAttribute("src") ?? "", location.href);
+  return url.searchParams.get("url") ?? url.pathname;
+}
+
+/** Remember which images have loaded so a return visit can show them at once. */
+function rememberImages() {
+  for (const image of document.querySelectorAll<HTMLImageElement>("img"))
+    if (image.complete && image.naturalWidth) seen.add(imageKey(image));
+}
 
 const pageParts = () => Array.from(document.querySelectorAll<HTMLElement>(PAGE));
 
@@ -24,6 +37,7 @@ export function navigateWithTransition(push: Push, href: string) {
     return;
   }
   const run = ++current;
+  rememberImages();
   const target = new URL(href, location.href).pathname;
   const root = document.documentElement;
 
@@ -58,6 +72,10 @@ export function navigateWithTransition(push: Push, href: string) {
       const parts = pageParts();
       for (const part of parts) part.getAnimations().forEach((animation) => animation.cancel());
       delete root.dataset.pageLeaving;
+      // Images seen before come straight from the cache: show them right away
+      // instead of waiting to scroll near them.
+      for (const image of document.querySelectorAll<HTMLImageElement>('#main img[loading="lazy"], #main ~ footer img[loading="lazy"]'))
+        if (seen.has(imageKey(image))) image.loading = "eager";
       for (const part of parts)
         part.animate([{ ...blurred, transform: "translateY(10px)" }, { ...clear, transform: "translateY(0)" }], {
           ...IN,

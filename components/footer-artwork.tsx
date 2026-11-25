@@ -22,6 +22,9 @@ function prefersLightMedia() {
   );
 }
 
+/** Once the video has buffered in this visit, later pages start it at once. */
+let videoWarm = false;
+
 /** A quiet, pointer-led view into the artwork; the image is never a control. */
 export function FooterArtwork() {
   const frame = useRef<HTMLDivElement>(null);
@@ -40,13 +43,14 @@ export function FooterArtwork() {
     let bufferingStarted = false;
     const syncPlayback = () => {
       setPlayable(!preference.matches);
-      if (nearby && !bufferingStarted && !preference.matches && !document.hidden) {
+      if ((nearby || videoWarm) && !bufferingStarted && !preference.matches && !document.hidden) {
         bufferingStarted = true;
         video.src = window.matchMedia(FOOTER_VIDEO_NARROW_QUERY).matches
           ? footerVideo.narrow
           : footerVideo.wide;
         video.preload = "auto";
         video.load();
+        videoWarm = true;
       }
       if (visible && bufferingStarted && !userPaused.current && !preference.matches && !document.hidden) {
         void video.play().catch(() => {});

@@ -115,6 +115,7 @@ export function SiteFooter({
                   alt="Stitch"
                   width={184}
                   height={35}
+                  loading="eager"
                   unoptimized
                 />
               </picture>
