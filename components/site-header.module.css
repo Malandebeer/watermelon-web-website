@@ -429,7 +429,7 @@
 
 /* Floating frosted card: sits over the page instead of covering it. */
 .sheetScrim {
-  background: color-mix(in srgb, #0b1f17 24%, transparent);
+  background: color-mix(in srgb, #0b1f17 14%, transparent);
 }
 .sheetPanel {
   margin: 8px;

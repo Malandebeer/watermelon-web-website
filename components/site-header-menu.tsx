@@ -71,7 +71,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
       const items = card.querySelectorAll("[data-menu-item]");
       // Transform and opacity only: both run on the compositor, so the frosted
       // card stays at 60fps+ even with its backdrop blur.
-      const hidden = { opacity: 0, scale: 0.55, y: -40, rotationX: -32, rotationZ: 3 };
+      const hidden = { opacity: 0, scale: 0.86, y: -18, rotationX: -14 };
       animation.current?.kill();
 
       if (open) {
@@ -91,17 +91,17 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         if (!alreadyOpen) {
           gsap.set(card, { ...hidden, transformOrigin: "88% 0%", transformPerspective: 900, force3D: true });
           gsap.set(veil, { opacity: 0 });
-          gsap.set(items, { opacity: 0, y: 28, x: 24, rotationZ: 2.5, scale: 0.94 });
+          gsap.set(items, { opacity: 0, y: 16, scale: 0.98 });
         }
         animation.current = gsap
           .timeline()
-          .to(veil, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
+          .to(veil, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0)
           .to(card, { opacity: 1, duration: 0.22, ease: "power1.out" }, 0)
-          .to(card, { scale: 1, y: 0, rotationX: 0, rotationZ: 0, duration: 1.05, ease: "elastic.out(1.15, 0.55)" }, 0)
+          .to(card, { scale: 1, y: 0, rotationX: 0, duration: 0.7, ease: "elastic.out(1, 0.85)" }, 0)
           .to(
             items,
-            { opacity: 1, y: 0, x: 0, rotationZ: 0, scale: 1, duration: 0.8, stagger: 0.06, ease: "back.out(2.2)", clearProps: "transform,opacity" },
-            0.12,
+            { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.04, ease: "expo.out", clearProps: "transform,opacity" },
+            0.1,
           );
       } else if (sheet.open) {
         const finish = () => {
@@ -119,7 +119,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
         animation.current = gsap
           .timeline({ onComplete: finish })
           .to(items, { opacity: 0, y: -6, duration: 0.14, stagger: { each: 0.02, from: "end" }, ease: "power2.in" }, 0)
-          .to(card, { ...hidden, scale: 0.7, duration: 0.38, ease: "back.in(1.6)" }, 0.06)
+          .to(card, { ...hidden, scale: 0.92, duration: 0.3, ease: "power3.in" }, 0.06)
           .to(veil, { opacity: 0, duration: 0.3, ease: "power2.in" }, 0.06);
       }
     },
