@@ -371,44 +371,16 @@ input:checked + span [data-choice-mark],
   opacity: 1;
 }
 
-/* Page transition: the old page softens into a blur as the new one focuses in.
-   The header holds still so it reads as one continuous surface. */
-/* No movement: the page snapshots fill the screen edge to edge, so nothing
-   behind them (like the browser's bottom bar area) ever shows through. */
+/* Page transition (see lib/page-transition.ts): the new page waits hidden
+   until it fades in, so the old one never flashes back. */
 html {
   background: var(--canvas);
 }
-::view-transition-group(root) {
-  animation: none;
+html[data-page-leaving] #main,
+html[data-page-leaving] #main ~ footer {
+  opacity: 0;
 }
-::view-transition-group(site-header) {
-  animation: none;
-}
-::view-transition-old(site-header),
-::view-transition-new(site-header) {
-  animation: none;
-}
-::view-transition-old(root) {
-  animation: page-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-::view-transition-new(root) {
-  animation: page-in 440ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-}
-@keyframes page-out {
-  to {
-    opacity: 0;
-    filter: blur(14px);
-  }
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-    filter: blur(14px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
+#main,
+#main ~ footer {
+  will-change: auto;
 }

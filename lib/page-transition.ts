@@ -1,79 +1,86 @@
 type Push = (href: string) => void;
 
-let settle: (() => void) | null = null;
+const PAGE = "#main, #main ~ footer";
+const OUT = { duration: 190, easing: "cubic-bezier(0.4, 0, 1, 1)" };
+const IN = { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
+const blurred = { opacity: 0, filter: "blur(10px)" };
+const clear = { opacity: 1, filter: "blur(0px)" };
 
+let current = 0;
+
+const pageParts = () => Array.from(document.querySelectorAll<HTMLElement>(PAGE));
 
 /**
- * Navigate with a soft blur cross-fade (see globals.css). Falls back to a plain
- * navigation when the browser lacks View Transitions or the visitor prefers
- * reduced motion.
+ * Navigate with a soft blur: the page starts blurring out the moment it is
+ * clicked while the next page loads underneath, then the new page focuses in.
+ * Only the page content moves; the header stays put. Falls back to a plain
+ * navigation for reduced motion or browsers without Web Animations.
  */
 export function navigateWithTransition(push: Push, href: string) {
+  const before = document.getElementById("main");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || typeof document.startViewTransition !== "function") {
+  if (reduce || !before || typeof before.animate !== "function") {
     push(href);
     return;
   }
-  settle?.();
+  const run = ++current;
   const target = new URL(href, location.href).pathname;
-  document.startViewTransition(
-    () =>
-      new Promise<void>((resolve) => {
-        let frame = 0;
-        let done = false;
-        let changed = false;
-        // vinext swaps the DOM first and updates the URL after, so wait for both.
-        const observer = new MutationObserver(() => {
-          changed = true;
-        });
-        const check = () => {
-          // Rendering is paused during the transition's update, so animation
-          // frames never fire here: poll with timers instead.
-          if (changed && location.pathname === target) {
-            place();
-            waitForImages().then(() => finish());
-            return;
-          }
-          frame = window.setTimeout(check, 16);
-        };
-        const place = () => {
-          // For section links, land on the section before the reveal so the
-          // page never jumps after it has faded in.
-          const root = document.documentElement;
-          const previous = root.style.scrollBehavior;
-          root.style.scrollBehavior = "auto";
-          const id = decodeURIComponent(location.hash.slice(1));
-          const section = id ? document.getElementById(id) : null;
-          if (section) {
-            const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-            window.scrollTo(0, window.scrollY + section.getBoundingClientRect().top - margin);
-          } else if (!id) window.scrollTo(0, 0);
-          root.style.scrollBehavior = previous;
-        };
-        const finish = () => {
-          if (done) return;
-          done = true;
-          // Snapshot the new page from its top, never mid-way or at its footer.
-          observer.disconnect();
-          clearTimeout(frame);
-          clearTimeout(timer);
-          settle = null;
-          place();
-          resolve();
-        };
-        const timer = setTimeout(finish, 1200);
-        settle = finish;
-        observer.observe(document.body, { childList: true, subtree: true });
-        push(href);
-        frame = window.setTimeout(check, 16);
-      }),
+  const root = document.documentElement;
+
+  const leaving = pageParts().map((part) =>
+    part.animate([{ ...clear, transform: "translateY(0)" }, { ...blurred, transform: "translateY(-6px)" }], {
+      ...OUT,
+      fill: "forwards",
+    }),
   );
+  // Anything the new route renders stays hidden until it is ready to fade in.
+  root.dataset.pageLeaving = "";
+
+  const faded = Promise.all(leaving.map((animation) => animation.finished.catch(() => undefined)));
+  const arrived = new Promise<void>((resolve) => {
+    const started = performance.now();
+    const check = () => {
+      const now = document.getElementById("main");
+      if ((location.pathname === target && now && now !== before) || performance.now() - started > 2500) resolve();
+      else setTimeout(check, 16);
+    };
+    check();
+  });
+  push(href);
+
+  Promise.all([faded, arrived])
+    .then(() => {
+      place();
+      return waitForImages();
+    })
+    .then(() => {
+      if (run !== current) return;
+      const parts = pageParts();
+      for (const part of parts) part.getAnimations().forEach((animation) => animation.cancel());
+      delete root.dataset.pageLeaving;
+      for (const part of parts)
+        part.animate([{ ...blurred, transform: "translateY(10px)" }, { ...clear, transform: "translateY(0)" }], {
+          ...IN,
+          fill: "backwards",
+        });
+    });
 }
 
-/**
- * Wait (briefly) for the images in the first screen of the new page, so they
- * don't pop in white after the reveal.
- */
+/** Land at the top, or on the linked section, before the new page appears. */
+function place() {
+  const root = document.documentElement;
+  const previous = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  const id = decodeURIComponent(location.hash.slice(1));
+  const section = id ? document.getElementById(id) : null;
+  if (section) {
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+    window.scrollTo(0, window.scrollY + section.getBoundingClientRect().top - margin);
+  } else if (!id) window.scrollTo(0, 0);
+  root.style.scrollBehavior = previous;
+}
+
+/** Briefly wait for first-screen images so they don't pop in after the fade. */
 function waitForImages(): Promise<void> {
   const fold = window.innerHeight * 1.2;
   const images = Array.from(document.querySelectorAll<HTMLImageElement>("#main img")).filter((image) => {
@@ -86,6 +93,6 @@ function waitForImages(): Promise<void> {
   });
   return Promise.race([
     Promise.all(decoding).then(() => undefined),
-    new Promise<void>((resolve) => setTimeout(resolve, 450)),
+    new Promise<void>((resolve) => setTimeout(resolve, 350)),
   ]);
 }
