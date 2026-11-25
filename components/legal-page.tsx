@@ -128,11 +128,8 @@ export function LegalPage({
                 </nav>
               </MotionDetails>
               <aside className={styles.note} aria-label="Plain-language note">
-                <h2>In plain language</h2>
                 <p>
-                  These are the terms that apply when you work with Watermelon Web. We have
-                  written them in plain language, and they do not take away any rights you have
-                  under South African law.
+                  These terms do not take away any rights you have under South African law.
                 </p>
                 {hasImportant && (
                   <p>
@@ -154,7 +151,6 @@ export function LegalPage({
           <div className={styles.shell}>
             <div className={styles.finalInner}>
               <h2 id="legal-cta-title">Questions about these terms?</h2>
-              <p>If anything here is unclear, write to us and we will walk you through it.</p>
               <div className={styles.actions}>
                 <Button href={legalConfig.contactEmailHref} size="large">
                   Email Watermelon Web

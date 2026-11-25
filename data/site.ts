@@ -81,12 +81,7 @@ export const siteContent = {
       "Design made around your business and its customers.",
       "Fast, modern code that is easy to keep up to date.",
       "Straight answers from the person doing the work.",
-    ],
-    manifesto: [
-      "Your site should look better than your competitors’ sites.",
-      "A visitor should know what you do before they scroll.",
-      "Fast loading, readable text and search setup come with every site.",
-      "Build it so it’s easy to change later.",
+      "Fast loading, readable text and search setup on every site.",
     ],
   },
   cta: {
@@ -105,11 +100,11 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "month",
         detail:
-          "Your new website, domain, hosting and all future website changes, for one monthly fee.",
+          "Your website, domain, hosting and changes for one monthly fee.",
         tag: "Most common",
         tagFeatured: true,
         featured: true,
-        features: ["Custom design and build", "Domain and hosting included", "Google search setup", "All future website changes included", "No minimum term", "Cancel with 30 days’ written notice"],
+        features: ["Custom design and build", "Domain and hosting", "Google search setup", "All future changes"],
         ...projectAction,
       },
       {
@@ -121,11 +116,11 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "project",
         detail:
-          "Your current site, reworked: better on phones, easier to read, faster to load.",
+          "Your current site, reworked.",
         tag: "Upgrade",
         tagFeatured: false,
         featured: false,
-        features: ["A review of what isn’t working", "Rebuilt layout for phones", "Faster loading", "A cleaner, current look"],
+        features: ["Review of what isn’t working", "Rebuilt for phones", "Faster loading", "A cleaner look"],
         ...projectAction,
       },
       {
@@ -137,11 +132,11 @@ export const siteContent = {
         priceCurrency: "ZAR",
         unitText: "project",
         detail:
-          "Portals, dashboards, and tools where the shape of the work needs a proper scope first.",
+          "Portals, dashboards and tools, scoped first.",
         tag: "Custom",
         tagFeatured: false,
         featured: false,
-        features: ["Scoping call and written quote", "Design and build", "Set up on your domain", "Changes as you use it"],
+        features: ["Written quote", "Design and build", "Set up on your domain", "Changes as you use it"],
         ...projectAction,
       },
     ],

@@ -29,19 +29,15 @@ export default function WorkPage() {
   return (
     <MarketingPage>
       <PageHero
-        title="Websites for real businesses."
-        description="A selection of website design and development work, from local shops and professional practices to a guesthouse booking app."
+        title="Recent work"
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Work" }]}
       />
       <PageSection>
-        <SectionHeading
-          title="A closer look"
-          description="Two projects from Riversdale, with the content, structure and practical details that make each site useful."
-        />
+        <SectionHeading title="Case studies" />
         <ProjectStudies />
       </PageSection>
       <PageSection>
-        <SectionHeading title="More selected work" />
+        <SectionHeading title="More projects" />
         <div className={styles.projectGrid}>
           {projects.slice(2, 4).map((project) => (
             <article className={styles.project} key={project.title}>

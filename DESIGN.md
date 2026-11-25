@@ -7,13 +7,13 @@ Current direction requested by the owner on 1 November 2026: keep the bold white
 - An independent studio's editorial layout: left-aligned logo and navigation, a broad asymmetric opening, a single distinctive print illustration, and real project work immediately afterward.
 - No viewport perimeter, centred crest with evenly spaced nav, ceremonial centred masthead, full-width photographic interlude after the hero, or giant footer wordmark. Do not reconstruct another website's section sequence.
 - Give the opening the largest typography; smaller headings and varied layouts give subsequent sections their own rhythm. The work gallery shows two substantial previews on desktop and a next-item glimpse on mobile. Services use broad native disclosure rows. The studio section pairs an original collaboration illustration with personal copy, then three horizontal process steps. Pricing retains clear comparison rows. One forest-green contact chapter closes the page, followed by a large surreal photographic art panel and compact sage footer navigation.
-- Interior heroes use a left-aligned heading with supporting copy/actions to the right, stacking naturally on mobile. About uses a smaller coastal image beside studio context. Brief, support and legal pages keep readable forms and document measures.
+- Interior heroes use a left-aligned heading with supporting copy/actions to the right, stacking naturally on mobile. About uses a smaller coastal image beside studio context. Brief and legal pages keep readable forms and document measures.
 
 ## Palette and type
 
 Canvas #f7f7f2; white #ffffff; forest #183c31; ink #202b25; muted #606860; sage #e8eee5; line #d6dbd2. White/off-white dominates. Forest carries primary typography and actions. Melon #b84352 is only a small focus/selection accent.
 
-Geist Serif Triangle regular400 for all h1–h6 and display/wordmark roles, self-hosted from the official font file with OFL in public/fonts. No synthetic bold. DM Sans for body, navigation and controls. Desktop opening type approximately96–112px, section headings44–64px. Body17–18px, secondary16px, controls15px, notes14px minimum. Avoid unnecessary labels and slogan filler.
+Geist Serif Triangle regular400 for all h1–h6 and display/wordmark roles, self-hosted from the official font file with OFL in public/fonts. No synthetic bold. DM Sans for body, navigation and controls. Homepage opening type approximately96–112px, section headings44–64px. Interior page titles (owner request, 25 November 2026) are deliberately modest — 40–56px desktop, 34–42px mobile via `--interior-title` with `--interior-top`/`--interior-bottom` padding in `app/globals.css` — so every page other than the homepage gets straight to its content; do not reintroduce oversized interior heroes. Body17–18px, secondary16px, controls15px, notes14px minimum. Avoid unnecessary labels and slogan filler.
 
 1360px content grid, 24px mobile gutters, up to64px desktop gutters. Chapter separation generally72–120px. Controls have3–4px corners. Avoid decorative cards, gradients, pills and invented metrics.
 

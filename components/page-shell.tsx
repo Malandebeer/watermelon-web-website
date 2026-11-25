@@ -5,7 +5,7 @@ import styles from "@/app/studio.module.css";
 type PageHeroProps = {
   overline?: string;
   title: React.ReactNode;
-  description: string;
+  description?: string;
   actions?: React.ReactNode;
   children?: React.ReactNode;
   breadcrumbs?: readonly BreadcrumbItem[];
@@ -24,7 +24,7 @@ export function PageHero({
       {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
       <div className={`${styles.shell} ${styles.heroInner}`}>
         <h1 className={styles.heroTitle}>{title}</h1>
-        <p className={styles.lede}>{description}</p>
+        {description ? <p className={styles.lede}>{description}</p> : null}
         {children}
         {actions ? <div className={styles.heroActions}>{actions}</div> : null}
       </div>

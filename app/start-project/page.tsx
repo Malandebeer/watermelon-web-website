@@ -3,7 +3,6 @@ import { JsonLd } from "@/components/json-ld";
 import { ProjectBriefForm } from "@/components/project-brief-form";
 import { MarketingPage } from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
-import { projectBriefSteps } from "@/data/project-brief";
 import { createSeoMetadata } from "@/data/seo";
 import styles from "@/app/studio.module.css";
 import briefStyles from "./brief.module.css";
@@ -35,10 +34,10 @@ export default async function StartProjectPage({
       <section className={briefStyles.top} aria-labelledby="brief-title">
         <div className={`${styles.shell} ${briefStyles.grid}`}>
           <div className={briefStyles.intro}>
-            <h1 id="brief-title">Tell me about your project.</h1>
+            <h1 id="brief-title">Start a project</h1>
             <p className={briefStyles.lede}>
-              A few lines about what you need is enough. You’ll hear back from
-              the person who would design and build it.
+              I’ll reply within a few days. You get a written scope, timeline and
+              price before any work starts.
             </p>
           </div>
 
@@ -48,21 +47,6 @@ export default async function StartProjectPage({
               initialType={initialType}
             />
           </div>
-
-          <section
-            className={briefStyles.story}
-            aria-labelledby="brief-next-title"
-          >
-            <h2 id="brief-next-title">What happens next</h2>
-            <ol className={briefStyles.points}>
-              {projectBriefSteps.map((step) => (
-                <li key={step.title}>
-                  <strong>{step.title}</strong>
-                  <span>{step.copy}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
         </div>
       </section>
 

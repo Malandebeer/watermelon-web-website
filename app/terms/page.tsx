@@ -32,10 +32,10 @@ export default function TermsPage() {
       eyebrow="Legal"
       heading={
         <>
-          Terms <em>& Conditions.</em>
+          Terms & Conditions
         </>
       }
-      description="The terms that apply when you work with Watermelon Web: projects, payments, support, ownership, and what each of us can expect. Written in plain language."
+      description="The terms for working with Watermelon Web: projects, payments, support and ownership."
       path={pagePath}
       keyPoints={keyPoints}
     >

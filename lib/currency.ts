@@ -295,9 +295,3 @@ export function localizeRandText(text: string, context: CurrencyContext): string
     formatZarPrice(Number(digits.replace(/[ \u00a0,]/g, "")), context),
   );
 }
-
-/** Base support presets in ZAR (PayFast settlement currency). */
-export const SUPPORT_PRESETS_ZAR = [50, 100, 250, 500, 1000] as const;
-
-export const SUPPORT_MIN_ZAR = 5;
-export const SUPPORT_MAX_ZAR = 100_000;

@@ -235,38 +235,6 @@
   line-height: 1.75;
   color: var(--ink-2);
 }
-.process {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 52px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.process li {
-  padding-top: 28px;
-  border-top: 1px solid var(--hairline-strong);
-}
-.stepNumber {
-  display: block;
-  margin-bottom: 18px;
-  font-size: var(--text-caption);
-  color: var(--ink-2);
-}
-.process h3 {
-  font-size: 2.25rem;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--rind);
-}
-.process p {
-  max-width: 36ch;
-  margin: 16px 0 0;
-  font-size: var(--text-secondary);
-  line-height: 1.65;
-  color: var(--ink-2);
-}
 .pricing {
   margin-bottom: 96px;
   scroll-margin-top: calc(var(--header-h) + 24px);
@@ -436,9 +404,6 @@
     padding-right: 0;
     gap: 48px;
   }
-  .process {
-    gap: 32px;
-  }
 }
 @media (max-width: 767px) {
   .hero {
@@ -545,27 +510,6 @@
   }
   .studioStory p {
     margin: 24px 0 16px;
-  }
-  .process {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    margin-top: 16px;
-  }
-  .process li {
-    display: grid;
-    grid-template-columns: 30px 1fr;
-    gap: 10px 18px;
-    padding-top: 24px;
-  }
-  .stepNumber {
-    grid-row: span 2;
-    margin: 6px 0 0;
-  }
-  .process h3 {
-    font-size: 2rem;
-  }
-  .process p {
-    margin: 0;
   }
   .contact {
     padding-block: 72px;

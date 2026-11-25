@@ -1,5 +1,5 @@
 .closing {
-  padding: clamp(96px, 12vw, 180px) 0 clamp(88px, 11vw, 160px);
+  padding-block: clamp(56px, 6vw, 88px);
   background: var(--forest);
   color: var(--on-forest);
 }
@@ -8,17 +8,17 @@
   margin: auto;
 }
 .closing h2 {
-  max-width: 11ch;
-  font-size: clamp(3rem, 8.8vw, 8.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 32px;
-  margin-top: clamp(36px, 4vw, 56px);
+  margin-top: clamp(20px, 2.5vw, 32px);
 }
 .start {
   display: inline-flex;

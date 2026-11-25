@@ -10,7 +10,7 @@ export default function NotFound() {
     <MarketingPage>
       <PageHero
         overline="404"
-        title="This page doesn’t exist."
+        title="Page not found"
         description="The link may have moved, or the page was retired. Head home or start a project if you were looking for something specific."
         actions={
           <>

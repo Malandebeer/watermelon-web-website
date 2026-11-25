@@ -29,18 +29,18 @@ export const metadata: Metadata = createSeoMetadata({
 });
 
 const includedItems = [
-  "Direct work with the person designing and building the site.",
-  "Fast-loading pages that work with keyboards and screen readers.",
-  "Mobile-first layouts and clean, considered interactions.",
-  "Search basics handled: structure, metadata, sitemap, social cards and robots.",
-  "One revision round per stage, more if the work needs it.",
-  "Launch support and a post-launch tidy-up. The monthly website plan also includes your domain, hosting and all future website changes.",
+  "Work directly with the person designing and building it",
+  "Fast, accessible, mobile-first pages",
+  "Search basics set up",
+  "A revision round at each stage",
 ];
 
 export default async function PricingPage() {
   const { home } = siteContent;
   const currency = await getRequestCurrency();
-  const faq = home.pricingPreview.faq.map((item) => ({
+  const faq = home.pricingPreview.faq
+    .filter((item) => !/minimum term|hosting and domains/i.test(item.question))
+    .map((item) => ({
     question: localizeRandText(item.question, currency),
     answer: localizeRandText(item.answer, currency),
   }));
@@ -48,8 +48,7 @@ export default async function PricingPage() {
   return (
     <MarketingPage>
       <PageHero
-        title="What a website costs."
-        description="The monthly website plan includes your new site, domain, hosting and all future website changes. No minimum term, with 30 days’ written notice to cancel."
+        title="Pricing"
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Pricing" }]}
       />
 
@@ -58,10 +57,7 @@ export default async function PricingPage() {
       </PageSection>
 
       <PageSection>
-        <SectionHeading
-          title="Included in every project"
-          description="Every website covers planning, design, a responsive build, search basics and launch."
-        />
+        <SectionHeading title="Included in every project" />
         <ul className={styles.checkGrid}>
           {includedItems.map((line) => (
             <li key={line}>
@@ -74,7 +70,7 @@ export default async function PricingPage() {
 
       <PageSection alt>
         <div className={styles.split}>
-          <SectionHeading title="Pricing questions" />
+          <SectionHeading title="Questions" />
           <StudioFaq
             items={[
               ...faq,

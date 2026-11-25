@@ -22,7 +22,7 @@ export default function RefundsCancellationsPage() {
       eyebrow="Simple and fair"
       heading={
         <>
-          Refunds <em>& cancellations.</em>
+          Refunds & Cancellations
         </>
       }
       description="This policy explains how cancellations, subscription billing, refunds, and handover arrangements work for Watermelon Web projects and ongoing services."
@@ -47,7 +47,7 @@ export default function RefundsCancellationsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="payfast" title="3. Recurring payments">
+      <LegalSection id="recurring-payments" title="3. Recurring payments">
         <p>
           Send us your cancellation in writing. We’ll confirm when your service ends and stop any
           recurring billing from that date. If your payment provider offers an account portal, you

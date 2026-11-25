@@ -38,7 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The exact last substantive update of these pages is not recorded.
     // Omit lastmod rather than claiming they changed with the SEO release.
     ...[
-      "/support",
       "/start-project",
       "/terms",
       "/privacy",

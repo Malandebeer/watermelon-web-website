@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
 import {
   MarketingPage,
   PageHero,
-  PageSection,
   SectionHeading,
 } from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
@@ -31,7 +29,7 @@ export default function AboutPage() {
   return (
     <MarketingPage>
       <PageHero
-        title="One person, start to finish."
+        title="About Watermelon Web"
         description={about.description}
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "About" }]}
       />
@@ -48,43 +46,17 @@ export default function AboutPage() {
                 sizes="(max-width: 600px) 75vw, (max-width: 900px) 40vw, 490px"
               />
             </div>
-            <figcaption>
-              Cape of Good Hope, South Africa.
-              <br />
-              The studio is based in Riversdale and works worldwide.
-            </figcaption>
           </figure>
           <div className={styles.aboutStory}>
-            <SectionHeading
-              title="Work directly with me"
-              description="You deal directly with the person designing and building your site, so nothing gets lost between a salesperson, a designer and a developer."
-            />
+            <SectionHeading title="What you get" />
             <ul className={styles.aboutPoints}>
               {about.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <p className={styles.lede}>
-              The work ranges from a shop website for Nieu-Script to a professional
-              practice website for Eloff Prokureurs. Each starts with what customers
-              need to know and how they should get in touch.
-            </p>
-            <div className={styles.heroActions}>
-              <Link href="/work" className={`${styles.btn} ${styles.btnGhost}`}>Explore the work</Link>
-              <Link href="/services" className={`${styles.btn} ${styles.btnGhost}`}>Explore the services</Link>
-            </div>
           </div>
         </div>
       </section>
-
-      <PageSection alt>
-        <SectionHeading title="Rules I stick to" />
-        <ul className={styles.statementList}>
-          {about.manifesto.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </PageSection>
 
       <ClosingInvitation />
 

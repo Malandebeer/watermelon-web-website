@@ -25,7 +25,7 @@ export default function CanvaLinksPage() {
       <section className={`${styles.pageHero} ${styles.pageHeroCompact}`}>
         <div className="shell">
           <p className={styles.kicker}>Canva product links</p>
-          <h1>Product links.</h1>
+          <h1>Product links</h1>
           <p>
             Use these links when Canva asks for a product URL. Each page contains one product,
             its price, offer details, and structured data.

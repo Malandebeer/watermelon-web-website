@@ -31,7 +31,7 @@ export default async function CheckoutSuccessPage({
   return (
     <MarketingPage>
       <PageHero
-        title="Payment received. Let’s build."
+        title="Payment received"
         description={`Thanks for purchasing ${productName}. Keep your receipt email for reference. I’ll be in touch within one business day with the first steps.`}
         actions={
           <>

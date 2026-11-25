@@ -89,7 +89,6 @@ export function SiteFooter({
                   {page.label}
                 </Link>
               ))}
-              <Link href="/support">Support my work</Link>
             </nav>
           </div>
           <div className={styles.credits}>

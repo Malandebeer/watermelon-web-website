@@ -1,8 +1,6 @@
 import Check from "lucide-react/dist/esm/icons/check.mjs";
-import Link from "next/link";
 import { PricingCtaLink } from "@/components/pricing-cta-link";
 import { siteContent } from "@/data/site";
-import { getServicePage } from "@/data/services";
 import { formatRand, formatZarPrice, isRandPriced } from "@/lib/currency";
 import { getRequestCurrency } from "@/lib/request-currency";
 import styles from "./pricing-plans.module.css";
@@ -42,7 +40,6 @@ export async function PricingPlans({
           <div className={styles.head}>
             <Heading className={styles.name}>{plan.label}</Heading>
             <p className={styles.detail}>{plan.detail}</p>
-            {!planSlug ? <Link className={styles.serviceLink} href={`/products/${plan.slug}`}>Explore {getServicePage(plan.slug)?.name.toLowerCase()}</Link> : null}
           </div>
           {!compact ? <ul className={styles.features}>
             {plan.features.map((feature) => (
@@ -73,9 +70,8 @@ export async function PricingPlans({
           </div>
           {plan.unitText === "month" ? (
             <p className={styles.terms}>
-              Watermelon Web owns the website. You can use it for your business
-              and request changes for as long as your subscription is paid. No
-              minimum term; cancel with 30 days’ written notice.
+              No minimum term; cancel with 30 days’ written notice. Watermelon Web
+              owns the website while your subscription is paid.
             </p>
           ) : null}
         </article>

@@ -10,10 +10,7 @@ type CaseStudy = {
   description: string;
   heading: string;
   introduction: string;
-  context: string;
-  approach: string;
   features: readonly { title: string; text: string }[];
-  conclusion: string;
   serviceSlugs: readonly ServiceSlug[];
 };
 
@@ -28,13 +25,9 @@ export const caseStudies: readonly CaseStudy[] = [
     title: "Nieu-Script: Retail Website Design in Riversdale",
     description:
       "See how Watermelon Web built a site for Nieu-Script in Riversdale, with shop departments, printing information, WhatsApp enquiries and visit details.",
-    heading: "Nieu-Script: a shop website built around the visit.",
+    heading: "Nieu-Script",
     introduction:
       "A website for a stationery, book and gift shop in Riversdale, bringing its departments, printing services and practical visit information together.",
-    context:
-      "Nieu-Script stocks school and office supplies, books, gifts, art materials and more, with a printing counter in the shop. The website needs to help someone understand the range, check the practical details and decide how to contact or visit the store.",
-    approach:
-      "The site leads with what the shop offers and where to find it. From there, visitors can browse departments, ask about printing or send a school list over WhatsApp. The structure supports the physical shop: it makes the next conversation or visit easier to arrange.",
     features: [
       {
         title: "Departments people can browse",
@@ -49,8 +42,6 @@ export const caseStudies: readonly CaseStudy[] = [
         text: "Opening hours, the Mitchell Street address, directions and contact options are easy to find. A visitor can check when to go and how to reach the shop without reading its full story first.",
       },
     ],
-    conclusion:
-      "The finished site gives this local retailer a place to explain its range and help customers plan a visit. It is an example of a business website built around useful information and a clear next step, rather than an online checkout.",
     serviceSlugs: ["new-website-build"],
   },
   {
@@ -61,13 +52,9 @@ export const caseStudies: readonly CaseStudy[] = [
     title: "Eloff Prokureurs: Law Firm Website in Riversdale",
     description:
       "Explore Watermelon Web’s website for Melt Kloppers & Eloff: clear legal service pages, team information and contact details for the Riversdale practice.",
-    heading: "Eloff Prokureurs: a clear route to legal services.",
+    heading: "Eloff Prokureurs",
     introduction:
       "A website for Melt Kloppers & Eloff Ingelyf, a legal practice in Riversdale serving the Hessequa area. The focus is on its services, people and how to contact the office.",
-    context:
-      "Someone looking for a lawyer needs to establish whether the practice handles their type of matter and how to make an enquiry. The site introduces the Riversdale practice, its team and the areas of law it works in, with Afrikaans-led content suited to its public presentation.",
-    approach:
-      "The homepage makes the location and service clear, then gives visitors routes into the legal services, practice background and team. The information is organised around the questions someone may have before contacting a professional practice.",
     features: [
       {
         title: "Clearly named legal services",
@@ -82,8 +69,6 @@ export const caseStudies: readonly CaseStudy[] = [
         text: "Telephone and email options, the Riversdale office address and office hours give visitors a straightforward next step. Frequently asked questions cover location, enquiries and the areas the practice serves.",
       },
     ],
-    conclusion:
-      "The finished website brings the practice’s services and contact information into a consistent presentation. It shows how a professional-services website can help people understand an organisation before they pick up the phone.",
     serviceSlugs: ["new-website-build"],
   },
 ];

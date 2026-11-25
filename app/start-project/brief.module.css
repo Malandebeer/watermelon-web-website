@@ -1,32 +1,31 @@
 /* A broad invitation, followed by the next steps and the working brief. */
 .top {
-  padding: calc(var(--header-h) + clamp(56px, 7vw, 112px)) 0
-    clamp(80px, 9vw, 144px);
+  padding: var(--interior-top) 0 var(--interior-section);
   background: var(--raised);
 }
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  grid-template-areas: "intro intro" "story form";
-  gap: clamp(56px, 6vw, 88px) clamp(48px, 9vw, 144px);
+  grid-template-areas: "intro form";
+  align-items: start;
+  gap: clamp(40px, 4vw, 64px) clamp(48px, 9vw, 144px);
 }
 .intro {
   grid-area: intro;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  align-items: end;
-  gap: 48px;
-  padding-bottom: clamp(40px, 5vw, 72px);
-  border-bottom: 1px solid var(--rind);
+  position: sticky;
+  top: calc(var(--header-h) + 40px);
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 .intro h1 {
-  max-width: 14ch;
+  max-width: 20ch;
   color: var(--rind);
   font-family: var(--font-display);
-  font-size: clamp(4rem, 7.4vw, 7.5rem);
+  font-size: var(--interior-title);
   font-weight: 400;
-  letter-spacing: -0.05em;
-  line-height: 0.99;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 .lede {
@@ -99,16 +98,15 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "intro" "form" "story";
+    grid-template-areas: "intro" "form";
     gap: 56px;
   }
   .intro {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    position: static;
+    gap: 16px;
   }
   .intro h1 {
-    max-width: 16ch;
-    font-size: clamp(3.5rem, 9vw, 6rem);
+    max-width: 20ch;
   }
   .lede {
     max-width: 46ch;
@@ -119,10 +117,7 @@
 }
 @media (max-width: 600px) {
   .top {
-    padding-top: calc(var(--header-h) + 48px);
-  }
-  .intro h1 {
-    font-size: clamp(3.25rem, 13.5vw, 5rem);
+    padding-top: var(--interior-top);
   }
   .lede {
     font-size: var(--text-body);

@@ -78,10 +78,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         }
       />
       <PageSection>
-        <SectionHeading
-          title="What the work covers"
-          description={service.fit}
-        />
+        <SectionHeading title="What’s included" />
         <ul className={editorial.rows}>
           {service.deliverables.map((item) => (
             <li key={item.title}>
@@ -91,24 +88,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           ))}
         </ul>
       </PageSection>
-      <PageSection alt>
-        <SectionHeading title="How we work together" />
-        <ol className={editorial.steps}>
-          {service.process.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </PageSection>
       <PageSection id="service-pricing">
         <SectionHeading
-          title={
-            service.slug === "custom-web-apps"
-              ? "A quote for your project"
-              : "What it costs"
-          }
+          title="Pricing"
         />
         <PricingPlans headingLevel="h3" planSlug={service.slug} />
         <Link href="/pricing" className={editorial.textLink}>
@@ -117,15 +99,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </PageSection>
       {service.slug !== "custom-web-apps" && (
         <PageSection>
-            <SectionHeading
-              title="Examples of finished websites"
-              description="A closer look at two local businesses and the information their websites help customers find."
-            />
+            <SectionHeading title="Examples" />
             <ProjectStudies />
         </PageSection>
       )}
       <PageSection alt>
-        <SectionHeading title="Questions before you start" />
+        <SectionHeading title="Questions" />
         <div className={editorial.faq}>
           {service.faq.map((item) => (
             <details key={item.question}>
@@ -136,7 +115,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </PageSection>
       <PageSection>
-        <SectionHeading title="Looking for something else?" />
+        <SectionHeading title="Other services" />
         <nav className={editorial.links} aria-label="Related services">
           {servicePages
             .filter((item) => item.slug !== service.slug)

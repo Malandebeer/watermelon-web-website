@@ -40,10 +40,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: calc(72svh - 84px);
   display: grid;
   align-items: end;
-  padding-block: clamp(120px, 14vw, 180px) clamp(56px, 8vw, 96px);
+  padding-block: var(--interior-top) var(--interior-bottom);
   color: #1d1d1f;
   /* Static cut of the slice band (DESIGN.md), ending on the rind stripes. */
   background:
@@ -56,17 +55,17 @@
 
 .pageHeroCompact {
   min-height: auto;
-  padding-block: clamp(120px, 14vw, 168px) clamp(48px, 7vw, 80px);
+  padding-block: var(--interior-top) var(--interior-bottom);
 }
 
 .pageHero h1 {
-  max-width: 14ch;
+  max-width: 20ch;
   margin: 18px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  font-size: var(--interior-title);
   font-weight: 560;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: #1d1d1f;
 }
@@ -197,11 +196,7 @@
 @media (max-width: 720px) {
   .pageHero {
     min-height: auto;
-    padding-block: 100px 48px;
-  }
-
-  .pageHero h1 {
-    font-size: clamp(2.4rem, 11vw, 3.3rem);
+    padding-block: var(--interior-top) var(--interior-bottom);
   }
 
   .manifestoItem {

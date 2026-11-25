@@ -4,7 +4,6 @@ import {
   MarketingPage,
   PageHero,
   PageSection,
-  SectionHeading,
 } from "@/components/page-shell";
 import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
@@ -27,8 +26,7 @@ export default function ServicesPage() {
   return (
     <MarketingPage>
       <PageHero
-        title="Web design and development services."
-        description="A new website, an existing site that needs attention, or a tool built around your business. I work from Riversdale with clients across South Africa and beyond."
+        title="Services"
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
       />
       <PageSection>
@@ -44,33 +42,13 @@ export default function ServicesPage() {
                   href={servicePath(service.slug)}
                   className={styles.textLink}
                 >
-                  Explore {service.name.toLowerCase()}
+                  View details
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </li>
           ))}
         </ul>
-      </PageSection>
-      <PageSection alt>
-        <SectionHeading
-          title="Not sure where to start?"
-          description="Send the address of your current website, or tell me what you need the new one to do. We can work out the right scope together."
-        />
-        <nav className={styles.links} aria-label="Next steps">
-          <Link href="/start-project">
-            Start a project
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link href="/pricing">
-            Compare pricing
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link href="/work">
-            See the work
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        </nav>
       </PageSection>
       <ClosingInvitation />
       <JsonLd

@@ -91,9 +91,6 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.sectionIntro}>
             <h2 id="work-title">Selected work</h2>
-            <p>
-              For local shops, growing businesses and ideas finding their feet.
-            </p>
           </div>
           <ProjectGallery />
           <Link href="/work" className={`${styles.inlineLink} ${styles.sectionLink}`}>
@@ -108,9 +105,6 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
         >
           <div className={styles.sectionIntro}>
             <h2 id="services-title">What I can help with</h2>
-            <p>
-              A new site, a fresh start or a tool that makes the day easier.
-            </p>
           </div>
           <div className={styles.serviceList}>
             {services.map((service) => (
@@ -160,49 +154,12 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
               </h2>
               <p>
                 From my studio in Riversdale, I handle the design, development and ongoing updates myself.
-                You’ll work with the same person from your first email through
-                to launch and beyond.
+                Most websites launch four to six weeks after kickoff.
               </p>
               <Link href="/about" className={styles.inlineLink}>
                 About the studio <ArrowRight aria-hidden="true" />
               </Link>
             </div>
-            <ol
-              className={styles.process}
-              data-motion="sequence"
-              aria-label="How a project works"
-            >
-              <li>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  01
-                </span>
-                <h3>We talk.</h3>
-                <p>
-                  Tell me about your business, your ideas and what you need. We
-                  agree on the scope together.
-                </p>
-              </li>
-              <li>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  02
-                </span>
-                <h3>I make.</h3>
-                <p>
-                  I design and build your site, with your feedback along the
-                  way.
-                </p>
-              </li>
-              <li>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  03
-                </span>
-                <h3>You launch.</h3>
-                <p>
-                  Tested and ready for your customers. Most websites launch four
-                  to six weeks after kickoff.
-                </p>
-              </li>
-            </ol>
           </div>
         </section>
 
@@ -244,7 +201,6 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
                 What’s <br />
                 your idea?
               </h2>
-              <p>Big plans or a rough sketch. Let’s start there.</p>
             </div>
             <div className={styles.contactForm}>
               <form

@@ -81,17 +81,8 @@ export default async function CaseStudyPage({ params }: Props) {
           />
         </figure>
       </PageSection>
-      <PageSection>
-        <div className={studio.split}>
-          <SectionHeading title="The business and the approach" />
-          <div className={styles.prose}>
-            <p>{study.context}</p>
-            <p>{study.approach}</p>
-          </div>
-        </div>
-      </PageSection>
       <PageSection alt>
-        <SectionHeading title="What the website does" />
+        <SectionHeading title="What the site does" />
         <ul className={styles.rows}>
           {study.features.map((feature) => (
             <li key={feature.title}>
@@ -102,10 +93,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </ul>
       </PageSection>
       <PageSection>
-        <SectionHeading
-          title="The finished site"
-          description={study.conclusion}
-        />
+        <SectionHeading title="Related" />
         <nav className={styles.links} aria-label="Related work and services">
           {study.serviceSlugs.map((slug) => (
             <Link key={slug} href={servicePath(slug)}>

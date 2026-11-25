@@ -10,7 +10,6 @@ type ServicePage = {
   introduction: string;
   fit: string;
   deliverables: readonly { title: string; text: string }[];
-  process: readonly { title: string; text: string }[];
   faq: readonly { question: string; answer: string }[];
 };
 
@@ -22,10 +21,10 @@ export const servicePages: readonly ServicePage[] = [
     title: "Small Business Web Design in South Africa",
     description:
       "Custom website design for small businesses in South Africa. From R499/month with domain, hosting and ongoing changes. Work directly with your developer.",
-    heading: "Website design for small businesses.",
+    heading: "Website design",
     introduction:
       "A website that explains what you do and makes it easy to get in touch. I design and build your site from Riversdale, working with businesses across South Africa and beyond.",
-    fit: "For a business getting its first website, or starting again with a site shaped around its services and customers. A shop, professional practice or service business needs clear information, useful pages and a straightforward next step.",
+    fit: "A new website for your business, with domain, hosting and changes included.",
     deliverables: [
       {
         title: "Design around your business",
@@ -42,20 +41,6 @@ export const servicePages: readonly ServicePage[] = [
       {
         title: "Domain, hosting and ongoing changes",
         text: "The monthly website plan includes the domain, hosting and all future website changes. When your business adds a service or needs new photos or opening hours, you can ask me to update the site.",
-      },
-    ],
-    process: [
-      {
-        title: "Agree on the content",
-        text: "Tell me about the business, who the site is for and how customers should contact you. We agree on the pages and scope before the build.",
-      },
-      {
-        title: "Design and build",
-        text: "I work on the layout, content structure and responsive build, with your feedback along the way. You deal with the person doing the work.",
-      },
-      {
-        title: "Check and launch",
-        text: "We review the pages and test the key interactions before going live. I stay on to handle the hosting and changes included in the monthly plan.",
       },
     ],
     faq: [
@@ -87,10 +72,10 @@ export const servicePages: readonly ServicePage[] = [
     title: "Website Redesign & Upgrades in South Africa",
     description:
       "Website redesign and upgrades for South African businesses from R2,000 once-off. Improve mobile layouts, page structure, readability and loading speed.",
-    heading: "Give your existing website a clearer purpose.",
+    heading: "Website redesign",
     introduction:
       "If your site is hard to use on a phone, looks dated or makes customers work to find the basics, I can review it and rework the parts that need attention.",
-    fit: "For a business that already has a website but needs a better layout, a clearer presentation of its services or a more useful mobile experience. We start with what is there and agree on the changes the site actually needs.",
+    fit: "Rework an existing site that looks dated or is hard to use on a phone.",
     deliverables: [
       {
         title: "A review of the current site",
@@ -107,20 +92,6 @@ export const servicePages: readonly ServicePage[] = [
       {
         title: "Loading and launch checks",
         text: "I review the assets and build for avoidable loading delays. When the work changes page addresses, we plan redirects so useful existing links have somewhere appropriate to go.",
-      },
-    ],
-    process: [
-      {
-        title: "Share the current website",
-        text: "Send the address and explain what is frustrating you or your customers. We identify the pages and functions the upgrade needs to cover.",
-      },
-      {
-        title: "Agree on the changes",
-        text: "We set a clear scope before work starts. The existing-site upgrade starts at R2,000 once-off; broader rebuilds or added functionality need their own agreed scope.",
-      },
-      {
-        title: "Review and publish",
-        text: "You review the reworked site. I check the mobile layout, links and key interactions, then we arrange the launch and confirm any hosting or ongoing support needs.",
       },
     ],
     faq: [
@@ -152,10 +123,10 @@ export const servicePages: readonly ServicePage[] = [
     title: "Custom Web App Development in South Africa",
     description:
       "Custom web app development for South African businesses: booking tools, client portals and dashboards. Start with a scoping call and a written quote.",
-    heading: "Web apps built around the way you work.",
+    heading: "Custom web apps",
     introduction:
       "Some jobs need more than a website. I design and build booking tools, portals, dashboards and small business systems, starting with the task you need to make easier.",
-    fit: "For a business that needs customers or staff to do something online: make a booking, send information, manage records or follow a process. The right starting point is a clear problem and a small, useful scope.",
+    fit: "Booking tools, client portals and dashboards, quoted per project.",
     deliverables: [
       {
         title: "A practical scope",
@@ -172,20 +143,6 @@ export const servicePages: readonly ServicePage[] = [
       {
         title: "Launch and refinement",
         text: "The app is set up on your domain and the agreed flows are checked before launch. We discuss changes as you use it, along with any ongoing hosting, service costs and support.",
-      },
-    ],
-    process: [
-      {
-        title: "Describe the job",
-        text: "Explain the task, who does it and where the current process gets difficult. Existing forms or a simple example can help, but a finished technical brief is not required.",
-      },
-      {
-        title: "Agree on a written quote",
-        text: "After a scoping call, I set out the features, responsibilities and price in writing. Data, integrations, hosting and ongoing work are discussed before the build.",
-      },
-      {
-        title: "Build, try and improve",
-        text: "We review the app against the agreed tasks and check the main user journeys. Feedback from using the app helps decide what to refine next.",
       },
     ],
     faq: [

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       eyebrow="Your information"
       heading={
         <>
-          Privacy <em>Policy.</em>
+          Privacy Policy
         </>
       }
       description="This policy explains what personal information Watermelon Web may collect, why we use it, and the choices available to you. It is written with South Africa’s Protection of Personal Information Act (POPIA) in mind."

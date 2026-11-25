@@ -193,10 +193,6 @@ export function ProjectBriefForm({
     <div className={styles.card}>
       <div className={styles.cardHeader}>
         <h2 id={`${formId}-title`}>Project brief</h2>
-        <p>
-          Only your name, email, project type and a line about it are needed. I
-          read every one myself.
-        </p>
       </div>
 
       <form
