@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { FooterArtwork } from "@/components/footer-artwork";
@@ -101,9 +102,22 @@ export function SiteFooter({
             </a>
           </div>
           <div className={styles.paymentBanner}>
-            <a href="https://www.yoco.com/za/" translate="no">
+            <a href="https://www.yoco.com/za/">
               <span>Payments powered by</span>
-              <strong className={styles.paymentName}>Yoco</strong>
+              <picture>
+                <source
+                  media="(prefers-color-scheme: dark)"
+                  srcSet="/brand/yoco-logo-paper.svg"
+                />
+                <Image
+                  src="/brand/yoco-logo-ink.svg"
+                  alt="Yoco"
+                  width={110}
+                  height={42}
+                  loading="eager"
+                  unoptimized
+                />
+              </picture>
             </a>
           </div>
         </div>

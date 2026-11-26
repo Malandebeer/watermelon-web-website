@@ -185,12 +185,9 @@
   text-align: center;
   text-decoration: none;
 }
-.paymentName {
-  color: var(--ink);
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
+.paymentBanner img {
+  width: 88px;
+  height: auto;
 }
 @media (max-width: 899px) {
   .top {

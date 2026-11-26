@@ -37,7 +37,7 @@ export const siteContent = {
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
   ],
-  paymentHref: "https://pay.yoco.com/PLACEHOLDER",
+  paymentHref: "https://pay.yoco.com/watermelon-web",
   services: [
     {
       title: "New websites",
