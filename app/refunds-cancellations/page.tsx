@@ -6,7 +6,7 @@ import styles from "../legal.module.css";
 
 const pageTitle = "Refunds & Cancellation Policy";
 const pageDescription =
-  "How to cancel Watermelon Web services, manage recurring payments, understand notice periods, and request a fair refund for undelivered work.";
+  "How to cancel Watermelon Web services, understand how monthly payments work, understand notice periods, and request a fair refund for undelivered work.";
 const pagePath = "/refunds-cancellations";
 
 export const metadata: Metadata = createSeoMetadata({
@@ -25,13 +25,13 @@ export default function RefundsCancellationsPage() {
           Refunds & Cancellations
         </>
       }
-      description="This policy explains how cancellations, subscription billing, refunds, and handover arrangements work for Watermelon Web projects and ongoing services."
+      description="This policy explains how cancellations, monthly payments, refunds, and handover arrangements work for Watermelon Web projects and ongoing services."
       path={pagePath}
     >
       <LegalSection id="summary" title="1. The short version">
         <p className={styles.summary}>
           The monthly website plan has no minimum term. Give 30 days&apos; written notice to cancel.
-          We confirm the end date and stop recurring billing from that date.
+          We confirm the end date and stop sending payment links from that date. Your card is never charged automatically.
         </p>
       </LegalSection>
 
@@ -47,15 +47,15 @@ export default function RefundsCancellationsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="recurring-payments" title="3. Recurring payments">
+      <LegalSection id="monthly-payments" title="3. Monthly payments">
         <p>
-          Send us your cancellation in writing. We’ll confirm when your service ends and stop any
-          recurring billing from that date. If your payment provider offers an account portal, you
-          may also be able to manage your recurring payment there.
+          We do not charge your card automatically. Each month we send you a Yoco payment link and
+          you choose when to pay it. To cancel, send us your cancellation in writing. We’ll confirm
+          when your service ends and stop sending payment links from that date.
         </p>
         <p>
-          If you stop a recurring payment through your payment provider, please also send us written
-          notice so we can close out your billing, hosting, support, and any handover arrangements.
+          Simply not paying a payment link does not cancel your plan. Please send us written notice
+          so we can close out your billing, hosting, support, and any handover arrangements.
         </p>
       </LegalSection>
 
@@ -102,15 +102,15 @@ export default function RefundsCancellationsPage() {
       <LegalSection id="failed-payments" title="7. Late or failed payments">
         <p>{lateInvoicePolicy}</p>
         <p>
-          If a subscription payment fails outside the invoice process, we will try to contact you
-          and give you a reasonable opportunity to correct the payment. Continued non-payment may
-          lead to paused support, updates, or temporary website suspension after reasonable notice.
+          If a payment link expires or a card payment is declined, we will send you a new link on
+          request and give you a reasonable opportunity to pay. Continued non-payment may lead to
+          paused support, updates, or temporary website suspension after reasonable notice.
         </p>
       </LegalSection>
 
       <LegalSection id="after-cancellation" title="8. What happens after cancellation">
         <ul>
-          <li>Recurring billing stops from the confirmed cancellation date.</li>
+          <li>We stop sending payment links from the confirmed cancellation date.</li>
           <li>Support and included updates stop on the confirmed cancellation date.</li>
           <li>Use of the website under the monthly plan ends on that date. Ownership remains with Watermelon Web.</li>
           <li>Invoices and other amounts already due remain payable.</li>

@@ -20,7 +20,7 @@ export const metadata: Metadata = createSeoMetadata({
 /** A quick orientation only. Each line restates a clause below; the clauses are what apply. */
 const keyPoints = [
   { label: "Monthly plan", text: "No minimum term. Cancel with 30 days’ written notice." },
-  { label: "Payments", text: "Collected securely through Yoco. Your invoice shows how to pay." },
+  { label: "Payments", text: "By card through a Yoco payment link we send you. We never charge your card automatically." },
   { label: "Ownership", text: "You own your content. We own the website you use on the monthly plan." },
   { label: "Governing law", text: "South African law applies." },
 ] as const;
@@ -110,16 +110,15 @@ export default function TermsPage() {
 
       <LegalSection
         id="payments"
-        title="5. Payments and subscriptions"
+        title="5. Payments and monthly billing"
         headingAccessory={<VerifiedBadge href="https://www.yoco.com/za/" provider="Yoco" />}
       >
         <p>
           The accepted quote, invoice, package or payment request will show the price, any
           deposit, the due dates and how often you will be billed. We use{" "}
           <a href="https://www.yoco.com/za/">Yoco</a>, a South African payment provider, to collect
-          payments, and your invoice or payment request will tell you how to pay. Payments are
-          made by card through a Yoco payment link or payment page. We may agree to another
-          payment method in writing.
+          payments. We send you a Yoco payment link by email or WhatsApp, and you pay it by card
+          on Yoco’s secure payment page. We may agree to another payment method in writing.
         </p>
         <p>
           The monthly website plan has no minimum term. For the monthly fee, it includes the new
@@ -127,19 +126,24 @@ export default function TermsPage() {
           written notice.
         </p>
         <p>
-          By approving a subscription, you authorise recurring billing at the agreed amount and
-          frequency until it is cancelled under the applicable agreement and our{" "}
-          <Link href="/refunds-cancellations">Refunds &amp; Cancellation Policy</Link>. Yoco
-          handles your card details under its own terms and privacy policy. We do not store your
-          full card details.
+          We never charge your card automatically. For the monthly plan, we send you a new Yoco
+          payment link for each billing period, and nothing is charged until you open the link and
+          pay it. Your card details are entered on Yoco’s payment page and handled by Yoco under
+          its own terms and privacy policy. We do not store your card details.
+        </p>
+        <p>
+          Not paying a link does not cancel the monthly plan. To cancel, give notice under our{" "}
+          <Link href="/refunds-cancellations">Refunds &amp; Cancellation Policy</Link>. Amounts that
+          fall due up to the confirmed cancellation date remain payable.
         </p>
       </LegalSection>
 
       <LegalSection id="late-payment" title="6. Late or failed payments" important>
         <p>{lateInvoicePolicy}</p>
         <p>
-          If a payment outside the invoice process fails or becomes overdue, we will give you a
-          reasonable chance to put it right. After reasonable notice, we may pause updates,
+          If a payment link expires or a card payment is declined, we will send you a new link on
+          request. If a payment is still overdue after that, we will give you a reasonable chance
+          to put it right. After reasonable notice, we may pause updates,
           support, hosting-related services or the website until your account is up to date.
         </p>
       </LegalSection>

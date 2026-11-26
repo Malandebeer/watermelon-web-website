@@ -79,8 +79,9 @@ export default async function PricingPage() {
                 answer: (
                   <>
                     We use Yoco, a South African payment provider, to collect client payments.
-                    Use the details on your invoice or payment request when you{" "}
-                    <a href={siteContent.paymentHref}>pay through Yoco</a>.
+                    We send you a Yoco payment link each time a payment is due, and your card is
+                    never charged automatically. You can also{" "}
+                    <a href={siteContent.paymentHref}>pay through Yoco</a> yourself.
                   </>
                 ),
               },

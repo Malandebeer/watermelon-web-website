@@ -41,6 +41,6 @@ export const legalPages = [
 ] as const;
 
 export const lateInvoicePolicy =
-  "If an invoice is still unpaid 7 calendar days after we send it, we will send you a final warning giving you 3 more days to pay. " +
+  "If an invoice or payment link is still unpaid 7 calendar days after we send it, we will send you a final warning giving you 3 more days to pay. " +
   "If it is still unpaid 10 calendar days after we sent it, we will temporarily pause your website. " +
-  "We will restore your website once the invoice is paid in full.";
+  "We will restore your website once the amount is paid in full.";

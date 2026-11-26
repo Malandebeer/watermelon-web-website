@@ -56,7 +56,7 @@ export default function PrivacyPage() {
         <ul>
           <li>respond to enquiries and prepare quotes or project recommendations;</li>
           <li>design, build, host, maintain, and support websites or web apps;</li>
-          <li>process subscriptions and payments and manage invoices and business records;</li>
+          <li>process payments and manage invoices and business records;</li>
           <li>communicate about projects, approvals, support, security, or service changes;</li>
           <li>operate, secure, understand, and improve our website and services; and</li>
           <li>meet legal, tax, accounting, fraud-prevention, or regulatory obligations.</li>
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
           payment details under their own privacy terms.
         </p>
         <p>
-          Watermelon Web does not store full card details. We may receive limited information such
+          Card details are entered on Yoco’s payment page and handled by Yoco, not by Watermelon Web. We do not store card details. We may receive limited information such
           as the payer&apos;s name, payment status, amount, date, and transaction reference so we can
           manage the service and our records.
         </p>
