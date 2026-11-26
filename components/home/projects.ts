@@ -42,7 +42,7 @@ export const projects: readonly Project[] = [
     title: "Watermelon Live Audio",
     summary: "Website and booking form for event sound and PA hire in Riversdale.",
     domain: "watermelonaudio.store",
-    image: "/work/audio.webp",
+    image: "/work/audio-2026-11.webp",
     href: "https://www.watermelonaudio.store",
     kind: "Sister brand",
     sister: true,
