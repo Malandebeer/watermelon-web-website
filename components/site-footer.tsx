@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { FooterArtwork } from "@/components/footer-artwork";
@@ -102,22 +101,9 @@ export function SiteFooter({
             </a>
           </div>
           <div className={styles.paymentBanner}>
-            <a href="https://stitch.money/express">
+            <a href="https://www.yoco.com/za/" translate="no">
               <span>Payments powered by</span>
-              <picture>
-                <source
-                  media="(prefers-color-scheme: dark)"
-                  srcSet="/brand/stitch-wordmark-paper.svg"
-                />
-                <Image
-                  src="/brand/stitch-wordmark-ink.svg"
-                  alt="Stitch"
-                  width={184}
-                  height={35}
-                  loading="eager"
-                  unoptimized
-                />
-              </picture>
+              <strong className={styles.paymentName}>Yoco</strong>
             </a>
           </div>
         </div>

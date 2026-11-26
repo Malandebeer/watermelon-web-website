@@ -70,9 +70,9 @@ export default function PrivacyPage() {
 
       <LegalSection id="payments" title="4. Payment information">
         <p>
-          We use Stitch for client payments. If you pay through Stitch,{" "}
-          <a href="https://stitch.money/legal/privacy-policy">Stitch’s privacy policy</a> explains
-          how it handles your payment information. Other agreed providers handle
+          We use Yoco for client payments. If you pay through Yoco, its privacy policy, available on the{" "}
+          <a href="https://www.yoco.com/za/">Yoco website</a>, explains how it handles your payment
+          information. Other agreed providers handle
           payment details under their own privacy terms.
         </p>
         <p>

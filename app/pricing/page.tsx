@@ -78,9 +78,9 @@ export default async function PricingPage() {
                 question: "How do I pay for my website?",
                 answer: (
                   <>
-                    We use Stitch, a South African payment gateway, to collect client payments.
+                    We use Yoco, a South African payment provider, to collect client payments.
                     Use the details on your invoice or payment request when you{" "}
-                    <a href={siteContent.paymentHref}>pay through Stitch</a>.
+                    <a href={siteContent.paymentHref}>pay through Yoco</a>.
                   </>
                 ),
               },

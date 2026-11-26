@@ -37,7 +37,7 @@ export const siteContent = {
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
   ],
-  paymentHref: `https://express.stitch.money/d04636dc-f02d-4ea3-9f42-46d23c19c3c9?redirect_url=${encodeURIComponent(siteUrl)}`,
+  paymentHref: "https://pay.yoco.com/PLACEHOLDER",
   services: [
     {
       title: "New websites",

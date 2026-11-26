@@ -20,7 +20,7 @@ export const metadata: Metadata = createSeoMetadata({
 /** A quick orientation only. Each line restates a clause below; the clauses are what apply. */
 const keyPoints = [
   { label: "Monthly plan", text: "No minimum term. Cancel with 30 days’ written notice." },
-  { label: "Payments", text: "Collected through Stitch. Your invoice shows how to pay." },
+  { label: "Payments", text: "Collected securely through Yoco. Your invoice shows how to pay." },
   { label: "Ownership", text: "You own your content. We own the website you use on the monthly plan." },
   { label: "Governing law", text: "South African law applies." },
 ] as const;
@@ -111,14 +111,15 @@ export default function TermsPage() {
       <LegalSection
         id="payments"
         title="5. Payments and subscriptions"
-        headingAccessory={<VerifiedBadge href="https://stitch.money/" provider="Stitch" />}
+        headingAccessory={<VerifiedBadge href="https://www.yoco.com/za/" provider="Yoco" />}
       >
         <p>
           The accepted quote, invoice, package or payment request will show the price, any
           deposit, the due dates and how often you will be billed. We use{" "}
-          <a href="https://stitch.money/">Stitch</a>, a South African payment provider, to collect
-          payments, and your invoice or payment request will tell you how to pay. We may agree to
-          another payment method in writing.
+          <a href="https://www.yoco.com/za/">Yoco</a>, a South African payment provider, to collect
+          payments, and your invoice or payment request will tell you how to pay. Payments are
+          made by card through a Yoco payment link or payment page. We may agree to another
+          payment method in writing.
         </p>
         <p>
           The monthly website plan has no minimum term. For the monthly fee, it includes the new
@@ -128,8 +129,9 @@ export default function TermsPage() {
         <p>
           By approving a subscription, you authorise recurring billing at the agreed amount and
           frequency until it is cancelled under the applicable agreement and our{" "}
-          <Link href="/refunds-cancellations">Refunds &amp; Cancellation Policy</Link>. Your
-          payment provider handles your payment details. We do not store your full card details.
+          <Link href="/refunds-cancellations">Refunds &amp; Cancellation Policy</Link>. Yoco
+          handles your card details under its own terms and privacy policy. We do not store your
+          full card details.
         </p>
       </LegalSection>
 
@@ -203,7 +205,7 @@ export default function TermsPage() {
       <LegalSection id="third-parties" title="12. Third-party services">
         <p>
           Websites rely on services outside our control, such as payment providers (including
-          Stitch), hosting and infrastructure providers, domain registrars, Google, WhatsApp and
+          Yoco), hosting and infrastructure providers, domain registrars, Google, WhatsApp and
           email providers. We are not responsible for their outages, price or policy changes,
           security incidents, account restrictions or other decisions. Where support for the issue
           is included in your plan, we will reasonably help you deal with it.
