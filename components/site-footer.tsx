@@ -107,13 +107,13 @@ export function SiteFooter({
               <picture>
                 <source
                   media="(prefers-color-scheme: dark)"
-                  srcSet="/brand/yoco-logo-paper.svg"
+                  srcSet="/brand/yoco-logo-white.png"
                 />
                 <Image
-                  src="/brand/yoco-logo-ink.svg"
+                  src="/brand/yoco-logo-black.png"
                   alt="Yoco"
-                  width={110}
-                  height={42}
+                  width={123}
+                  height={54}
                   loading="eager"
                   unoptimized
                 />
