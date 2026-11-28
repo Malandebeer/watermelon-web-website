@@ -39,10 +39,9 @@ export async function sendProjectEnquiryEmails(
     buildClientConfirmationEmail(enquiry),
   ]);
 
-  // Transactional headers: mark as auto-generated, keep Gmail from threading
-  // confirmations together, and avoid vacation-bot loops.
+  // Transactional headers: mark as automatic, keep Gmail from threading
+  // messages together, and avoid vacation-bot loops.
   const transactionalHeaders = {
-    "Auto-Submitted": "auto-replied",
     "X-Auto-Response-Suppress": "OOF, AutoReply",
     "X-Entity-Ref-ID": enquiry.id,
   };
@@ -52,12 +51,12 @@ export async function sendProjectEnquiryEmails(
       const ownerResult = await env.EMAIL.send({
         from: config.from, to: config.ownerEmail, replyTo: enquiry.email,
         subject: owner.subject, html: owner.html, text: owner.text,
-        headers: transactionalHeaders,
+        headers: { ...transactionalHeaders, "Auto-Submitted": "auto-generated" },
       });
       const clientResult = await env.EMAIL.send({
         from: config.from, to: enquiry.email, replyTo: config.ownerEmail,
         subject: client.subject, html: client.html, text: client.text,
-        headers: transactionalHeaders,
+        headers: { ...transactionalHeaders, "Auto-Submitted": "auto-replied" },
       });
       console.info("Project enquiry emails accepted by Cloudflare", {
         enquiryId: enquiry.id,

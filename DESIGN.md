@@ -11,6 +11,8 @@ Current direction requested by the owner on 1 November 2026: keep the bold white
 
 - The project brief (`/start-project`, owner request, 28 November 2026) follows 21st.dev `ln-dev7/contact-16`: one centred column of about 31rem with title and short lede, then Name, Email, Message and a full-width action. This is the exception to the left-aligned interior heading. It asks nothing else; a plan chosen on Pricing travels as a hidden value.
 
+- Enquiry emails (owner request, 28 November 2026) mirror that form: a white 496px column, serif title, then plain text; the owner copy shows the fields as bordered boxes. No images, buttons, links beyond the sender’s address, marketing footer or hidden preview padding, which push mail towards Promotions or spam. Always send a matching plain-text part, and never echo typed content in the visitor’s receipt.
+
 ## Palette and type
 
 Canvas #f7f7f2; white #ffffff; forest #183c31; ink #202b25; muted #606860; sage #e8eee5; line #d6dbd2. White/off-white dominates. Forest carries primary typography and actions. Melon #b84352 is only a small focus/selection accent.
