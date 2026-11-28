@@ -24,7 +24,8 @@ export type ProjectEnquiry = {
   name: string;
   email: string;
   business: string;
-  projectType: ProjectTypeValue;
+  /** Empty unless the visitor arrived from a specific plan. */
+  projectType: ProjectTypeValue | "";
   projectTypeLabel: string;
   website: string;
   timeline: string;
@@ -47,14 +48,9 @@ const LIMITS = {
 } as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PROJECT_TYPE_VALUES = new Set<string>(PROJECT_TYPES.map((item) => item.value));
 
 function getString(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
-}
-
-function projectTypeLabel(value: ProjectTypeValue) {
-  return PROJECT_TYPES.find((item) => item.value === value)?.label ?? value;
 }
 
 function looksLikeUrl(value: string) {
@@ -114,15 +110,7 @@ export function parseProjectEnquiryPayload(
     };
   }
 
-  if (!PROJECT_TYPE_VALUES.has(projectTypeRaw)) {
-    return {
-      ok: false,
-      message: "Please choose a project type.",
-      field: "projectType",
-    };
-  }
-
-  const projectType = projectTypeRaw as ProjectTypeValue;
+  const plan = PROJECT_TYPES.find((item) => item.value === projectTypeRaw);
 
   if (website.length > LIMITS.website.max || !looksLikeUrl(website)) {
     return {
@@ -163,8 +151,8 @@ export function parseProjectEnquiryPayload(
       name,
       email,
       business,
-      projectType,
-      projectTypeLabel: projectTypeLabel(projectType),
+      projectType: plan?.value ?? "",
+      projectTypeLabel: plan?.label ?? "General enquiry",
       website,
       timeline,
       message,

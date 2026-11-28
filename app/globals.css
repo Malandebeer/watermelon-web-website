@@ -376,16 +376,6 @@ canvas {
   background-position: left bottom;
   padding-bottom: 4px;
 }
-[data-choice-mark] {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  opacity: 0;
-}
-input:checked + span [data-choice-mark],
-[aria-pressed="true"] [data-choice-mark] {
-  opacity: 1;
-}
 
 /* Page transition (see lib/page-transition.ts): the new page waits hidden
    until it fades in, so the old one never flashes back. */

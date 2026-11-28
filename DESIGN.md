@@ -9,6 +9,8 @@ Current direction requested by the owner on 1 November 2026: keep the bold white
 - Give the opening the largest typography; smaller headings and varied layouts give subsequent sections their own rhythm. The work gallery shows two substantial previews on desktop and a next-item glimpse on mobile. Services use broad native disclosure rows. The studio section pairs an original collaboration illustration with personal copy, then three horizontal process steps. Pricing retains clear comparison rows. One forest-green contact chapter closes the page, followed by a large surreal photographic art panel and compact sage footer navigation.
 - Interior heroes use a left-aligned heading with supporting copy/actions to the right, stacking naturally on mobile. About uses a smaller coastal image beside studio context. Brief and legal pages keep readable forms and document measures.
 
+- The project brief (`/start-project`, owner request, 28 November 2026) follows 21st.dev `ln-dev7/contact-16`: one centred column of about 31rem with title and short lede, then Name, Email, Message and a full-width action. This is the exception to the left-aligned interior heading. It asks nothing else; a plan chosen on Pricing travels as a hidden value.
+
 ## Palette and type
 
 Canvas #f7f7f2; white #ffffff; forest #183c31; ink #202b25; muted #606860; sage #e8eee5; line #d6dbd2. White/off-white dominates. Forest carries primary typography and actions. Melon #b84352 is only a small focus/selection accent.

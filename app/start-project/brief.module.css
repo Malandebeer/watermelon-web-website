@@ -1,25 +1,20 @@
-/* A broad invitation, followed by the next steps and the working brief. */
+/* One centred column: the invitation, then the contact form. */
 .top {
   padding: var(--interior-top) 0 var(--interior-section);
   background: var(--raised);
 }
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  grid-template-areas: "intro form";
-  align-items: start;
-  gap: clamp(40px, 4vw, 64px) clamp(48px, 9vw, 144px);
+.column {
+  width: min(31rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
 .intro {
-  grid-area: intro;
   display: grid;
-  position: sticky;
-  top: calc(var(--header-h) + 40px);
-  grid-template-columns: 1fr;
-  gap: 16px;
+  justify-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  text-align: center;
 }
 .intro h1 {
-  max-width: 20ch;
   color: var(--rind);
   font-family: var(--font-display);
   font-size: var(--interior-title);
@@ -29,96 +24,15 @@
   text-wrap: balance;
 }
 .lede {
-  max-width: 34ch;
-  margin: 0 0 6px;
+  max-width: 42ch;
+  margin: 0;
   color: var(--ink-2);
   font-size: 1.125rem;
   line-height: 1.65;
   text-wrap: pretty;
 }
-.formWrap {
-  grid-area: form;
-  min-width: 0;
-}
-.formWrap > div {
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-}
-.story {
-  grid-area: story;
-  align-self: start;
-  position: sticky;
-  top: calc(var(--header-h) + 40px);
-}
-.story h2 {
-  color: var(--rind);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-}
-.points {
-  display: grid;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: next-step;
-}
-.points li {
-  position: relative;
-  border-top: 1px solid var(--hairline-strong);
-  padding: 24px 0 24px 32px;
-  counter-increment: next-step;
-}
-.points li::before {
-  position: absolute;
-  left: 0;
-  top: 25px;
-  content: counter(next-step) ".";
-  color: var(--rind);
-  font-size: var(--text-label);
-}
-.points strong {
-  display: block;
-  color: var(--rind);
-  font-size: var(--text-body);
-  font-weight: 500;
-}
-.points span {
-  display: block;
-  margin-top: 8px;
-  color: var(--ink-2);
-  font-size: var(--text-secondary);
-  line-height: 1.65;
-}
 
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "intro" "form";
-    gap: 56px;
-  }
-  .intro {
-    position: static;
-    gap: 16px;
-  }
-  .intro h1 {
-    max-width: 20ch;
-  }
-  .lede {
-    max-width: 46ch;
-  }
-  .story {
-    position: static;
-  }
-}
 @media (max-width: 600px) {
-  .top {
-    padding-top: var(--interior-top);
-  }
   .lede {
     font-size: var(--text-body);
   }

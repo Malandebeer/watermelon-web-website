@@ -4,7 +4,6 @@ import { ProjectBriefForm } from "@/components/project-brief-form";
 import { MarketingPage } from "@/components/page-shell";
 import { absoluteUrl, getWebPageStructuredData } from "@/data/structured-data";
 import { createSeoMetadata } from "@/data/seo";
-import styles from "@/app/studio.module.css";
 import briefStyles from "./brief.module.css";
 import { PROJECT_TYPES } from "@/lib/project-enquiry";
 
@@ -32,7 +31,7 @@ export default async function StartProjectPage({
   return (
     <MarketingPage>
       <section className={briefStyles.top} aria-labelledby="brief-title">
-        <div className={`${styles.shell} ${briefStyles.grid}`}>
+        <div className={briefStyles.column}>
           <div className={briefStyles.intro}>
             <h1 id="brief-title">Start a project</h1>
             <p className={briefStyles.lede}>
@@ -41,12 +40,10 @@ export default async function StartProjectPage({
             </p>
           </div>
 
-          <div className={briefStyles.formWrap}>
-            <ProjectBriefForm
-              initialIdea={initialIdea}
-              initialType={initialType}
-            />
-          </div>
+          <ProjectBriefForm
+            initialIdea={initialIdea}
+            initialType={initialType}
+          />
         </div>
       </section>
 
