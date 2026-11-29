@@ -39,7 +39,7 @@ export default function WorkPage() {
       <PageSection>
         <SectionHeading title="More projects" />
         <div className={styles.projectGrid}>
-          {projects.slice(2, 4).map((project) => (
+          {projects.slice(2).map((project) => (
             <article className={styles.project} key={project.title}>
               <div className={styles.projectImage}>
                 <Image

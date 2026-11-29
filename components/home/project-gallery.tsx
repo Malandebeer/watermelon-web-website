@@ -17,7 +17,7 @@ import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import { projects } from "./projects";
 import styles from "./project-gallery.module.css";
 
-const work = projects.slice(0, 4);
+const work = projects;
 export function ProjectGallery() {
   const id = useId();
   const rail = useRef<HTMLDivElement>(null);
