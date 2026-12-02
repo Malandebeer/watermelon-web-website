@@ -9,6 +9,7 @@ import {
   SectionHeading,
 } from "@/components/page-shell";
 import { PricingPlans } from "@/components/pricing-plans";
+import { StoreLogos } from "@/components/store-logos";
 import { StudioFaq } from "@/components/studio-faq";
 import { getPricingPageStructuredData } from "@/data/structured-data";
 import { siteContent } from "@/data/site";
@@ -35,6 +36,13 @@ const includedItems = [
   "A revision round at each stage",
 ];
 
+const mobileAppItems = [
+  "Published under my developer name, not yours",
+  "Available to the general public on iOS and Android",
+  "Priced by quote after a short scoping call",
+  "Monthly fees may apply, depending on the order",
+];
+
 export default async function PricingPage() {
   const { home } = siteContent;
   const currency = await getRequestCurrency();
@@ -54,6 +62,29 @@ export default async function PricingPage() {
 
       <PageSection>
         <PricingPlans headingLevel="h2" />
+      </PageSection>
+
+      <PageSection alt>
+        <div className={styles.split}>
+          <SectionHeading title="iOS and Android apps" />
+          <div>
+            <p className={styles.lede}>
+              I also build mobile apps for iOS and Android. Every app is
+              published under my developer name, Watermelon Web, and is
+              generally available to the public through the App Store and
+              Google Play.
+            </p>
+            <ul className={styles.checkGrid}>
+              {mobileAppItems.map((line) => (
+                <li key={line}>
+                  <Check aria-hidden="true" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <StoreLogos />
+          </div>
+        </div>
       </PageSection>
 
       <PageSection>

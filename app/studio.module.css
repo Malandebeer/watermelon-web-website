@@ -158,6 +158,20 @@
   margin-top: 4px;
   color: var(--rind);
 }
+.storeLogos {
+  display: flex;
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+}
+.storeLogos svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
 .split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
