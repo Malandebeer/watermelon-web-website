@@ -7,6 +7,7 @@ import { ProjectGallery } from "@/components/home/project-gallery";
 import { MotionDetails } from "@/components/motion-details";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
+import { StoreLogos } from "@/components/store-logos";
 import { StudioFaq } from "@/components/studio-faq";
 import { ShaderBackground } from "@/components/ui/poba-shade";
 import shaderStyles from "@/components/ui/poba-shade.module.css";
@@ -177,6 +178,14 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
             </Link>
           </div>
           <PricingPlans compact />
+          <div className={styles.appsNote}>
+            <p>
+              I also build iOS and Android apps, published under my developer
+              name and available to the public. Quoted per order, with monthly
+              fees possible.
+            </p>
+            <StoreLogos />
+          </div>
         </section>
 
         <section className={styles.questions} aria-labelledby="questions-title">
