@@ -46,15 +46,6 @@ export const metadata: Metadata = {
   creator: siteContent.brand.name,
   publisher: siteContent.brand.name,
   category: "Website design and development",
-  icons: {
-    icon: [
-      { url: "/watermelon-favicon.png", type: "image/png", sizes: "512x512" },
-    ],
-    shortcut: ["/watermelon-favicon.png"],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
-  },
   alternates: { canonical: absoluteSiteUrl("/") },
   openGraph: {
     title: siteContent.seo.title,
