@@ -1,7 +1,7 @@
 export const legalConfig = {
-  contactEmail: "watermelon.web.build@gmail.com",
+  contactEmail: "malan@watermelon-web.com",
   contactEmailHref:
-    "mailto:watermelon.web.build@gmail.com?subject=Question%20about%20Watermelon%20Web%20policies",
+    "mailto:malan@watermelon-web.com?subject=Question%20about%20Watermelon%20Web%20policies",
   website: "https://www.watermelon-web.com",
   businessDetails: [
     { label: "Trading name", value: "WATERMELON WEB" },

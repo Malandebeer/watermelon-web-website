@@ -25,13 +25,13 @@ Then open [http://localhost:3000](http://localhost:3000).
 Optional sender settings (the Cloudflare `EMAIL` binding sends the messages):
 
 ```bash
-CONTACT_EMAIL=watermelon.web.build@gmail.com
+CONTACT_EMAIL=malan@watermelon-web.com
 CONTACT_FROM_EMAIL="Watermelon Web <hello@send.watermelon-web.com>"
 ```
 
 | Variable | Purpose |
 | --- | --- |
-| `CONTACT_EMAIL` | Inbox that receives filled-out project briefs. Defaults to `watermelon.web.build@gmail.com`. |
+| `CONTACT_EMAIL` | Inbox that receives filled-out project briefs. Defaults to `malan@watermelon-web.com`. |
 
 
 ## Deploy

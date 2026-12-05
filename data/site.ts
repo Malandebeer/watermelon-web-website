@@ -1,6 +1,6 @@
-const contactEmail = "watermelon.web.build@gmail.com";
+const contactEmail = "malan@watermelon-web.com";
 const contactEmailHref =
-  "mailto:watermelon.web.build@gmail.com?subject=Watermelon%20website%20enquiry";
+  "mailto:malan@watermelon-web.com?subject=Watermelon%20website%20enquiry";
 const siteUrl = "https://www.watermelon-web.com";
 const projectStartPath = "/start-project";
 const projectSubmittedPath = "/project-submitted";
