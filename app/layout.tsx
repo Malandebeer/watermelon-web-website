@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { SiteChrome } from "@/components/site-chrome";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { PageTransitions } from "@/components/page-transitions";
+import { AdsConversions } from "@/components/ads-conversions";
 import { siteContent } from "@/data/site";
 import { absoluteSiteUrl, getOpenGraphImage, seoDefaults } from "@/data/seo";
 import "./globals.css";
@@ -116,6 +117,7 @@ export default function RootLayout({
         {children}
         <WhatsAppFab />
         <PageTransitions />
+        <AdsConversions />
       </body>
     </html>
   );
