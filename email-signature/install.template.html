@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gmail signature · Watermelon Web</title>
+<style>
+  @font-face{font-family:"Geist Serif Triangle";src:url("../public/fonts/GeistSerif-Triangle.woff2") format("woff2");font-weight:400;font-display:swap}
+  :root{--canvas:#f7f7f2;--forest:#183c31;--ink:#202b25;--muted:#606860;--sage:#e8eee5;--line:#d6dbd2;--melon:#b84352}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+  h1,h2{font-family:"Geist Serif Triangle",Georgia,serif;font-weight:400;color:var(--forest);letter-spacing:-.025em;line-height:1.1;margin:0}
+  h1{font-size:clamp(38px,6vw,56px)}
+  h2{font-size:30px;margin-bottom:6px}
+  p{margin:0}
+  .lede{margin-top:14px;color:var(--muted);max-width:56ch}
+  section{margin-top:64px}
+  .meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 24px;overflow-x:auto;transition:background .2s}
+  .stage.dark{background:#1f1f1f;border-color:#333}
+  .stage.dark .sig{color-scheme:dark}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+  button{font:500 15px/1 "DM Sans",system-ui,Arial,sans-serif;min-height:44px;padding:0 20px;border-radius:4px;border:1px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+  button:hover{background:#12302a}
+  button.quiet{background:transparent;color:var(--forest)}
+  button.quiet:hover{background:var(--sage)}
+  button:focus-visible{outline:2px solid var(--melon);outline-offset:2px}
+  .status{font-size:14px;color:var(--muted)}
+  ol{padding-left:1.2em;margin:18px 0 0}
+  li{margin:6px 0}
+  .note{margin-top:20px;padding:16px 18px;background:var(--sage);border-radius:4px;font-size:16px}
+  code{font-size:.92em;background:var(--sage);padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Gmail signature</h1>
+  <p class="lede">Two versions. Use the full one for new emails and the compact one for replies.</p>
+
+  <section aria-labelledby="full-h">
+    <h2 id="full-h">Full</h2>
+    <p class="meta">Banner, contact details and three recent projects. {{FULL_LENGTH}} of Gmail’s 10,000 character limit.</p>
+    <div class="stage"><div class="sig" data-sig="full">{{FULL}}</div></div>
+    <div class="row">
+      <button type="button" data-copy="full">Copy signature</button>
+      <button type="button" class="quiet" data-dark>Preview on dark</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="compact-h">
+    <h2 id="compact-h">Compact</h2>
+    <p class="meta">Logo, name and one line of contact details. {{COMPACT_LENGTH}} characters.</p>
+    <div class="stage"><div class="sig" data-sig="compact">{{COMPACT}}</div></div>
+    <div class="row">
+      <button type="button" data-copy="compact">Copy signature</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">Add it to Gmail</h2>
+    <ol>
+      <li>Copy a signature above.</li>
+      <li>In Gmail, open <strong>Settings</strong> (the gear), then <strong>See all settings</strong>.</li>
+      <li>On the <strong>General</strong> tab, scroll to <strong>Signature</strong> and choose <strong>Create new</strong>.</li>
+      <li>Name it, click into the box and paste.</li>
+      <li>Under <strong>Signature defaults</strong>, use the full one for <em>new emails</em> and the compact one for <em>replies/forwards</em>. Save changes at the bottom.</li>
+    </ol>
+    <p class="note">The images are hosted at <code>{{IMG}}/</code>, because Gmail signatures cannot carry embedded pictures. They go live when this work is merged to <code>main</code> and deployed. Until then, the pictures will appear blank to anyone you email.</p>
+  </section>
+</main>
+
+<script>
+  const IMG = "{{IMG}}";
+  const LOCAL = "../public/email/signature";
+  // Opened from disk, or with ?local: show the images from this repository.
+  const local = location.protocol === "file:" || new URLSearchParams(location.search).has("local");
+  if (local) document.querySelectorAll(".sig img").forEach((i) => i.setAttribute("src", i.getAttribute("src").replace(IMG, LOCAL)));
+
+  const markup = (el) => el.innerHTML.split(LOCAL).join(IMG).trim();
+
+  async function copy(name, status) {
+    const el = document.querySelector(`[data-sig="${name}"]`);
+    const html = markup(el);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([el.innerText], { type: "text/plain" }),
+      })]);
+    } catch {
+      // Older browsers: select the rendered signature and copy it.
+      const range = document.createRange();
+      range.selectNode(el);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+    }
+    status.textContent = "Copied. Paste it into the Gmail signature box.";
+    setTimeout(() => (status.textContent = ""), 4000);
+  }
+
+  document.querySelectorAll("[data-copy]").forEach((b) =>
+    b.addEventListener("click", () => copy(b.dataset.copy, b.parentElement.querySelector(".status"))));
+  document.querySelector("[data-dark]").addEventListener("click", (e) => {
+    const on = e.currentTarget.closest("section").querySelector(".stage").classList.toggle("dark");
+    e.currentTarget.textContent = on ? "Preview on light" : "Preview on dark";
+  });
+</script>
+</body>
+</html>
