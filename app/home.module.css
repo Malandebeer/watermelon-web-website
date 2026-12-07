@@ -99,6 +99,7 @@
 .work,
 .services,
 .pricing,
+.ads,
 .questions {
   width: var(--container);
   margin: clamp(80px, 8vw, 120px) auto;
@@ -244,6 +245,32 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 16px;
+}
+/* Same two-column board as the questions below: heading left, details right. */
+.ads {
+  display: grid;
+  grid-template-columns: var(--board-columns);
+  align-items: start;
+  column-gap: var(--board-gap);
+  margin-top: 0;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.ads .sectionIntro {
+  margin: 0;
+}
+.ads .sectionIntro h2 {
+  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+}
+.ads > :last-child {
+  grid-column: 2 / -1;
+}
+@media (max-width: 850px) {
+  .ads {
+    display: block;
+  }
+  .ads .sectionIntro {
+    margin-bottom: 28px;
+  }
 }
 /* Sits on the page grid: the heading takes the price column and the answers
    start on the same line as the plan details above. */
@@ -449,6 +476,7 @@
   .work,
   .services,
   .pricing,
+  .ads,
   .questions {
     margin-block: 72px;
   }

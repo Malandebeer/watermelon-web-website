@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Check from "lucide-react/dist/esm/icons/check.mjs";
+import { AdProfiles } from "@/components/ad-profiles";
 import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -84,6 +85,13 @@ export default async function PricingPage() {
             </ul>
             <StoreLogos />
           </div>
+        </div>
+      </PageSection>
+
+      <PageSection>
+        <div className={styles.split}>
+          <SectionHeading title="Ad profile management" />
+          <AdProfiles />
         </div>
       </PageSection>
 

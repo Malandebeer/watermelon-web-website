@@ -141,6 +141,23 @@ export const siteContent = {
       },
     ],
   },
+  /** Ad profile help: setup and management are offered; running ads is quoted separately. */
+  adProfiles: {
+    title: "Ad profile management",
+    intro:
+      "I can also manage your advertising profiles, or help you get them set up properly. This is about looking after the accounts behind your ads. I don\u2019t run your ads as part of the standard service.",
+    points: [
+      "Set up your ad profiles, such as Google and Meta, so they are ready to use",
+      "Manage your existing ad profiles and keep them in order",
+      "Connect them to your website so visitors and enquiries can be tracked",
+      "Show you how it all works, so you stay in control of your own ads",
+    ],
+    runAds: {
+      title: "Want me to run the ads too?",
+      text: "If you would like me to run your ads for you, that is quoted separately, on top of your monthly fee.",
+    },
+    cta: { label: "Ask about ad profiles", href: "/start-project" },
+  },
   contact: {
     email: contactEmail,
     emailHref: contactEmailHref,
@@ -233,6 +250,11 @@ export const siteContent = {
           question: "Who owns the website?",
           answer:
             "Watermelon Web owns the website. You can use it for your business and request all the changes you need for as long as your subscription is paid. Your own content remains yours. The subscription does not transfer ownership of the website.",
+        },
+        {
+          question: "Can you manage my ad profiles or run my ads?",
+          answer:
+            "I can manage your ad profiles or help you set them up. I don\u2019t run ads for you as part of the standard service. If you would like me to run your ads, that is quoted separately, on top of the monthly fee.",
         },
         {
           question: "When is the R2\u00a0000 upgrade the right fit?",

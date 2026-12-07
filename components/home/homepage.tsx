@@ -3,6 +3,7 @@ import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import Plus from "lucide-react/dist/esm/icons/plus.mjs";
+import { AdProfiles } from "@/components/ad-profiles";
 import { ProjectGallery } from "@/components/home/project-gallery";
 import { MotionDetails } from "@/components/motion-details";
 import { PricingPlans } from "@/components/pricing-plans";
@@ -186,6 +187,17 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
             </p>
             <StoreLogos />
           </div>
+        </section>
+
+        <section
+          id="ads"
+          className={styles.ads}
+          aria-labelledby="ads-title"
+        >
+          <div className={styles.sectionIntro}>
+            <h2 id="ads-title">Ad profile management</h2>
+          </div>
+          <AdProfiles />
         </section>
 
         <section className={styles.questions} aria-labelledby="questions-title">

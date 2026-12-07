@@ -4,12 +4,15 @@ import {
   MarketingPage,
   PageHero,
   PageSection,
+  SectionHeading,
 } from "@/components/page-shell";
+import { AdProfiles } from "@/components/ad-profiles";
 import { ClosingInvitation } from "@/components/closing-invitation";
 import { JsonLd } from "@/components/json-ld";
 import { servicePages, servicePath } from "@/data/services";
 import { createSeoMetadata } from "@/data/seo";
 import { getCollectionPageStructuredData } from "@/data/structured-data";
+import studio from "@/app/studio.module.css";
 import styles from "@/components/editorial.module.css";
 
 const title = "Web Design & Development Services in South Africa";
@@ -49,6 +52,12 @@ export default function ServicesPage() {
             </li>
           ))}
         </ul>
+      </PageSection>
+      <PageSection alt>
+        <div className={studio.split}>
+          <SectionHeading title="Ad profile management" />
+          <AdProfiles />
+        </div>
       </PageSection>
       <ClosingInvitation />
       <JsonLd
