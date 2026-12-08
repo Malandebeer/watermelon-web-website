@@ -1,6 +1,12 @@
 # Watermelon Web — studio site
 
-**Live:** [watermelon-web.com](https://www.watermelon-web.com)
+<p align="center">
+  <a href="https://www.watermelon-web.com">
+    <img src="public/og-v2.png" alt="Watermelon Web — Make your business hard to scroll past." width="720" />
+  </a>
+</p>
+
+**Live:** [watermelon-web.com](https://www.watermelon-web.com) · **X:** [@m_d_br](https://x.com/m_d_br)
 
 Production website for **Watermelon Web**, an independent web design and development studio in Riversdale, South Africa. The site covers services, pricing, portfolio and case studies, legal pages, and a project brief flow with email confirmations.
 
@@ -59,7 +65,7 @@ node email-signature/build.mjs
 
 ## Grok for Builders
 
-Reviewers: see [BUILDERS.md](./BUILDERS.md) for what was built with Grok Build and suggested links for the application form.
+Reviewers: see [BUILDERS.md](./BUILDERS.md) for what was built with Grok Build, the applicant X handle (**@m_d_br**), and suggested links for the application form.
 
 ## Repository
 
