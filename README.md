@@ -1,55 +1,66 @@
-# Watermelon
+# Watermelon Web — studio site
 
-Production email uses the native Cloudflare `EMAIL` binding; no external email API key is required. See `CLOUDFLARE.md` for current production setup.
+**Live:** [watermelon-web.com](https://www.watermelon-web.com)
 
-Production-ready rebuild of the Watermelon business website using Next.js App Router, TypeScript and Tailwind CSS v4.
+Production website for **Watermelon Web**, an independent web design and development studio in Riversdale, South Africa. The site covers services, pricing, portfolio and case studies, legal pages, and a project brief flow with email confirmations.
 
-## Stack
+**Built with [Grok Build](https://grok.com/build)** — the coding agent in Cursor — for ongoing design, implementation, and deployment work on this codebase.
 
-- Next.js 16 with App Router
-- TypeScript
-- Tailwind CSS v4
-- Built with vinext and deployed to Cloudflare Workers
+## Highlights
+
+- Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4
+- Project brief form with validation, honeypot, and rate limits
+- Transactional email via Cloudflare `EMAIL` binding (owner + client receipts)
+- GSAP motion, edge image caching, SEO metadata and JSON-LD
+- Deployed to **Cloudflare Workers** via GitHub Actions on push to `main`
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
-
-## Environment variables
-
-Optional sender settings (the Cloudflare `EMAIL` binding sends the messages):
-
-```bash
-CONTACT_EMAIL=malan@watermelon-web.com
-CONTACT_FROM_EMAIL="Watermelon Web <hello@send.watermelon-web.com>"
-```
-
-| Variable | Purpose |
-| --- | --- |
-| `CONTACT_EMAIL` | Inbox that receives filled-out project briefs. Defaults to `malan@watermelon-web.com`. |
-
+Open the URL printed in the terminal (Vite typically uses `http://localhost:5173`).
 
 ## Deploy
 
-Push to `main` to deploy through GitHub Actions. For manual deployment, run `npm run build:cloudflare` followed by `npm run deploy:cloudflare`.
+- **Automatic:** merge to `main` → [Cloudflare production workflow](.github/workflows/cloudflare.yml)
+- **Manual:** `npm run build:cloudflare` then `npm run deploy:cloudflare`
 
-## Easiest places to edit content
+See [CLOUDFLARE.md](./CLOUDFLARE.md) for hosting notes.
 
-- Main site copy, section content and navigation: `data/site.ts`
-- Global metadata and structured data: `app/layout.tsx`
-- Project brief validation + fields: `lib/project-enquiry.ts`
-- Email templates (owner + client): `lib/email/templates.ts`
-- Project brief delivery: `app/api/contact/route.ts`
-- Global design tokens and shared layout styling: `app/globals.css`
+## Configuration
 
-## Brand assets
+Local optional variables are documented in `.env.example`. Production secrets and bindings are configured on the Cloudflare Worker, not committed here.
 
-The attached Watermelon logo variants live in:
+| Variable | Purpose |
+| --- | --- |
+| `CONTACT_EMAIL` | Inbox for project briefs (default: `malan@watermelon-web.com`) |
+| `CONTACT_FROM_EMAIL` | Sender used with the `EMAIL` binding |
 
-- `public/watermelon-logo-dark.svg`
-- `public/watermelon-logo-light.svg`
+## Where to edit content
+
+| Area | Location |
+| --- | --- |
+| Site copy, nav, CTAs | `data/site.ts` |
+| Case studies | `data/case-studies.ts` |
+| Global metadata | `app/layout.tsx` |
+| Brief fields / validation | `lib/project-enquiry.ts` |
+| Email copy | `lib/email/templates.ts` |
+
+## Email signature assets
+
+Gmail signature HTML and hosted images are generated under `email-signature/` with:
+
+```bash
+node email-signature/build.mjs
+```
+
+## Grok for Builders
+
+Reviewers: see [BUILDERS.md](./BUILDERS.md) for what was built with Grok Build and suggested links for the application form.
+
+## Repository
+
+Public portfolio source for the live studio site. Reuse of code or assets is not granted by default — contact [malan@watermelon-web.com](mailto:malan@watermelon-web.com) if you have questions.
