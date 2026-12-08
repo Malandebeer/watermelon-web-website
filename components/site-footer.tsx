@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { FooterArtwork } from "@/components/footer-artwork";
@@ -99,25 +98,6 @@ export function SiteFooter({
             >
               Our sister brand: Watermelon Live Audio
               <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </div>
-          <div className={styles.paymentBanner}>
-            <a href="https://www.yoco.com/za/">
-              <span>Payments powered by</span>
-              <picture>
-                <source
-                  media="(prefers-color-scheme: dark)"
-                  srcSet="/brand/yoco-logo-white.png"
-                />
-                <Image
-                  src="/brand/yoco-logo-black.png"
-                  alt="Yoco"
-                  width={123}
-                  height={54}
-                  loading="eager"
-                  unoptimized
-                />
-              </picture>
             </a>
           </div>
         </div>

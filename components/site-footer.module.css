@@ -168,27 +168,6 @@
   color: var(--ink-2);
   font-size: var(--text-caption);
 }
-.paymentBanner {
-  display: grid;
-  justify-items: center;
-  margin-top: 18px;
-  padding-block: 24px 8px;
-  border-top: 1px solid var(--hairline-strong);
-}
-.paymentBanner a {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 44px;
-  color: var(--ink-2);
-  font-size: var(--text-secondary);
-  text-align: center;
-  text-decoration: none;
-}
-.paymentBanner img {
-  width: 96px;
-  height: auto;
-}
 @media (max-width: 899px) {
   .top {
     grid-template-columns: 1.1fr 1fr;
@@ -237,11 +216,5 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-  }
-}
-@media (max-width: 440px) {
-  .paymentBanner a {
-    flex-direction: column;
-    gap: 12px;
   }
 }
