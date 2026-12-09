@@ -10,8 +10,6 @@
 
 Production website for **Watermelon Web**, an independent web design and development studio in Riversdale, South Africa. The site covers services, pricing, portfolio and case studies, legal pages, and a project brief flow with email confirmations.
 
-I build and maintain this site with [Grok Build](https://grok.com/build) — new pages, fixes, and deploys all go through it.
-
 ## Highlights
 
 - Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4
@@ -62,10 +60,6 @@ Gmail signature HTML and hosted images are generated under `email-signature/` wi
 ```bash
 node email-signature/build.mjs
 ```
-
-## How it's built
-
-More on how I work with Grok on this project in [BUILDERS.md](./BUILDERS.md).
 
 ## Repository
 
