@@ -1,49 +1,23 @@
-# Grok for Builders — reviewer notes
+# Building Watermelon Web with Grok
 
-This repository is the **production source** for [watermelon-web.com](https://www.watermelon-web.com).
+Hi, I'm Malan ([@m_d_br](https://x.com/m_d_br)). I run Watermelon Web, a one-person web studio in Riversdale, South Africa. This repo is the live source for [watermelon-web.com](https://www.watermelon-web.com).
 
-## Applicant
+## How I use Grok
 
-- **Name:** Malan de Beer  
-- **Studio:** Watermelon Web  
-- **X / Twitter:** [@m_d_br](https://x.com/m_d_br)  
-- **GitHub:** [Malandebeer](https://github.com/Malandebeer)  
-- **Live site:** [watermelon-web.com](https://www.watermelon-web.com)
+I use [Grok Build](https://grok.com/build) as my day-to-day coding partner on this site. It's how I put together pages and layouts, the project brief form and its email flow, the Cloudflare Worker setup, styling tweaks, and deploy config. I review what it writes, and everything ships to production from `main`.
 
-## Built with Grok Build
+## Worth a look
 
-**Grok Build** (Cursor’s Grok coding agent) is used to design, implement, and ship features in this repo: pages and layout, forms, email flows, Cloudflare worker behavior, styling, and deploy-related config. Work is reviewed and deployed to production from `main`.
+- **The live site:** [watermelon-web.com](https://www.watermelon-web.com), especially [the work page](https://www.watermelon-web.com/work) and [the project brief](https://www.watermelon-web.com/start-project)
+- **In the code:**
+  - `app/`: routes and pages
+  - `components/project-brief-form.tsx` and `app/api/contact/route.ts`: the enquiry flow
+  - `lib/email/`: email templates and sending
+  - `cloudflare-worker.ts` and `cloudflare.config.ts`: hosting on the edge
+- **Client work:** [nieu-script.com](https://nieu-script.com), another site I shipped
 
-## What to look at (about 30 seconds)
+Stack: Next.js 16 with vinext, React 19, TypeScript, Tailwind v4, Cloudflare Workers.
 
-1. **Live site** — [https://www.watermelon-web.com](https://www.watermelon-web.com)  
-   Marketing site, project brief, portfolio, pricing, motion and polish.
+## A note for contributors
 
-2. **This repo** — [https://github.com/Malandebeer/watermelon-web-website](https://github.com/Malandebeer/watermelon-web-website)  
-   Next.js 16 + vinext, Cloudflare Workers, TypeScript.
-
-3. **Representative areas in code**
-   - `app/` — routes and page composition
-   - `components/project-brief-form.tsx` + `app/api/contact/route.ts` — enquiry flow
-   - `lib/email/` — transactional templates and delivery
-   - `cloudflare-worker.ts` + `cloudflare.config.ts` — edge hosting
-
-## Suggested application links (1–5)
-
-Use these on [grok.com/builders](https://grok.com/builders):
-
-1. https://www.watermelon-web.com  
-2. https://github.com/Malandebeer/watermelon-web-website  
-3. https://www.watermelon-web.com/work  
-4. https://www.watermelon-web.com/start-project  
-5. https://nieu-script.com (client site shipped from this studio; optional)
-
-Form fields: applicant type **Builder or Creator**; X handle **@m_d_br**.
-
-## Applicant type
-
-**Builder or Creator** — solo studio site and client-facing product work.
-
-## Security note for maintainers
-
-Do not commit `.env*`, `.dev.vars`, billing build output, or API keys. See root `.gitignore`.
+Please don't commit `.env*`, `.dev.vars`, billing build output, or API keys. The root `.gitignore` covers these.
