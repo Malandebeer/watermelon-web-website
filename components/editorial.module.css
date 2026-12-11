@@ -228,3 +228,6 @@
     margin-bottom: 24px;
   }
 }
+.workApps {
+  margin-top: clamp(48px, 6vw, 80px);
+}
