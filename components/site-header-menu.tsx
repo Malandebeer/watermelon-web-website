@@ -297,7 +297,13 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
                     <span className={styles.sheetLabel}>Mobile apps</span>
                     <ChevronDown aria-hidden="true" />
                   </button>
-                  <div id={`${id}-apps`} className={styles.sheetAppsPanel} hidden={!appsOpen}>
+                  <div
+                    id={`${id}-apps`}
+                    className={styles.sheetAppsPanel}
+                    data-open={appsOpen || undefined}
+                    inert={!appsOpen}
+                  >
+                    <div className={styles.sheetAppsInner}>
                     <ul role="list" className={styles.appsList}>
                       {siteContent.mobileApps.map((app) => (
                         <li key={app.name} className={styles.appsItem}>
@@ -312,6 +318,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
                         </li>
                       ))}
                     </ul>
+                    </div>
                   </div>
                 </li>
               </ul>

@@ -7,14 +7,15 @@
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 16px;
+  width: 100%;
   padding: 22px 0;
+  border: 0;
+  background: none;
   color: var(--rind);
+  font-family: var(--font-ui);
+  text-align: left;
   cursor: pointer;
-  list-style: none;
   -webkit-tap-highlight-color: transparent;
-}
-.summary::-webkit-details-marker {
-  display: none;
 }
 .summary:focus:not(:focus-visible) {
   outline: none;
@@ -33,10 +34,35 @@
   width: 22px;
   height: 22px;
   stroke-width: 1.5;
-  transition: transform 220ms var(--ease);
+  transition: transform 520ms var(--ease);
 }
-.apps[open] .chevron {
+.apps[data-open] .chevron {
   transform: rotate(180deg);
+}
+/* Height eases with the grid row; the content fades and rises in after it. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 560ms var(--ease);
+}
+.apps[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+.item {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 260ms ease,
+    transform 420ms var(--ease);
+}
+.apps[data-open] .item {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
 }
 .summary:hover .title {
   text-decoration: underline;
@@ -106,7 +132,9 @@
   font-style: normal;
 }
 @media (prefers-reduced-motion: reduce) {
-  .chevron {
+  .chevron,
+  .panel,
+  .item {
     transition: none;
   }
 }

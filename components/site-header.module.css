@@ -534,7 +534,7 @@
   width: 15px;
   height: 15px;
   stroke-width: 1.75;
-  transition: transform 200ms var(--ease);
+  transition: transform 420ms var(--ease);
 }
 .appsMenu > button[aria-expanded="true"] .appsChevron {
   transform: rotate(180deg);
@@ -556,7 +556,35 @@
     0 2px 6px color-mix(in srgb, #0b1f17 6%, transparent);
   color: var(--ink);
   transform-origin: top right;
-  animation: appsIn 180ms var(--ease);
+  /* Closed: kept in the layout so it can ease out as well as in. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.97);
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--ease),
+    visibility 0s linear 320ms;
+}
+.appsPanel[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 220ms ease,
+    transform 480ms var(--ease),
+    visibility 0s;
+}
+.appsPanel .appsItem {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 180ms ease,
+    transform 360ms var(--ease);
+}
+.appsPanel[data-open] .appsItem {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
 }
 /* Bridges the gap so the pointer can travel from the button into the panel. */
 .appsPanel::before {
@@ -564,12 +592,6 @@
   position: absolute;
   inset: -8px 0 auto;
   height: 8px;
-}
-@keyframes appsIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
 }
 .appsEyebrow {
   margin: 0 0 6px;
@@ -663,7 +685,9 @@
   height: 20px;
   stroke-width: 1.5;
   opacity: 0.55;
-  transition: transform 220ms var(--ease);
+  transition:
+    transform 480ms var(--ease),
+    opacity 200ms ease;
 }
 .sheetAppsToggle[aria-expanded="true"] svg {
   opacity: 1;
@@ -673,7 +697,31 @@
   outline: none;
 }
 .sheetAppsPanel {
-  padding: 0 0 10px;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms var(--ease);
+}
+.sheetAppsPanel[data-open] {
+  grid-template-rows: 1fr;
+}
+.sheetAppsInner {
+  min-height: 0;
+  overflow: hidden;
+}
+.sheetAppsInner > ul {
+  padding-bottom: 10px;
+}
+.sheetAppsPanel .appsItem {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 220ms ease,
+    transform 420ms var(--ease);
+}
+.sheetAppsPanel[data-open] .appsItem {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
 }
 .sheetAppsPanel .appsItem {
   padding: 6px 0 2px;
@@ -689,9 +737,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .appsPanel {
-    animation: none;
-  }
+  .appsPanel,
+  .appsPanel[data-open],
+  .appsPanel .appsItem,
+  .sheetAppsPanel,
+  .sheetAppsPanel .appsItem,
   .appsChevron,
   .sheetAppsToggle svg {
     transition: none;
