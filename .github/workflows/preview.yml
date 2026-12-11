@@ -1,6 +1,7 @@
 name: Cloudflare preview
-# Preview branches deploy to a separate Worker on workers.dev only.
-# Production (the watermelon-web Worker and its routes) is never touched here.
+# Preview branches upload a new version of the watermelon-web Worker WITHOUT
+# deploying it. The version gets its own workers.dev preview URL; production
+# keeps serving the currently deployed version.
 on:
   push:
     branches: ["preview/**"]
@@ -15,6 +16,7 @@ jobs:
     timeout-minutes: 20
     env:
       CF_SEND_TELEMETRY: "false"
+      WRANGLER_SEND_METRICS: "false"
       NEXT_PUBLIC_SITE_URL: "https://www.watermelon-web.com"
     steps:
       - uses: actions/checkout@v6
@@ -24,14 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:cloudflare
-      - name: Point the build at the preview Worker (no routes)
-        run: |
-          f=.cloudflare/output/v0/workers/default/worker.config.json
-          jq '.name = "watermelon-web-preview" | .triggers = [] | .workersDev = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-          cat "$f"
-          test "$(jq -r .name "$f")" = "watermelon-web-preview"
-      - name: Deploy preview Worker
-        run: npx cf deploy --prebuilt --message "Preview ${GITHUB_SHA::7}"
+      - run: node scripts/preview-wrangler-config.mjs .cloudflare/output/v0/workers/default
+      - name: Upload preview version (not deployed)
+        working-directory: .cloudflare/output/v0/workers/default
+        run: npx -y wrangler@4 versions upload --preview-alias "${GITHUB_REF_NAME//\//-}" --message "Preview ${GITHUB_SHA::7}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "991a0866e84a2e4f5889b1a14f06fd7f"
