@@ -730,3 +730,6 @@
 .sheetLinks .appsItem + .appsItem {
   border-top: 1px solid var(--hairline);
 }
+.sheetLinks .sheetAppsToggle .sheetLabel {
+  grid-area: auto;
+}
