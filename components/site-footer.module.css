@@ -1,23 +1,28 @@
-/* Apple layer: the moving artwork is one rounded tile on the canvas; the
-   links below sit in a quiet sage footer set in small system type. */
+/* Apple layer: the moving artwork runs edge to edge and dissolves into the
+   page. Its own backdrop turns from the canvas above to the sage footer
+   below, and fixed masks fade the video into that backdrop on every side, so
+   there is no panel edge. The links below sit in small system type. */
 .footer {
-  background: var(--canvas);
+  background: var(--rind-pale);
   color: var(--ink);
 }
 .artwork {
   position: relative;
-  width: var(--container);
-  margin: 0 auto clamp(56px, 7vw, 100px);
-  overflow: hidden;
-  border-radius: var(--radius-tile);
-  background: var(--forest);
+  margin-top: clamp(24px, 4vw, 64px);
+  background: linear-gradient(
+    to bottom,
+    var(--canvas) 0%,
+    var(--canvas) 18%,
+    var(--rind-pale) 82%,
+    var(--rind-pale) 100%
+  );
 }
 /* Quiet pause control for the looping artwork (WCAG 2.2.2). */
 .motionToggle {
   position: absolute;
   z-index: 1;
-  left: 16px;
-  bottom: 16px;
+  left: calc((100% - var(--container)) / 2);
+  bottom: 12%;
   display: grid;
   place-items: center;
   width: 44px;
@@ -48,8 +53,24 @@
 }
 .landscape {
   position: relative;
-  height: clamp(260px, 38vw, 560px);
+  height: clamp(320px, 46vw, 720px);
   overflow: hidden;
+  /* Fixed fades: the video pans beneath them, the edges never move. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 30%, #000 64%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 30%, #000 64%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (max-width: 767px) {
+  .landscape {
+    height: clamp(300px, 82vw, 480px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 68%, transparent 100%);
+  }
 }
 .landscape video {
   display: block;

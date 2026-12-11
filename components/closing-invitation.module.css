@@ -1,7 +1,7 @@
 /* Apple layer: the closing invitation is a centred forest tile; the footer
    artwork tile follows one tile gap below. */
 .closing {
-  padding-block: var(--interior-section) var(--tile-gap);
+  padding-block: var(--interior-section) 0;
 }
 .inner {
   display: grid;

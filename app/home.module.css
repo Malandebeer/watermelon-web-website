@@ -275,9 +275,9 @@
 }
 
 /* ---------- Contact: a closing forest tile ---------- */
-/* The footer artwork tile follows straight on, one tile gap below. */
+/* The footer artwork follows on and fades up out of the canvas. */
 .contactSection {
-  padding-bottom: var(--tile-gap);
+  padding-bottom: 0;
   scroll-margin-top: var(--header-h);
 }
 .contact {
