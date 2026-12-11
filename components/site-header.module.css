@@ -517,3 +517,216 @@
   border-top-color: transparent;
   transition-delay: 0ms;
 }
+
+/* Mobile apps: a disclosure in the desktop nav, a collapsible row in the sheet. */
+.appsMenu {
+  position: relative;
+}
+.appsMenu > button.navLink {
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+.appsChevron {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.75;
+  transition: transform 200ms var(--ease);
+}
+.appsMenu > button[aria-expanded="true"] .appsChevron {
+  transform: rotate(180deg);
+}
+.appsPanel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: -12px;
+  z-index: 10;
+  width: 300px;
+  padding: 14px 16px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    0 20px 48px -16px color-mix(in srgb, #0b1f17 26%, transparent),
+    0 2px 6px color-mix(in srgb, #0b1f17 6%, transparent);
+  color: var(--ink);
+  transform-origin: top right;
+  animation: appsIn 180ms var(--ease);
+}
+/* Bridges the gap so the pointer can travel from the button into the panel. */
+.appsPanel::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 8px;
+}
+@keyframes appsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.appsEyebrow {
+  margin: 0 0 6px;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+.appsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.appsItem {
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.appsName {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: var(--rind);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.appsName span {
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  letter-spacing: 0;
+}
+.appsStores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+.storeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  color: var(--rind);
+  font-size: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.storeLink svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.storeSoon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ink-2);
+  font-size: var(--text-secondary);
+}
+.storeSoon em {
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+/* Sheet version */
+.sheetApps {
+  border-top: 1px solid color-mix(in srgb, var(--rind) 8%, transparent);
+}
+.sheetAppsToggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: var(--rind);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sheetAppsToggle svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  opacity: 0.55;
+  transition: transform 220ms var(--ease);
+}
+.sheetAppsToggle[aria-expanded="true"] svg {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+.sheetAppsToggle:focus:not(:focus-visible) {
+  outline: none;
+}
+.sheetAppsPanel {
+  padding: 0 0 10px;
+}
+.sheetAppsPanel .appsItem {
+  padding: 6px 0 2px;
+  border-top: 0;
+}
+.sheetAppsPanel .appsName {
+  font-size: 1.125rem;
+  margin-bottom: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  .appsPanel {
+    box-shadow: 0 20px 48px -16px rgb(0 0 0 / 0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .appsPanel {
+    animation: none;
+  }
+  .appsChevron,
+  .sheetAppsToggle svg {
+    transition: none;
+  }
+}
+.appsLabelShort {
+  display: none;
+}
+/* Narrow desktops: the shorter word keeps the header on one line. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .appsLabelShort {
+    display: inline;
+  }
+  .appsLabelLong {
+    display: none;
+  }
+}
+/* Keep the sheet's page-link styles off the app rows. */
+.sheetLinks .sheetAppsToggle svg {
+  grid-area: auto;
+}
+.sheetLinks .storeLink {
+  display: inline-flex;
+  padding: 0;
+}
+.sheetLinks .storeLink svg,
+.sheetLinks .storeLink:hover svg,
+.sheetLinks .storeLink:active svg {
+  grid-area: auto;
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  opacity: 1;
+  transform: none;
+}
+.sheetLinks .appsItem + .appsItem {
+  border-top: 1px solid var(--hairline);
+}

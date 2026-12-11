@@ -38,6 +38,20 @@ export const siteContent = {
     { label: "About", href: "/about" },
   ],
   paymentHref: "https://pay.yoco.com/watermelon-web",
+  /** Apps published under the studio. A null store link shows as "Coming soon". */
+  mobileApps: [
+    {
+      name: "Countersteer",
+      note: "Drift coach",
+      ios: "https://apps.apple.com/us/app/countersteer-drift-coach/id6843718113",
+      android: null,
+    },
+  ] as ReadonlyArray<{
+    name: string;
+    note: string;
+    ios: string | null;
+    android: string | null;
+  }>,
   services: [
     {
       title: "New websites",

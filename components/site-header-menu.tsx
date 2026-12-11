@@ -5,6 +5,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
@@ -12,6 +13,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down.mjs";
+import { StoreLink } from "@/components/mobile-apps-menu";
 import { gsap, motion, useGSAP } from "@/lib/motion";
 import { Logo } from "@/components/logo";
 import { navigateToSection } from "@/lib/navigation-scroll";
@@ -50,6 +53,7 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
   const animation = useRef<gsap.core.Timeline | null>(null);
   const savedOverflow = useRef<string | null>(null);
   const nextAction = useRef<(() => void) | null>(null);
+  const [appsOpen, setAppsOpen] = useState(false);
 
   const release = useCallback((restoreFocus: boolean) => {
     animation.current?.kill();
@@ -282,6 +286,34 @@ export function SiteHeaderMenu({ ctaHref, ctaLabel, open, onOpenChange }: Props)
                     </Link>
                   </li>
                 ))}
+                <li data-menu-item className={styles.sheetApps}>
+                  <button
+                    type="button"
+                    className={styles.sheetAppsToggle}
+                    aria-expanded={appsOpen}
+                    aria-controls={`${id}-apps`}
+                    onClick={() => setAppsOpen((value) => !value)}
+                  >
+                    <span className={styles.sheetLabel}>Mobile apps</span>
+                    <ChevronDown aria-hidden="true" />
+                  </button>
+                  <div id={`${id}-apps`} className={styles.sheetAppsPanel} hidden={!appsOpen}>
+                    <ul role="list" className={styles.appsList}>
+                      {siteContent.mobileApps.map((app) => (
+                        <li key={app.name} className={styles.appsItem}>
+                          <p className={styles.appsName}>
+                            {app.name}
+                            <span>{app.note}</span>
+                          </p>
+                          <div className={styles.appsStores}>
+                            <StoreLink label="iOS" href={app.ios} name={app.name} />
+                            <StoreLink label="Android" href={app.android} name={app.name} />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
               </ul>
             </nav>
             <div className={styles.sheetClient} data-menu-item>

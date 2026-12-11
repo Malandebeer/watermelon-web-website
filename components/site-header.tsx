@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
 import { SiteHeaderMenu } from "@/components/site-header-menu";
+import { MobileAppsMenu } from "@/components/mobile-apps-menu";
 import { Logo } from "@/components/logo";
 import { siteContent } from "@/data/site";
 import { navigateToSection } from "@/lib/navigation-scroll";
@@ -67,6 +68,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <MobileAppsMenu />
         </nav>
         <div className={styles.actions}>
           <a href={siteContent.paymentHref} className={styles.payLink}>
