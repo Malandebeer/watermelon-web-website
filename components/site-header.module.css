@@ -353,9 +353,11 @@
 .sheetCta:hover {
   background: var(--action-hover);
 }
+.sheetCta {
+  justify-content: center;
+}
 .sheetCta svg {
-  width: 18px;
-  height: 18px;
+  display: none;
 }
 @media (max-width: 899px) {
   .inner {

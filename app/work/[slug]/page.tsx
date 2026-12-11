@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/chevron-right.mjs";
 import {
   MarketingPage,
   PageHero,

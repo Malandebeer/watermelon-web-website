@@ -37,10 +37,6 @@
   background: var(--tile);
   color: inherit;
   text-decoration: none;
-  transition: transform 320ms var(--ease);
-}
-.card a:hover {
-  transform: scale(1.01);
 }
 .image {
   aspect-ratio: 1.5;
@@ -170,7 +166,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card a:hover,
   .card a:hover .caption svg {
     transform: none;
   }

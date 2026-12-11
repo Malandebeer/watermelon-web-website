@@ -320,7 +320,7 @@
   padding: 6px 6px 6px 22px;
   border-radius: var(--radius-pill);
   background: var(--on-forest);
-  color: #183c31;
+  color: var(--forest);
   transition: box-shadow 180ms ease;
 }
 .briefInput:focus-within {
@@ -332,12 +332,13 @@
   padding: 12px 0;
   border: 0;
   background: transparent;
-  color: #202b25;
+  color: var(--forest);
   font: inherit;
   font-size: var(--text-body);
 }
 .briefInput input::placeholder {
-  color: #606860;
+  /* ~4.8:1 on the light field in either appearance. */
+  color: color-mix(in srgb, var(--forest) 72%, var(--on-forest));
 }
 .briefInput input:focus-visible {
   outline: 0;
@@ -350,16 +351,16 @@
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #183c31;
-  color: #fbfbfd;
+  background: var(--forest);
+  color: var(--on-forest);
   cursor: pointer;
   transition: background-color 180ms ease;
 }
 .briefInput button:hover {
-  background: #24533f;
+  background: color-mix(in srgb, var(--forest) 84%, var(--on-forest));
 }
 .briefInput button:focus-visible {
-  outline: 2px solid #183c31;
+  outline: 2px solid var(--forest);
   outline-offset: 2px;
 }
 .briefInput svg {

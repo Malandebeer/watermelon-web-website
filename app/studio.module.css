@@ -204,6 +204,10 @@
   width: 18px;
   height: 18px;
 }
+/* Capsule buttons are labelled by their words alone; only external links keep a glyph. */
+.btn svg:is(.lucide-arrow-right, .lucide-chevron-right) {
+  display: none;
+}
 .btnPrimary {
   background: var(--rind);
   color: var(--on-ink);

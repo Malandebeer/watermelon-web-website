@@ -46,8 +46,7 @@
   background: var(--forest-action-hover);
 }
 .start svg {
-  width: 18px;
-  height: 18px;
+  display: none;
 }
 .email {
   display: inline-flex;

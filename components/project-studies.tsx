@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/chevron-right.mjs";
 import { caseStudies } from "@/data/case-studies";
 import styles from "./editorial.module.css";
 

@@ -44,11 +44,13 @@
   color: var(--ink-2);
 }
 /* Apple layer: rows, steps and services become continuous-corner tiles. */
+/* Rows read as one inset grouped list, not a stack of separate cards. */
 .rows {
-  display: grid;
-  gap: var(--tile-gap);
   margin: 0;
   padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--tile);
   list-style: none;
 }
 .rows > li {
@@ -56,8 +58,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px 8%;
   padding: clamp(24px, 3vw, 40px);
-  border-radius: var(--radius-tile);
-  background: var(--tile);
+}
+.rows > li + li {
+  border-top: 1px solid var(--hairline);
 }
 .rows h3 {
   color: var(--rind);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/chevron-right.mjs";
 import { PricingPlans } from "@/components/pricing-plans";
 import { JsonLd } from "@/components/json-ld";
 import {
