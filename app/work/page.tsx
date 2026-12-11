@@ -9,6 +9,7 @@ import {
 } from "@/components/page-shell";
 import { ClosingInvitation } from "@/components/closing-invitation";
 import { ProjectStudies } from "@/components/project-studies";
+import { WorkMobileApps } from "@/components/work-mobile-apps";
 import { JsonLd } from "@/components/json-ld";
 import { caseStudies } from "@/data/case-studies";
 import { projects } from "@/components/home/projects";
@@ -64,6 +65,9 @@ export default function WorkPage() {
               </a>
             </article>
           ))}
+        </div>
+        <div className={styles.workApps}>
+          <WorkMobileApps />
         </div>
         <div className={styles.links}>
           <Link href="/services">

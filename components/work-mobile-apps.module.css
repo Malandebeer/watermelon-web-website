@@ -1,0 +1,112 @@
+.apps {
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  color: var(--rind);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.summary:focus:not(:focus-visible) {
+  outline: none;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.count {
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+.chevron {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.5;
+  transition: transform 220ms var(--ease);
+}
+.apps[open] .chevron {
+  transform: rotate(180deg);
+}
+.summary:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+.list {
+  margin: 0;
+  padding: 0 0 20px;
+  list-style: none;
+}
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+}
+.name {
+  margin: 0;
+  color: var(--rind);
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  line-height: 1.2;
+}
+.note {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-secondary);
+}
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--rind);
+  font-size: var(--text-label);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.store svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: var(--text-label);
+}
+.soon em {
+  padding: 2px 9px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
