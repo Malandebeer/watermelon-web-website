@@ -29,7 +29,11 @@ jobs:
       - run: node scripts/preview-wrangler-config.mjs .cloudflare/output/v0/workers/default
       - name: Upload preview version (not deployed)
         working-directory: .cloudflare/output/v0/workers/default
-        run: npx -y wrangler@4 versions upload --preview-alias "${GITHUB_REF_NAME//\//-}" --message "Preview ${GITHUB_SHA::7}"
+        # The token can't read the account's workers.dev subdomain, so wrangler errors after
+        # the upload while printing the URL. A logged Version ID means the upload succeeded.
+        run: |
+          set -o pipefail
+          npx -y wrangler@4 versions upload --preview-alias "${GITHUB_REF_NAME//\//-}" --message "Preview ${GITHUB_SHA::7}" 2>&1 | tee upload.log || grep -q "Worker Version ID" upload.log
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "991a0866e84a2e4f5889b1a14f06fd7f"
