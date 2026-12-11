@@ -1,214 +1,218 @@
+/* Homepage, Apple layer (preview/apple-redesign).
+   A product-page rhythm: a centred opening, artwork in one large tile,
+   left-aligned section titles over tiles and a closing forest tile.
+   Brand stays: Geist Serif display type, forest/off-white/sage palette, logo. */
 .page {
   overflow-x: clip;
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  margin: auto;
-  padding: calc(var(--header-h) + 80px) max(var(--gutter), calc((100% - 1360px) / 2)) 80px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  color: var(--rind);
-}
-.heroContent {
-  position: relative;
-  z-index: 1;
-  padding: 12px 0 60px;
-}
-.hero h1 {
-  font-size: clamp(4.6rem, 6.9vw, 7rem);
-  font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -0.045em;
-  text-wrap: initial;
-}
-.heroDescription {
-  max-width: 38ch;
-  margin: 32px 0;
-  font-size: 1.125rem;
-  line-height: 1.65;
-  color: var(--ink-2);
-}
-.heroActions {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  flex-wrap: wrap;
-}
+
+/* ---------- Shared pieces ---------- */
 .primaryLink {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: 54px;
-  padding: 0 24px;
-  color: var(--canvas);
-  background: var(--rind);
-  border: 1px solid var(--rind);
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
   border-radius: var(--radius-button);
-  font-size: var(--text-label);
+  background: var(--action);
+  color: var(--on-ink);
+  font-size: var(--text-body);
+  font-weight: 500;
   text-decoration: none;
   transition: background-color 180ms ease;
 }
 .primaryLink:hover {
   background: var(--action-hover);
 }
-.primaryLink svg {
-  width: 18px;
-  height: 18px;
+.primaryLink:active {
+  opacity: 0.88;
 }
+/* Apple-style text action: tinted, no underline at rest, a trailing chevron. */
 .inlineLink {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 2px;
   min-height: 44px;
-  font-size: var(--text-label);
+  color: var(--rind);
+  font-size: var(--text-body);
+  text-decoration: none;
+}
+.inlineLink:hover {
   text-decoration: underline;
-  text-underline-offset: 6px;
+  text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }
 .inlineLink svg {
   width: 18px;
   height: 18px;
   flex: none;
+  stroke-width: 2;
+  transition: transform 200ms var(--ease);
 }
-.sectionLink {
-  margin-top: 24px;
+.inlineLink:hover svg {
+  transform: translateX(2px);
 }
-.heroArt {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 35%;
-  overflow: hidden;
-  pointer-events: none;
-  /* Fade the composition itself, leaving no panel edge beside the copy. */
-  mask-image: linear-gradient(to right, transparent, #000 42%),
-    linear-gradient(to bottom, transparent var(--header-h), #000 34%, #000 68%, transparent);
-  mask-composite: intersect;
-}
-.heroArt img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 50%;
-  filter: var(--print-filter);
-}
+
 .work,
 .services,
+.studioSection,
 .pricing,
 .ads,
-.questions {
+.questions,
+.contactSection {
   width: var(--container);
-  margin: clamp(80px, 8vw, 120px) auto;
-}
-.work {
-  margin-top: 64px;
+  margin: 0 auto;
+  padding-block: clamp(72px, 9vw, 140px) 0;
 }
 .sectionIntro {
   display: flex;
-  align-items: end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 40px;
-  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
-.sectionIntro h2 {
-  font-size: clamp(2.75rem, 4.2vw, 4rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+.sectionIntro h2,
+.centeredIntro h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--rind);
 }
-.sectionIntro > p {
-  max-width: 31ch;
-  margin: 0 0 4px;
+.centeredIntro {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+  text-align: center;
+}
+
+/* ---------- Opening ---------- */
+.hero {
+  width: var(--container);
+  margin: 0 auto;
+  padding-top: calc(var(--header-h) + clamp(56px, 8vw, 120px));
+  text-align: center;
+  color: var(--rind);
+}
+.heroContent {
+  display: grid;
+  justify-items: center;
+}
+.hero h1 {
+  font-size: clamp(3.25rem, 8.4vw, 7.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: initial;
+}
+.heroDescription {
+  max-width: 34ch;
+  margin: clamp(20px, 2.4vw, 32px) 0 0;
   color: var(--ink-2);
-  font-size: var(--text-secondary);
-  line-height: 1.65;
+  font-size: var(--text-intro);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
-.services {
-  padding-top: 16px;
-}
-.serviceList details {
-  border-top: 1px solid var(--hairline-strong);
-  overflow: clip;
-}
-.serviceList details:last-child {
-  border-bottom: 1px solid var(--hairline-strong);
-}
-.serviceList summary {
+.heroActions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 30px 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 3.8vw, 3.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  list-style: none;
-  color: var(--rind);
-  cursor: pointer;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: clamp(24px, 3vw, 36px);
 }
-.serviceList summary::-webkit-details-marker {
-  display: none;
+/* The signature: the brand's print artwork as one large continuous-corner tile. */
+.heroArt {
+  position: relative;
+  height: clamp(300px, 46vw, 660px);
+  margin-top: clamp(48px, 6vw, 88px);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--forest);
 }
-.serviceList summary svg {
-  width: 24px;
-  height: 24px;
-  flex: none;
-  stroke-width: 1.25;
+.heroArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 48%;
+  filter: var(--print-filter);
 }
-.serviceList details[open] summary svg {
-  transform: rotate(45deg);
+
+/* ---------- Work ---------- */
+.work {
+  scroll-margin-top: var(--header-h);
 }
-.serviceList summary:hover {
-  color: var(--brand-hover);
-}
-.serviceBody {
+
+/* ---------- Services: four tiles ---------- */
+.serviceGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 8vw, 120px);
-  padding: 0 7% 34px 21%;
-}
-.serviceBody p {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tile-gap);
   margin: 0;
-  color: var(--ink-2);
-  font-size: var(--text-body);
-  line-height: 1.7;
+  padding: 0;
+  list-style: none;
 }
-.serviceBody .serviceDetail {
+.serviceTile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: var(--radius-tile);
+  background: var(--tile);
+}
+.serviceTile h3 {
+  color: var(--rind);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.serviceTile p {
+  max-width: 44ch;
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.serviceTile .serviceDetail {
+  margin-top: 12px;
+  color: var(--ink-2);
   font-size: var(--text-secondary);
 }
-.serviceBody a {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 44px;
-  margin-top: 16px;
-  font-size: var(--text-label);
-  color: var(--rind);
-  text-underline-offset: 6px;
+.serviceTile .inlineLink {
+  margin-top: auto;
+  padding-top: 20px;
+  align-self: flex-start;
 }
-.serviceBody a svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
+
+/* ---------- Studio ---------- */
+.studioSection {
+  scroll-margin-top: var(--header-h);
 }
 .studio {
-  background: var(--rind-pale);
-  scroll-margin-top: var(--header-h);
-  padding: 64px 0 80px;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--tile-quiet);
 }
 .studioInner {
-  width: var(--container);
-  margin: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 32px 9%;
+  gap: 24px clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vw, 80px);
+}
+.studioStory h2 {
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--rind);
+}
+.studioStory p {
+  max-width: 38ch;
+  margin: 24px 0 12px;
+  color: var(--ink-2);
+  font-size: var(--text-intro);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 .studioArt {
   mix-blend-mode: var(--print-blend);
@@ -220,384 +224,248 @@
   height: auto;
   filter: var(--studio-print-filter);
 }
-.studioStory {
-  padding: 24px 0;
-}
-.studioStory h2 {
-  font-size: clamp(3rem, 5.3vw, 5.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: var(--rind);
-}
-.studioStory p {
-  max-width: 40ch;
-  margin: 28px 0 24px;
-  font-size: var(--text-body);
-  line-height: 1.75;
-  color: var(--ink-2);
-}
-.pricing {
-  margin-bottom: 96px;
-  scroll-margin-top: calc(var(--header-h) + 24px);
-}
-.pricingHeading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-}
-/* Same two-column board as the questions below: heading left, details right. */
-.ads {
-  display: grid;
-  grid-template-columns: var(--board-columns);
-  align-items: start;
-  column-gap: var(--board-gap);
-  margin-top: 0;
-  scroll-margin-top: calc(var(--header-h) + 24px);
-}
-.ads .sectionIntro {
-  margin: 0;
-}
-.ads .sectionIntro h2 {
-  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
-}
-.ads > :last-child {
-  grid-column: 2 / -1;
-}
-@media (max-width: 850px) {
-  .ads {
-    display: block;
-  }
-  .ads .sectionIntro {
-    margin-bottom: 28px;
-  }
-}
-/* Sits on the page grid: the heading takes the price column and the answers
-   start on the same line as the plan details above. */
-.questions {
-  display: grid;
-  grid-template-columns: var(--board-columns);
-  align-items: start;
-  column-gap: var(--board-gap);
-}
-.questions .sectionIntro {
-  display: grid;
-  justify-items: start;
-  gap: 20px;
-  margin: 0;
-}
-.questions > :last-child {
-  grid-column: 2 / -1;
-}
-@media (max-width: 850px) {
-  .questions {
-    display: block;
-  }
-  .questions .sectionIntro {
-    margin-bottom: 28px;
-  }
-}
-.questions .sectionIntro h2 {
-  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
-}
-.contact {
-  scroll-margin-top: var(--header-h);
-  padding: clamp(80px, 8vw, 120px) 0;
-  background: var(--forest);
-  color: var(--on-forest);
-}
-.contactInner {
-  width: var(--container);
-  margin: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 9%;
-}
-.contact h2 {
-  font-size: clamp(4.5rem, 7.8vw, 7.5rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.contactInner > div > p {
-  max-width: 31ch;
-  margin: 26px 0 0;
-  font-size: var(--text-body);
-  color: var(--forest-muted);
-}
-.contactForm {
-  padding-top: 24px;
-}
-.briefEntry {
-  padding: 22px 20px 16px 24px;
-  background: var(--canvas);
-  color: var(--rind);
-  border-radius: 14px;
-}
-.briefEntry label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: var(--text-label);
-}
-.briefInput {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.briefInput input {
-  width: 100%;
-  min-width: 0;
-  padding: 10px 0;
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.0625rem;
-}
-.briefInput input::placeholder {
-  color: var(--ink-2);
-}
-.briefInput input:focus-visible {
-  outline: 0;
-}
-.briefEntry:focus-within {
-  outline: 2px solid var(--on-forest);
-  outline-offset: 5px;
-}
-.briefInput button {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--rind);
-  color: var(--canvas);
-  cursor: pointer;
-}
-.briefInput button:hover {
-  background: var(--action-hover);
-}
-.briefInput svg {
-  width: 20px;
-  height: 20px;
-}
-.briefInput button:focus-visible {
-  outline-color: var(--rind);
-}
-.briefHint {
-  display: block;
-  margin-top: 20px;
-  font-size: var(--text-caption);
-  color: var(--forest-muted);
-}
-.emailLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 44px;
-  margin-top: 24px;
-  font-size: var(--text-label);
-  text-underline-offset: 6px;
-}
-.emailLink svg {
-  width: 17px;
-  height: 17px;
-}
-.emailLink:focus-visible {
-  outline-color: white;
-}
-@media (max-width: 1100px) {
-  .hero {
-    padding-top: calc(var(--header-h) + 72px);
-  }
-  .hero h1 {
-    font-size: 6.8vw;
-  }
-  .heroArt {
-    left: 38%;
-  }
-  .heroDescription {
-    font-size: var(--text-body);
-    max-width: 35ch;
-  }
-  .heroActions {
-    gap: 24px;
-  }
-  .serviceBody {
-    padding-left: 12%;
-    padding-right: 0;
-    gap: 48px;
-  }
-}
-@media (max-width: 767px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: calc(var(--header-h) + 50px);
-    padding-bottom: 0;
-  }
-  .heroContent {
-    padding: 0;
-  }
-  .hero h1 {
-    font-size: clamp(2.95rem, 10.8vw, 5.5rem);
-    line-height: 1.06;
-    letter-spacing: -0.04em;
-  }
-  .heroDescription {
-    max-width: 36ch;
-    margin: 24px 0;
-    font-size: var(--text-secondary);
-    line-height: 1.65;
-  }
-  .heroActions {
-    gap: 24px;
-  }
-  .primaryLink {
-    padding-inline: 18px;
-    min-height: 50px;
-    gap: 18px;
-  }
-  .heroArt {
-    position: relative;
-    inset: auto;
-    width: calc(100% + 48px);
-    justify-self: start;
-    height: clamp(340px, 105vw, 620px);
-    margin: -12px -24px 0;
-    mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 66%, transparent);
-    mask-composite: add;
-  }
-  .heroArt img {
-    object-position: 56% 50%;
-  }
-  .work,
-  .services,
-  .pricing,
-  .ads,
-  .questions {
-    margin-block: 72px;
-  }
-  .work {
-    margin-top: 52px;
-  }
-  .sectionIntro {
-    display: block;
-    margin-bottom: 28px;
-  }
-  .sectionIntro h2,
-  .questions .sectionIntro h2 {
-    font-size: clamp(2.5rem, 9vw, 3.75rem);
-  }
-  .sectionIntro > p {
-    max-width: 34ch;
-    margin-top: 18px;
-  }
-  .sectionIntro > a {
-    margin-top: 14px;
-  }
-  .services {
-    padding-top: 0;
-  }
-  .serviceList summary {
-    padding-block: 25px;
-    font-size: clamp(1.8rem, 7.3vw, 2.6rem);
-    gap: 20px;
-  }
-  .serviceList summary svg {
-    width: 22px;
-    height: 22px;
-  }
-  .serviceBody {
-    grid-template-columns: 1fr;
-    padding: 0 0 28px;
-    gap: 16px;
-  }
-  .serviceBody a {
-    margin-top: 12px;
-  }
-  .studio {
-    padding-block: 40px 64px;
-  }
-  .studioInner {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .studioArt {
-    max-width: 480px;
-    width: 100%;
-    margin-inline: auto;
-  }
-  .studioStory {
-    padding: 0;
-  }
-  .studioStory h2 {
-    font-size: clamp(2.8rem, 10.5vw, 4rem);
-  }
-  .studioStory p {
-    margin: 24px 0 16px;
-  }
-  .contact {
-    padding-block: 72px;
-  }
-  .contactInner {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .contact h2 {
-    font-size: clamp(3.75rem, 15vw, 5.5rem);
-  }
-  .contact h2 br {
-    display: none;
-  }
-  .contactInner > div > p {
-    margin-top: 22px;
-  }
-  .contactForm {
-    padding: 0;
-  }
-  .briefEntry {
-    padding: 18px 12px 12px 18px;
-  }
-  .briefEntry label {
-    font-size: var(--text-caption);
-  }
-  .briefHint {
-    max-width: 32ch;
-  }
-}
-@media (max-width: 360px) {
-  .hero h1 {
-    font-size: 2.65rem;
-  }
-  .heroActions {
-    gap: 16px;
-  }
-  .primaryLink {
-    gap: 12px;
-    padding-inline: 14px;
-  }
-}
 
+/* ---------- Pricing ---------- */
+.pricing {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
 .appsNote {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px 48px;
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
+  gap: 20px 48px;
+  margin-top: var(--tile-gap);
+  padding: clamp(24px, 3vw, 36px) clamp(24px, 3.4vw, 48px);
+  border-radius: var(--radius-tile);
+  background: var(--tile);
 }
 .appsNote p {
-  max-width: 40rem;
+  max-width: 44rem;
   margin: 0;
-  font-size: var(--text-body);
-  line-height: 1.65;
   color: var(--ink-2);
+  font-size: var(--text-body);
+  line-height: 1.5;
 }
 .appsNote ul {
   margin: 0;
+}
+
+/* ---------- Ads and questions: title beside an inset tile ---------- */
+.ads,
+.questions {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.7fr);
+  align-items: start;
+  column-gap: clamp(32px, 5vw, 80px);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.ads .sectionIntro,
+.questions .sectionIntro {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 0;
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+.ads .sectionIntro h2,
+.questions .sectionIntro h2 {
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+}
+
+/* ---------- Contact: a closing forest tile ---------- */
+/* The footer artwork tile follows straight on, one tile gap below. */
+.contactSection {
+  padding-bottom: var(--tile-gap);
+  scroll-margin-top: var(--header-h);
+}
+.contact {
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--forest);
+  color: var(--on-forest);
+}
+.contactInner {
+  display: grid;
+  justify-items: center;
+  padding: clamp(56px, 8vw, 120px) clamp(24px, 5vw, 64px);
+  text-align: center;
+}
+.contact h2 {
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.contactForm {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 560px);
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+.briefEntry {
+  width: 100%;
+  text-align: left;
+}
+.briefEntry label {
+  display: block;
+  margin: 0 0 10px 20px;
+  color: var(--forest-muted);
+  font-size: var(--text-label);
+}
+.briefInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--on-forest);
+  color: #183c31;
+  transition: box-shadow 180ms ease;
+}
+.briefInput:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--on-forest) 35%, transparent);
+}
+.briefInput input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #202b25;
+  font: inherit;
+  font-size: var(--text-body);
+}
+.briefInput input::placeholder {
+  color: #606860;
+}
+.briefInput input:focus-visible {
+  outline: 0;
+}
+.briefInput button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #183c31;
+  color: #fbfbfd;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.briefInput button:hover {
+  background: #24533f;
+}
+.briefInput button:focus-visible {
+  outline: 2px solid #183c31;
+  outline-offset: 2px;
+}
+.briefInput svg {
+  width: 20px;
+  height: 20px;
+}
+.briefHint {
+  display: block;
+  margin-top: 16px;
+  color: var(--forest-muted);
+  font-size: var(--text-caption);
+}
+.emailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--on-forest);
+  font-size: var(--text-body);
+  text-decoration: none;
+}
+.emailLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.emailLink svg {
+  width: 17px;
+  height: 17px;
+}
+.contact :focus-visible {
+  outline-color: var(--on-forest);
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1000px) {
+  .ads,
+  .questions {
+    display: block;
+  }
+  .ads .sectionIntro,
+  .questions .sectionIntro {
+    position: static;
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 48px);
+  }
+  .hero h1 {
+    font-size: clamp(2.875rem, 13vw, 4.5rem);
+    letter-spacing: -0.04em;
+  }
+  .heroDescription {
+    max-width: 30ch;
+  }
+  .heroArt {
+    height: clamp(280px, 88vw, 460px);
+    margin-top: 40px;
+  }
+  .sectionIntro {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+  }
+  .sectionIntro h2,
+  .centeredIntro h2 {
+    font-size: clamp(2.25rem, 9.5vw, 3rem);
+  }
+  .serviceGrid {
+    grid-template-columns: 1fr;
+  }
+  .studioInner {
+    grid-template-columns: 1fr;
+    padding: 36px 24px 28px;
+  }
+  .studioArt {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .appsNote {
+    padding: 24px;
+  }
+  .contactInner {
+    padding: 64px 20px;
+  }
+  .contact h2 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+  .briefEntry label {
+    margin-left: 18px;
+    font-size: var(--text-caption);
+  }
+  .briefInput {
+    padding-left: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 2.625rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inlineLink:hover svg {
+    transform: none;
+  }
 }

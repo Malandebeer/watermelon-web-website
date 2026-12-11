@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
-import Plus from "lucide-react/dist/esm/icons/plus.mjs";
+import ChevronRight from "lucide-react/dist/esm/icons/chevron-right.mjs";
 import { AdProfiles } from "@/components/ad-profiles";
 import { ProjectGallery } from "@/components/home/project-gallery";
-import { MotionDetails } from "@/components/motion-details";
 import { PricingPlans } from "@/components/pricing-plans";
 import { SiteFooter } from "@/components/site-footer";
 import { StoreLogos } from "@/components/store-logos";
@@ -70,10 +69,10 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
             </p>
             <div className={styles.heroActions}>
               <Link href="/start-project" className={styles.primaryLink}>
-                Start a project <ArrowRight aria-hidden="true" />
+                Start a project
               </Link>
               <a href="#work" className={styles.inlineLink}>
-                See the work <ArrowRight aria-hidden="true" />
+                See the work <ChevronRight aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -83,7 +82,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
               alt="High-contrast green and white collage of monumental folded-paper planes opening onto a deep architectural passage"
               width={1254}
               height={1254}
-              sizes="(max-width: 767px) 100vw, 65vw"
+              sizes="(max-width: 1440px) 100vw, 1360px"
               loading="eager"
               fetchPriority="high"
             />
@@ -93,11 +92,11 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.sectionIntro}>
             <h2 id="work-title">Selected work</h2>
+            <Link href="/work" className={styles.inlineLink}>
+              View the projects and case studies <ChevronRight aria-hidden="true" />
+            </Link>
           </div>
           <ProjectGallery />
-          <Link href="/work" className={`${styles.inlineLink} ${styles.sectionLink}`}>
-            View the projects and case studies <ArrowRight aria-hidden="true" />
-          </Link>
         </section>
 
         <section
@@ -107,60 +106,57 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
         >
           <div className={styles.sectionIntro}>
             <h2 id="services-title">What I can help with</h2>
+            <Link href="/services" className={styles.inlineLink}>
+              Explore all web design and development services <ChevronRight aria-hidden="true" />
+            </Link>
           </div>
-          <div className={styles.serviceList}>
+          <ul className={styles.serviceGrid}>
             {services.map((service) => (
-              <MotionDetails key={service.title}>
-                <summary>
-                  <span>{service.title}</span>
-                  <Plus aria-hidden="true" />
-                </summary>
-                <div className={styles.serviceBody}>
-                  <p>{service.text}</p>
-                  <div>
-                    <p className={styles.serviceDetail}>{service.detail}</p>
-                    <Link href={service.href}>
-                      {service.linkLabel} <ArrowRight aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </MotionDetails>
+              <li key={service.title} className={styles.serviceTile}>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <p className={styles.serviceDetail}>{service.detail}</p>
+                <Link href={service.href} className={styles.inlineLink}>
+                  {service.linkLabel} <ChevronRight aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
-          <Link href="/services" className={`${styles.inlineLink} ${styles.sectionLink}`}>
-            Explore all web design and development services <ArrowRight aria-hidden="true" />
-          </Link>
+          </ul>
         </section>
 
         <section
           id="about"
-          className={showShaders ? `${styles.studio} ${shaderStyles.surface}` : styles.studio}
+          className={styles.studioSection}
           aria-labelledby="studio-title"
         >
-          {showShaders ? <ShaderBackground palette="sage" /> : null}
-          <div className={styles.studioInner}>
-            <div className={styles.studioArt}>
-              <Image
-                src="/art/studio-collaboration.webp"
-                alt="Green engraved illustration of two hands shaping a piece of paper together"
-                width={1254}
-                height={1254}
-                sizes="(max-width: 767px) 90vw, 42vw"
-              />
-            </div>
-            <div className={styles.studioStory}>
-              <h2 id="studio-title">
-                Work directly
-                <br />
-                with me.
-              </h2>
-              <p>
-                From my studio in Riversdale, I handle the design, development and ongoing updates myself.
-                Most websites launch four to six weeks after kickoff.
-              </p>
-              <Link href="/about" className={styles.inlineLink}>
-                About the studio <ArrowRight aria-hidden="true" />
-              </Link>
+          <div
+            className={showShaders ? `${styles.studio} ${shaderStyles.surface}` : styles.studio}
+          >
+            {showShaders ? <ShaderBackground palette="sage" /> : null}
+            <div className={styles.studioInner}>
+              <div className={styles.studioStory}>
+                <h2 id="studio-title">
+                  Work directly
+                  <br />
+                  with me.
+                </h2>
+                <p>
+                  From my studio in Riversdale, I handle the design, development and ongoing updates myself.
+                  Most websites launch four to six weeks after kickoff.
+                </p>
+                <Link href="/about" className={styles.inlineLink}>
+                  About the studio <ChevronRight aria-hidden="true" />
+                </Link>
+              </div>
+              <div className={styles.studioArt}>
+                <Image
+                  src="/art/studio-collaboration.webp"
+                  alt="Green engraved illustration of two hands shaping a piece of paper together"
+                  width={1254}
+                  height={1254}
+                  sizes="(max-width: 767px) 90vw, 42vw"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -170,12 +166,10 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
           className={styles.pricing}
           aria-labelledby="pricing-title"
         >
-          <div className={styles.sectionIntro}>
-            <div className={styles.pricingHeading}>
-              <h2 id="pricing-title">Website pricing</h2>
-            </div>
+          <div className={styles.centeredIntro}>
+            <h2 id="pricing-title">Website pricing</h2>
             <Link href="/pricing" className={styles.inlineLink}>
-              Compare plans <ArrowRight aria-hidden="true" />
+              Compare plans <ChevronRight aria-hidden="true" />
             </Link>
           </div>
           <PricingPlans compact />
@@ -204,7 +198,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
           <div className={styles.sectionIntro}>
             <h2 id="questions-title">Common questions</h2>
             <Link className={styles.inlineLink} href="/pricing">
-              More about pricing <ArrowRight aria-hidden="true" />
+              More about pricing <ChevronRight aria-hidden="true" />
             </Link>
           </div>
           <StudioFaq items={faq} />
@@ -212,49 +206,48 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
 
         <section
           id="contact"
-          className={showShaders ? `${styles.contact} ${shaderStyles.surface}` : styles.contact}
+          className={styles.contactSection}
           aria-labelledby="contact-title"
         >
-          {showShaders ? <ShaderBackground /> : null}
-          <div className={styles.contactInner}>
-            <div>
-              <h2 id="contact-title">
-                What’s <br />
-                your idea?
-              </h2>
-            </div>
-            <div className={styles.contactForm}>
-              <form
-                action="/start-project"
-                className={styles.briefEntry}
-                data-motion-field
-              >
-                <label htmlFor="project-idea">
-                  What would you like to build?
-                </label>
-                <div className={styles.briefInput}>
-                  <input
-                    id="project-idea"
-                    name="idea"
-                    type="text"
-                    maxLength={1000}
-                    placeholder="A website for my business…"
-                    autoComplete="off"
-                  />
-                  <button type="submit" aria-label="Start your project brief">
-                    <ArrowRight aria-hidden="true" />
-                  </button>
-                </div>
-              </form>
-              <span className={styles.briefHint}>
-                A starting point. We’ll work out the details together.
-              </span>
-              <a
-                href={siteContent.contact.emailHref}
-                className={styles.emailLink}
-              >
-                Prefer email? Get in touch <ArrowUpRight aria-hidden="true" />
-              </a>
+          <div
+            className={showShaders ? `${styles.contact} ${shaderStyles.surface}` : styles.contact}
+          >
+            {showShaders ? <ShaderBackground /> : null}
+            <div className={styles.contactInner}>
+              <h2 id="contact-title">What’s your idea?</h2>
+              <div className={styles.contactForm}>
+                <form
+                  action="/start-project"
+                  className={styles.briefEntry}
+                  data-motion-field
+                >
+                  <label htmlFor="project-idea">
+                    What would you like to build?
+                  </label>
+                  <div className={styles.briefInput}>
+                    <input
+                      id="project-idea"
+                      name="idea"
+                      type="text"
+                      maxLength={1000}
+                      placeholder="A website for my business…"
+                      autoComplete="off"
+                    />
+                    <button type="submit" aria-label="Start your project brief">
+                      <ArrowRight aria-hidden="true" />
+                    </button>
+                  </div>
+                </form>
+                <span className={styles.briefHint}>
+                  A starting point. We’ll work out the details together.
+                </span>
+                <a
+                  href={siteContent.contact.emailHref}
+                  className={styles.emailLink}
+                >
+                  Prefer email? Get in touch <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </section>

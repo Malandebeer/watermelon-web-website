@@ -1,5 +1,7 @@
 # Watermelon Web — independent by design
 
+> **Preview branch `preview/apple-redesign` (owner request, 11 December 2026).** An Apple Human Interface Guidelines pass over the whole site, kept as a revertable preview. The brand stays: logo, name, forest/off-white/sage palette, melon focus accent, Geist Serif Triangle display type, artwork and voice. The design language changes: system type (SF Pro on Apple devices, DM Sans elsewhere) for body and controls; a translucent header bar with centred navigation; capsule buttons and chevron text links; content in continuous-corner tiles (`--radius-tile`) on the canvas; centred page openings; pricing as side-by-side plan tiles; FAQs as an inset grouped list; contact and closing invitations as forest tiles; the footer artwork as a rounded tile. Where this note and the rules below differ, the note describes the preview.
+
 Current direction requested by the owner on 1 November 2026: keep the bold white/green identity and Geist Serif Triangle, but develop a distinct Watermelon composition using a broad set of design references. The owner rejected the preceding design for following Nous's layout too literally. They explicitly authorize original Image Gen artwork, with **no watermelons or fruit in any new images**. Preserve prices, real work, business facts and working forms/payment routes.
 
 ## Composition

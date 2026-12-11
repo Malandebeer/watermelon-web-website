@@ -1,19 +1,22 @@
+/* Apple layer: the moving artwork is one rounded tile on the canvas; the
+   links below sit in a quiet sage footer set in small system type. */
 .footer {
-  --artwork-entry: var(--canvas);
-  background: var(--rind-pale);
-  color: var(--rind);
-}
-.afterContact {
-  --artwork-entry: var(--forest);
+  background: var(--canvas);
+  color: var(--ink);
 }
 .artwork {
   position: relative;
+  width: var(--container);
+  margin: 0 auto clamp(56px, 7vw, 100px);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--forest);
 }
 /* Quiet pause control for the looping artwork (WCAG 2.2.2). */
 .motionToggle {
   position: absolute;
   z-index: 1;
-  left: calc((100% - var(--container)) / 2);
+  left: 16px;
   bottom: 16px;
   display: grid;
   place-items: center;
@@ -45,23 +48,8 @@
 }
 .landscape {
   position: relative;
-  height: clamp(340px, 51vw, 780px);
+  height: clamp(260px, 38vw, 560px);
   overflow: hidden;
-  background: linear-gradient(to bottom, var(--artwork-entry), var(--rind-pale));
-}
-.landscape::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* A fixed veil keeps the section seams soft while the video pans beneath. */
-  background: linear-gradient(
-    to bottom,
-    var(--artwork-entry) 0%,
-    transparent 30%,
-    transparent 64%,
-    var(--rind-pale) 100%
-  );
-  pointer-events: none;
 }
 .landscape video {
   display: block;
@@ -74,17 +62,19 @@
 }
 .navigation {
   scroll-margin-top: var(--header-h);
+  background: var(--rind-pale);
+  color: var(--ink-2);
 }
 .inner {
   width: var(--container);
   margin-inline: auto;
-  padding-block: 64px 24px;
+  padding-block: 48px 20px;
 }
 .top {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 64px;
-  padding-bottom: 48px;
+  padding-bottom: 36px;
 }
 .studio {
   min-width: 0;
@@ -92,10 +82,11 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   min-height: 44px;
+  color: var(--rind);
   font-family: var(--font-display);
-  font-size: 1.875rem;
+  font-size: 1.5rem;
   line-height: 1;
   letter-spacing: -0.035em;
   text-decoration: none;
@@ -105,24 +96,25 @@
 }
 .top p {
   max-width: 34ch;
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   color: var(--ink-2);
-  font-size: var(--text-secondary);
-  line-height: 1.65;
+  font-size: var(--text-caption);
+  line-height: 1.55;
 }
 .top nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-content: start;
-  gap: 2px 32px;
+  gap: 0 32px;
 }
 .top nav a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: 6px;
+  min-height: 40px;
   width: fit-content;
-  font-size: var(--text-secondary);
+  color: var(--ink);
+  font-size: var(--text-caption);
   text-decoration: none;
 }
 .top svg {
@@ -140,7 +132,7 @@
   justify-content: space-between;
   gap: 24px;
   padding-block: 18px 8px;
-  border-top: 1px solid var(--hairline-strong);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
   color: var(--ink-2);
   font-size: var(--text-caption);
 }
@@ -178,7 +170,7 @@
     font-size: 1.625rem;
   }
   .brand img {
-    width: 60px !important;
+    width: 56px !important;
     height: auto !important;
   }
   .top nav {

@@ -13,7 +13,6 @@
 .hero {
   position: relative;
   padding: var(--interior-top) 0 0;
-  background: var(--raised);
 }
 
 .heroInner {

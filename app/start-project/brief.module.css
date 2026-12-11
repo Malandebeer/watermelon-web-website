@@ -1,10 +1,9 @@
 /* One centred column: the invitation, then the contact form. */
 .top {
   padding: var(--interior-top) 0 var(--interior-section);
-  background: var(--raised);
 }
 .column {
-  width: min(31rem, 100% - 2 * var(--gutter));
+  width: min(33rem, 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 .intro {
@@ -19,16 +18,17 @@
   font-family: var(--font-display);
   font-size: var(--interior-title);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
   text-wrap: balance;
 }
 .lede {
   max-width: 42ch;
   margin: 0;
   color: var(--ink-2);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: var(--text-intro);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
 }
 
