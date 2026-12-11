@@ -1,0 +1,37 @@
+name: Cloudflare preview
+# Preview branches deploy to a separate Worker on workers.dev only.
+# Production (the watermelon-web Worker and its routes) is never touched here.
+on:
+  push:
+    branches: ["preview/**"]
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CF_SEND_TELEMETRY: "false"
+      NEXT_PUBLIC_SITE_URL: "https://www.watermelon-web.com"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build:cloudflare
+      - name: Point the build at the preview Worker (no routes)
+        run: |
+          f=.cloudflare/output/v0/workers/default/worker.config.json
+          jq '.name = "watermelon-web-preview" | .triggers = [] | .workersDev = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+          cat "$f"
+          test "$(jq -r .name "$f")" = "watermelon-web-preview"
+      - name: Deploy preview Worker
+        run: npx cf deploy --prebuilt --message "Preview ${GITHUB_SHA::7}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "991a0866e84a2e4f5889b1a14f06fd7f"
