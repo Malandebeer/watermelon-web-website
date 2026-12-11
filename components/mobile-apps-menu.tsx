@@ -65,7 +65,7 @@ export function MobileAppsMenu() {
         <span className={styles.appsLabelLong}>Mobile apps</span>
         <ChevronDown aria-hidden="true" className={styles.appsChevron} />
       </button>
-      <div id={id} className={styles.appsPanel} data-open={open || undefined} hidden={!open}>
+      <div id={id} className={styles.appsPanel} data-open={open || undefined} inert={!open}>
         <p className={styles.appsEyebrow}>Published apps</p>
         <ul role="list" className={styles.appsList}>
           {siteContent.mobileApps.map((app) => (
