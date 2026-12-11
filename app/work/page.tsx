@@ -34,6 +34,9 @@ export default function WorkPage() {
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Work" }]}
       />
       <PageSection>
+        <div className={styles.workApps}>
+          <WorkMobileApps />
+        </div>
         <SectionHeading title="Case studies" />
         <ProjectStudies />
       </PageSection>
@@ -65,9 +68,6 @@ export default function WorkPage() {
               </a>
             </article>
           ))}
-        </div>
-        <div className={styles.workApps}>
-          <WorkMobileApps />
         </div>
         <div className={styles.links}>
           <Link href="/services">
