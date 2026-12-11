@@ -225,11 +225,16 @@
 .aboutStudio {
   padding-block: 8px var(--interior-section);
 }
+/* Apple layer: the photograph and the studio points share one tile. */
 .aboutStudioGrid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   align-items: center;
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(20px, 2.4vw, 32px);
+  padding-right: clamp(24px, 5vw, 72px);
+  border-radius: var(--radius-tile);
+  background: var(--tile);
 }
 .aboutFigure {
   width: 100%;
@@ -250,6 +255,9 @@
   mix-blend-mode: luminosity;
   opacity: 0.82;
 }
+.aboutPhoto {
+  border-radius: calc(var(--radius-tile) - 8px);
+}
 .aboutFigure figcaption {
   max-width: 32ch;
   margin-top: 16px;
@@ -268,15 +276,30 @@
 }
 .aboutPoints {
   display: grid;
-  gap: 18px;
   margin: 0;
-  padding-left: 1.1em;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.5;
 }
-.aboutPoints li::marker {
-  color: var(--rind);
+.aboutPoints li {
+  position: relative;
+  padding: 14px 0 14px 30px;
+}
+.aboutPoints li + li {
+  border-top: 1px solid var(--hairline);
+}
+/* A tinted check, drawn in CSS so the list needs no extra markup. */
+.aboutPoints li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 21px;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--rind);
+  border-bottom: 2px solid var(--rind);
+  transform: rotate(-45deg);
 }
 
 @media (max-width: 900px) {
@@ -325,11 +348,15 @@
   }
   .aboutStudioGrid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 28px;
+    padding: 16px 16px 24px;
   }
   .aboutFigure {
-    width: 82%;
-    justify-self: end;
+    width: 100%;
+    max-width: none;
+  }
+  .aboutStory {
+    padding-inline: 8px;
   }
   .aboutPhoto {
     aspect-ratio: 1;

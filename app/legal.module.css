@@ -15,22 +15,24 @@
   padding: var(--interior-top) 0 0;
 }
 
+/* Apple layer: a centred opening, a segmented control for the policies,
+   and the document set in grouped tiles beside a quiet sidebar. */
 .heroInner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.75fr);
-  align-items: start;
-  gap: 32px clamp(32px, 5vw, 96px);
+  justify-items: center;
+  gap: 18px;
   color: var(--rind);
+  text-align: center;
 }
 
 .heroInner h1 {
   font-family: var(--font-display);
   font-size: var(--interior-title);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
   text-wrap: balance;
 }
 
@@ -39,19 +41,21 @@
 }
 
 .heroAside {
-  padding-bottom: 0.5rem;
+  display: grid;
+  justify-items: center;
 }
 
 .lede {
   max-width: 44ch;
   margin: 0;
   color: var(--ink-2);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: var(--text-intro);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
 .updated {
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   color: var(--ink-2);
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
@@ -59,41 +63,47 @@
 
 /* Policy switcher: quiet tabs on the hero's lower rule. */
 .policies {
-  margin-top: clamp(24px, 3vw, 40px);
-  border-bottom: 1px solid var(--hairline-strong);
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 36px);
 }
 
+/* A segmented control: one capsule track, the current page raised in it. */
 .policies ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(20px, 3vw, 36px);
+  justify-content: center;
+  gap: 2px;
   margin: 0;
-  padding: 0;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--fill-control);
   list-style: none;
 }
 
 .policies a {
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  color: var(--ink-2);
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
   font-size: var(--text-label);
   text-decoration: none;
   transition:
-    color 160ms ease,
-    border-color 160ms ease;
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .policies a:hover {
-  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
 .policies a[aria-current="page"] {
-  border-bottom-color: var(--rind);
+  background: var(--tile);
   color: var(--rind);
   font-weight: 500;
+  box-shadow: 0 1px 3px color-mix(in srgb, #0b1f17 12%, transparent);
 }
 
 /* ---------- Key points ---------- */
@@ -105,19 +115,17 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid var(--rind);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--tile);
 }
 
 .keyPoints dl > div {
-  padding: 20px 24px 8px;
-}
-
-.keyPoints dl > div:first-child {
-  padding-left: 0;
+  padding: clamp(20px, 2.4vw, 28px);
 }
 
 .keyPoints dl > div + div {
-  border-left: 1px solid var(--hairline-strong);
+  border-left: 1px solid var(--hairline);
 }
 
 .keyPoints dt {
@@ -138,9 +146,10 @@
 }
 
 .keyPoints p {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   color: var(--ink-2);
   font-size: var(--text-caption);
+  text-align: center;
 }
 
 /* ---------- Layout ---------- */
@@ -177,13 +186,14 @@
   list-style: none;
 }
 
+/* Sidebar rows: a rounded selection, as in a macOS source list. */
 .tocList a {
   display: grid;
   grid-template-columns: 2.25ch minmax(0, 1fr);
   align-items: start;
   gap: 8px;
   min-height: 40px;
-  border-left: 1px solid var(--hairline-strong);
+  border-radius: 10px;
   padding: 9px 12px;
   color: var(--ink-2);
   font-size: var(--text-caption);
@@ -197,16 +207,14 @@
 }
 
 .tocList a:hover {
-  background: var(--surface);
+  background: var(--fill-control);
   color: var(--ink);
 }
 
-/* An inset shadow doubles the rule without shifting the text. */
 .tocList a[aria-current="location"] {
-  border-left-color: var(--rind);
   background: var(--rind-pale);
-  box-shadow: inset 1px 0 0 var(--rind);
   color: var(--rind);
+  font-weight: 500;
 }
 
 .tocNum {
@@ -218,9 +226,10 @@
   align-items: center;
   min-height: 44px;
   margin-top: 16px;
+  padding-inline: 12px;
   color: var(--rind);
   font-size: 0.9375rem;
-  font-weight: 550;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -237,11 +246,14 @@
 .contents {
   display: none;
   margin-bottom: 24px;
-  border-block: 1px solid var(--hairline-strong);
+  padding-inline: 20px;
+  border-radius: var(--radius-card);
+  background: var(--tile);
 }
 .contents summary {
   min-height: 52px;
   padding-block: 14px;
+  font-weight: 500;
   font-size: var(--text-secondary);
   cursor: pointer;
 }
@@ -258,15 +270,16 @@
   color: var(--rind);
   font-size: var(--text-secondary);
   line-height: 1.5;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 .contents a:hover {
   text-decoration-thickness: 2px;
 }
 
 .note {
-  border-left: 1px solid var(--rind);
-  padding: 4px 0 4px 24px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border-radius: var(--radius-card);
+  background: var(--rind-pale);
 }
 
 .note h2 {
@@ -296,10 +309,10 @@
 
 /* ---------- Clauses ---------- */
 .block {
-  --h2: clamp(1.75rem, 2.4vw, 2.25rem);
+  --h2: clamp(1.625rem, 2.2vw, 2rem);
   position: relative;
   border-top: 1px solid var(--hairline);
-  padding: 40px 0 40px 4rem;
+  padding: 36px 0 36px 4rem;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
@@ -345,9 +358,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 26px;
-  border: 1px solid var(--rind);
-  border-radius: 3px;
-  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--rind-pale);
+  padding: 0 12px;
   color: var(--rind);
   font-size: var(--text-caption);
   font-weight: 500;
@@ -357,8 +370,8 @@
 .sectionBody p {
   margin: 0 0 14px;
   color: var(--ink-2);
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-size: var(--text-body);
+  line-height: 1.6;
 }
 
 .sectionBody p:last-child {
@@ -372,8 +385,8 @@
   margin: 0 0 14px;
   padding-left: 1.25em;
   color: var(--ink-2);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: var(--text-body);
+  line-height: 1.55;
 }
 
 .sectionBody li {
@@ -418,22 +431,25 @@
 
 /* Clauses a reader should not skim past get a rule and a label. */
 .important .sectionBody {
-  border-left: 2px solid var(--rind);
-  padding-left: 20px;
+  padding: 20px 22px;
+  border-radius: var(--radius-card);
+  background: var(--tile);
+  box-shadow: inset 3px 0 0 var(--rind);
 }
 
 .details {
   display: grid;
   margin: 18px 0 0;
-  border-block: 1px solid var(--hairline-strong);
   overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--tile);
 }
 
 .details > div {
   display: grid;
   grid-template-columns: minmax(140px, 0.8fr) minmax(0, 1.4fr);
   gap: 16px;
-  padding: 18px 0;
+  padding: 16px 20px;
 }
 
 .details > div + div {
@@ -454,6 +470,7 @@
 
 .summary {
   padding: 22px 24px;
+  border-radius: var(--radius-card);
   background: var(--rind-pale);
   color: var(--rind);
   font-weight: 400;
@@ -461,17 +478,18 @@
 
 /* ---------- Closing ---------- */
 .final {
-  margin-top: var(--interior-section);
-  padding: var(--interior-section) 0;
-  border-top: 1px solid var(--hairline-strong);
-  background: var(--raised);
+  padding: var(--interior-section) 0 0;
 }
 
 .finalInner {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 16px;
+  padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 64px);
+  border-radius: var(--radius-tile);
+  background: var(--tile);
   color: var(--rind);
+  text-align: center;
 }
 
 .finalInner h2 {
@@ -493,6 +511,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 12px;
 }
@@ -504,7 +523,6 @@
 
   .keyPoints dl > div:nth-child(odd) {
     border-left: 0;
-    padding-left: 0;
   }
 
   .keyPoints dl > div:nth-child(n + 3) {
@@ -548,6 +566,10 @@
 }
 
 @media (max-width: 600px) {
+  .policies ul {
+    border-radius: 22px;
+  }
+
   .heroInner h1 {
     letter-spacing: -0.025em;
   }
@@ -561,25 +583,19 @@
   }
 
   .keyPoints dl > div {
-    padding-left: 0;
     border-left: 0;
   }
 
   .keyPoints dl > div + div {
     border-left: 0;
     border-top: 1px solid var(--hairline);
-    padding-left: 0;
   }
 
   .layout {
     gap: 40px;
   }
 
-  .note {
-    padding-left: 20px;
-  }
-
   .important .sectionBody {
-    padding-left: 16px;
+    padding: 18px;
   }
 }
