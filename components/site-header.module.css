@@ -571,7 +571,9 @@
   padding: 14px 16px 8px;
   border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--canvas) 82%, transparent);
+  /* Near-opaque: inside the blurred header bar the panel's own blur can't
+     apply in every browser, so it must not rely on it to stay readable. */
+  background: color-mix(in srgb, var(--canvas) 97%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   box-shadow:
