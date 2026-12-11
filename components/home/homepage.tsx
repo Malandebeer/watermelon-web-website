@@ -82,7 +82,7 @@ export async function Homepage({ showShaders }: { showShaders: boolean }) {
               alt="High-contrast green and white collage of monumental folded-paper planes opening onto a deep architectural passage"
               width={1254}
               height={1254}
-              sizes="(max-width: 1440px) 100vw, 1360px"
+              sizes="100vw"
               loading="eager"
               fetchPriority="high"
             />
