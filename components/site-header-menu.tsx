@@ -11,7 +11,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import ArrowRight from "lucide-react/dist/esm/icons/arrow-right.mjs";
+import ArrowRight from "lucide-react/dist/esm/icons/chevron-right.mjs";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.mjs";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down.mjs";
 import { StoreLink } from "@/components/mobile-apps-menu";
